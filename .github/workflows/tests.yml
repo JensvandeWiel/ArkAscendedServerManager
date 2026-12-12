@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.13"
+          python-version: "3.15"
       - name: Scraper tests
         run: python -m unittest discover -s tools -p "test_*.py" -v
       - name: Option audit
