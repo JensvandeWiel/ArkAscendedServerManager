@@ -22,12 +22,18 @@ This expands the L5 real-server acceptance section in
   classifies all 293 modelled options into `docs/settings-verification-matrix.csv` and
   `.md` (207 server-effective, 61 launch-only, 17 client-only, 8 external-service,
   0 loaded-only).
-- **Phase 1 (probe plugin spike):** started. `tools/verification/probe-plugin/` contains a
-  buildable AsaApi plugin (`AasmVerificationProbe`) that is inert unless
-  `AASM_VERIFY_PROBE_NONCE` is set, writes a `server_ready` JSONL snapshot, and exposes
-  `aasm.probe <nonce> ping|dump` over RCON. `tools/verification/probe-client.py` is a
-  stdlib client for manual spike runs. The plugin compiles against AsaApi 2.11 headers
-  with the MSVC toolchain; it still needs a first live-server run.
+- **Phase 1 (probe plugin spike):** live-tested on a disposable server (`ARK Version 102.5`,
+  AsaApi `2.11`). The plugin built with MSVC loaded through `AsaApiLoader`, wrote
+  `plugin_init` and `server_ready` JSONL events, and answered `aasm.probe <nonce> ping|dump`
+  over RCON. A mutation pass changed `Game.ini` / `GameUserSettings.ini` values
+  (`BabyMatureSpeedMultiplier=3.5`, `EggHatchSpeedMultiplier=2.25`,
+  `MatingIntervalMultiplier=0.5`, `DestroyTamesOverLevelClamp=450`,
+  `OverrideOfficialDifficulty=5.0`, and per-level array entries), restarted, and observed
+  the exact loaded values plus `DifficultyValue=5.0` and `game_state.EggHatchSpeedMultiplier=2.25`.
+  Test server config was restored and the plugin was removed afterwards. Command-line
+  passwords are redacted in probe output (`***`) before writing/returning snapshots.
+  Observed follow-up: `DoExit` saved the world but the server process did not exit within
+  20 seconds; the test runner must handle graceful-stop timeout with a forced cleanup path.
 - **AsaApi finding (reduces RE scope):** AsaApi 2.11 already ships generated typed field
   accessors for `AShooterGameMode` / `AShooterGameState` (including the breeding/difficulty/
   tame-limit fields and per-level multiplier arrays). V1 "loaded" checks can read these

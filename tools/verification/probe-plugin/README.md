@@ -8,7 +8,7 @@ When enabled it:
 
 - writes JSONL events to `AASM_VERIFY_PROBE_OUT` (default
   `ShooterGame/Binaries/Win64/logs/aasm_probe.jsonl`), including a `server_ready`
-  snapshot and process command line;
+  snapshot and process command line (admin/server passwords are redacted as `***`);
 - registers the RCON command `aasm.probe`:
   - `aasm.probe <nonce> ping`
   - `aasm.probe <nonce> dump` (returns the same runtime snapshot as JSON)

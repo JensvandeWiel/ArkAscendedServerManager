@@ -20,6 +20,7 @@
 #include <array>
 #include <chrono>
 #include <cstdlib>
+#include <cstring>
 #include <filesystem>
 #include <fstream>
 #include <mutex>
@@ -50,6 +51,31 @@ namespace
 		return value;
 	}
 
+	std::string redact_command_line(std::string command_line)
+	{
+		static const char* sensitive_keys[] = {
+			"ServerAdminPassword=",
+			"ServerPassword=",
+			"AdminPassword=",
+		};
+		for (const char* key : sensitive_keys)
+		{
+			size_t search_from = 0;
+			while (true)
+			{
+				const size_t position = command_line.find(key, search_from);
+				if (position == std::string::npos)
+					break;
+				const size_t value_start = position + std::strlen(key);
+				const size_t value_end = command_line.find_first_of("? \t\"", value_start);
+				const size_t length = (value_end == std::string::npos ? command_line.size() : value_end) - value_start;
+				command_line.replace(value_start, length, "***");
+				search_from = value_start + 3;
+			}
+		}
+		return command_line;
+	}
+
 	std::string command_line_utf8()
 	{
 		const wchar_t* wide = GetCommandLineW();
@@ -60,7 +86,7 @@ namespace
 			return {};
 		std::string result(static_cast<size_t>(required - 1), '\0');
 		WideCharToMultiByte(CP_UTF8, 0, wide, -1, result.data(), required, nullptr, nullptr);
-		return result;
+		return redact_command_line(std::move(result));
 	}
 
 	long long now_ms()
