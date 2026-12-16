@@ -1,0 +1,8 @@
+{
+  "FullName": "AASM Verification Probe",
+  "Description": "QA-only settings verification probe; inert unless AASM_VERIFY_PROBE_NONCE is set",
+  "Version": 0.1,
+  "MinApiVersion": 2.11,
+  "Dependencies": [],
+  "PreventUnloading": false
+}

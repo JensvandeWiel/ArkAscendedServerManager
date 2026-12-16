@@ -1,0 +1,6 @@
+.deps/
+build/
+*.obj
+*.exp
+*.lib
+*.pdb
