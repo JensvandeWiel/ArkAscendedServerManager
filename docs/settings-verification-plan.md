@@ -114,9 +114,9 @@ This expands the L5 real-server acceptance section in
   mock HTTP service), and `MultiHome` (SessionSettings server-effective option with no
   direct scalar property ? confirm launch/session mapping or removal).
 - **Phase 3 multi-family V2 hook wave 1/2:** `tools/verification/hooks/phase3.json`
-  carries 31 generic hook descriptors spanning 10 of 11 system families (the remaining
+  carries 32 generic hook descriptors spanning 10 of 11 system families (the remaining
   family, external services/URLs, uses a local mock HTTP service rather than a hook).
-  Live ARK 102.5 run: 27/31 hooks observed, resolving **50 runtime options** with V2 hook
+  Live ARK 102.5 run: 28/32 hooks observed, resolving **51 runtime options** with V2 hook
   evidence (across breeding/imprinting, taming/food/torpor, dino stats/combat, player
   stats/combat, structures/decay, items/spoiling, world/time, tribes/PvP, progression/XP,
   and server/admin/logging); 4 read-only hooks use `max_events: 0` so RCON return probes
@@ -130,13 +130,13 @@ This expands the L5 real-server acceptance section in
     and refusal on sensitive names) and return-value hook signatures
     (`object_return_float`, `object_object_return_float`, `object_int_return_float`,
     `object_object_return_int`, `object_float_pointer`, `object_double`,
-    `object_class_return_float`) and V3 probes can
+    `object_class_return_float`, `object_fname_return_float`) and V3 probes can
     observe an engine field after invoking a void setter (`observe_object`/`observe_field`)
     so engine getters/setters can expose actual computed values to V3 checks. Unsafe native methods discovered during live testing
     (status-component stat recalc/mutagen apply, food-rate read hook) were removed rather
     than masked.
   - Added `tools/verification/v3/probes.json` and `:core:runPhase3V3Probes`. Live ARK 102.5
-    controlled mutation -> engine value probes: **16 V3 passes**:
+    controlled mutation -> engine value probes: **17 V3 passes**:
     `DayCycleSpeedScale` (GetDayCycleSpeed 0.77 -> 1.54 at 2x),
     `DayTimeSpeedScale` (GetDayCycleSpeed 0.77 -> 1.54 at 2x),
     `DinoDamageMultiplier` (GetDinoDamageMultiplier 1.0 -> 2.0 at 2x),
@@ -153,8 +153,9 @@ This expands the L5 real-server acceptance section in
     `DinoClassResistanceMultipliers`, `TamedDinoClassResistanceMultipliers` (matching class
     array entry, live actor class resolved via generic `{{class:<spec>}}` placeholder;
     GetDinoDamage/ResistanceMultiplier 1.0 -> 2.0) and
-    `HarvestResourceItemAmountClassMultipliers` (class-argument getter 1.0 -> 2.0), all
-    restored. Generic `fixture_mutations` apply pre-baseline fixture changes (such as
+    `HarvestResourceItemAmountClassMultipliers` (class-argument getter 1.0 -> 2.0), and
+    `DinoSpawnWeightMultipliers` (FName-argument GetExtraDinoSpawnWeight with live
+    `DinoNameTag` placeholder 1.0 -> 2.0), all restored. Generic `fixture_mutations` apply pre-baseline fixture changes (such as
     day-cycle length or tamed `TargetingTeam`) and restore them after each probe; raw
     `ArrayProperty` text round-trips through `get`/`set` for array options.
   - Added structured closure artifacts `tools/verification/evidence/phase3-closures.json`,
@@ -162,9 +163,9 @@ This expands the L5 real-server acceptance section in
     17 client-only, 8 external-service and 9 app-only options are documented as non-server
     V3 rows instead of being falsely marked effective.
   - The evidence ledger now reads V3 probes and closures and computes a fail-closed
-    `Phase 3 gate` line. Current honest status: **BLOCKED** ? 243 P0/P1 blockers (147 V3
+    `Phase 3 gate` line. Current honest status: **BLOCKED** ? 242 P0/P1 blockers (146 V3
     planned, 38 behavior-probe-required after V2 hooks, 56 launch behavior probes, plus open
-    findings). V3 verified families: 5/11 (16 options). This is not marked complete until P0/P1 options
+    findings). V3 verified families: 5/11 (17 options). This is not marked complete until P0/P1 options
     are probed or validly closed.
 - **Phase 2/3 behavior start (first V2 hook + V3 attempt):** `APrimalDinoCharacter.ServerUpdateBabyAge(float)`
   is hooked by name through the generic hook manifest (hook install reported in

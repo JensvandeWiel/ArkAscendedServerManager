@@ -58,7 +58,8 @@ namespace
 		SIG_OBJECT_FLOAT_POINTER = 8,
 		SIG_OBJECT_DOUBLE = 9,
 		SIG_OBJECT_CLASS_RET_FLOAT = 10,
-		SIG_COUNT = 11,
+		SIG_OBJECT_FNAME_RET_FLOAT = 11,
+		SIG_COUNT = 12,
 	};
 
 	struct NativeFieldDescriptor
@@ -1287,6 +1288,7 @@ namespace
 	using FnObjectIntRetFloat = float(__fastcall*)(UObjectBase*, int);
 	using FnObjectObjectRetInt = int(__fastcall*)(UObjectBase*, UObjectBase*);
 	using FnObjectClassRetFloat = float(__fastcall*)(UObjectBase*, UClass**);
+	using FnObjectFnameRetFloat = float(__fastcall*)(UObjectBase*, FName);
 	using FnObjectFloatPointer = void(__fastcall*)(UObjectBase*, float*);
 
 	template <int N>
@@ -1401,6 +1403,27 @@ namespace
 	};
 
 	template <int N>
+	struct ObjectFnameRetFloatSlot
+	{
+		static inline FnObjectFnameRetFloat original = nullptr;
+
+		static float __fastcall detour(UObjectBase* object, FName argument)
+		{
+			HookRecord* record = hook_record_for(SIG_OBJECT_FNAME_RET_FLOAT, N);
+			const bool log = record != nullptr && should_log_hook(*record);
+			const nlohmann::json args = {{"fname", fname_to_std(argument)}};
+			if (log)
+				run_hook_before(*record, object, args);
+			float result = 0.0f;
+			if (original != nullptr)
+				result = original(object, argument);
+			if (log)
+				run_hook_after(*record, object, args, static_cast<double>(result));
+			return result;
+		}
+	};
+
+	template <int N>
 	struct ObjectObjectRetFloatSlot
 	{
 		static inline FnObjectObjectRetFloat original = nullptr;
@@ -1479,6 +1502,8 @@ namespace
 			return SIG_OBJECT_OBJECT_RET_FLOAT;
 		if (name == "object_class_return_float")
 			return SIG_OBJECT_CLASS_RET_FLOAT;
+		if (name == "object_fname_return_float")
+			return SIG_OBJECT_FNAME_RET_FLOAT;
 		if (name == "object_int_return_float")
 			return SIG_OBJECT_INT_RET_FLOAT;
 		if (name == "object_object_return_int")
@@ -1508,6 +1533,8 @@ namespace
 			return install_slot<ObjectObjectRetFloatSlot>(slot, symbol, installed);
 		case SIG_OBJECT_CLASS_RET_FLOAT:
 			return install_slot<ObjectClassRetFloatSlot>(slot, symbol, installed);
+		case SIG_OBJECT_FNAME_RET_FLOAT:
+			return install_slot<ObjectFnameRetFloatSlot>(slot, symbol, installed);
 		case SIG_OBJECT_INT_RET_FLOAT:
 			return install_slot<ObjectIntRetFloatSlot>(slot, symbol, installed);
 		case SIG_OBJECT_OBJECT_RET_INT:
@@ -1546,6 +1573,9 @@ namespace
 			break;
 		case SIG_OBJECT_CLASS_RET_FLOAT:
 			disable_slot<ObjectClassRetFloatSlot>(slot, symbol, detour);
+			break;
+		case SIG_OBJECT_FNAME_RET_FLOAT:
+			disable_slot<ObjectFnameRetFloatSlot>(slot, symbol, detour);
 			break;
 		case SIG_OBJECT_INT_RET_FLOAT:
 			disable_slot<ObjectIntRetFloatSlot>(slot, symbol, detour);
@@ -1845,6 +1875,12 @@ namespace
 			if (arg.empty() || end == arg.c_str())
 				throw std::runtime_error("invoke requires an integer argument");
 			const float result = reinterpret_cast<FnObjectIntRetFloat>(address)(object, static_cast<int>(value));
+			return static_cast<double>(result);
+		}
+		if (record->signature == "object_fname_return_float")
+		{
+			FName fname(arg.c_str());
+			const float result = reinterpret_cast<FnObjectFnameRetFloat>(address)(object, fname);
 			return static_cast<double>(result);
 		}
 		if (record->signature == "object_class_return_float")

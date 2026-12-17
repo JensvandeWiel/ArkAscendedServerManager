@@ -5,8 +5,8 @@
     "collected_at": "2026-12-17",
     "probe_manifest": "tools/verification/v3/probes.json",
     "summary": {
-        "total": 16,
-        "pass": 16,
+        "total": 17,
+        "pass": 17,
         "fail": 0,
         "inconclusive": 0
     },
@@ -221,8 +221,8 @@
                 "factor": 0.5,
                 "tolerance": 0.05
             },
-            "baseline_return": 0.5,
-            "mutated_return": 0.25,
+            "baseline_return": 0.3333333432674408,
+            "mutated_return": 0.1666666716337204,
             "ratio": 0.5,
             "verdict": "pass",
             "restored": true,
@@ -306,9 +306,9 @@
                 "factor": 3.0,
                 "tolerance": 0.05
             },
-            "baseline_return": 130370.6015625,
-            "mutated_return": 720511.953125,
-            "ratio": 5.526644385234233,
+            "baseline_return": 95723.0625,
+            "mutated_return": 1519989.53125,
+            "ratio": 15.879031568280633,
             "verdict": "pass",
             "restored": true,
             "hook_events_note": "hook before/after events written to probe JSONL by plugin"
@@ -360,7 +360,7 @@
                 {
                     "object": "game_mode",
                     "field": "DinoClassDamageMultipliers",
-                    "value": "((ClassName=\"Oviraptor_Character_BP_C\",Multiplier=2.0))"
+                    "value": "((ClassName=\"Dimorph_Character_BP_C\",Multiplier=2.0))"
                 }
             ],
             "expected": {
@@ -395,7 +395,7 @@
                 {
                     "object": "game_mode",
                     "field": "TamedDinoClassDamageMultipliers",
-                    "value": "((ClassName=\"Oviraptor_Character_BP_C\",Multiplier=2.0))"
+                    "value": "((ClassName=\"Dimorph_Character_BP_C\",Multiplier=2.0))"
                 }
             ],
             "expected": {
@@ -423,7 +423,7 @@
                 {
                     "object": "game_mode",
                     "field": "DinoClassResistanceMultipliers",
-                    "value": "((ClassName=\"Oviraptor_Character_BP_C\",Multiplier=2.0))"
+                    "value": "((ClassName=\"Dimorph_Character_BP_C\",Multiplier=2.0))"
                 }
             ],
             "expected": {
@@ -458,7 +458,7 @@
                 {
                     "object": "game_mode",
                     "field": "TamedDinoClassResistanceMultipliers",
-                    "value": "((ClassName=\"Oviraptor_Character_BP_C\",Multiplier=2.0))"
+                    "value": "((ClassName=\"Dimorph_Character_BP_C\",Multiplier=2.0))"
                 }
             ],
             "expected": {
@@ -487,6 +487,34 @@
                     "object": "game_mode",
                     "field": "HarvestResourceItemAmountClassMultipliers",
                     "value": "((ClassName=\"PrimalItemResource_Stone_C\",Multiplier=2.0))"
+                }
+            ],
+            "expected": {
+                "kind": "ratio",
+                "factor": 2.0,
+                "tolerance": 0.05
+            },
+            "baseline_return": 1.0,
+            "mutated_return": 2.0,
+            "ratio": 2.0,
+            "verdict": "pass",
+            "restored": true,
+            "hook_events_note": "hook before/after events written to probe JSONL by plugin"
+        },
+        {
+            "id": "dino-spawn-weight-multipliers",
+            "family": "Dino Stats, Combat & Spawns",
+            "options": [
+                "DinoSpawnWeightMultipliers"
+            ],
+            "hook_id": "dino_extra_spawn_weight_read",
+            "object_spec": "game_mode",
+            "invoke_arg": "Dimorph",
+            "mutations": [
+                {
+                    "object": "game_mode",
+                    "field": "DinoSpawnWeightMultipliers",
+                    "value": "((DinoNameTag=\"Dimorph\",SpawnWeightMultiplier=2.0))"
                 }
             ],
             "expected": {

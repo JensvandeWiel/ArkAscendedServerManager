@@ -475,5 +475,16 @@
     ],
     "capture_fields": [],
     "max_events": 8
+  },
+  {
+    "id": "dino_extra_spawn_weight_read",
+    "symbol": "AShooterGameMode.GetExtraDinoSpawnWeight(FName)",
+    "signature": "object_fname_return_float",
+    "family": "Dino Stats, Combat & Spawns",
+    "options": [
+      "DinoSpawnWeightMultipliers"
+    ],
+    "capture_fields": [],
+    "max_events": 8
   }
 ]

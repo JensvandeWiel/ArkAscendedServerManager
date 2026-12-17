@@ -152,14 +152,27 @@ class Phase3V3Runner(
     }
 
     private suspend fun resolvePlaceholders(case: V3ProbeCase): V3ProbeCase {
-        val pattern = Regex("\\{\\{class:([^}]+)\\}\\}")
+        val classPattern = Regex("\\{\\{class:([^}]+)\\}\\}")
+        val fieldPattern = Regex("\\{\\{field:([^|}]+)\\|([^}]+)\\}\\}")
         val classes = mutableMapOf<String, String>()
+        val fields = mutableMapOf<Pair<String, String>, String>()
         suspend fun resolveValue(value: String): String {
             var result = value
-            for (match in pattern.findAll(value)) {
+            for (match in classPattern.findAll(value)) {
                 val spec = match.groupValues[1]
                 val className = classes.getOrPut(spec) { client.classOf(spec) }
                 result = result.replace(match.value, className)
+            }
+            for (match in fieldPattern.findAll(result)) {
+                val spec = match.groupValues[1]
+                val field = match.groupValues[2]
+                val fieldValue = fields.getOrPut(spec to field) {
+                    val response = client.getField(spec, field)
+                    val raw = response["value"]
+                        ?: error("get response missing value for $spec.$field: $response")
+                    if (raw is JsonPrimitive) raw.content else error("get response value is not scalar: $raw")
+                }
+                result = result.replace(match.value, fieldValue)
             }
             return result
         }

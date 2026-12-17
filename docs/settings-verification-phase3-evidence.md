@@ -10,8 +10,8 @@ V3 is never inferred from a hook event alone: only executed controlled mutation/
 
 ## Phase 3 gate: **BLOCKED**
 
-- P0/P1 blockers: **243**
-- `P0-unknown-server`: **53** blocked / 59 total
+- P0/P1 blockers: **242**
+- `P0-unknown-server`: **52** blocked / 59 total
 - `P0-unknown-launch`: **8** blocked / 8 total
 - `P0-unknown-external`: **0** blocked / 1 total
 - `P1-unsure-known`: **0** blocked / 4 total
@@ -23,10 +23,10 @@ V3 is never inferred from a hook event alone: only executed controlled mutation/
 
 - Total options: **293**
 - V1: `loaded-observed`=202, `not-observed-direct`=13, `launch-line-verified`=61, `runtime-property-observed`=11, `manual-client-required`=6
-- V2: `planned-family-probe`=153, `hook-observed`=50, `planned-engine-parser-probe`=61, `mock-service-required`=8, `app-only-no-server-behavior`=4, `manual-client-required`=17
-- V3: `planned`=147, `behavior-probe-required`=38, `verified-effective`=16, `planned-engine-behavior-probe`=56, `closed-external-service`=8, `closed-app-only`=9, `v3-finding-open`=1, `semantics-finding-open`=1, `closed-client-only`=17
-- Gate: `blocked`=243, `closed`=21, `not-in-p0-p1-gate`=29
-- Hook manifest: **27/31** hooks observed
+- V2: `planned-family-probe`=152, `hook-observed`=51, `planned-engine-parser-probe`=61, `mock-service-required`=8, `app-only-no-server-behavior`=4, `manual-client-required`=17
+- V3: `planned`=146, `behavior-probe-required`=38, `verified-effective`=17, `planned-engine-behavior-probe`=56, `closed-external-service`=8, `closed-app-only`=9, `v3-finding-open`=1, `semantics-finding-open`=1, `closed-client-only`=17
+- Gate: `blocked`=242, `closed`=22, `not-in-p0-p1-gate`=29
+- Hook manifest: **28/32** hooks observed
 - Families with observed V2 hook options: **10/11**
 
 ### Observed hooks
@@ -46,8 +46,8 @@ V3 is never inferred from a hook event alone: only executed controlled mutation/
 | `dino_damage_multiplier_read` | Dino Stats, Combat & Spawns | `AShooterGameMode.GetDinoDamageMultiplier(APrimalDinoCharacter*)` | yes | TestGameMode_C | DinoDamageMultiplier, TamedDinoDamageMultiplier |
 | `dino_resistance_multiplier_read` | Dino Stats, Combat & Spawns | `AShooterGameMode.GetDinoResistanceMultiplier(APrimalDinoCharacter*)` | yes | TestGameMode_C | DinoResistanceMultiplier, TamedDinoResistanceMultiplier |
 | `dino_xp_multiplier_read` | Characters, XP & Progression | `APrimalDinoCharacter.GetXPMultiplier()` | yes | Carno_Character_BP_C | CraftXPMultiplier, GenericXPMultiplier, HarvestXPMultiplier, KillXPMultiplier, SpecialXPMultiplier, XPMultiplier |
-| `baby_cuddle_interval_read` | Breeding, Eggs & Imprinting | `APrimalDinoCharacter.GetBabyCuddleInterval()` | yes | Carno_Character_BP_C, Oviraptor_Character_BP_C, Para_Character_BP_C | BabyCuddleGracePeriodMultiplier, BabyCuddleIntervalMultiplier, BabyCuddleLoseImprintQualitySpeedMultiplier |
-| `imprint_quality_increase_read` | Breeding, Eggs & Imprinting | `APrimalDinoCharacter.GetImprintingQualityIncreasePerImprint()` | yes | Carno_Character_BP_C, Oviraptor_Character_BP_C, Para_Character_BP_C | BabyImprintAmountMultiplier, BabyImprintingStatScaleMultiplier |
+| `baby_cuddle_interval_read` | Breeding, Eggs & Imprinting | `APrimalDinoCharacter.GetBabyCuddleInterval()` | yes | Carno_Character_BP_C, Dimorph_Character_BP_C, Oviraptor_Character_BP_C, Para_Character_BP_C | BabyCuddleGracePeriodMultiplier, BabyCuddleIntervalMultiplier, BabyCuddleLoseImprintQualitySpeedMultiplier |
+| `imprint_quality_increase_read` | Breeding, Eggs & Imprinting | `APrimalDinoCharacter.GetImprintingQualityIncreasePerImprint()` | yes | Carno_Character_BP_C, Dimorph_Character_BP_C, Oviraptor_Character_BP_C, Para_Character_BP_C | BabyImprintAmountMultiplier, BabyImprintingStatScaleMultiplier |
 | `day_cycle_speed_read` | World, Time, Weather & Saving | `AShooterGameState.GetDayCycleSpeed()` | no | - | - |
 | `inventory_spoiling_multiplier_read` | Items, Crops, Loot & Spoiling | `UPrimalInventoryComponent.GetSpoilingTimeMultiplier(UPrimalItem*)` | no | - | - |
 | `offline_damage_prevention_read` | Tribes, PvP & Tribute | `AShooterGameState.GetOfflineDamagePreventionTime(int)` | yes | ShooterGameState | PreventOfflinePvP, PreventOfflinePvPInterval |
@@ -59,11 +59,12 @@ V3 is never inferred from a hook event alone: only executed controlled mutation/
 | `item_spoiling_time_read` | Items, Crops, Loot & Spoiling | `UPrimalItem.GetSpoilingTime()` | yes | PrimalItemConsumableSoap_C | ClampItemSpoilingTimes, GlobalSpoilingTimeMultiplier |
 | `temperature_refresh` | World, Time, Weather & Saving | `UPrimalCharacterStatusComponent.RefreshTemperature()` | yes | DinoCharacterStatusComponent_BP_Bot_C | BaseTemperatureMultiplier |
 | `damage_logging_toggle` | Server, Network, Admin & Logging | `AShooterGameMode.SetDamageEventLoggingEnabled(bool)` | yes | TestGameMode_C | AdminLogging, AllowHideDamageSourceFromLogs, RCONServerGameLogBuffer |
-| `dino_gestation_time_read` | Breeding, Eggs & Imprinting | `APrimalDinoCharacter.GetGestationTimeRemaining()` | yes | Carno_Character_BP_C, Oviraptor_Character_BP_C, Para_Character_BP_C | EggHatchSpeedMultiplier |
+| `dino_gestation_time_read` | Breeding, Eggs & Imprinting | `APrimalDinoCharacter.GetGestationTimeRemaining()` | yes | Carno_Character_BP_C, Dimorph_Character_BP_C, Oviraptor_Character_BP_C, Para_Character_BP_C | EggHatchSpeedMultiplier |
 | `dino_corpse_lifespan_read` | World, Time, Weather & Saving | `APrimalDinoCharacter.GetCorpseLifespan()` | yes | Carno_Character_BP_C | GlobalCorpseDecompositionTimeMultiplier |
 | `dino_baby_scale_read` | Breeding, Eggs & Imprinting | `APrimalDinoCharacter.GetBabyScale()` | yes | Carno_Character_BP_C | BabyMatureSpeedMultiplier, EggHatchSpeedMultiplier |
-| `dino_next_mating_time_update` | Breeding, Eggs & Imprinting | `APrimalDinoCharacter.UpdateNextAllowedMatingTime(double)` | yes | Oviraptor_Character_BP_C, Para_Character_BP_C | MatingIntervalMultiplier |
+| `dino_next_mating_time_update` | Breeding, Eggs & Imprinting | `APrimalDinoCharacter.UpdateNextAllowedMatingTime(double)` | yes | Dimorph_Character_BP_C, Oviraptor_Character_BP_C, Para_Character_BP_C | MatingIntervalMultiplier |
 | `harvest_resource_item_amount_read` | Items, Crops, Loot & Spoiling | `AShooterGameMode.GetHarvestResourceItemAmountMultiplier(TSubclassOf<UPrimalItem>)` | yes | TestGameMode_C | HarvestResourceItemAmountClassMultipliers |
+| `dino_extra_spawn_weight_read` | Dino Stats, Combat & Spawns | `AShooterGameMode.GetExtraDinoSpawnWeight(FName)` | yes | TestGameMode_C | DinoSpawnWeightMultipliers |
 
 ### Families without observed V2 hook coverage
 
@@ -75,14 +76,15 @@ External Services & URLs
 |---|---|---|
 | `DinoClassDamageMultipliers` | Dino Stats, Combat & Spawns | dino-class-damage-multipliers: pass (baseline=1.0, mutated=2.0, ratio=2.0, restored=true) [controlled mutation -> engine getter/behavior probe] |
 | `DinoClassResistanceMultipliers` | Dino Stats, Combat & Spawns | dino-class-resistance-multipliers: pass (baseline=1.0, mutated=2.0, ratio=2.0, restored=true) [controlled mutation -> engine getter/behavior probe] |
+| `DinoSpawnWeightMultipliers` | Dino Stats, Combat & Spawns | dino-spawn-weight-multipliers: pass (baseline=1.0, mutated=2.0, ratio=2.0, restored=true) [controlled mutation -> engine getter/behavior probe] |
 | `TamedDinoClassDamageMultipliers` | Dino Stats, Combat & Spawns | tamed-dino-class-damage-multipliers: pass (baseline=1.0, mutated=2.0, ratio=2.0, restored=true) [controlled mutation -> engine getter/behavior probe] |
 | `TamedDinoClassResistanceMultipliers` | Dino Stats, Combat & Spawns | tamed-dino-class-resistance-multipliers: pass (baseline=1.0, mutated=2.0, ratio=2.0, restored=true) [controlled mutation -> engine getter/behavior probe] |
 | `TamedDinoDamageMultiplier` | Dino Stats, Combat & Spawns | tamed-dino-damage-multiplier: pass (baseline=1.0, mutated=2.0, ratio=2.0, restored=true) [controlled mutation -> engine getter/behavior probe] |
 | `PvEStructureDecayPeriodMultiplier` | Structures, Building & Decay | pve-structure-decay-period-multiplier: pass (baseline=345600.0, mutated=691200.0, ratio=2.0, restored=true) [controlled mutation -> engine getter/behavior probe] |
 | `BabyCuddleIntervalMultiplier` | Breeding, Eggs & Imprinting | baby-cuddle-interval-multiplier: pass (baseline=28800.0, mutated=57600.0, ratio=2.0, restored=true) [controlled mutation -> engine getter/behavior probe] |
-| `BabyImprintAmountMultiplier` | Breeding, Eggs & Imprinting | baby-imprint-amount-multiplier: pass (baseline=0.5, mutated=0.25, ratio=0.5, restored=true) [controlled mutation -> engine getter/behavior probe] |
+| `BabyImprintAmountMultiplier` | Breeding, Eggs & Imprinting | baby-imprint-amount-multiplier: pass (baseline=0.3333333432674408, mutated=0.1666666716337204, ratio=0.5, restored=true) [controlled mutation -> engine getter/behavior probe] |
 | `EggHatchSpeedMultiplier` | Breeding, Eggs & Imprinting | egg-hatch-speed-multiplier: pass (baseline=28800.0, mutated=14400.0, ratio=0.5, restored=true) [controlled mutation -> engine getter/behavior probe] |
-| `MatingIntervalMultiplier` | Breeding, Eggs & Imprinting | mating-interval-multiplier: pass (baseline=130370.6015625, mutated=720511.953125, ratio=5.526644385234233, restored=true) [controlled mutation -> engine getter/behavior probe] |
+| `MatingIntervalMultiplier` | Breeding, Eggs & Imprinting | mating-interval-multiplier: pass (baseline=95723.0625, mutated=1519989.53125, ratio=15.879031568280633, restored=true) [controlled mutation -> engine getter/behavior probe] |
 | `DinoDamageMultiplier` | Dino Stats, Combat & Spawns | dino-damage-multiplier: pass (baseline=1.0, mutated=2.0, ratio=2.0, restored=true) [controlled mutation -> engine getter/behavior probe] |
 | `HarvestResourceItemAmountClassMultipliers` | Items, Crops, Loot & Spoiling | harvest-resource-item-amount-class-multipliers: pass (baseline=1.0, mutated=2.0, ratio=2.0, restored=true) [controlled mutation -> engine getter/behavior probe] |
 | `ItemStackSizeMultiplier` | Items, Crops, Loot & Spoiling | item-stack-size-multiplier: pass (baseline=100.0, mutated=200.0, ratio=2.0, restored=true) [controlled mutation -> engine getter/behavior probe] |
@@ -143,6 +145,7 @@ External Services & URLs
 | `TamedDinoCharacterFoodDrainMultiplier` | `P0-unknown-server` | Taming, Food & Torpor | loaded-observed | tamed_food_consumption | tamed_food_consumption (Carno_Character_BP_C)=1.0 | behavior-probe-required |
 | `TamedDinoTorporDrainMultiplier` | `P0-unknown-server` | Taming, Food & Torpor | loaded-observed | tamed_food_consumption | tamed_food_consumption (Carno_Character_BP_C)=1.0 | behavior-probe-required |
 | `WildDinoTorporDrainMultiplier` | `P0-unknown-server` | Taming, Food & Torpor | loaded-observed | tamed_food_consumption | tamed_food_consumption (Carno_Character_BP_C)=1.0 | behavior-probe-required |
+| `DinoSpawnWeightMultipliers` | `P0-unknown-server` | Dino Stats, Combat & Spawns | loaded-observed | dino_extra_spawn_weight_read | dino_extra_spawn_weight_read (TestGameMode_C)=() | verified-effective |
 | `PerLevelStatsMultiplier_DinoTamed` | `P0-unknown-server` | Dino Stats, Combat & Spawns | loaded-observed | dino_levels_removed | dino_levels_removed (Carno_Character_BP_C)=[0.20000000298023224, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.17000000178813934, 0.0, 0.0, 0.0] | behavior-probe-required |
 | `PerLevelStatsMultiplier_DinoWild` | `P0-unknown-server` | Dino Stats, Combat & Spawns | loaded-observed | dino_levels_removed | dino_levels_removed (Carno_Character_BP_C)=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] | behavior-probe-required |
 | `TamedDinoDamageMultiplier` | `P0-unknown-server` | Dino Stats, Combat & Spawns | loaded-observed | dino_damage_effect, dino_damage_multiplier_read | dino_damage_effect (Carno_Character_BP_C)=1.0; dino_damage_multiplier_read (TestGameMode_C)=1.0 | verified-effective |
@@ -157,14 +160,14 @@ External Services & URLs
 | `bPvEAllowTribeWarCancel` | `P0-unknown-server` | Tribes, PvP & Tribute | loaded-observed | tribe_wars | tribe_wars (TestGameMode_C)=false | behavior-probe-required |
 | `MaxAlliancesPerTribe` | `P0-unknown-server` | Tribes, PvP & Tribute | loaded-observed | tribe_wars | tribe_wars (TestGameMode_C)=0 | behavior-probe-required |
 | `MaxTribesPerAlliance` | `P0-unknown-server` | Tribes, PvP & Tribute | loaded-observed | tribe_wars | tribe_wars (TestGameMode_C)=0 | behavior-probe-required |
-| `BabyCuddleGracePeriodMultiplier` | `P1-server-effective` | Breeding, Eggs & Imprinting | loaded-observed | baby_cuddle_interval_read | baby_cuddle_interval_read (Carno_Character_BP_C, Oviraptor_Character_BP_C, Para_Character_BP_C)=1.0 | behavior-probe-required |
-| `BabyCuddleIntervalMultiplier` | `P1-server-effective` | Breeding, Eggs & Imprinting | loaded-observed | baby_cuddle_interval_read | baby_cuddle_interval_read (Carno_Character_BP_C, Oviraptor_Character_BP_C, Para_Character_BP_C)=1.0 | verified-effective |
-| `BabyCuddleLoseImprintQualitySpeedMultiplier` | `P1-server-effective` | Breeding, Eggs & Imprinting | loaded-observed | baby_cuddle_interval_read | baby_cuddle_interval_read (Carno_Character_BP_C, Oviraptor_Character_BP_C, Para_Character_BP_C)=1.0 | behavior-probe-required |
-| `BabyImprintAmountMultiplier` | `P1-server-effective` | Breeding, Eggs & Imprinting | loaded-observed | imprint_quality_increase_read | imprint_quality_increase_read (Carno_Character_BP_C, Oviraptor_Character_BP_C, Para_Character_BP_C)=1.0 | verified-effective |
-| `BabyImprintingStatScaleMultiplier` | `P1-server-effective` | Breeding, Eggs & Imprinting | loaded-observed | imprint_quality_increase_read | imprint_quality_increase_read (Carno_Character_BP_C, Oviraptor_Character_BP_C, Para_Character_BP_C)=1.0 | behavior-probe-required |
+| `BabyCuddleGracePeriodMultiplier` | `P1-server-effective` | Breeding, Eggs & Imprinting | loaded-observed | baby_cuddle_interval_read | baby_cuddle_interval_read (Carno_Character_BP_C, Dimorph_Character_BP_C, Oviraptor_Character_BP_C, Para_Character_BP_C)=1.0 | behavior-probe-required |
+| `BabyCuddleIntervalMultiplier` | `P1-server-effective` | Breeding, Eggs & Imprinting | loaded-observed | baby_cuddle_interval_read | baby_cuddle_interval_read (Carno_Character_BP_C, Dimorph_Character_BP_C, Oviraptor_Character_BP_C, Para_Character_BP_C)=1.0 | verified-effective |
+| `BabyCuddleLoseImprintQualitySpeedMultiplier` | `P1-server-effective` | Breeding, Eggs & Imprinting | loaded-observed | baby_cuddle_interval_read | baby_cuddle_interval_read (Carno_Character_BP_C, Dimorph_Character_BP_C, Oviraptor_Character_BP_C, Para_Character_BP_C)=1.0 | behavior-probe-required |
+| `BabyImprintAmountMultiplier` | `P1-server-effective` | Breeding, Eggs & Imprinting | loaded-observed | imprint_quality_increase_read | imprint_quality_increase_read (Carno_Character_BP_C, Dimorph_Character_BP_C, Oviraptor_Character_BP_C, Para_Character_BP_C)=1.0 | verified-effective |
+| `BabyImprintingStatScaleMultiplier` | `P1-server-effective` | Breeding, Eggs & Imprinting | loaded-observed | imprint_quality_increase_read | imprint_quality_increase_read (Carno_Character_BP_C, Dimorph_Character_BP_C, Oviraptor_Character_BP_C, Para_Character_BP_C)=1.0 | behavior-probe-required |
 | `BabyMatureSpeedMultiplier` | `P1-server-effective` | Breeding, Eggs & Imprinting | loaded-observed | baby_age_update, dino_baby_scale_read | baby_age_update (Carno_Character_BP_C)=1.0; dino_baby_scale_read (Carno_Character_BP_C)=1.0 | v3-finding-open |
-| `EggHatchSpeedMultiplier` | `P1-server-effective` | Breeding, Eggs & Imprinting | loaded-observed | baby_age_update, dino_gestation_time_read, dino_baby_scale_read | baby_age_update (Carno_Character_BP_C)=1.0; dino_gestation_time_read (Carno_Character_BP_C, Oviraptor_Character_BP_C, Para_Character_BP_C)=1.0; dino_baby_scale_read (Carno_Characte | verified-effective |
-| `MatingIntervalMultiplier` | `P1-server-effective` | Breeding, Eggs & Imprinting | loaded-observed | dino_next_mating_time_update | dino_next_mating_time_update (Oviraptor_Character_BP_C, Para_Character_BP_C)=1.0 | verified-effective |
+| `EggHatchSpeedMultiplier` | `P1-server-effective` | Breeding, Eggs & Imprinting | loaded-observed | baby_age_update, dino_gestation_time_read, dino_baby_scale_read | baby_age_update (Carno_Character_BP_C)=1.0; dino_gestation_time_read (Carno_Character_BP_C, Dimorph_Character_BP_C, Oviraptor_Character_BP_C, Para_Character_BP_C)=1.0; dino_baby_sc | verified-effective |
+| `MatingIntervalMultiplier` | `P1-server-effective` | Breeding, Eggs & Imprinting | loaded-observed | dino_next_mating_time_update | dino_next_mating_time_update (Dimorph_Character_BP_C, Oviraptor_Character_BP_C, Para_Character_BP_C)=1.0 | verified-effective |
 | `DinoDamageMultiplier` | `P1-server-effective` | Dino Stats, Combat & Spawns | loaded-observed | dino_damage_effect, dino_damage_multiplier_read | dino_damage_effect (Carno_Character_BP_C)=1.0; dino_damage_multiplier_read (TestGameMode_C)=1.0 | verified-effective |
 | `DinoResistanceMultiplier` | `P1-server-effective` | Dino Stats, Combat & Spawns | loaded-observed | dino_damage_effect, dino_resistance_multiplier_read | dino_damage_effect (Carno_Character_BP_C)=1.0; dino_resistance_multiplier_read (TestGameMode_C)=1.0 | behavior-probe-required |
 | `AllowHideDamageSourceFromLogs` | `P1-server-effective` | Player Stats & Combat | loaded-observed | chat_log_flush, damage_logging_toggle | chat_log_flush (TestGameMode_C)=true; damage_logging_toggle (TestGameMode_C)=true | behavior-probe-required |
@@ -201,7 +204,6 @@ External Services & URLs
 | `PassiveTameIntervalMultiplier` | `server-effective` | Taming, Food & Torpor | `loaded-observed` | `planned-family-probe` | Add V2 hook and V3 behavior probe for Taming, Food & Torpor |
 | `DinoClassDamageMultipliers` | `server-effective` | Dino Stats, Combat & Spawns | `loaded-observed` | `planned-family-probe` | Keep regression probe in Phase 4/5; no open V3 work for this option |
 | `DinoClassResistanceMultipliers` | `server-effective` | Dino Stats, Combat & Spawns | `loaded-observed` | `planned-family-probe` | Keep regression probe in Phase 4/5; no open V3 work for this option |
-| `DinoSpawnWeightMultipliers` | `server-effective` | Dino Stats, Combat & Spawns | `loaded-observed` | `planned-family-probe` | Add V2 hook and V3 behavior probe for Dino Stats, Combat & Spawns |
 | `NPCReplacements` | `server-effective` | Dino Stats, Combat & Spawns | `loaded-observed` | `planned-family-probe` | Add V2 hook and V3 behavior probe for Dino Stats, Combat & Spawns |
 | `TamedDinoClassDamageMultipliers` | `server-effective` | Dino Stats, Combat & Spawns | `loaded-observed` | `planned-family-probe` | Keep regression probe in Phase 4/5; no open V3 work for this option |
 | `TamedDinoClassResistanceMultipliers` | `server-effective` | Dino Stats, Combat & Spawns | `loaded-observed` | `planned-family-probe` | Keep regression probe in Phase 4/5; no open V3 work for this option |
@@ -249,7 +251,6 @@ External Services & URLs
 | `P0-unknown-server` | `TamedDinoCharacterFoodDrainMultiplier` | `server-effective` | Taming, Food & Torpor | `loaded-observed` | `hook-observed` | `behavior-probe-required` | `blocked` | Add controlled V3 behavior probe for hook tamed_food_consumption option family Taming, Food & Torpor |
 | `P0-unknown-server` | `TamedDinoTorporDrainMultiplier` | `server-effective` | Taming, Food & Torpor | `loaded-observed` | `hook-observed` | `behavior-probe-required` | `blocked` | Add controlled V3 behavior probe for hook tamed_food_consumption option family Taming, Food & Torpor |
 | `P0-unknown-server` | `WildDinoTorporDrainMultiplier` | `server-effective` | Taming, Food & Torpor | `loaded-observed` | `hook-observed` | `behavior-probe-required` | `blocked` | Add controlled V3 behavior probe for hook tamed_food_consumption option family Taming, Food & Torpor |
-| `P0-unknown-server` | `DinoSpawnWeightMultipliers` | `server-effective` | Dino Stats, Combat & Spawns | `loaded-observed` | `planned-family-probe` | `planned` | `blocked` | Add V2 hook and V3 behavior probe for Dino Stats, Combat & Spawns |
 | `P0-unknown-server` | `NPCReplacements` | `server-effective` | Dino Stats, Combat & Spawns | `loaded-observed` | `planned-family-probe` | `planned` | `blocked` | Add V2 hook and V3 behavior probe for Dino Stats, Combat & Spawns |
 | `P0-unknown-server` | `PerLevelStatsMultiplier_DinoTamed` | `server-effective` | Dino Stats, Combat & Spawns | `loaded-observed` | `hook-observed` | `behavior-probe-required` | `blocked` | Add controlled V3 behavior probe for hook dino_levels_removed option family Characters, XP & Progression |
 | `P0-unknown-server` | `PerLevelStatsMultiplier_DinoWild` | `server-effective` | Dino Stats, Combat & Spawns | `loaded-observed` | `hook-observed` | `behavior-probe-required` | `blocked` | Add controlled V3 behavior probe for hook dino_levels_removed option family Characters, XP & Progression |
@@ -462,3 +463,4 @@ External Services & URLs
 | `P1-launch` | `clusterid` | `launch-only` | Tribes, PvP & Tribute | `launch-line-verified` | `planned-engine-parser-probe` | `planned-engine-behavior-probe` | `blocked` | Add engine parser/behavior probe after launch-line V1 |
 | `P1-launch` | `NoTransferFromFiltering` | `launch-only` | Tribes, PvP & Tribute | `launch-line-verified` | `planned-engine-parser-probe` | `planned-engine-behavior-probe` | `blocked` | Add engine parser/behavior probe after launch-line V1 |
 | `P1-launch` | `servergamelogincludetribelogs` | `launch-only` | Tribes, PvP & Tribute | `launch-line-verified` | `planned-engine-parser-probe` | `planned-engine-behavior-probe` | `blocked` | Add engine parser/behavior probe after launch-line V1 |
+| `P1-launch` | `ServerRCONOutputTribeLogs` | `launch-only` | Tribes, PvP & Tribute | `launch-line-verified` | `planned-engine-parser-probe` | `planned-engine-behavior-probe` | `blocked` | Add engine parser/behavior probe after launch-line V1 |

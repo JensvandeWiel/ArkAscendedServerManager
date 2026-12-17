@@ -393,6 +393,28 @@
         "factor": 2.0,
         "tolerance": 0.05
       }
+    },
+    {
+      "id": "dino-spawn-weight-multipliers",
+      "family": "Dino Stats, Combat & Spawns",
+      "options": [
+        "DinoSpawnWeightMultipliers"
+      ],
+      "hook_id": "dino_extra_spawn_weight_read",
+      "object_spec": "game_mode",
+      "invoke_arg": "{{field:actor:APrimalDinoCharacter?bIsBaby=True|DinoNameTag}}",
+      "mutations": [
+        {
+          "object": "game_mode",
+          "field": "DinoSpawnWeightMultipliers",
+          "value": "((DinoNameTag=\"{{field:actor:APrimalDinoCharacter?bIsBaby=True|DinoNameTag}}\",SpawnWeightMultiplier=2.0))"
+        }
+      ],
+      "expect": {
+        "kind": "ratio",
+        "factor": 2.0,
+        "tolerance": 0.05
+      }
     }
   ]
 }
