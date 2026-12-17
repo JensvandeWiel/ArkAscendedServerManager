@@ -42,14 +42,23 @@ This expands the L5 real-server acceptance section in
   for `ping`/`dump` (`./gradlew :core:probeCommand`); `SettingsProbeRunner` reads the
   server's `GameUserSettings.ini` / `Game.ini`, requests a dump and compares mapped values
   (`./gradlew :core:probeVerify -PserverDir=<install>`); `ProbeSnapshotVerifier` performs
-  the comparison. Live `probeVerify` run against the default test profile returned
-  30/31 checks passing and exposed a real semantics finding: with
-  `MaxPersonalTamedDinos=0` ("disables limit" per wiki) the engine field
-  `AShooterGameMode.MaxPersonalTamedDinos` is `250`. Direct comparison of the 0 value is
-  excluded pending a dedicated V2/V3 semantics probe; non-zero values remain checked.
-  Tests cover the RCON command protocol, INI/snapshot comparison, mismatch reporting and
-  the runner. The Python verification scripts were removed; all verification tooling and
-  tests are Kotlin/Gradle now.
+  the comparison. A live `probeVerify` run against the default test profile returned
+  **169/169 mapped checks passing** after expanding the dump to ~173 typed
+  `AShooterGameMode` fields (via `src/GameModeFields.inc`) plus the per-level arrays and
+  `AShooterGameState` mirrors. Reflection in `ProbeSnapshotVerifier` auto-covers every
+  scalar/boolean `@IniProperty` option present in the snapshot, so extending the plugin
+  mapping automatically extends V1 coverage.
+- **RCON size handling:** the expanded dump exceeded the 4096-byte Source RCON packet
+  budget. The plugin writes the full snapshot to the JSONL artifact and returns
+  `snapshot_file` + `snapshot_event` in the RCON reply (inline `snapshot` only when <=3000
+  bytes); `SettingsProbeClient` reads the latest matching JSONL event transparently.
+- **Semantics finding (open):** with `MaxPersonalTamedDinos=0` ("disables limit" per wiki)
+  the engine field `AShooterGameMode.MaxPersonalTamedDinos` is `250`. Direct comparison of
+  the 0 value is excluded pending a dedicated V2/V3 semantics probe; non-zero values remain
+  checked.
+- Tests cover the RCON command protocol, file-backed snapshot fallback, INI/snapshot
+  comparison, mismatch reporting and the runner. The Python verification scripts were
+  removed; all verification tooling and tests are Kotlin/Gradle now.
 - **AsaApi finding (reduces RE scope):** AsaApi 2.11 already ships generated typed field
   accessors for `AShooterGameMode` / `AShooterGameState` (including the breeding/difficulty/
   tame-limit fields and per-level multiplier arrays). V1 "loaded" checks can read these

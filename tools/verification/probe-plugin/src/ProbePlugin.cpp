@@ -183,6 +183,10 @@ namespace
 				gm["bEnableServerDestroyTamesAboveSoftTameLimit"] =
 					game_mode->bEnableServerDestroyTamesAboveSoftTameLimitField();
 
+#define DUMP_GM(key, field) gm[key] = game_mode->field##Field()
+#include "GameModeFields.inc"
+#undef DUMP_GM
+
 				gm["PerLevelStatsMultiplier_Player"] = read_field_array<float, 12>(
 					game_mode, "AShooterGameMode.PerLevelStatsMultiplier_Player");
 				gm["PerLevelStatsMultiplier_DinoTamed"] = read_field_array<float, 12>(
@@ -280,7 +284,7 @@ namespace
 				if (tokens.IsValidIndex(0))
 					tokens.RemoveAt(0);
 
-				if (tokens.IsValidIndex(0) && tokens[0].ToStringUTF8() != g_nonce)
+				if (tokens.IsValidIndex(0) && tokens[0].ToStringUTF8() != g_nonce) // nonce still required
 				{
 					response["ok"] = false;
 					response["error"] = "invalid probe nonce";
@@ -304,7 +308,13 @@ namespace
 					response["ok"] = true;
 					nlohmann::json snapshot = build_snapshot("probe_dump");
 					write_event(snapshot);
-					response["snapshot"] = std::move(snapshot);
+					// The full dump can exceed the Source RCON packet budget (4096 bytes).
+					// Keep the command reply small and let clients read the JSONL artifact;
+					// tiny dumps still include the snapshot inline for simple manual pings.
+					response["snapshot_event"] = "probe_dump";
+					response["snapshot_file"] = g_output_path.string();
+					if (snapshot.dump().size() <= 3000)
+						response["snapshot"] = std::move(snapshot);
 					send_rcon(connection, packet->Id, response);
 					return;
 				}

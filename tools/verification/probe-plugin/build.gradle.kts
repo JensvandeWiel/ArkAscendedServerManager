@@ -105,6 +105,7 @@ val buildProbePlugin = tasks.register("buildProbePlugin") {
     dependsOn(prepareAsaApi)
 
     inputs.file(File(projectDirFile, "src/ProbePlugin.cpp"))
+    inputs.file(File(projectDirFile, "src/GameModeFields.inc"))
     inputs.file(File(projectDirFile, "PluginInfo.json"))
     inputs.property("asaApiVersion", asaApiVersion)
     outputs.file(pluginDll)

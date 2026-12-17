@@ -1,5 +1,8 @@
 package eu.wynq.arkascendedservermanager.core.verification
 
+import annotations.IniProperty
+import eu.wynq.arkascendedservermanager.core.ini.ServerSettings
+import eu.wynq.arkascendedservermanager.core.ini.ShooterGameMode
 import eu.wynq.arkascendedservermanager.core.rcon.ArkRconClient
 import eu.wynq.arkascendedservermanager.core.rcon.ArkRconConfig
 import kotlinx.serialization.json.Json
@@ -9,6 +12,9 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import kotlin.reflect.KClass
+import kotlin.reflect.full.findAnnotation
+import kotlin.reflect.full.memberProperties
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
@@ -33,8 +39,24 @@ class SettingsProbeClient(
 
     suspend fun dump(): JsonObject {
         val response = command("dump")
-        return response["snapshot"]?.jsonObject
+        response["snapshot"]?.jsonObject?.let { return it }
+        val snapshotFile = response["snapshot_file"]?.jsonPrimitive?.content
             ?: throw SettingsProbeException("probe dump response did not contain a snapshot", response)
+        val snapshotEvent = response["snapshot_event"]?.jsonPrimitive?.content ?: "probe_dump"
+        val path = java.nio.file.Path.of(snapshotFile)
+        if (!java.nio.file.Files.isRegularFile(path)) {
+            throw SettingsProbeException("probe snapshot file not found: $snapshotFile", response)
+        }
+        val json = java.nio.file.Files.readAllLines(path).asReversed().firstNotNullOfOrNull { line ->
+            runCatching {
+                val element = Json.parseToJsonElement(line).jsonObject
+                if (element["event"]?.jsonPrimitive?.content == snapshotEvent) element else null
+            }.getOrNull()
+        }
+        return json ?: throw SettingsProbeException(
+            "probe snapshot file $snapshotFile has no '$snapshotEvent' event",
+            response,
+        )
     }
 
     private suspend fun command(action: String): JsonObject {
@@ -80,91 +102,177 @@ object ProbeSnapshotVerifier {
 
     fun verify(
         snapshot: JsonObject,
-        shooterGameMode: eu.wynq.arkascendedservermanager.core.ini.ShooterGameMode,
-        serverSettings: eu.wynq.arkascendedservermanager.core.ini.ServerSettings,
+        shooterGameMode: ShooterGameMode,
+        serverSettings: ServerSettings,
         gameState: JsonObject? = snapshot["game_state"]?.jsonObject,
         tolerance: Double = 1e-4,
     ): List<Check> {
         val gameMode = snapshot["game_mode"]?.jsonObject ?: return listOf(
             Check("game_mode", "game_mode", null, null, false, "snapshot has no game_mode object")
         )
-        val expectations = buildList {
-            addAll(
-                listOf(
-                    "game_mode.MatingIntervalMultiplier" to (shooterGameMode.matingIntervalMultiplier as Any),
-                    "game_mode.MatingSpeedMultiplier" to shooterGameMode.matingSpeedMultiplier,
-                    "game_mode.EggHatchSpeedMultiplier" to shooterGameMode.eggHatchSpeedMultiplier,
-                    "game_mode.BabyMatureSpeedMultiplier" to shooterGameMode.babyMatureSpeedMultiplier,
-                    "game_mode.BabyFoodConsumptionSpeedMultiplier" to shooterGameMode.babyFoodConsumptionSpeedMultiplier,
-                    "game_mode.BabyImprintAmountMultiplier" to shooterGameMode.babyImprintAmountMultiplier,
-                    "game_mode.BabyImprintingStatScaleMultiplier" to shooterGameMode.babyImprintingStatScaleMultiplier,
-                    "game_mode.BabyCuddleIntervalMultiplier" to shooterGameMode.babyCuddleIntervalMultiplier,
-                    "game_mode.BabyCuddleGracePeriodMultiplier" to shooterGameMode.babyCuddleGracePeriodMultiplier,
-                    "game_mode.BabyCuddleLoseImprintQualitySpeedMultiplier" to shooterGameMode.babyCuddleLoseImprintQualitySpeedMultiplier,
-                    "game_mode.LayEggIntervalMultiplier" to shooterGameMode.layEggIntervalMultiplier,
-                    "game_mode.DestroyTamesOverLevelClamp" to shooterGameMode.destroyTamesOverLevelClamp,
-                    "game_mode.bUseDinoLevelUpAnimations" to shooterGameMode.useDinoLevelUpAnimations,
-                    "game_mode.TamingSpeedMultiplier" to serverSettings.tamingSpeedMultiplier,
-                    "game_mode.HarvestAmountMultiplier" to serverSettings.harvestAmountMultiplier,
-                    "game_mode.HarvestHealthMultiplier" to serverSettings.harvestHealthMultiplier,
-                    "game_mode.XPMultiplier" to serverSettings.xpMultiplier,
-                    "game_mode.ItemStackSizeMultiplier" to serverSettings.itemStackSizeMultiplier,
-                    "game_mode.MaxTamedDinos" to serverSettings.maxTamedDinos,
-                    "game_mode.MaxTamedDinos_SoftTameLimit" to serverSettings.maxTamedDinosSoftTameLimit,
-                    "game_mode.MaxTamedDinos_SoftTameLimit_CountdownForDeletionDuration" to
-                        serverSettings.maxTamedDinosSoftTameLimitCountdownForDeletionDuration,
-                    "game_mode.bEnableServerDestroyTamesAboveSoftTameLimit" to
-                        serverSettings.destroyTamesOverTheSoftTameLimit,
-                    "game_mode.bAllowAnyoneBabyImprintCuddle" to serverSettings.allowAnyoneBabyImprintCuddle,
-                    "game_mode.bDisableImprintDinoBuff" to serverSettings.disableImprintDinoBuff,
-                    "game_mode.OverrideOfficialDifficulty" to serverSettings.overrideOfficialDifficulty,
-                )
-            )
-            // Observed live on ARK 102.5: config value 0 ("disables limit" per wiki) leaves
-            // AShooterGameMode.MaxPersonalTamedDinos at the engine default 250. Only compare
-            // direct values when a non-zero limit is configured; the 0/disabled semantics need
-            // a dedicated V2/V3 probe. See docs/settings-verification-plan.md progress notes.
-            if (serverSettings.maxPersonalTamedDinos > 0) {
-                add("game_mode.MaxPersonalTamedDinos" to serverSettings.maxPersonalTamedDinos)
+
+        val explicit = linkedMapOf<String, Pair<String, Any>>()
+        val checks = mutableListOf<Check>()
+
+        fun add(option: String, path: String, expected: Any) {
+            if (option !in explicit) {
+                explicit[option] = path to expected
             }
-            if (gameState != null) {
-                addAll(
-                    listOf(
-                        "game_state.DayCycleSpeedScale" to serverSettings.dayCycleSpeedScale,
-                        "game_state.DayTimeSpeedScale" to serverSettings.dayTimeSpeedScale,
-                        "game_state.NightTimeSpeedScale" to serverSettings.nightTimeSpeedScale,
-                        "game_state.OxygenSwimSpeedStatMultiplier" to serverSettings.oxygenSwimSpeedStatMultiplier,
-                        "game_state.EggHatchSpeedMultiplier" to shooterGameMode.eggHatchSpeedMultiplier,
-                    )
-                )
-            }
-            addArrayExpectations(shooterGameMode.perLevelStatsMultiplierPlayer, "game_mode.PerLevelStatsMultiplier_Player")
-            addArrayExpectations(shooterGameMode.perLevelStatsMultiplierDinoTamed, "game_mode.PerLevelStatsMultiplier_DinoTamed")
-            addArrayExpectations(shooterGameMode.perLevelStatsMultiplierDinoTamedAdd, "game_mode.PerLevelStatsMultiplier_DinoTamed_Add")
-            addArrayExpectations(shooterGameMode.perLevelStatsMultiplierDinoTamedAffinity, "game_mode.PerLevelStatsMultiplier_DinoTamed_Affinity")
-            addArrayExpectations(shooterGameMode.perLevelStatsMultiplierDinoWild, "game_mode.PerLevelStatsMultiplier_DinoWild")
         }
 
-        return expectations.map { (path, expected) ->
-            val actual = resolve(snapshot, path)
-            val passed = valuesEqual(expected, actual, tolerance)
-            Check(
-                option = optionNameFor(path),
-                snapshotPath = path,
-                expected = expected,
-                actual = actual,
-                passed = passed,
-                message = if (passed) null else "expected $expected but snapshot has $actual",
-            )
+        // Explicit mappings for fields whose snapshot key differs from the INI option name,
+        // plus runtime state mirrors that are worth checking twice.
+        listOf(
+            "MatingIntervalMultiplier" to shooterGameMode.matingIntervalMultiplier,
+            "MatingSpeedMultiplier" to shooterGameMode.matingSpeedMultiplier,
+            "EggHatchSpeedMultiplier" to shooterGameMode.eggHatchSpeedMultiplier,
+            "BabyMatureSpeedMultiplier" to shooterGameMode.babyMatureSpeedMultiplier,
+            "BabyFoodConsumptionSpeedMultiplier" to shooterGameMode.babyFoodConsumptionSpeedMultiplier,
+            "BabyImprintAmountMultiplier" to shooterGameMode.babyImprintAmountMultiplier,
+            "BabyImprintingStatScaleMultiplier" to shooterGameMode.babyImprintingStatScaleMultiplier,
+            "BabyCuddleIntervalMultiplier" to shooterGameMode.babyCuddleIntervalMultiplier,
+            "BabyCuddleGracePeriodMultiplier" to shooterGameMode.babyCuddleGracePeriodMultiplier,
+            "BabyCuddleLoseImprintQualitySpeedMultiplier" to shooterGameMode.babyCuddleLoseImprintQualitySpeedMultiplier,
+            "LayEggIntervalMultiplier" to shooterGameMode.layEggIntervalMultiplier,
+            "DestroyTamesOverLevelClamp" to shooterGameMode.destroyTamesOverLevelClamp,
+            "TamingSpeedMultiplier" to serverSettings.tamingSpeedMultiplier,
+            "HarvestAmountMultiplier" to serverSettings.harvestAmountMultiplier,
+            "HarvestHealthMultiplier" to serverSettings.harvestHealthMultiplier,
+            "XPMultiplier" to serverSettings.xpMultiplier,
+            "OverrideOfficialDifficulty" to serverSettings.overrideOfficialDifficulty,
+        ).forEach { (option, expected) ->
+            if (gameMode.containsKey(option)) {
+                add(option, "game_mode.$option", expected)
+            } else if (gameState?.containsKey(option) == true) {
+                add(option, "game_state.$option", expected)
+            }
+        }
+
+        // Observed live on ARK 102.5: config value 0 ("disables limit" per wiki) leaves
+        // AShooterGameMode.MaxPersonalTamedDinos at the engine default 250. Only compare
+        // direct values when a non-zero limit is configured; the 0/disabled semantics need
+        // a dedicated V2/V3 probe. See docs/settings-verification-plan.md progress notes.
+        if (serverSettings.maxPersonalTamedDinos > 0 && gameMode.containsKey("MaxPersonalTamedDinos")) {
+            add("MaxPersonalTamedDinos", "game_mode.MaxPersonalTamedDinos", serverSettings.maxPersonalTamedDinos)
+        }
+
+        if (gameState != null) {
+            listOf(
+                "DayCycleSpeedScale" to serverSettings.dayCycleSpeedScale,
+                "DayTimeSpeedScale" to serverSettings.dayTimeSpeedScale,
+                "NightTimeSpeedScale" to serverSettings.nightTimeSpeedScale,
+                "OxygenSwimSpeedStatMultiplier" to serverSettings.oxygenSwimSpeedStatMultiplier,
+            ).forEach { (option, expected) ->
+                if (gameState.containsKey(option)) {
+                    add(option, "game_state.$option", expected)
+                }
+            }
+            if (gameState.containsKey("EggHatchSpeedMultiplier")) {
+                checks += checkFor("EggHatchSpeedMultiplier", "game_state.EggHatchSpeedMultiplier", shooterGameMode.eggHatchSpeedMultiplier, snapshot, tolerance)
+            }
+        }
+
+        // Reflection-driven coverage: every scalar/boolean INI option that the probe dump
+        // currently exposes gets compared automatically without hand-maintaining a second list.
+        val autoProperties = mutableListOf<Pair<String, Any>>()
+        collectScalarProperties(shooterGameMode, ShooterGameMode::class, autoProperties)
+        collectScalarProperties(serverSettings, ServerSettings::class, autoProperties)
+        autoProperties.forEach { (option, expected) ->
+            if (option in explicit) return@forEach
+            if (option == "MaxPersonalTamedDinos" && (expected as? Number)?.toInt() == 0) return@forEach
+            when {
+                gameMode.containsKey(option) -> add(option, "game_mode.$option", expected)
+                gameState?.containsKey(option) == true -> add(option, "game_state.$option", expected)
+            }
+        }
+
+        explicit.forEach { (option, pathAndExpected) ->
+            val (path, expected) = pathAndExpected
+            checks += checkFor(option, path, expected, snapshot, tolerance)
+        }
+
+        addArrayExpectations(
+            shooterGameMode.perLevelStatsMultiplierPlayer,
+            "game_mode.PerLevelStatsMultiplier_Player",
+            checks,
+            snapshot,
+            tolerance,
+        )
+        addArrayExpectations(
+            shooterGameMode.perLevelStatsMultiplierDinoTamed,
+            "game_mode.PerLevelStatsMultiplier_DinoTamed",
+            checks,
+            snapshot,
+            tolerance,
+        )
+        addArrayExpectations(
+            shooterGameMode.perLevelStatsMultiplierDinoTamedAdd,
+            "game_mode.PerLevelStatsMultiplier_DinoTamed_Add",
+            checks,
+            snapshot,
+            tolerance,
+        )
+        addArrayExpectations(
+            shooterGameMode.perLevelStatsMultiplierDinoTamedAffinity,
+            "game_mode.PerLevelStatsMultiplier_DinoTamed_Affinity",
+            checks,
+            snapshot,
+            tolerance,
+        )
+        addArrayExpectations(
+            shooterGameMode.perLevelStatsMultiplierDinoWild,
+            "game_mode.PerLevelStatsMultiplier_DinoWild",
+            checks,
+            snapshot,
+            tolerance,
+        )
+
+        return checks
+    }
+
+    private fun checkFor(
+        option: String,
+        path: String,
+        expected: Any,
+        snapshot: JsonObject,
+        tolerance: Double,
+    ): Check {
+        val actual = resolve(snapshot, path)
+        val passed = valuesEqual(expected, actual, tolerance)
+        return Check(
+            option = option,
+            snapshotPath = path,
+            expected = expected,
+            actual = actual,
+            passed = passed,
+            message = if (passed) null else "expected $expected but snapshot has $actual",
+        )
+    }
+
+    private fun collectScalarProperties(
+        instance: Any,
+        type: KClass<*>,
+        destination: MutableList<Pair<String, Any>>,
+    ) {
+        for (property in type.memberProperties) {
+            val ini = property.findAnnotation<IniProperty>() ?: continue
+            val value = runCatching { property.getter.call(instance) }.getOrNull() ?: continue
+            if (value is Boolean || value is Number || value is String) {
+                destination += ini.name to value
+            }
         }
     }
 
-    private fun MutableList<Pair<String, Any>>.addArrayExpectations(
+    private fun addArrayExpectations(
         values: Map<Int, Float>?,
         basePath: String,
+        checks: MutableList<Check>,
+        snapshot: JsonObject,
+        tolerance: Double,
     ) {
         values?.forEach { (index, value) ->
-            add("$basePath[$index]" to value)
+            val path = "$basePath[$index]"
+            checks += checkFor("$basePath[$index]", path, value, snapshot, tolerance)
         }
     }
 

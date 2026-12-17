@@ -53,6 +53,33 @@ class SettingsProbeClientTest {
     }
 
     @Test
+    fun `reads snapshot from snapshot file when response is too large for RCON`() {
+        runBlocking {
+            val file = java.nio.file.Files.createTempFile("aasm-probe-dump", ".jsonl")
+            try {
+                java.nio.file.Files.writeString(
+                    file,
+                    listOf(
+                        """{"event":"plugin_init"}""",
+                        """{"event":"probe_dump","game_mode":{"EggHatchSpeedMultiplier":2.25}}""",
+                    ).joinToString("\n"),
+                )
+                val escaped = file.toString().replace("\\", "\\\\")
+                FakeProbeRconServer { listOf("""{"ok":true,"snapshot_event":"probe_dump","snapshot_file":"$escaped"}""") }.use { server ->
+                    val client = SettingsProbeClient(
+                        SettingsProbeConfig(port = server.port, password = "secret", nonce = "test-nonce")
+                    )
+                    val snapshot = client.dump()
+                    val egg = snapshot["game_mode"]!!.jsonObject["EggHatchSpeedMultiplier"]!!.jsonPrimitive.double
+                    assertEquals(2.25, egg)
+                }
+            } finally {
+                java.nio.file.Files.deleteIfExists(file)
+            }
+        }
+    }
+
+    @Test
     fun `rejected probe response throws with the server error`() {
         runBlocking {
             FakeProbeRconServer { listOf("""{"ok":false,"error":"invalid probe nonce"}""") }.use { server ->
