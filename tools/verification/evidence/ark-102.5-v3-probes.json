@@ -5,8 +5,8 @@
     "collected_at": "2026-12-17",
     "probe_manifest": "tools/verification/v3/probes.json",
     "summary": {
-        "total": 8,
-        "pass": 8,
+        "total": 9,
+        "pass": 9,
         "fail": 0,
         "inconclusive": 0
     },
@@ -234,6 +234,34 @@
             },
             "baseline_return": 345600.0,
             "mutated_return": 691200.0,
+            "ratio": 2.0,
+            "verdict": "pass",
+            "restored": true,
+            "hook_events_note": "hook before/after events written to probe JSONL by plugin"
+        },
+        {
+            "id": "item-stack-size-multiplier",
+            "family": "Items, Crops, Loot & Spoiling",
+            "options": [
+                "ItemStackSizeMultiplier"
+            ],
+            "hook_id": "item_max_quantity_read",
+            "object_spec": "class:UPrimalItem",
+            "second_object_spec": "game_state",
+            "mutations": [
+                {
+                    "object": "game_mode",
+                    "field": "ItemStackSizeMultiplier",
+                    "value": "2.0"
+                }
+            ],
+            "expected": {
+                "kind": "ratio",
+                "factor": 2.0,
+                "tolerance": 0.05
+            },
+            "baseline_return": 100.0,
+            "mutated_return": 200.0,
             "ratio": 2.0,
             "verdict": "pass",
             "restored": true,

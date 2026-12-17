@@ -180,6 +180,28 @@
         "factor": 2.0,
         "tolerance": 0.05
       }
+    },
+    {
+      "id": "item-stack-size-multiplier",
+      "family": "Items, Crops, Loot & Spoiling",
+      "options": [
+        "ItemStackSizeMultiplier"
+      ],
+      "hook_id": "item_max_quantity_read",
+      "object_spec": "class:UPrimalItem",
+      "second_object_spec": "game_state",
+      "mutations": [
+        {
+          "object": "game_mode",
+          "field": "ItemStackSizeMultiplier",
+          "value": "2.0"
+        }
+      ],
+      "expect": {
+        "kind": "ratio",
+        "factor": 2.0,
+        "tolerance": 0.05
+      }
     }
   ]
 }
