@@ -464,5 +464,16 @@
       "LastUpdatedMatingAtTime"
     ],
     "max_events": 8
+  },
+  {
+    "id": "harvest_resource_item_amount_read",
+    "symbol": "AShooterGameMode.GetHarvestResourceItemAmountMultiplier(TSubclassOf<UPrimalItem>)",
+    "signature": "object_class_return_float",
+    "family": "Items, Crops, Loot & Spoiling",
+    "options": [
+      "HarvestResourceItemAmountClassMultipliers"
+    ],
+    "capture_fields": [],
+    "max_events": 8
   }
 ]

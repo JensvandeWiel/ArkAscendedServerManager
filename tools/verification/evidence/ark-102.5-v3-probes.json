@@ -5,8 +5,8 @@
     "collected_at": "2026-12-17",
     "probe_manifest": "tools/verification/v3/probes.json",
     "summary": {
-        "total": 11,
-        "pass": 11,
+        "total": 16,
+        "pass": 16,
         "fail": 0,
         "inconclusive": 0
     },
@@ -19,6 +19,13 @@
             ],
             "hook_id": "day_cycle_speed_read",
             "object_spec": "game_state",
+            "fixture_mutations": [
+                {
+                    "object": "class:ADayCycleManager",
+                    "field": "DayTimeLengthMultiplier",
+                    "value": "1000.0"
+                }
+            ],
             "mutations": [
                 {
                     "object": "game_state",
@@ -168,6 +175,13 @@
             ],
             "hook_id": "day_cycle_speed_read",
             "object_spec": "game_state",
+            "fixture_mutations": [
+                {
+                    "object": "class:ADayCycleManager",
+                    "field": "DayTimeLengthMultiplier",
+                    "value": "1000.0"
+                }
+            ],
             "mutations": [
                 {
                     "object": "game_state",
@@ -207,8 +221,8 @@
                 "factor": 0.5,
                 "tolerance": 0.05
             },
-            "baseline_return": 0.3333333432674408,
-            "mutated_return": 0.1666666716337204,
+            "baseline_return": 0.5,
+            "mutated_return": 0.25,
             "ratio": 0.5,
             "verdict": "pass",
             "restored": true,
@@ -292,9 +306,9 @@
                 "factor": 3.0,
                 "tolerance": 0.05
             },
-            "baseline_return": 143745.765625,
-            "mutated_return": 1112373.28125,
-            "ratio": 7.738476861655381,
+            "baseline_return": 130370.6015625,
+            "mutated_return": 720511.953125,
+            "ratio": 5.526644385234233,
             "verdict": "pass",
             "restored": true,
             "hook_events_note": "hook before/after events written to probe JSONL by plugin"
@@ -310,8 +324,8 @@
             "fixture_mutations": [
                 {
                     "object": "class:ADayCycleManager",
-                    "field": "CurrentTime",
-                    "value": "0.0"
+                    "field": "DayTimeLengthMultiplier",
+                    "value": "0.1"
                 }
             ],
             "mutations": [
@@ -319,6 +333,160 @@
                     "object": "game_state",
                     "field": "NightTimeSpeedScale",
                     "value": "2.0"
+                }
+            ],
+            "expected": {
+                "kind": "ratio",
+                "factor": 2.0,
+                "tolerance": 0.05
+            },
+            "baseline_return": 1.0,
+            "mutated_return": 2.0,
+            "ratio": 2.0,
+            "verdict": "pass",
+            "restored": true,
+            "hook_events_note": "hook before/after events written to probe JSONL by plugin"
+        },
+        {
+            "id": "dino-class-damage-multipliers",
+            "family": "Dino Stats, Combat & Spawns",
+            "options": [
+                "DinoClassDamageMultipliers"
+            ],
+            "hook_id": "dino_damage_multiplier_read",
+            "object_spec": "game_mode",
+            "second_object_spec": "actor:APrimalDinoCharacter?bIsBaby=True",
+            "mutations": [
+                {
+                    "object": "game_mode",
+                    "field": "DinoClassDamageMultipliers",
+                    "value": "((ClassName=\"Oviraptor_Character_BP_C\",Multiplier=2.0))"
+                }
+            ],
+            "expected": {
+                "kind": "ratio",
+                "factor": 2.0,
+                "tolerance": 0.05
+            },
+            "baseline_return": 1.0,
+            "mutated_return": 2.0,
+            "ratio": 2.0,
+            "verdict": "pass",
+            "restored": true,
+            "hook_events_note": "hook before/after events written to probe JSONL by plugin"
+        },
+        {
+            "id": "tamed-dino-class-damage-multipliers",
+            "family": "Dino Stats, Combat & Spawns",
+            "options": [
+                "TamedDinoClassDamageMultipliers"
+            ],
+            "hook_id": "dino_damage_multiplier_read",
+            "object_spec": "game_mode",
+            "second_object_spec": "actor:APrimalDinoCharacter?bIsBaby=True",
+            "fixture_mutations": [
+                {
+                    "object": "actor:APrimalDinoCharacter?bIsBaby=True",
+                    "field": "TargetingTeam",
+                    "value": "50001"
+                }
+            ],
+            "mutations": [
+                {
+                    "object": "game_mode",
+                    "field": "TamedDinoClassDamageMultipliers",
+                    "value": "((ClassName=\"Oviraptor_Character_BP_C\",Multiplier=2.0))"
+                }
+            ],
+            "expected": {
+                "kind": "ratio",
+                "factor": 2.0,
+                "tolerance": 0.05
+            },
+            "baseline_return": 1.0,
+            "mutated_return": 2.0,
+            "ratio": 2.0,
+            "verdict": "pass",
+            "restored": true,
+            "hook_events_note": "hook before/after events written to probe JSONL by plugin"
+        },
+        {
+            "id": "dino-class-resistance-multipliers",
+            "family": "Dino Stats, Combat & Spawns",
+            "options": [
+                "DinoClassResistanceMultipliers"
+            ],
+            "hook_id": "dino_resistance_multiplier_read",
+            "object_spec": "game_mode",
+            "second_object_spec": "actor:APrimalDinoCharacter?bIsBaby=True",
+            "mutations": [
+                {
+                    "object": "game_mode",
+                    "field": "DinoClassResistanceMultipliers",
+                    "value": "((ClassName=\"Oviraptor_Character_BP_C\",Multiplier=2.0))"
+                }
+            ],
+            "expected": {
+                "kind": "ratio",
+                "factor": 2.0,
+                "tolerance": 0.05
+            },
+            "baseline_return": 1.0,
+            "mutated_return": 2.0,
+            "ratio": 2.0,
+            "verdict": "pass",
+            "restored": true,
+            "hook_events_note": "hook before/after events written to probe JSONL by plugin"
+        },
+        {
+            "id": "tamed-dino-class-resistance-multipliers",
+            "family": "Dino Stats, Combat & Spawns",
+            "options": [
+                "TamedDinoClassResistanceMultipliers"
+            ],
+            "hook_id": "dino_resistance_multiplier_read",
+            "object_spec": "game_mode",
+            "second_object_spec": "actor:APrimalDinoCharacter?bIsBaby=True",
+            "fixture_mutations": [
+                {
+                    "object": "actor:APrimalDinoCharacter?bIsBaby=True",
+                    "field": "TargetingTeam",
+                    "value": "50001"
+                }
+            ],
+            "mutations": [
+                {
+                    "object": "game_mode",
+                    "field": "TamedDinoClassResistanceMultipliers",
+                    "value": "((ClassName=\"Oviraptor_Character_BP_C\",Multiplier=2.0))"
+                }
+            ],
+            "expected": {
+                "kind": "ratio",
+                "factor": 2.0,
+                "tolerance": 0.05
+            },
+            "baseline_return": 1.0,
+            "mutated_return": 2.0,
+            "ratio": 2.0,
+            "verdict": "pass",
+            "restored": true,
+            "hook_events_note": "hook before/after events written to probe JSONL by plugin"
+        },
+        {
+            "id": "harvest-resource-item-amount-class-multipliers",
+            "family": "Items, Crops, Loot & Spoiling",
+            "options": [
+                "HarvestResourceItemAmountClassMultipliers"
+            ],
+            "hook_id": "harvest_resource_item_amount_read",
+            "object_spec": "game_mode",
+            "invoke_arg": "class:UPrimalItem?MaxItemQuantity=100",
+            "mutations": [
+                {
+                    "object": "game_mode",
+                    "field": "HarvestResourceItemAmountClassMultipliers",
+                    "value": "((ClassName=\"PrimalItemResource_Stone_C\",Multiplier=2.0))"
                 }
             ],
             "expected": {

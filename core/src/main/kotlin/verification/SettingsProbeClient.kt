@@ -65,6 +65,14 @@ class SettingsProbeClient(
         return commandRaw(command)
     }
 
+    /** Returns the runtime class name of an object resolved by an object spec. */
+    suspend fun classOf(objectSpec: String): String {
+        require(objectSpec.isNotBlank() && !objectSpec.contains(' ')) { "objectSpec must not contain spaces" }
+        val response = commandRaw("class $objectSpec")
+        return response["class"]?.jsonPrimitive?.content
+            ?: throw SettingsProbeException("probe class response missing class", response)
+    }
+
     /** Reads one scalar runtime field on a resolved object spec. */
     suspend fun getField(objectSpec: String, field: String): JsonObject {
         require(objectSpec.isNotBlank() && !objectSpec.contains(' ')) { "objectSpec must not contain spaces" }

@@ -20,7 +20,14 @@
         "kind": "ratio",
         "factor": 2.0,
         "tolerance": 0.05
-      }
+      },
+      "fixture_mutations": [
+        {
+          "object": "class:ADayCycleManager",
+          "field": "DayTimeLengthMultiplier",
+          "value": "1000.0"
+        }
+      ]
     },
     {
       "id": "dino-damage-multiplier",
@@ -139,7 +146,14 @@
         "kind": "ratio",
         "factor": 2.0,
         "tolerance": 0.05
-      }
+      },
+      "fixture_mutations": [
+        {
+          "object": "class:ADayCycleManager",
+          "field": "DayTimeLengthMultiplier",
+          "value": "1000.0"
+        }
+      ]
     },
     {
       "id": "baby-imprint-amount-multiplier",
@@ -239,8 +253,8 @@
       "fixture_mutations": [
         {
           "object": "class:ADayCycleManager",
-          "field": "CurrentTime",
-          "value": "0.0"
+          "field": "DayTimeLengthMultiplier",
+          "value": "0.1"
         }
       ],
       "mutations": [
@@ -248,6 +262,130 @@
           "object": "game_state",
           "field": "NightTimeSpeedScale",
           "value": "2.0"
+        }
+      ],
+      "expect": {
+        "kind": "ratio",
+        "factor": 2.0,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "dino-class-damage-multipliers",
+      "family": "Dino Stats, Combat & Spawns",
+      "options": [
+        "DinoClassDamageMultipliers"
+      ],
+      "hook_id": "dino_damage_multiplier_read",
+      "object_spec": "game_mode",
+      "second_object_spec": "actor:APrimalDinoCharacter?bIsBaby=True",
+      "mutations": [
+        {
+          "object": "game_mode",
+          "field": "DinoClassDamageMultipliers",
+          "value": "((ClassName=\"{{class:actor:APrimalDinoCharacter?bIsBaby=True}}\",Multiplier=2.0))"
+        }
+      ],
+      "expect": {
+        "kind": "ratio",
+        "factor": 2.0,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "tamed-dino-class-damage-multipliers",
+      "family": "Dino Stats, Combat & Spawns",
+      "options": [
+        "TamedDinoClassDamageMultipliers"
+      ],
+      "hook_id": "dino_damage_multiplier_read",
+      "object_spec": "game_mode",
+      "second_object_spec": "actor:APrimalDinoCharacter?bIsBaby=True",
+      "fixture_mutations": [
+        {
+          "object": "actor:APrimalDinoCharacter?bIsBaby=True",
+          "field": "TargetingTeam",
+          "value": "50001"
+        }
+      ],
+      "mutations": [
+        {
+          "object": "game_mode",
+          "field": "TamedDinoClassDamageMultipliers",
+          "value": "((ClassName=\"{{class:actor:APrimalDinoCharacter?bIsBaby=True}}\",Multiplier=2.0))"
+        }
+      ],
+      "expect": {
+        "kind": "ratio",
+        "factor": 2.0,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "dino-class-resistance-multipliers",
+      "family": "Dino Stats, Combat & Spawns",
+      "options": [
+        "DinoClassResistanceMultipliers"
+      ],
+      "hook_id": "dino_resistance_multiplier_read",
+      "object_spec": "game_mode",
+      "second_object_spec": "actor:APrimalDinoCharacter?bIsBaby=True",
+      "mutations": [
+        {
+          "object": "game_mode",
+          "field": "DinoClassResistanceMultipliers",
+          "value": "((ClassName=\"{{class:actor:APrimalDinoCharacter?bIsBaby=True}}\",Multiplier=2.0))"
+        }
+      ],
+      "expect": {
+        "kind": "ratio",
+        "factor": 2.0,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "tamed-dino-class-resistance-multipliers",
+      "family": "Dino Stats, Combat & Spawns",
+      "options": [
+        "TamedDinoClassResistanceMultipliers"
+      ],
+      "hook_id": "dino_resistance_multiplier_read",
+      "object_spec": "game_mode",
+      "second_object_spec": "actor:APrimalDinoCharacter?bIsBaby=True",
+      "fixture_mutations": [
+        {
+          "object": "actor:APrimalDinoCharacter?bIsBaby=True",
+          "field": "TargetingTeam",
+          "value": "50001"
+        }
+      ],
+      "mutations": [
+        {
+          "object": "game_mode",
+          "field": "TamedDinoClassResistanceMultipliers",
+          "value": "((ClassName=\"{{class:actor:APrimalDinoCharacter?bIsBaby=True}}\",Multiplier=2.0))"
+        }
+      ],
+      "expect": {
+        "kind": "ratio",
+        "factor": 2.0,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "harvest-resource-item-amount-class-multipliers",
+      "family": "Items, Crops, Loot & Spoiling",
+      "options": [
+        "HarvestResourceItemAmountClassMultipliers"
+      ],
+      "hook_id": "harvest_resource_item_amount_read",
+      "object_spec": "game_mode",
+      "invoke_arg": "class:UPrimalItem?MaxItemQuantity=100",
+      "mutations": [
+        {
+          "object": "game_mode",
+          "field": "HarvestResourceItemAmountClassMultipliers",
+          "value": "((ClassName=\"{{class:class:UPrimalItem?MaxItemQuantity=100}}\",Multiplier=2.0))"
         }
       ],
       "expect": {

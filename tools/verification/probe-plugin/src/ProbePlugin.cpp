@@ -57,7 +57,8 @@ namespace
 		SIG_OBJECT_OBJECT_RET_INT = 7,
 		SIG_OBJECT_FLOAT_POINTER = 8,
 		SIG_OBJECT_DOUBLE = 9,
-		SIG_COUNT = 10,
+		SIG_OBJECT_CLASS_RET_FLOAT = 10,
+		SIG_COUNT = 11,
 	};
 
 	struct NativeFieldDescriptor
@@ -201,6 +202,13 @@ namespace
 			return {};
 		auto* cls = const_cast<UObjectBase*>(object)->ClassPrivateField();
 		return cls != nullptr ? fname_to_std(cls->NamePrivateField()) : std::string{};
+	}
+
+	std::string uclass_name(UClass* cls)
+	{
+		if (cls == nullptr)
+			return {};
+		return fname_to_std(reinterpret_cast<UObjectBase*>(cls)->NamePrivateField());
 	}
 
 	std::string property_type_name(const FProperty* property)
@@ -398,6 +406,19 @@ namespace
 		if (!extract_text(property, object, raw))
 			return nullptr;
 		return parse_exported_value(type_name, raw);
+	}
+
+	nlohmann::json read_property_json_with_text(FProperty* property, UObjectBase* object)
+	{
+		const nlohmann::json scalar = export_property_json(property, object);
+		if (!scalar.is_null())
+			return scalar;
+		std::string raw;
+		if (extract_text(property, object, raw))
+			return raw.empty() && property_type_name(property) == "ArrayProperty" ? std::string("()") : raw;
+		if (property_type_name(property) == "ArrayProperty")
+			return std::string("()");
+		return nullptr;
 	}
 
 	FProperty* find_property(UStruct* cls, const std::string& option_name)
@@ -743,7 +764,7 @@ namespace
 				FProperty* property = find_property(target->ClassPrivateField(), option);
 				if (property != nullptr)
 				{
-					const nlohmann::json value = export_property_json(property, target);
+					const nlohmann::json value = read_property_json_with_text(property, target);
 					if (!value.is_null())
 					{
 						result[option] = value;
@@ -808,7 +829,7 @@ namespace
 	nlohmann::json read_field_value(UObjectBase* object, const ResolvedField& handle)
 	{
 		if (handle.property != nullptr)
-			return export_property_json(handle.property, object);
+			return read_property_json_with_text(handle.property, object);
 		if (handle.native != nullptr)
 		{
 			const char* address = reinterpret_cast<const char*>(object) + handle.offset;
@@ -918,7 +939,7 @@ namespace
 			FProperty* property = find_property(cls, field);
 			if (property != nullptr)
 			{
-				const nlohmann::json value = export_property_json(property, object);
+				const nlohmann::json value = read_property_json_with_text(property, object);
 				if (!value.is_null())
 				{
 					result[field] = value;
@@ -1265,6 +1286,7 @@ namespace
 	using FnObjectObjectRetFloat = float(__fastcall*)(UObjectBase*, UObjectBase*);
 	using FnObjectIntRetFloat = float(__fastcall*)(UObjectBase*, int);
 	using FnObjectObjectRetInt = int(__fastcall*)(UObjectBase*, UObjectBase*);
+	using FnObjectClassRetFloat = float(__fastcall*)(UObjectBase*, UClass**);
 	using FnObjectFloatPointer = void(__fastcall*)(UObjectBase*, float*);
 
 	template <int N>
@@ -1354,6 +1376,31 @@ namespace
 	};
 
 	template <int N>
+	struct ObjectClassRetFloatSlot
+	{
+		static inline FnObjectClassRetFloat original = nullptr;
+
+		static float __fastcall detour(UObjectBase* object, UClass** argument)
+		{
+			HookRecord* record = hook_record_for(SIG_OBJECT_CLASS_RET_FLOAT, N);
+			UClass* cls = argument != nullptr ? *argument : nullptr;
+			const bool log = record != nullptr && should_log_hook(*record);
+			const nlohmann::json args = {
+				{"arg_class_ptr", reinterpret_cast<uintptr_t>(cls)},
+				{"arg_class", uclass_name(cls)},
+			};
+			if (log)
+				run_hook_before(*record, object, args);
+			float result = 0.0f;
+			if (original != nullptr)
+				result = original(object, argument);
+			if (log)
+				run_hook_after(*record, object, args, static_cast<double>(result));
+			return result;
+		}
+	};
+
+	template <int N>
 	struct ObjectObjectRetFloatSlot
 	{
 		static inline FnObjectObjectRetFloat original = nullptr;
@@ -1430,6 +1477,8 @@ namespace
 			return SIG_OBJECT_RET_FLOAT;
 		if (name == "object_object_return_float")
 			return SIG_OBJECT_OBJECT_RET_FLOAT;
+		if (name == "object_class_return_float")
+			return SIG_OBJECT_CLASS_RET_FLOAT;
 		if (name == "object_int_return_float")
 			return SIG_OBJECT_INT_RET_FLOAT;
 		if (name == "object_object_return_int")
@@ -1457,6 +1506,8 @@ namespace
 			return install_slot<ObjectRetFloatSlot>(slot, symbol, installed);
 		case SIG_OBJECT_OBJECT_RET_FLOAT:
 			return install_slot<ObjectObjectRetFloatSlot>(slot, symbol, installed);
+		case SIG_OBJECT_CLASS_RET_FLOAT:
+			return install_slot<ObjectClassRetFloatSlot>(slot, symbol, installed);
 		case SIG_OBJECT_INT_RET_FLOAT:
 			return install_slot<ObjectIntRetFloatSlot>(slot, symbol, installed);
 		case SIG_OBJECT_OBJECT_RET_INT:
@@ -1492,6 +1543,9 @@ namespace
 			break;
 		case SIG_OBJECT_OBJECT_RET_FLOAT:
 			disable_slot<ObjectObjectRetFloatSlot>(slot, symbol, detour);
+			break;
+		case SIG_OBJECT_CLASS_RET_FLOAT:
+			disable_slot<ObjectClassRetFloatSlot>(slot, symbol, detour);
 			break;
 		case SIG_OBJECT_INT_RET_FLOAT:
 			disable_slot<ObjectIntRetFloatSlot>(slot, symbol, detour);
@@ -1793,6 +1847,25 @@ namespace
 			const float result = reinterpret_cast<FnObjectIntRetFloat>(address)(object, static_cast<int>(value));
 			return static_cast<double>(result);
 		}
+		if (record->signature == "object_class_return_float")
+		{
+			UClass* cls = nullptr;
+			if (arg.rfind("class:", 0) == 0)
+			{
+				UObjectBase* argument_object = resolve_object_spec(arg);
+				if (argument_object != nullptr)
+					cls = argument_object->ClassPrivateField();
+			}
+			else
+			{
+				cls = AsaApi::ResolveClass(arg.c_str());
+			}
+			if (cls == nullptr)
+				throw std::runtime_error("class not found for hook arg: " + arg);
+			UClass* cls_storage = cls;
+			const float result = reinterpret_cast<FnObjectClassRetFloat>(address)(object, &cls_storage);
+			return static_cast<double>(result);
+		}
 		if (record->signature == "object_object_return_int")
 		{
 			UObjectBase* other = resolve_object_spec(arg);
@@ -1905,6 +1978,20 @@ namespace
 					return;
 				}
 
+				if (action == "class")
+				{
+					if (tokens.Num() < 3)
+						throw std::runtime_error("usage: aasm.probe <nonce> class <object-spec>");
+					const std::string spec = tokens[2].ToStringUTF8();
+					UObjectBase* object = resolve_object_spec(spec);
+					if (object == nullptr)
+						throw std::runtime_error("object not found for spec: " + spec);
+					response["ok"] = true;
+					response["class"] = class_name_of(object);
+					send_rcon(connection, packet->Id, response);
+					return;
+				}
+
 				if (action == "get")
 				{
 					if (tokens.Num() < 4)
@@ -1966,7 +2053,7 @@ namespace
 				}
 
 				response["ok"] = false;
-				response["error"] = "usage: aasm.probe <nonce> ping|dump|reflect|invoke|get|set ...";
+				response["error"] = "usage: aasm.probe <nonce> ping|dump|reflect|invoke|class|get|set ...";
 				send_rcon(connection, packet->Id, response);
 				return;
 			}

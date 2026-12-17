@@ -60,7 +60,7 @@
             "signature": "object",
             "family": "Tribes, PvP & Tribute",
             "observed": true,
-            "events": 16,
+            "events": 24,
             "classes": [
                 "TestGameMode_C"
             ],
@@ -142,7 +142,7 @@
             "signature": "object",
             "family": "Items, Crops, Loot & Spoiling",
             "observed": true,
-            "events": 16,
+            "events": 24,
             "classes": [
                 "PrimalInventoryBP_TekCaveTribute_C",
                 "PrimalInventoryBP_TributeTerminal_Blue_C",
@@ -277,7 +277,7 @@
             "signature": "object_object_return_float",
             "family": "Dino Stats, Combat & Spawns",
             "observed": true,
-            "events": 22,
+            "events": 38,
             "classes": [
                 "TestGameMode_C"
             ],
@@ -300,7 +300,7 @@
             "signature": "object_object_return_float",
             "family": "Dino Stats, Combat & Spawns",
             "observed": true,
-            "events": 2,
+            "events": 10,
             "classes": [
                 "TestGameMode_C"
             ],
@@ -348,9 +348,10 @@
             "signature": "object_return_float",
             "family": "Breeding, Eggs & Imprinting",
             "observed": true,
-            "events": 14,
+            "events": 22,
             "classes": [
                 "Carno_Character_BP_C",
+                "Oviraptor_Character_BP_C",
                 "Para_Character_BP_C"
             ],
             "args": {},
@@ -371,9 +372,10 @@
             "signature": "object_return_float",
             "family": "Breeding, Eggs & Imprinting",
             "observed": true,
-            "events": 10,
+            "events": 18,
             "classes": [
                 "Carno_Character_BP_C",
+                "Oviraptor_Character_BP_C",
                 "Para_Character_BP_C"
             ],
             "args": {},
@@ -470,7 +472,7 @@
             "signature": "object_return_float",
             "family": "Structures, Building & Decay",
             "observed": true,
-            "events": 10,
+            "events": 18,
             "classes": [
                 "StructureTekCavePortalTerminal_C"
             ],
@@ -517,7 +519,7 @@
             "signature": "object_return_float",
             "family": "Items, Crops, Loot & Spoiling",
             "observed": true,
-            "events": 2,
+            "events": 8,
             "classes": [
                 "PrimalItemConsumableSoap_C"
             ],
@@ -580,9 +582,10 @@
             "signature": "object_return_float",
             "family": "Breeding, Eggs & Imprinting",
             "observed": true,
-            "events": 16,
+            "events": 20,
             "classes": [
                 "Carno_Character_BP_C",
+                "Oviraptor_Character_BP_C",
                 "Para_Character_BP_C"
             ],
             "args": {},
@@ -640,8 +643,9 @@
             "signature": "object_double",
             "family": "Breeding, Eggs & Imprinting",
             "observed": true,
-            "events": 8,
+            "events": 12,
             "classes": [
+                "Oviraptor_Character_BP_C",
                 "Para_Character_BP_C"
             ],
             "args": {
@@ -654,6 +658,25 @@
                 "LastUpdatedMatingAtTime": 2.0001659001481766E8,
                 "NextAllowedMatingTime": 0.0
             }
+        },
+        {
+            "id": "harvest_resource_item_amount_read",
+            "symbol": "AShooterGameMode.GetHarvestResourceItemAmountMultiplier(TSubclassOf<UPrimalItem>)",
+            "signature": "object_class_return_float",
+            "family": "Items, Crops, Loot & Spoiling",
+            "observed": true,
+            "events": 6,
+            "classes": [
+                "TestGameMode_C"
+            ],
+            "args": {
+                "arg_class": "PrimalItemResource_Stone_C",
+                "arg_class_ptr": 2169425658704
+            },
+            "options": {
+                "HarvestResourceItemAmountClassMultipliers": "((ClassName=\"PrimalItemResource_ApexDrop_Allo_C\",Multiplier=1.000000),(ClassName=\"PrimalItemResource_CakeSlice_C\",Multiplier=10000.000000))"
+            },
+            "fields": {}
         }
     ]
 }

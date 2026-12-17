@@ -31,6 +31,7 @@ aasm.probe <nonce> ping
 aasm.probe <nonce> dump
 aasm.probe <nonce> reflect [ClassName ...]
 aasm.probe <nonce> invoke <hook-id> <object-spec> [arg]
+aasm.probe <nonce> class <object-spec>
 aasm.probe <nonce> get <object-spec> <field>
 aasm.probe <nonce> set <object-spec> <field> <value>
 ```
@@ -84,7 +85,8 @@ Example:
 
 Supported generic signatures: `object`, `object_float`, `object_double`, `object_int`, `object_bool`,
 `object_return_float`, `object_object_return_float`, `object_int_return_float`,
-`object_object_return_int`, `object_float_pointer`. Return-value signatures expose the
+`object_object_return_int`, `object_float_pointer`, `object_double`,
+`object_class_return_float`. Return-value signatures expose the
 engine-computed value in both the RCON response and hook events. Hooks only log after
 `server_ready`; `max_events: 0` installs a detour (for RCON return probes) without event
 logging. Several apparently-safe native methods (e.g. status-component stat recalc/mutagen
@@ -92,7 +94,7 @@ application) are not stable to invoke on a headless test server and were removed
 manifest.
 Adding verification hooks means adding a manifest entry and symbol/signature metadata,
 not adding plugin C++ per option. `default.json` contains the baby maturation hook example;
-`phase3.json` contains the multi-family hook + engine getter set (30 hooks: breeding/imprinting,
+`phase3.json` contains the multi-family hook + engine getter set (31 hooks: breeding/imprinting,
 taming/food, dino/combat, progression/XP, structures, items/spoiling, world/time, tribes/PvP,
 server/admin/logging, plus return-value getter probes for V3 mutation checks) used to collect
 `tools/verification/evidence/ark-102.5-phase3-hooks.json` and
@@ -185,7 +187,10 @@ The V3 manifest is `tools/verification/v3/probes.json`; results are written to
 mutation to change the engine-reported value by the expected factor (or `ratio-at-least` for
 randomized engine formulas) and all mutated/observed fields restored. Probes can also use
 `invoke_arg`, `observe_object` and `observe_field` to read an engine field after a void setter,
-and `fixture_mutations` for pre-baseline fixture changes restored after the probe.
+`fixture_mutations` for pre-baseline fixture changes restored after the probe, and
+`{{class:<object-spec>}}` placeholders (resolved via the generic `class` RCON action) for
+class-keyed array entries. `get`/`set` expose non-simple UPROPERTY text (including arrays)
+as raw compact text, and `ArrayProperty` values round-trip.
 
 `discoveryReport` writes `docs/settings-runtime-discovery.md/.csv` and
 `docs/settings-usecases.csv`: runtime-only fields (new/unmodeled candidates), modelled

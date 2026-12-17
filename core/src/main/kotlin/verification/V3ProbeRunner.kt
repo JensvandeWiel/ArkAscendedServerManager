@@ -151,7 +151,29 @@ class Phase3V3Runner(
         return results
     }
 
-    private suspend fun runCase(case: V3ProbeCase): V3ProbeResult {
+    private suspend fun resolvePlaceholders(case: V3ProbeCase): V3ProbeCase {
+        val pattern = Regex("\\{\\{class:([^}]+)\\}\\}")
+        val classes = mutableMapOf<String, String>()
+        suspend fun resolveValue(value: String): String {
+            var result = value
+            for (match in pattern.findAll(value)) {
+                val spec = match.groupValues[1]
+                val className = classes.getOrPut(spec) { client.classOf(spec) }
+                result = result.replace(match.value, className)
+            }
+            return result
+        }
+        val fixtures = case.fixtureMutations.map { it.copy(value = resolveValue(it.value)) }
+        val mutations = case.mutations.map { it.copy(value = resolveValue(it.value)) }
+        val invokeArg = case.invokeArg?.let { resolveValue(it) }
+        if (fixtures == case.fixtureMutations && mutations == case.mutations && invokeArg == case.invokeArg) {
+            return case
+        }
+        return case.copy(fixtureMutations = fixtures, mutations = mutations, invokeArg = invokeArg)
+    }
+
+    private suspend fun runCase(rawCase: V3ProbeCase): V3ProbeResult {
+        val case = resolvePlaceholders(rawCase)
         var baseline: Double? = null
         var mutated: Double? = null
         val fixtureOriginals = mutableListOf<Pair<V3Mutation, String>>()
