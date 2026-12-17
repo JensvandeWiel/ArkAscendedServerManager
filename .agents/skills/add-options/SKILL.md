@@ -358,10 +358,29 @@ Run the audit and the tests:
 ```powershell
 python tools/audit-options.py --check
 python -m unittest discover -s tools -p "test_*.py"
-./gradlew :core:test :ui:test -x :overseer:cargoBuild
+./gradlew :core:test :ui:test :ui:compileKotlin
 ```
 
-`--check` must report 0 action items. Use `--fix-implemented` to reconcile the column. Also add the option to the kitchen-sink fixture (see `docs/server-configuration-parity-plan.md` §8).
+`--check` must report 0 action items. Use `--fix-implemented` to reconcile the column. Also add the option to the kitchen-sink fixture (see `docs/server-configuration-parity-plan.md` section 8).
 
-## 9. Summarize
+## 9. Verification readiness
+Adding an option is not done when it only serializes to INI/launch args; it must enter the verification harness:
+
+1. **Generated matrix/backlog:** run
+   ```powershell
+   ./gradlew :core:generateVerificationMatrix :core:generatePhase3Backlog :core:generatePhase3Triage
+   ```
+   The matrix is reflection-generated from `@IniProperty`, `@ArgOption` and `@Unsure`, so do not hand-edit `docs/settings-verification-matrix.csv/.md` or `docs/settings-verification-phase3-backlog.csv/.md`.
+   - `inASA=Unknown` options require `@Unsure` and land in `P0-unknown-*` in the Phase 3 backlog; do not present them as ASA-verified.
+   - Known server-effective options land in `P1-server-effective`; launch options land in `P1-launch`.
+   - `generatePhase3Triage` updates `docs/settings-verification-p0-triage.csv/.md` against the committed live discovery snapshot. Refresh discovery from a disposable probe run when verifying runtime presence; see `tools/verification/probe-plugin/README.md`.
+2. **Probe/fixture coverage:**
+   - Scalar/boolean `Game.ini` / `GameUserSettings.ini` options are picked up automatically by the generic UPROPERTY/native reflection dump; add explicit fixture values in the kitchen-sink / verification fixtures where the existing pattern does.
+   - Launch options are picked up automatically by `@ArgOption` metadata and verified against `startup.bat` + the live process command line by `LaunchArgumentVerifier`.
+   - Structured/list/table options (`List<...>`, `Map<...>`, table rows) need fixture rows and, for V2/V3, a backlog note or hook manifest descriptor (`AASM_VERIFY_PROBE_HOOKS`) instead of option-specific plugin C++.
+   - Do not mark a matrix status as verified without probe evidence; `implemented=Yes` in `ArkServerOptions.csv` only means the app exposes the option.
+3. **Verification impact in the report:** state the option's matrix category, Phase 3 priority (`P0`/`P1`/`P2`/`P3`), whether it was added to the probe/launch verification path, and any remaining V2/V3 hook or behavior probe needed.
+4. **Probe secrets:** never add passwords/tokens to JSONL fixtures or generated docs; use test-only nonce env vars and restore the disposable server after live probes.
+
+## 10. Summarize
 Give all implemented options, labels, hints defaults in a ordered list

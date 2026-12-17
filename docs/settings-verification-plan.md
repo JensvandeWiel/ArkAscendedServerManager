@@ -105,6 +105,14 @@ This expands the L5 real-server acceptance section in
   launch-only, 7 external-service, 17 client-only and 5 app-only options across 12 system
   families. The roadmap explicitly treats breeding/baby maturation as one representative
   family, not the focus.
+- **Phase 3 P0 triage (`:core:generatePhase3Triage`):** `docs/settings-verification-p0-triage.csv/.md`
+  cross-checks the 68 P0 unknown options against the latest live reflection discovery
+  snapshot (ARK 102.5). **58** unknown server-effective options already have a direct
+  loaded runtime property (V1-loaded evidence; next is V2 consumption + V3 behavior
+  evidence across their families). **10** have no direct runtime property: 8 launch-only
+  flags (verify engine acceptance/use), 1 external-service URL (`CustomDynamicConfigUrl`;
+  mock HTTP service), and `MultiHome` (SessionSettings server-effective option with no
+  direct scalar property ? confirm launch/session mapping or removal).
 - **Phase 2/3 behavior start (first V2 hook + V3 attempt):** `APrimalDinoCharacter.ServerUpdateBabyAge(float)`
   is hooked by name through the generic hook manifest (hook install reported in
   `plugin_init`). Live run on ARK 102.5 found `25655` dino actors with `2741` babies;
@@ -349,8 +357,10 @@ Probe techniques to prefer (fast and deterministic):
 Phase 3 is not a baby-maturation-only spike: it covers every system family, with
 prioritization generated from the static matrix into
 `docs/settings-verification-phase3-backlog.csv` / `.md` via
-`./gradlew :core:generatePhase3Backlog`. Earliest hooks in each family are just the first
-representatives.
+`./gradlew :core:generatePhase3Backlog`. P0 runtime presence is triaged into
+`docs/settings-verification-p0-triage.csv` / `.md` via
+`./gradlew :core:generatePhase3Triage` against the latest live discovery snapshot.
+Earliest hooks in each family are just the first representatives.
 
 Priority order (metadata-driven, unknown first):
 

@@ -67,6 +67,14 @@ tasks.register<JavaExec>("generatePhase3Backlog") {
     workingDir = rootProject.projectDir
 }
 
+tasks.register<JavaExec>("generatePhase3Triage") {
+    group = "verification"
+    description = "Regenerate docs/settings-verification-p0-triage.csv and .md from the matrix and live discovery snapshot."
+    mainClass.set("eu.wynq.arkascendedservermanager.core.verification.Phase3TriageKt")
+    classpath = sourceSets["main"].runtimeClasspath
+    workingDir = rootProject.projectDir
+}
+
 tasks.register<JavaExec>("probeCommand") {
     group = "verification"
     description = "Run the QA verification probe over RCON. Password comes from AASM_PROBE_PASSWORD; nonce from AASM_VERIFY_PROBE_NONCE or -PprobeNonce."
