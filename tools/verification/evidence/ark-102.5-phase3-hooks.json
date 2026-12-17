@@ -13,7 +13,7 @@
             "observed": true,
             "events": 2,
             "classes": [
-                "Iguanodon_Character_BP_C"
+                "Carno_Character_BP_C"
             ],
             "args": {
                 "float": 0.0
@@ -23,10 +23,10 @@
                 "EggHatchSpeedMultiplier": 1.0
             },
             "fields": {
-                "BabyAge": 0.012396618723869324,
+                "BabyAge": 0.06265145540237427,
                 "BabyAgeSpeed": 3.000000106112566E-6,
                 "ExtraBabyAgeSpeedMultiplier": 2.0,
-                "LastUpdatedBabyAgeAtTime": 2.0001464508454427E8,
+                "LastUpdatedBabyAgeAtTime": 2.0001537429609203E8,
                 "bIsBaby": true
             }
         },
@@ -103,7 +103,7 @@
             "observed": true,
             "events": 2,
             "classes": [
-                "Iguanodon_Character_BP_C"
+                "Carno_Character_BP_C"
             ],
             "args": {
                 "int": 0
@@ -114,7 +114,7 @@
                 "WildDinoTorporDrainMultiplier": 1.0
             },
             "fields": {
-                "BabyAge": 0.012396618723869324,
+                "BabyAge": 0.06265145540237427,
                 "BabyAgeSpeed": 3.000000106112566E-6,
                 "bIsBaby": true
             }
@@ -165,7 +165,7 @@
             "observed": true,
             "events": 2,
             "classes": [
-                "Iguanodon_Character_BP_C"
+                "Carno_Character_BP_C"
             ],
             "args": {
                 "float": 0.0
@@ -179,7 +179,7 @@
                 "TamedDinoResistanceMultiplier": 1.0
             },
             "fields": {
-                "BabyAge": 0.012396618723869324,
+                "BabyAge": 0.06265145540237427,
                 "BabyAgeSpeed": 3.000000106112566E-6,
                 "bIsBaby": true
             }
@@ -192,7 +192,7 @@
             "observed": true,
             "events": 2,
             "classes": [
-                "Iguanodon_Character_BP_C"
+                "Carno_Character_BP_C"
             ],
             "args": {
                 "int": 0
@@ -248,7 +248,7 @@
                 "XPMultiplier": 1.0
             },
             "fields": {
-                "BabyAge": 0.012396618723869324,
+                "BabyAge": 0.06265145540237427,
                 "BabyAgeSpeed": 3.000000106112566E-6,
                 "bIsBaby": true
             }
@@ -277,13 +277,13 @@
             "signature": "object_object_return_float",
             "family": "Dino Stats, Combat & Spawns",
             "observed": true,
-            "events": 2,
+            "events": 6,
             "classes": [
                 "TestGameMode_C"
             ],
             "args": {
-                "object_class": "Iguanodon_Character_BP_C",
-                "object_ptr": 2216364356416
+                "object_class": "Carno_Character_BP_C",
+                "object_ptr": 2042439178656
             },
             "options": {
                 "DinoDamageMultiplier": 1.0,
@@ -305,8 +305,8 @@
                 "TestGameMode_C"
             ],
             "args": {
-                "object_class": "Iguanodon_Character_BP_C",
-                "object_ptr": 2216364356416
+                "object_class": "Carno_Character_BP_C",
+                "object_ptr": 2042439178656
             },
             "options": {
                 "DinoResistanceMultiplier": 1.0,
@@ -325,7 +325,7 @@
             "observed": true,
             "events": 2,
             "classes": [
-                "Iguanodon_Character_BP_C"
+                "Carno_Character_BP_C"
             ],
             "args": {},
             "options": {
@@ -337,7 +337,7 @@
                 "XPMultiplier": 1.0
             },
             "fields": {
-                "BabyAge": 0.012396618723869324,
+                "BabyAge": 0.06265145540237427,
                 "BabyAgeSpeed": 3.000000106112566E-6,
                 "bIsBaby": true
             }
@@ -348,9 +348,9 @@
             "signature": "object_return_float",
             "family": "Breeding, Eggs & Imprinting",
             "observed": true,
-            "events": 2,
+            "events": 6,
             "classes": [
-                "Iguanodon_Character_BP_C"
+                "Carno_Character_BP_C"
             ],
             "args": {},
             "options": {
@@ -359,7 +359,7 @@
                 "BabyCuddleLoseImprintQualitySpeedMultiplier": 1.0
             },
             "fields": {
-                "BabyAge": 0.012396618723869324,
+                "BabyAge": 0.06265145540237427,
                 "BabyAgeSpeed": 3.000000106112566E-6,
                 "bIsBaby": true
             }
@@ -372,7 +372,7 @@
             "observed": true,
             "events": 2,
             "classes": [
-                "Iguanodon_Character_BP_C"
+                "Carno_Character_BP_C"
             ],
             "args": {},
             "options": {
@@ -380,7 +380,7 @@
                 "BabyImprintingStatScaleMultiplier": 1.0
             },
             "fields": {
-                "BabyAge": 0.012396618723869324,
+                "BabyAge": 0.06265145540237427,
                 "BabyAgeSpeed": 3.000000106112566E-6,
                 "bIsBaby": true
             }
@@ -438,7 +438,7 @@
             "observed": true,
             "events": 2,
             "classes": [
-                "Iguanodon_Character_BP_C"
+                "Carno_Character_BP_C"
             ],
             "args": {},
             "options": {
@@ -446,7 +446,7 @@
                 "GlobalSpoilingTimeMultiplier": 1.0
             },
             "fields": {
-                "BabyAge": 0.012396618723869324,
+                "BabyAge": 0.06265145540237427,
                 "bIsBaby": true
             }
         },
@@ -517,7 +517,7 @@
             "observed": true,
             "events": 2,
             "classes": [
-                "PrimalItemArtifact_08_C"
+                "PrimalItemConsumableSoap_C"
             ],
             "args": {},
             "options": {
@@ -570,6 +570,65 @@
                 "bAdminLogging": false,
                 "bAllowHideDamageSourceFromLogs": true,
                 "bDamageEventLoggingEnabled": false
+            }
+        },
+        {
+            "id": "dino_gestation_time_read",
+            "symbol": "APrimalDinoCharacter.GetGestationTimeRemaining()",
+            "signature": "object_return_float",
+            "family": "Breeding, Eggs & Imprinting",
+            "observed": true,
+            "events": 8,
+            "classes": [
+                "Carno_Character_BP_C"
+            ],
+            "args": {},
+            "options": {
+                "EggHatchSpeedMultiplier": 1.0
+            },
+            "fields": {
+                "BabyAge": 0.06265145540237427,
+                "bIsBaby": true
+            }
+        },
+        {
+            "id": "dino_corpse_lifespan_read",
+            "symbol": "APrimalDinoCharacter.GetCorpseLifespan()",
+            "signature": "object_return_float",
+            "family": "World, Time, Weather & Saving",
+            "observed": true,
+            "events": 6,
+            "classes": [
+                "Carno_Character_BP_C"
+            ],
+            "args": {},
+            "options": {
+                "GlobalCorpseDecompositionTimeMultiplier": 1.0
+            },
+            "fields": {
+                "BabyAge": 0.06265145540237427,
+                "bIsBaby": true
+            }
+        },
+        {
+            "id": "dino_baby_scale_read",
+            "symbol": "APrimalDinoCharacter.GetBabyScale()",
+            "signature": "object_return_float",
+            "family": "Breeding, Eggs & Imprinting",
+            "observed": true,
+            "events": 6,
+            "classes": [
+                "Carno_Character_BP_C"
+            ],
+            "args": {},
+            "options": {
+                "BabyMatureSpeedMultiplier": 1.0,
+                "EggHatchSpeedMultiplier": 1.0
+            },
+            "fields": {
+                "BabyAge": 0.06265145540237427,
+                "BabyAgeSpeed": 3.000000106112566E-6,
+                "bIsBaby": true
             }
         }
     ]

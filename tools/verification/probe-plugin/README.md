@@ -92,7 +92,7 @@ application) are not stable to invoke on a headless test server and were removed
 manifest.
 Adding verification hooks means adding a manifest entry and symbol/signature metadata,
 not adding plugin C++ per option. `default.json` contains the baby maturation hook example;
-`phase3.json` contains the multi-family hook + engine getter set (26 hooks: breeding/imprinting,
+`phase3.json` contains the multi-family hook + engine getter set (29 hooks: breeding/imprinting,
 taming/food, dino/combat, progression/XP, structures, items/spoiling, world/time, tribes/PvP,
 server/admin/logging, plus return-value getter probes for V3 mutation checks) used to collect
 `tools/verification/evidence/ark-102.5-phase3-hooks.json` and

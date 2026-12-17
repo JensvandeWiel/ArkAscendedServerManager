@@ -5,8 +5,8 @@
     "collected_at": "2026-12-17",
     "probe_manifest": "tools/verification/v3/probes.json",
     "summary": {
-        "total": 3,
-        "pass": 3,
+        "total": 4,
+        "pass": 4,
         "fail": 0,
         "inconclusive": 0
     },
@@ -89,6 +89,38 @@
             "baseline_return": 28800.0,
             "mutated_return": 57600.0,
             "ratio": 2.0,
+            "verdict": "pass",
+            "restored": true,
+            "hook_events_note": "hook before/after events written to probe JSONL by plugin"
+        },
+        {
+            "id": "egg-hatch-speed-multiplier",
+            "family": "Breeding, Eggs & Imprinting",
+            "options": [
+                "EggHatchSpeedMultiplier"
+            ],
+            "hook_id": "dino_gestation_time_read",
+            "object_spec": "actor:APrimalDinoCharacter?bIsBaby=True",
+            "mutations": [
+                {
+                    "object": "game_mode",
+                    "field": "EggHatchSpeedMultiplier",
+                    "value": "2.0"
+                },
+                {
+                    "object": "game_state",
+                    "field": "EggHatchSpeedMultiplier",
+                    "value": "2.0"
+                }
+            ],
+            "expected": {
+                "kind": "ratio",
+                "factor": 0.5,
+                "tolerance": 0.05
+            },
+            "baseline_return": 14400.0,
+            "mutated_return": 7200.0,
+            "ratio": 0.5,
             "verdict": "pass",
             "restored": true,
             "hook_events_note": "hook before/after events written to probe JSONL by plugin"

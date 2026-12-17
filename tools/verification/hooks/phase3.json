@@ -406,5 +406,49 @@
       "RCONServerGameLogBuffer"
     ],
     "max_events": 16
+  },
+  {
+    "id": "dino_gestation_time_read",
+    "symbol": "APrimalDinoCharacter.GetGestationTimeRemaining()",
+    "signature": "object_return_float",
+    "family": "Breeding, Eggs & Imprinting",
+    "options": [
+      "EggHatchSpeedMultiplier"
+    ],
+    "capture_fields": [
+      "BabyAge",
+      "bIsBaby"
+    ],
+    "max_events": 8
+  },
+  {
+    "id": "dino_corpse_lifespan_read",
+    "symbol": "APrimalDinoCharacter.GetCorpseLifespan()",
+    "signature": "object_return_float",
+    "family": "World, Time, Weather & Saving",
+    "options": [
+      "GlobalCorpseDecompositionTimeMultiplier"
+    ],
+    "capture_fields": [
+      "BabyAge",
+      "bIsBaby"
+    ],
+    "max_events": 8
+  },
+  {
+    "id": "dino_baby_scale_read",
+    "symbol": "APrimalDinoCharacter.GetBabyScale()",
+    "signature": "object_return_float",
+    "family": "Breeding, Eggs & Imprinting",
+    "options": [
+      "BabyMatureSpeedMultiplier",
+      "EggHatchSpeedMultiplier"
+    ],
+    "capture_fields": [
+      "BabyAge",
+      "BabyAgeSpeed",
+      "bIsBaby"
+    ],
+    "max_events": 8
   }
 ]

@@ -64,6 +64,32 @@
         "factor": 2.0,
         "tolerance": 0.05
       }
+    },
+    {
+      "id": "egg-hatch-speed-multiplier",
+      "family": "Breeding, Eggs & Imprinting",
+      "options": [
+        "EggHatchSpeedMultiplier"
+      ],
+      "hook_id": "dino_gestation_time_read",
+      "object_spec": "actor:APrimalDinoCharacter?bIsBaby=True",
+      "mutations": [
+        {
+          "object": "game_mode",
+          "field": "EggHatchSpeedMultiplier",
+          "value": "2.0"
+        },
+        {
+          "object": "game_state",
+          "field": "EggHatchSpeedMultiplier",
+          "value": "2.0"
+        }
+      ],
+      "expect": {
+        "kind": "ratio",
+        "factor": 0.5,
+        "tolerance": 0.05
+      }
     }
   ]
 }
