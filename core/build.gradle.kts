@@ -75,6 +75,14 @@ tasks.register<JavaExec>("generatePhase3Triage") {
     workingDir = rootProject.projectDir
 }
 
+tasks.register<JavaExec>("generatePhase3Closures") {
+    group = "verification"
+    description = "Regenerate Phase 3 closure artifacts and manual-client/external-service checklists from the matrix."
+    mainClass.set("eu.wynq.arkascendedservermanager.core.verification.Phase3ClosuresKt")
+    classpath = sourceSets["main"].runtimeClasspath
+    workingDir = rootProject.projectDir
+}
+
 tasks.register<JavaExec>("extractPhase3Evidence") {
     group = "verification"
     description = "Extract sanitized Phase 3 hook evidence JSON from a live probe JSONL file. Pass -PprobeLog=<probe.jsonl>."
@@ -93,6 +101,26 @@ tasks.register<JavaExec>("generatePhase3Evidence") {
     mainClass.set("eu.wynq.arkascendedservermanager.core.verification.Phase3EvidenceKt")
     classpath = sourceSets["main"].runtimeClasspath
     workingDir = rootProject.projectDir
+}
+
+tasks.register<JavaExec>("runPhase3V3Probes") {
+    group = "verification"
+    description = "Run controlled V3 behavior probes over RCON. Password from AASM_PROBE_PASSWORD; nonce from AASM_VERIFY_PROBE_NONCE or -PprobeNonce."
+    mainClass.set("eu.wynq.arkascendedservermanager.core.verification.RunPhase3V3ProbesMainKt")
+    classpath = sourceSets["main"].runtimeClasspath
+    workingDir = rootProject.projectDir
+    val host = providers.gradleProperty("probeHost").orElse("127.0.0.1")
+    val port = providers.gradleProperty("probePort").orElse("27020")
+    val nonce = providers.gradleProperty("probeNonce").orElse(providers.environmentVariable("AASM_VERIFY_PROBE_NONCE").orElse(""))
+    val manifest = providers.gradleProperty("v3Manifest").orElse("tools/verification/v3/probes.json")
+    val out = providers.gradleProperty("v3Out").orElse("tools/verification/evidence/ark-102.5-v3-probes.json")
+    args(
+        "--host", host.get(),
+        "--port", port.get(),
+        "--nonce", nonce.get(),
+        "--manifest", manifest.get(),
+        "--out", out.get(),
+    )
 }
 
 tasks.register<JavaExec>("probeCommand") {

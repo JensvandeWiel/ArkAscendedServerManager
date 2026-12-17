@@ -113,20 +113,40 @@ This expands the L5 real-server acceptance section in
   flags (verify engine acceptance/use), 1 external-service URL (`CustomDynamicConfigUrl`;
   mock HTTP service), and `MultiHome` (SessionSettings server-effective option with no
   direct scalar property ? confirm launch/session mapping or removal).
-- **Phase 3 multi-family V2 hook wave 1:** `tools/verification/hooks/phase3.json` now
-  carries 10 generic hook descriptors spanning 10 of 11 system families (the remaining
+- **Phase 3 multi-family V2 hook wave 1/2:** `tools/verification/hooks/phase3.json`
+  carries 26 generic hook descriptors spanning 10 of 11 system families (the remaining
   family, external services/URLs, uses a local mock HTTP service rather than a hook).
-  Live ARK 102.5 run: all 10 hooks installed and observed, resolving **36 runtime options**
-  with V2 hook evidence (across breeding/imprinting, taming/food/torpor, dino stats/combat,
-  player stats/combat, structures/decay, items/spoiling, world/time, tribes/PvP,
-  progression/XP, and server/admin/logging). Probe now supports generic `class:<ClassName>`
-  object specs, ignores hooks until server Ready (avoids early-load crashes/budget use),
-  and resolves native capture fields. Live evidence is reduced by
-  `:core:extractPhase3Evidence` into `tools/verification/evidence/ark-102.5-phase3-hooks.json`
-  and published as `docs/settings-verification-phase3-evidence.csv/.md` by
-  `:core:generatePhase3Evidence`. The ledger is deliberately honest: **36** options have
-  V2 hook evidence, while V3 behavior probes remain documented findings/open work rather
-  than being inferred from hook calls alone.
+  Live ARK 102.5 run: 22/26 hooks observed, resolving **47 runtime options** with V2 hook
+  evidence (across breeding/imprinting, taming/food/torpor, dino stats/combat, player
+  stats/combat, structures/decay, items/spoiling, world/time, tribes/PvP, progression/XP,
+  and server/admin/logging); 4 read-only hooks use `max_events: 0` so RCON return probes
+  stay quiet. Probe supports generic `class:<ClassName>` object specs, ignores hooks until
+  server Ready (avoids early-load crashes/budget use), and resolves native capture fields.
+  Live evidence is reduced by `:core:extractPhase3Evidence` into
+  `tools/verification/evidence/ark-102.5-phase3-hooks.json` and published as
+  `docs/settings-verification-phase3-evidence.csv/.md` by `:core:generatePhase3Evidence`.
+- **Phase 3 V3 probe harness + closures (gate still blocked):**
+  - Probe RCON now supports generic `get`/`set` scalar field access (with `field_set` events
+    and refusal on sensitive names) and return-value hook signatures
+    (`object_return_float`, `object_object_return_float`, `object_int_return_float`,
+    `object_object_return_int`, `object_float_pointer`) so engine getters can expose actual
+    computed values to V3 checks. Unsafe native methods discovered during live testing
+    (status-component stat recalc/mutagen apply, food-rate read hook) were removed rather
+    than masked.
+  - Added `tools/verification/v3/probes.json` and `:core:runPhase3V3Probes`. Live ARK 102.5
+    controlled mutation -> engine value probes: **3 V3 passes**:
+    `DayCycleSpeedScale` (GetDayCycleSpeed 0.77 -> 1.54 at 2x),
+    `DinoDamageMultiplier` (GetDinoDamageMultiplier 1.0 -> 2.0 at 2x), and
+    `BabyCuddleIntervalMultiplier` (GetBabyCuddleInterval 28800 -> 57600 at 2x), all restored.
+  - Added structured closure artifacts `tools/verification/evidence/phase3-closures.json`,
+    `docs/verification/client-checklist.md` and `docs/verification/external-service-checklist.md`:
+    17 client-only, 8 external-service and 9 app-only options are documented as non-server
+    V3 rows instead of being falsely marked effective.
+  - The evidence ledger now reads V3 probes and closures and computes a fail-closed
+    `Phase 3 gate` line. Current honest status: **BLOCKED** ? 256 P0/P1 blockers (155 V3
+    planned, 43 behavior-probe-required after V2 hooks, 56 launch behavior probes, plus open
+    findings). V3 verified families: 3/11. This is not marked complete until P0/P1 options
+    are probed or validly closed.
 - **Phase 2/3 behavior start (first V2 hook + V3 attempt):** `APrimalDinoCharacter.ServerUpdateBabyAge(float)`
   is hooked by name through the generic hook manifest (hook install reported in
   `plugin_init`). Live run on ARK 102.5 found `25655` dino actors with `2741` babies;

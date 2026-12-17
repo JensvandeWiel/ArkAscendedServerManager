@@ -368,13 +368,15 @@ Adding an option is not done when it only serializes to INI/launch args; it must
 
 1. **Generated matrix/backlog:** run
    ```powershell
-   ./gradlew :core:generateVerificationMatrix :core:generatePhase3Backlog :core:generatePhase3Triage :core:generatePhase3Evidence
+   ./gradlew :core:generateVerificationMatrix :core:generatePhase3Backlog :core:generatePhase3Triage :core:generatePhase3Closures :core:generatePhase3Evidence
    ```
    The matrix is reflection-generated from `@IniProperty`, `@ArgOption` and `@Unsure`, so do not hand-edit `docs/settings-verification-matrix.csv/.md` or `docs/settings-verification-phase3-backlog.csv/.md`.
    - `inASA=Unknown` options require `@Unsure` and land in `P0-unknown-*` in the Phase 3 backlog; do not present them as ASA-verified.
    - Known server-effective options land in `P1-server-effective`; launch options land in `P1-launch`.
    - `generatePhase3Triage` updates `docs/settings-verification-p0-triage.csv/.md` against the committed live discovery snapshot.
-   - `generatePhase3Evidence` updates `docs/settings-verification-phase3-evidence.csv/.md` from discovery + sanitized hook evidence (`tools/verification/evidence/ark-102.5-phase3-hooks.json`). Refresh discovery/hooks from a disposable probe run when verifying runtime presence; see `tools/verification/probe-plugin/README.md`.
+   - `generatePhase3Closures` updates `tools/verification/evidence/phase3-closures.json` plus manual-client / external-service checklists for intentionally non-server-verifiable options; never add a closure for a normal server-effective option without documented proof.
+   - `generatePhase3Evidence` updates `docs/settings-verification-phase3-evidence.csv/.md` from discovery, sanitized hook evidence (`ark-102.5-phase3-hooks.json`), V3 probe results (`ark-102.5-v3-probes.json`), closures and findings. The ledger computes a fail-closed Phase 3 gate (`BLOCKED` until every P0/P1 row is verified-effective or validly closed). Refresh discovery/hooks/V3 probes from a disposable probe run; see `tools/verification/probe-plugin/README.md`.
+   - For a new behavior probe, add a case to `tools/verification/v3/probes.json` (mutation + return-value hook + expected ratio/equality) and run `:core:runPhase3V3Probes`; do not mark V3 from V1/V2 alone.
 2. **Probe/fixture coverage:**
    - Scalar/boolean `Game.ini` / `GameUserSettings.ini` options are picked up automatically by the generic UPROPERTY/native reflection dump; add explicit fixture values in the kitchen-sink / verification fixtures where the existing pattern does.
    - Launch options are picked up automatically by `@ArgOption` metadata and verified against `startup.bat` + the live process command line by `LaunchArgumentVerifier`.

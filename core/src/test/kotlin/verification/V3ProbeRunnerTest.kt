@@ -1,0 +1,84 @@
+package eu.wynq.arkascendedservermanager.core.verification
+
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import java.nio.file.Files
+import java.nio.file.Path
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+
+class V3ProbeRunnerTest {
+    private fun case(id: String = "test", expect: V3Expectation = V3Expectation("ratio", factor = 2.0)) =
+        V3ProbeCase(
+            id = id,
+            family = "Test Family",
+            options = listOf("TestOption"),
+            hookId = "test_hook",
+            objectSpec = "game_mode",
+            mutations = listOf(V3Mutation("game_mode", "TestField", "2.0")),
+            expect = expect,
+        )
+
+    @Test
+    fun `evaluates ratio changed equals and failure verdicts`() {
+        val ratioCase = case()
+        val pass = V3ProbeEvaluator.evaluate(ratioCase, 10.0, 20.0, restored = true)
+        assertEquals("pass", pass.verdict)
+        assertEquals(2.0, pass.ratio)
+
+        val fail = V3ProbeEvaluator.evaluate(ratioCase, 10.0, 10.0, restored = true)
+        assertEquals("fail", fail.verdict)
+
+        val changed = V3ProbeEvaluator.evaluate(
+            case(expect = V3Expectation("changed", tolerance = 0.01)),
+            1.0,
+            1.5,
+            restored = true,
+        )
+        assertEquals("pass", changed.verdict)
+
+        val equals = V3ProbeEvaluator.evaluate(
+            case(expect = V3Expectation("equals", expectedValue = 4.0, tolerance = 0.01)),
+            1.0,
+            4.0,
+            restored = true,
+        )
+        assertEquals("pass", equals.verdict)
+
+        val error = V3ProbeEvaluator.evaluate(ratioCase, null, null, restored = false, error = "boom")
+        assertEquals("inconclusive", error.verdict)
+        assertFalse(error.restored)
+    }
+
+    @Test
+    fun `parses committed manifest and renders deterministic sanitized report`() {
+        val repoRoot = run {
+            var current = Path.of("").toAbsolutePath()
+            while (!Files.exists(current.resolve("ArkServerOptions.csv"))) {
+                current = current.parent ?: error("ArkServerOptions.csv not found")
+            }
+            current
+        }
+        val cases = V3ProbeManifest.parse(repoRoot.resolve("tools/verification/v3/probes.json"))
+        assertEquals(3, cases.size)
+        assertTrue(cases.any { it.id == "day-cycle-speed-scale" })
+        assertTrue(cases.any { it.id == "dino-damage-multiplier" && it.secondObjectSpec != null })
+        assertTrue(cases.any { it.id == "baby-cuddle-interval-multiplier" })
+
+        val results = listOf(
+            V3ProbeEvaluator.evaluate(cases[0], 0.77, 1.54, restored = true),
+            V3ProbeEvaluator.evaluate(cases[1], 1.0, 2.0, restored = true),
+            V3ProbeEvaluator.evaluate(cases[2], 28800.0, 57600.0, restored = true),
+        )
+        val rendered = V3ProbeReport.render(results)
+        val parsed = Json.parseToJsonElement(rendered).jsonObject
+        assertEquals(3, parsed["summary"]?.jsonObject?.get("pass")?.jsonPrimitive?.content?.toInt())
+        assertTrue(rendered.contains("day-cycle-speed-scale"))
+        assertTrue(rendered.contains("dino-damage-multiplier"))
+        assertFalse(rendered.contains("a90abf15b72abb51"))
+        assertEquals(rendered, V3ProbeReport.render(results))
+    }
+}

@@ -51,7 +51,12 @@ namespace
 		SIG_OBJECT_FLOAT = 1,
 		SIG_OBJECT_INT = 2,
 		SIG_OBJECT_BOOL = 3,
-		SIG_COUNT = 4,
+		SIG_OBJECT_RET_FLOAT = 4,
+		SIG_OBJECT_OBJECT_RET_FLOAT = 5,
+		SIG_OBJECT_INT_RET_FLOAT = 6,
+		SIG_OBJECT_OBJECT_RET_INT = 7,
+		SIG_OBJECT_FLOAT_POINTER = 8,
+		SIG_COUNT = 9,
 	};
 
 	struct NativeFieldDescriptor
@@ -536,6 +541,52 @@ namespace
 		return array;
 	}
 
+	const char* native_label_of(UObjectBase* object)
+	{
+		if (object == nullptr)
+			return nullptr;
+		if (object == game_mode_object())
+			return "game_mode";
+		if (object == game_state_object())
+			return "game_state";
+		if (object == user_settings_object())
+			return "game_user_settings";
+		return nullptr;
+	}
+
+	bool find_native_descriptor(
+		const char* object_label,
+		const std::string& field_name,
+		const NativeFieldDescriptor*& descriptor,
+		int64_t& offset)
+	{
+		if (object_label == nullptr)
+			return false;
+		const NativeOffsetCache& cache = native_offset_cache();
+		if (!cache.loaded)
+			return false;
+		const std::string wanted = normalized_option_name(field_name);
+		const std::string wanted_property = normalized_property_name(field_name);
+		for (const NativeFieldDescriptor& candidate : kNativeFields)
+		{
+			if (std::strcmp(candidate.object_label, object_label) != 0)
+				continue;
+			const std::string name = candidate.field_name;
+			if (name.empty() || is_sensitive_field_name(name))
+				continue;
+			if (normalized_option_name(name) != wanted &&
+				normalized_property_name(name) != wanted_property)
+				continue;
+			const auto found = cache.offsets.find(candidate.cache_key);
+			if (found == cache.offsets.end() || found->second < 0 || found->second > 1024 * 1024)
+				continue;
+			descriptor = &candidate;
+			offset = found->second;
+			return true;
+		}
+		return false;
+	}
+
 	bool find_native_value(UObjectBase* object, const char* object_label, const std::string& option, nlohmann::json& out)
 	{
 		if (object == nullptr || object_label == nullptr)
@@ -713,20 +764,154 @@ namespace
 		return result;
 	}
 
+	struct ResolvedField
+	{
+		FProperty* property = nullptr;
+		const NativeFieldDescriptor* native = nullptr;
+		int offset = 0;
+		std::string source;
+		std::string type_name;
+		int array_dim = 1;
+	};
+
+	bool resolve_field_handle(UObjectBase* object, const std::string& field_name, ResolvedField& out)
+	{
+		if (object == nullptr)
+			return false;
+		if (is_sensitive_field_name(field_name))
+			throw std::runtime_error("refusing to access sensitive field: " + field_name);
+		FProperty* property = find_property(object->ClassPrivateField(), field_name);
+		if (property != nullptr)
+		{
+			out.property = property;
+			out.offset = property->Offset_InternalField();
+			out.source = "uproperty";
+			out.type_name = property_type_name(property);
+			out.array_dim = property->ArrayDimField();
+			return true;
+		}
+		int64_t native_offset = 0;
+		const NativeFieldDescriptor* descriptor = nullptr;
+		if (find_native_descriptor(native_label_of(object), field_name, descriptor, native_offset))
+		{
+			out.native = descriptor;
+			out.offset = static_cast<int>(native_offset);
+			out.source = "native";
+			out.type_name = descriptor->property_type;
+			out.array_dim = descriptor->array_dim;
+			return true;
+		}
+		return false;
+	}
+
+	nlohmann::json read_field_value(UObjectBase* object, const ResolvedField& handle)
+	{
+		if (handle.property != nullptr)
+			return export_property_json(handle.property, object);
+		if (handle.native != nullptr)
+		{
+			const char* address = reinterpret_cast<const char*>(object) + handle.offset;
+			return read_native_property(*handle.native, address);
+		}
+		return nullptr;
+	}
+
+	void write_native_scalar(const ResolvedField& handle, void* address, const std::string& raw)
+	{
+		const std::string type = handle.type_name;
+		const std::string lower = to_lower_ascii(raw);
+		if (type == "BoolProperty")
+		{
+			const bool value = lower == "true" || lower == "1" || lower == "yes";
+			*reinterpret_cast<uint8_t*>(address) = value ? 1 : 0;
+			return;
+		}
+		char* end = nullptr;
+		if (type == "FloatProperty")
+		{
+			const float value = std::strtof(raw.c_str(), &end);
+			if (end == raw.c_str()) throw std::runtime_error("invalid float value: " + raw);
+			*reinterpret_cast<float*>(address) = value;
+			return;
+		}
+		if (type == "DoubleProperty")
+		{
+			const double value = std::strtod(raw.c_str(), &end);
+			if (end == raw.c_str()) throw std::runtime_error("invalid double value: " + raw);
+			*reinterpret_cast<double*>(address) = value;
+			return;
+		}
+		if (type == "IntProperty")
+		{
+			const long long value = std::strtoll(raw.c_str(), &end, 10);
+			if (end == raw.c_str()) throw std::runtime_error("invalid int value: " + raw);
+			*reinterpret_cast<int32_t*>(address) = static_cast<int32_t>(value);
+			return;
+		}
+		if (type == "Int64Property")
+		{
+			const long long value = std::strtoll(raw.c_str(), &end, 10);
+			if (end == raw.c_str()) throw std::runtime_error("invalid int64 value: " + raw);
+			*reinterpret_cast<int64_t*>(address) = static_cast<int64_t>(value);
+			return;
+		}
+		if (type == "UInt32Property")
+		{
+			const unsigned long long value = std::strtoull(raw.c_str(), &end, 10);
+			if (end == raw.c_str()) throw std::runtime_error("invalid uint32 value: " + raw);
+			*reinterpret_cast<uint32_t*>(address) = static_cast<uint32_t>(value);
+			return;
+		}
+		if (type == "ByteProperty")
+		{
+			const unsigned long long value = std::strtoull(raw.c_str(), &end, 10);
+			if (end == raw.c_str()) throw std::runtime_error("invalid byte value: " + raw);
+			*reinterpret_cast<uint8_t*>(address) = static_cast<uint8_t>(value);
+			return;
+		}
+		throw std::runtime_error("unsupported native field type: " + type);
+	}
+
+	nlohmann::json set_field_value(UObjectBase* object, const std::string& field_name, const std::string& raw)
+	{
+		ResolvedField handle;
+		if (!resolve_field_handle(object, field_name, handle))
+			throw std::runtime_error("field not found: " + field_name);
+		if (handle.array_dim > 1)
+			throw std::runtime_error("array field writes are not supported: " + field_name);
+		const nlohmann::json old_value = read_field_value(object, handle);
+		if (handle.property != nullptr)
+		{
+			char* address = reinterpret_cast<char*>(object) + handle.offset;
+			FString wide = FString::FromStringUTF8(raw);
+			const wchar_t* import_result = handle.property->ImportText_Direct(
+				*wide,
+				address,
+				reinterpret_cast<UObject*>(object),
+				0,
+				nullptr);
+			if (import_result == nullptr)
+				throw std::runtime_error("ImportText_Direct failed for field: " + field_name);
+		}
+		else
+		{
+			char* address = reinterpret_cast<char*>(object) + handle.offset;
+			write_native_scalar(handle, address, raw);
+		}
+		return {
+			{"field", field_name},
+			{"source", handle.source},
+			{"type", handle.type_name},
+			{"old", old_value},
+			{"new", read_field_value(object, handle)},
+		};
+	}
+
 	nlohmann::json resolve_capture_fields(UObjectBase* object, const std::vector<std::string>& fields)
 	{
 		nlohmann::json result = nlohmann::json::object();
 		auto* cls = object != nullptr ? object->ClassPrivateField() : nullptr;
-		const char* native_label = nullptr;
-		if (object != nullptr)
-		{
-			if (object == game_mode_object())
-				native_label = "game_mode";
-			else if (object == game_state_object())
-				native_label = "game_state";
-			else if (object == user_settings_object())
-				native_label = "game_user_settings";
-		}
+		const char* native_label = native_label_of(object);
 		for (const std::string& field : fields)
 		{
 			FProperty* property = find_property(cls, field);
@@ -922,7 +1107,8 @@ namespace
 		HookRecord& record,
 		const char* phase,
 		UObjectBase* object,
-		const nlohmann::json& args)
+		const nlohmann::json& args,
+		const nlohmann::json& return_value = nlohmann::json(nullptr))
 	{
 		nlohmann::json event = base_event("hook");
 		event["id"] = record.id;
@@ -931,6 +1117,8 @@ namespace
 		event["phase"] = phase;
 		event["object"] = reinterpret_cast<uintptr_t>(object);
 		event["args"] = args;
+		if (!return_value.is_null())
+			event["return"] = return_value;
 		const bool ready = AsaApi::GetApiUtils().GetStatus() == AsaApi::ServerStatus::Ready;
 		if (ready)
 		{
@@ -952,9 +1140,13 @@ namespace
 		write_event(make_hook_event(record, "before", object, args));
 	}
 
-	void run_hook_after(HookRecord& record, UObjectBase* object, const nlohmann::json& args)
+	void run_hook_after(
+		HookRecord& record,
+		UObjectBase* object,
+		const nlohmann::json& args,
+		const nlohmann::json& return_value = nlohmann::json(nullptr))
 	{
-		write_event(make_hook_event(record, "after", object, args));
+		write_event(make_hook_event(record, "after", object, args, return_value));
 	}
 
 	bool should_log_hook(HookRecord& record)
@@ -1048,6 +1240,122 @@ namespace
 		}
 	};
 
+	using FnObjectRetFloat = float(__fastcall*)(UObjectBase*);
+	using FnObjectObjectRetFloat = float(__fastcall*)(UObjectBase*, UObjectBase*);
+	using FnObjectIntRetFloat = float(__fastcall*)(UObjectBase*, int);
+	using FnObjectObjectRetInt = int(__fastcall*)(UObjectBase*, UObjectBase*);
+	using FnObjectFloatPointer = void(__fastcall*)(UObjectBase*, float*);
+
+	template <int N>
+	struct ObjectRetFloatSlot
+	{
+		static inline FnObjectRetFloat original = nullptr;
+
+		static float __fastcall detour(UObjectBase* object)
+		{
+			HookRecord* record = hook_record_for(SIG_OBJECT_RET_FLOAT, N);
+			const bool log = record != nullptr && should_log_hook(*record);
+			const nlohmann::json args = nlohmann::json::object();
+			if (log)
+				run_hook_before(*record, object, args);
+			float result = 0.0f;
+			if (original != nullptr)
+				result = original(object);
+			if (log)
+				run_hook_after(*record, object, args, static_cast<double>(result));
+			return result;
+		}
+	};
+
+	template <int N>
+	struct ObjectIntRetFloatSlot
+	{
+		static inline FnObjectIntRetFloat original = nullptr;
+
+		static float __fastcall detour(UObjectBase* object, int argument)
+		{
+			HookRecord* record = hook_record_for(SIG_OBJECT_INT_RET_FLOAT, N);
+			const bool log = record != nullptr && should_log_hook(*record);
+			const nlohmann::json args = {{"int", argument}};
+			if (log)
+				run_hook_before(*record, object, args);
+			float result = 0.0f;
+			if (original != nullptr)
+				result = original(object, argument);
+			if (log)
+				run_hook_after(*record, object, args, static_cast<double>(result));
+			return result;
+		}
+	};
+
+	template <int N>
+	struct ObjectFloatPointerSlot
+	{
+		static inline FnObjectFloatPointer original = nullptr;
+
+		static void __fastcall detour(UObjectBase* object, float* amount)
+		{
+			HookRecord* record = hook_record_for(SIG_OBJECT_FLOAT_POINTER, N);
+			const bool log = record != nullptr && should_log_hook(*record);
+			const float before = amount != nullptr ? *amount : 0.0f;
+			const nlohmann::json args = {{"amount_before", before}};
+			if (log)
+				run_hook_before(*record, object, args);
+			if (original != nullptr)
+				original(object, amount);
+			if (log)
+				run_hook_after(*record, object, args, static_cast<double>(amount != nullptr ? *amount : 0.0f));
+		}
+	};
+
+	template <int N>
+	struct ObjectObjectRetIntSlot
+	{
+		static inline FnObjectObjectRetInt original = nullptr;
+
+		static int __fastcall detour(UObjectBase* object, UObjectBase* other)
+		{
+			HookRecord* record = hook_record_for(SIG_OBJECT_OBJECT_RET_INT, N);
+			const bool log = record != nullptr && should_log_hook(*record);
+			const nlohmann::json args = {
+				{"object_ptr", reinterpret_cast<uintptr_t>(other)},
+				{"object_class", class_name_of(other)},
+			};
+			if (log)
+				run_hook_before(*record, object, args);
+			int result = 0;
+			if (original != nullptr)
+				result = original(object, other);
+			if (log)
+				run_hook_after(*record, object, args, result);
+			return result;
+		}
+	};
+
+	template <int N>
+	struct ObjectObjectRetFloatSlot
+	{
+		static inline FnObjectObjectRetFloat original = nullptr;
+
+		static float __fastcall detour(UObjectBase* object, UObjectBase* other)
+		{
+			HookRecord* record = hook_record_for(SIG_OBJECT_OBJECT_RET_FLOAT, N);
+			const bool log = record != nullptr && should_log_hook(*record);
+			const nlohmann::json args = {
+				{"object_ptr", reinterpret_cast<uintptr_t>(other)},
+				{"object_class", class_name_of(other)},
+			};
+			if (log)
+				run_hook_before(*record, object, args);
+			float result = 0.0f;
+			if (original != nullptr)
+				result = original(object, other);
+			if (log)
+				run_hook_after(*record, object, args, static_cast<double>(result));
+			return result;
+		}
+	};
+
 	template <template <int> class Slot, int N = 0>
 	LPVOID install_slot(int wanted_slot, const std::string& symbol, bool& installed)
 	{
@@ -1095,6 +1403,16 @@ namespace
 			return SIG_OBJECT_INT;
 		if (name == "object_bool")
 			return SIG_OBJECT_BOOL;
+		if (name == "object_return_float")
+			return SIG_OBJECT_RET_FLOAT;
+		if (name == "object_object_return_float")
+			return SIG_OBJECT_OBJECT_RET_FLOAT;
+		if (name == "object_int_return_float")
+			return SIG_OBJECT_INT_RET_FLOAT;
+		if (name == "object_object_return_int")
+			return SIG_OBJECT_OBJECT_RET_INT;
+		if (name == "object_float_pointer")
+			return SIG_OBJECT_FLOAT_POINTER;
 		return -1;
 	}
 
@@ -1110,6 +1428,16 @@ namespace
 			return install_slot<ObjectIntSlot>(slot, symbol, installed);
 		case SIG_OBJECT_BOOL:
 			return install_slot<ObjectBoolSlot>(slot, symbol, installed);
+		case SIG_OBJECT_RET_FLOAT:
+			return install_slot<ObjectRetFloatSlot>(slot, symbol, installed);
+		case SIG_OBJECT_OBJECT_RET_FLOAT:
+			return install_slot<ObjectObjectRetFloatSlot>(slot, symbol, installed);
+		case SIG_OBJECT_INT_RET_FLOAT:
+			return install_slot<ObjectIntRetFloatSlot>(slot, symbol, installed);
+		case SIG_OBJECT_OBJECT_RET_INT:
+			return install_slot<ObjectObjectRetIntSlot>(slot, symbol, installed);
+		case SIG_OBJECT_FLOAT_POINTER:
+			return install_slot<ObjectFloatPointerSlot>(slot, symbol, installed);
 		default:
 			return nullptr;
 		}
@@ -1130,6 +1458,21 @@ namespace
 			break;
 		case SIG_OBJECT_BOOL:
 			disable_slot<ObjectBoolSlot>(slot, symbol, detour);
+			break;
+		case SIG_OBJECT_RET_FLOAT:
+			disable_slot<ObjectRetFloatSlot>(slot, symbol, detour);
+			break;
+		case SIG_OBJECT_OBJECT_RET_FLOAT:
+			disable_slot<ObjectObjectRetFloatSlot>(slot, symbol, detour);
+			break;
+		case SIG_OBJECT_INT_RET_FLOAT:
+			disable_slot<ObjectIntRetFloatSlot>(slot, symbol, detour);
+			break;
+		case SIG_OBJECT_OBJECT_RET_INT:
+			disable_slot<ObjectObjectRetIntSlot>(slot, symbol, detour);
+			break;
+		case SIG_OBJECT_FLOAT_POINTER:
+			disable_slot<ObjectFloatPointerSlot>(slot, symbol, detour);
 			break;
 		default:
 			break;
@@ -1350,7 +1693,7 @@ namespace
 		throw std::runtime_error("unknown object spec: " + spec);
 	}
 
-	void invoke_hook(const std::string& id, const std::string& object_spec, const std::string& arg)
+	nlohmann::json invoke_hook(const std::string& id, const std::string& object_spec, const std::string& arg)
 	{
 		HookRecord* record = find_hook_by_id(id);
 		if (record == nullptr)
@@ -1365,7 +1708,7 @@ namespace
 		if (record->signature == "object")
 		{
 			reinterpret_cast<FnObject>(address)(object);
-			return;
+			return nullptr;
 		}
 		if (record->signature == "object_float")
 		{
@@ -1374,7 +1717,7 @@ namespace
 			if (arg.empty() || end == arg.c_str())
 				throw std::runtime_error("invoke requires a float argument");
 			reinterpret_cast<FnObjectFloat>(address)(object, value);
-			return;
+			return nullptr;
 		}
 		if (record->signature == "object_int")
 		{
@@ -1383,13 +1726,52 @@ namespace
 			if (arg.empty() || end == arg.c_str())
 				throw std::runtime_error("invoke requires an integer argument");
 			reinterpret_cast<FnObjectInt>(address)(object, static_cast<int>(value));
-			return;
+			return nullptr;
 		}
 		if (record->signature == "object_bool")
 		{
 			const std::string lower = to_lower_ascii(arg);
 			reinterpret_cast<FnObjectBool>(address)(object, lower == "true" || lower == "1");
-			return;
+			return nullptr;
+		}
+		if (record->signature == "object_return_float")
+		{
+			const float result = reinterpret_cast<FnObjectRetFloat>(address)(object);
+			return static_cast<double>(result);
+		}
+		if (record->signature == "object_object_return_float")
+		{
+			UObjectBase* other = resolve_object_spec(arg);
+			if (other == nullptr)
+				throw std::runtime_error("second object not found for spec: " + arg);
+			const float result = reinterpret_cast<FnObjectObjectRetFloat>(address)(object, other);
+			return static_cast<double>(result);
+		}
+		if (record->signature == "object_int_return_float")
+		{
+			char* end = nullptr;
+			const long value = std::strtol(arg.c_str(), &end, 10);
+			if (arg.empty() || end == arg.c_str())
+				throw std::runtime_error("invoke requires an integer argument");
+			const float result = reinterpret_cast<FnObjectIntRetFloat>(address)(object, static_cast<int>(value));
+			return static_cast<double>(result);
+		}
+		if (record->signature == "object_object_return_int")
+		{
+			UObjectBase* other = resolve_object_spec(arg);
+			if (other == nullptr)
+				throw std::runtime_error("second object not found for spec: " + arg);
+			const int result = reinterpret_cast<FnObjectObjectRetInt>(address)(object, other);
+			return result;
+		}
+		if (record->signature == "object_float_pointer")
+		{
+			char* end = nullptr;
+			float amount = arg.empty() ? 1.0f : std::strtof(arg.c_str(), &end);
+			if (!arg.empty() && end == arg.c_str())
+				throw std::runtime_error("invoke requires a float argument for object_float_pointer");
+			reinterpret_cast<FnObjectFloatPointer>(address)(object, &amount);
+			return static_cast<double>(amount);
 		}
 		throw std::runtime_error("unsupported hook signature: " + record->signature);
 	}
@@ -1476,16 +1858,78 @@ namespace
 					const std::string id = tokens[2].ToStringUTF8();
 					const std::string spec = tokens[3].ToStringUTF8();
 					const std::string arg = tokens.IsValidIndex(4) ? tokens[4].ToStringUTF8() : std::string{};
-					invoke_hook(id, spec, arg);
+					const nlohmann::json return_value = invoke_hook(id, spec, arg);
 					response["ok"] = true;
 					response["invoked"] = true;
 					response["id"] = id;
+					if (!return_value.is_null())
+						response["return"] = return_value;
+					send_rcon(connection, packet->Id, response);
+					return;
+				}
+
+				if (action == "get")
+				{
+					if (tokens.Num() < 4)
+						throw std::runtime_error("usage: aasm.probe <nonce> get <object-spec> <field>");
+					const std::string spec = tokens[2].ToStringUTF8();
+					const std::string field = tokens[3].ToStringUTF8();
+					UObjectBase* object = resolve_object_spec(spec);
+					if (object == nullptr)
+						throw std::runtime_error("object not found for spec: " + spec);
+					ResolvedField handle;
+					if (!resolve_field_handle(object, field, handle))
+						throw std::runtime_error("field not found: " + field);
+					response["ok"] = true;
+					response["field"] = field;
+					response["source"] = handle.source;
+					response["type"] = handle.type_name;
+					response["value"] = read_field_value(object, handle);
+					send_rcon(connection, packet->Id, response);
+					return;
+				}
+
+				if (action == "set")
+				{
+					if (tokens.Num() < 5)
+						throw std::runtime_error("usage: aasm.probe <nonce> set <object-spec> <field> <value>");
+					const std::string spec = tokens[2].ToStringUTF8();
+					const std::string field = tokens[3].ToStringUTF8();
+					const std::string raw_value = tokens[4].ToStringUTF8();
+					UObjectBase* object = resolve_object_spec(spec);
+					if (object == nullptr)
+						throw std::runtime_error("object not found for spec: " + spec);
+					const nlohmann::json result = set_field_value(object, field, raw_value);
+					response["ok"] = true;
+					response["field"] = field;
+					response["source"] = result["source"];
+					response["type"] = result["type"];
+					response["old"] = result["old"];
+					response["new"] = result["new"];
+					write_event(
+						nlohmann::json{
+							{"schema_version", kSchemaVersion},
+							{"event", "field_set"},
+							{"plugin", kPluginName},
+							{"plugin_version", kPluginVersion},
+							{"pid", static_cast<unsigned long>(GetCurrentProcessId())},
+							{"timestamp_ms", now_ms()},
+							{"object_spec", spec},
+							{"object", reinterpret_cast<uintptr_t>(object)},
+							{"class", class_name_of(object)},
+							{"field", field},
+							{"source", result["source"]},
+							{"type", result["type"]},
+							{"old", result["old"]},
+							{"new", result["new"]},
+						}
+					);
 					send_rcon(connection, packet->Id, response);
 					return;
 				}
 
 				response["ok"] = false;
-				response["error"] = "usage: aasm.probe <nonce> ping|dump|reflect|invoke ...";
+				response["error"] = "usage: aasm.probe <nonce> ping|dump|reflect|invoke|get|set ...";
 				send_rcon(connection, packet->Id, response);
 				return;
 			}

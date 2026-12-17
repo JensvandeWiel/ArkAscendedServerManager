@@ -13,7 +13,7 @@
             "observed": true,
             "events": 2,
             "classes": [
-                "Monkey_Character_BP_C"
+                "Iguanodon_Character_BP_C"
             ],
             "args": {
                 "float": 0.0
@@ -23,10 +23,10 @@
                 "EggHatchSpeedMultiplier": 1.0
             },
             "fields": {
-                "BabyAge": 0.2496383786201477,
+                "BabyAge": 0.012396618723869324,
                 "BabyAgeSpeed": 3.000000106112566E-6,
-                "ExtraBabyAgeSpeedMultiplier": 3.0,
-                "LastUpdatedBabyAgeAtTime": 2.000114467981847E8,
+                "ExtraBabyAgeSpeedMultiplier": 2.0,
+                "LastUpdatedBabyAgeAtTime": 2.0001464508454427E8,
                 "bIsBaby": true
             }
         },
@@ -48,7 +48,11 @@
                 "DayTimeSpeedScale": 1.0,
                 "NightTimeSpeedScale": 1.0
             },
-            "fields": {}
+            "fields": {
+                "DayCycleSpeedScale": 1.0,
+                "DayTimeSpeedScale": 1.0,
+                "NightTimeSpeedScale": 1.0
+            }
         },
         {
             "id": "tribe_wars",
@@ -99,7 +103,7 @@
             "observed": true,
             "events": 2,
             "classes": [
-                "Monkey_Character_BP_C"
+                "Iguanodon_Character_BP_C"
             ],
             "args": {
                 "int": 0
@@ -110,7 +114,7 @@
                 "WildDinoTorporDrainMultiplier": 1.0
             },
             "fields": {
-                "BabyAge": 0.2496383786201477,
+                "BabyAge": 0.012396618723869324,
                 "BabyAgeSpeed": 3.000000106112566E-6,
                 "bIsBaby": true
             }
@@ -161,7 +165,7 @@
             "observed": true,
             "events": 2,
             "classes": [
-                "Monkey_Character_BP_C"
+                "Iguanodon_Character_BP_C"
             ],
             "args": {
                 "float": 0.0
@@ -175,7 +179,7 @@
                 "TamedDinoResistanceMultiplier": 1.0
             },
             "fields": {
-                "BabyAge": 0.2496383786201477,
+                "BabyAge": 0.012396618723869324,
                 "BabyAgeSpeed": 3.000000106112566E-6,
                 "bIsBaby": true
             }
@@ -188,7 +192,7 @@
             "observed": true,
             "events": 2,
             "classes": [
-                "Monkey_Character_BP_C"
+                "Iguanodon_Character_BP_C"
             ],
             "args": {
                 "int": 0
@@ -244,7 +248,7 @@
                 "XPMultiplier": 1.0
             },
             "fields": {
-                "BabyAge": 0.2496383786201477,
+                "BabyAge": 0.012396618723869324,
                 "BabyAgeSpeed": 3.000000106112566E-6,
                 "bIsBaby": true
             }
@@ -266,6 +270,307 @@
                 "RCONServerGameLogBuffer": 600.0
             },
             "fields": {}
+        },
+        {
+            "id": "dino_damage_multiplier_read",
+            "symbol": "AShooterGameMode.GetDinoDamageMultiplier(APrimalDinoCharacter*)",
+            "signature": "object_object_return_float",
+            "family": "Dino Stats, Combat & Spawns",
+            "observed": true,
+            "events": 2,
+            "classes": [
+                "TestGameMode_C"
+            ],
+            "args": {
+                "object_class": "Iguanodon_Character_BP_C",
+                "object_ptr": 2216364356416
+            },
+            "options": {
+                "DinoDamageMultiplier": 1.0,
+                "TamedDinoDamageMultiplier": 1.0
+            },
+            "fields": {
+                "DinoDamageMultiplier": 1.0,
+                "TamedDinoDamageMultiplier": 1.0
+            }
+        },
+        {
+            "id": "dino_resistance_multiplier_read",
+            "symbol": "AShooterGameMode.GetDinoResistanceMultiplier(APrimalDinoCharacter*)",
+            "signature": "object_object_return_float",
+            "family": "Dino Stats, Combat & Spawns",
+            "observed": true,
+            "events": 2,
+            "classes": [
+                "TestGameMode_C"
+            ],
+            "args": {
+                "object_class": "Iguanodon_Character_BP_C",
+                "object_ptr": 2216364356416
+            },
+            "options": {
+                "DinoResistanceMultiplier": 1.0,
+                "TamedDinoResistanceMultiplier": 1.0
+            },
+            "fields": {
+                "DinoResistanceMultiplier": 1.0,
+                "TamedDinoResistanceMultiplier": 1.0
+            }
+        },
+        {
+            "id": "dino_xp_multiplier_read",
+            "symbol": "APrimalDinoCharacter.GetXPMultiplier()",
+            "signature": "object_return_float",
+            "family": "Characters, XP & Progression",
+            "observed": true,
+            "events": 2,
+            "classes": [
+                "Iguanodon_Character_BP_C"
+            ],
+            "args": {},
+            "options": {
+                "CraftXPMultiplier": 1.0,
+                "GenericXPMultiplier": 1.0,
+                "HarvestXPMultiplier": 1.0,
+                "KillXPMultiplier": 1.0,
+                "SpecialXPMultiplier": 1.0,
+                "XPMultiplier": 1.0
+            },
+            "fields": {
+                "BabyAge": 0.012396618723869324,
+                "BabyAgeSpeed": 3.000000106112566E-6,
+                "bIsBaby": true
+            }
+        },
+        {
+            "id": "baby_cuddle_interval_read",
+            "symbol": "APrimalDinoCharacter.GetBabyCuddleInterval()",
+            "signature": "object_return_float",
+            "family": "Breeding, Eggs & Imprinting",
+            "observed": true,
+            "events": 2,
+            "classes": [
+                "Iguanodon_Character_BP_C"
+            ],
+            "args": {},
+            "options": {
+                "BabyCuddleGracePeriodMultiplier": 1.0,
+                "BabyCuddleIntervalMultiplier": 1.0,
+                "BabyCuddleLoseImprintQualitySpeedMultiplier": 1.0
+            },
+            "fields": {
+                "BabyAge": 0.012396618723869324,
+                "BabyAgeSpeed": 3.000000106112566E-6,
+                "bIsBaby": true
+            }
+        },
+        {
+            "id": "imprint_quality_increase_read",
+            "symbol": "APrimalDinoCharacter.GetImprintingQualityIncreasePerImprint()",
+            "signature": "object_return_float",
+            "family": "Breeding, Eggs & Imprinting",
+            "observed": true,
+            "events": 2,
+            "classes": [
+                "Iguanodon_Character_BP_C"
+            ],
+            "args": {},
+            "options": {
+                "BabyImprintAmountMultiplier": 1.0,
+                "BabyImprintingStatScaleMultiplier": 1.0
+            },
+            "fields": {
+                "BabyAge": 0.012396618723869324,
+                "BabyAgeSpeed": 3.000000106112566E-6,
+                "bIsBaby": true
+            }
+        },
+        {
+            "id": "day_cycle_speed_read",
+            "symbol": "AShooterGameState.GetDayCycleSpeed()",
+            "signature": "object_return_float",
+            "family": "World, Time, Weather & Saving",
+            "observed": false,
+            "events": 0,
+            "classes": [],
+            "args": {},
+            "options": {},
+            "fields": {}
+        },
+        {
+            "id": "inventory_spoiling_multiplier_read",
+            "symbol": "UPrimalInventoryComponent.GetSpoilingTimeMultiplier(UPrimalItem*)",
+            "signature": "object_object_return_float",
+            "family": "Items, Crops, Loot & Spoiling",
+            "observed": false,
+            "events": 0,
+            "classes": [],
+            "args": {},
+            "options": {},
+            "fields": {}
+        },
+        {
+            "id": "offline_damage_prevention_read",
+            "symbol": "AShooterGameState.GetOfflineDamagePreventionTime(int)",
+            "signature": "object_int_return_float",
+            "family": "Tribes, PvP & Tribute",
+            "observed": true,
+            "events": 2,
+            "classes": [
+                "ShooterGameState"
+            ],
+            "args": {
+                "int": 0
+            },
+            "options": {
+                "PreventOfflinePvP": false,
+                "PreventOfflinePvPInterval": 0.0
+            },
+            "fields": {
+                "bPreventOfflinePvP": false
+            }
+        },
+        {
+            "id": "dino_saddled_spoil_read",
+            "symbol": "APrimalDinoCharacter.GetItemSpoilTimeMultiplierForSaddledContainers()",
+            "signature": "object_return_float",
+            "family": "Items, Crops, Loot & Spoiling",
+            "observed": true,
+            "events": 2,
+            "classes": [
+                "Iguanodon_Character_BP_C"
+            ],
+            "args": {},
+            "options": {
+                "ClampItemSpoilingTimes": false,
+                "GlobalSpoilingTimeMultiplier": 1.0
+            },
+            "fields": {
+                "BabyAge": 0.012396618723869324,
+                "bIsBaby": true
+            }
+        },
+        {
+            "id": "world_item_spoil_read",
+            "symbol": "APrimalWorldSettings.GetItemGlobalSpoilingTimeMultiplier(UPrimalItem*)",
+            "signature": "object_object_return_float",
+            "family": "Items, Crops, Loot & Spoiling",
+            "observed": false,
+            "events": 0,
+            "classes": [],
+            "args": {},
+            "options": {},
+            "fields": {}
+        },
+        {
+            "id": "structure_demolish_time_read",
+            "symbol": "APrimalStructure.GetStructureDemolishTime()",
+            "signature": "object_return_float",
+            "family": "Structures, Building & Decay",
+            "observed": true,
+            "events": 2,
+            "classes": [
+                "StructureTekCavePortalTerminal_C"
+            ],
+            "args": {},
+            "options": {
+                "AutoDestroyOldStructuresMultiplier": 0.0,
+                "DisableStructureDecayPvE": false,
+                "PvEStructureDecayPeriodMultiplier": 1.0,
+                "PvPStructureDecay": false
+            },
+            "fields": {}
+        },
+        {
+            "id": "inventory_crafting_speed_read",
+            "symbol": "UPrimalInventoryComponent.GetCraftingSpeed()",
+            "signature": "object_return_float",
+            "family": "Characters, XP & Progression",
+            "observed": true,
+            "events": 2,
+            "classes": [
+                "PrimalInventoryComponent"
+            ],
+            "args": {},
+            "options": {
+                "CraftingSkillBonusMultiplier": 1.0
+            },
+            "fields": {}
+        },
+        {
+            "id": "item_max_quantity_read",
+            "symbol": "UPrimalItem.GetMaxItemQuantity(UObject*)",
+            "signature": "object_object_return_int",
+            "family": "Items, Crops, Loot & Spoiling",
+            "observed": false,
+            "events": 0,
+            "classes": [],
+            "args": {},
+            "options": {},
+            "fields": {}
+        },
+        {
+            "id": "item_spoiling_time_read",
+            "symbol": "UPrimalItem.GetSpoilingTime()",
+            "signature": "object_return_float",
+            "family": "Items, Crops, Loot & Spoiling",
+            "observed": true,
+            "events": 2,
+            "classes": [
+                "PrimalItemArtifact_08_C"
+            ],
+            "args": {},
+            "options": {
+                "ClampItemSpoilingTimes": false,
+                "GlobalSpoilingTimeMultiplier": 1.0
+            },
+            "fields": {}
+        },
+        {
+            "id": "temperature_refresh",
+            "symbol": "UPrimalCharacterStatusComponent.RefreshTemperature()",
+            "signature": "object",
+            "family": "World, Time, Weather & Saving",
+            "observed": true,
+            "events": 2,
+            "classes": [
+                "DinoCharacterStatusComponent_BP_Bot_C"
+            ],
+            "args": {},
+            "options": {
+                "BaseTemperatureMultiplier": 1.0
+            },
+            "fields": {
+                "HyperCharacterInsulationValue": 0.0,
+                "HypoCharacterInsulationValue": 0.0,
+                "LastHyperthermalCharacterInsulationValue": 0.0,
+                "LastHypothermalCharacterInsulationValue": 0.0
+            }
+        },
+        {
+            "id": "damage_logging_toggle",
+            "symbol": "AShooterGameMode.SetDamageEventLoggingEnabled(bool)",
+            "signature": "object_bool",
+            "family": "Server, Network, Admin & Logging",
+            "observed": true,
+            "events": 4,
+            "classes": [
+                "TestGameMode_C"
+            ],
+            "args": {
+                "bool": true
+            },
+            "options": {
+                "AdminLogging": false,
+                "AllowHideDamageSourceFromLogs": true,
+                "RCONServerGameLogBuffer": 600.0
+            },
+            "fields": {
+                "RCONServerGameLogBuffer": 600.0,
+                "bAdminLogging": false,
+                "bAllowHideDamageSourceFromLogs": true,
+                "bDamageEventLoggingEnabled": false
+            }
         }
     ]
 }

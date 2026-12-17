@@ -65,6 +65,21 @@ class SettingsProbeClient(
         return commandRaw(command)
     }
 
+    /** Reads one scalar runtime field on a resolved object spec. */
+    suspend fun getField(objectSpec: String, field: String): JsonObject {
+        require(objectSpec.isNotBlank() && !objectSpec.contains(' ')) { "objectSpec must not contain spaces" }
+        require(field.isNotBlank() && !field.contains(' ')) { "field must not contain spaces" }
+        return commandRaw("get $objectSpec $field")
+    }
+
+    /** Sets one scalar runtime field on a resolved object spec and returns old/new values. */
+    suspend fun setField(objectSpec: String, field: String, value: String): JsonObject {
+        require(objectSpec.isNotBlank() && !objectSpec.contains(' ')) { "objectSpec must not contain spaces" }
+        require(field.isNotBlank() && !field.contains(' ')) { "field must not contain spaces" }
+        require(value.isNotBlank() && !value.contains(' ')) { "field value must not contain spaces" }
+        return commandRaw("set $objectSpec $field $value")
+    }
+
     private suspend fun eventFromCommand(action: String, defaultEvent: String): JsonObject {
         val response = command(action)
         response["snapshot"]?.jsonObject?.let { return it }

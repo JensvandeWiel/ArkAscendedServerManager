@@ -1,0 +1,253 @@
+package eu.wynq.arkascendedservermanager.core.verification
+
+import kotlinx.coroutines.delay
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.booleanOrNull
+import kotlinx.serialization.json.buildJsonArray
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.doubleOrNull
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.put
+import java.nio.charset.StandardCharsets
+import java.nio.file.Files
+import java.nio.file.Path
+import kotlin.math.abs
+
+data class V3Mutation(
+    val objectSpec: String,
+    val field: String,
+    val value: String,
+)
+
+data class V3Expectation(
+    val kind: String,
+    val factor: Double? = null,
+    val tolerance: Double = 0.05,
+    val expectedValue: Double? = null,
+)
+
+data class V3ProbeCase(
+    val id: String,
+    val family: String,
+    val options: List<String>,
+    val hookId: String,
+    val objectSpec: String,
+    val secondObjectSpec: String? = null,
+    val mutations: List<V3Mutation>,
+    val expect: V3Expectation,
+    val delayBeforeMutatedInvokeMs: Long = 0,
+)
+
+data class V3ProbeResult(
+    val case: V3ProbeCase,
+    val baselineReturn: Double?,
+    val mutatedReturn: Double?,
+    val ratio: Double?,
+    val verdict: String,
+    val restored: Boolean,
+    val error: String? = null,
+    val hookEventsNote: String = "hook before/after events written to probe JSONL by plugin",
+)
+
+object V3ProbeManifest {
+    fun parse(path: Path): List<V3ProbeCase> {
+        val root = Json.parseToJsonElement(Files.readString(path, StandardCharsets.UTF_8)).jsonObject
+        val probes = root["probes"]?.jsonArray ?: error("V3 manifest missing 'probes' array: $path")
+        return probes.map { element ->
+            val obj = element.jsonObject
+            val mutations = obj["mutations"]?.jsonArray.orEmpty().map { mutationEl ->
+                val m = mutationEl.jsonObject
+                V3Mutation(
+                    objectSpec = m["object"]?.jsonPrimitive?.contentOrNull ?: error("mutation missing object"),
+                    field = m["field"]?.jsonPrimitive?.contentOrNull ?: error("mutation missing field"),
+                    value = m["value"]?.jsonPrimitive?.contentOrNull ?: error("mutation missing value"),
+                )
+            }
+            val expectObj = obj["expect"]?.jsonObject ?: error("probe missing expect")
+            V3ProbeCase(
+                id = obj["id"]?.jsonPrimitive?.contentOrNull ?: error("probe missing id"),
+                family = obj["family"]?.jsonPrimitive?.contentOrNull.orEmpty(),
+                options = obj["options"]?.jsonArray.orEmpty().mapNotNull { it.jsonPrimitive.contentOrNull },
+                hookId = obj["hook_id"]?.jsonPrimitive?.contentOrNull ?: error("probe missing hook_id"),
+                objectSpec = obj["object_spec"]?.jsonPrimitive?.contentOrNull ?: error("probe missing object_spec"),
+                secondObjectSpec = obj["second_object_spec"]?.jsonPrimitive?.contentOrNull?.takeIf { it.isNotBlank() },
+                mutations = mutations,
+                expect = V3Expectation(
+                    kind = expectObj["kind"]?.jsonPrimitive?.contentOrNull ?: error("expect missing kind"),
+                    factor = expectObj["factor"]?.jsonPrimitive?.doubleOrNull,
+                    tolerance = expectObj["tolerance"]?.jsonPrimitive?.doubleOrNull ?: 0.05,
+                    expectedValue = expectObj["value"]?.jsonPrimitive?.doubleOrNull,
+                ),
+                delayBeforeMutatedInvokeMs = obj["delay_before_mutated_invoke_ms"]?.jsonPrimitive?.contentOrNull?.toLongOrNull() ?: 0,
+            )
+        }
+    }
+}
+
+object V3ProbeEvaluator {
+    fun evaluate(
+        case: V3ProbeCase,
+        baseline: Double?,
+        mutated: Double?,
+        restored: Boolean,
+        error: String? = null,
+    ): V3ProbeResult {
+        val ratio = if (baseline != null && mutated != null && baseline != 0.0) mutated / baseline else null
+        if (error != null) {
+            return V3ProbeResult(case, baseline, mutated, ratio, "inconclusive", restored, error)
+        }
+        val passed = when (case.expect.kind) {
+            "ratio" -> {
+                val factor = case.expect.factor
+                baseline != null && mutated != null && factor != null &&
+                    abs(baseline) > 1e-9 && abs((mutated / baseline) / factor - 1.0) <= case.expect.tolerance
+            }
+            "changed" -> baseline != null && mutated != null && abs(mutated - baseline) > case.expect.tolerance
+            "equals" -> baseline != null && mutated != null && case.expect.expectedValue != null &&
+                abs(mutated - case.expect.expectedValue) <= case.expect.tolerance
+            else -> false
+        }
+        return V3ProbeResult(
+            case = case,
+            baselineReturn = baseline,
+            mutatedReturn = mutated,
+            ratio = ratio,
+            verdict = if (passed) "pass" else "fail",
+            restored = restored,
+        )
+    }
+}
+
+class Phase3V3Runner(
+    private val client: SettingsProbeClient,
+) {
+    suspend fun run(cases: List<V3ProbeCase>): List<V3ProbeResult> {
+        val results = mutableListOf<V3ProbeResult>()
+        for (case in cases) {
+            results += runCase(case)
+        }
+        return results
+    }
+
+    private suspend fun runCase(case: V3ProbeCase): V3ProbeResult {
+        var baseline: Double? = null
+        var mutated: Double? = null
+        val originals = mutableListOf<Pair<V3Mutation, String>>()
+        var restored = true
+        var error: String? = null
+        try {
+            baseline = invokeReturn(case)
+            for (mutation in case.mutations) {
+                val oldResponse = client.getField(mutation.objectSpec, mutation.field)
+                val oldValue = responseValueRaw(oldResponse)
+                originals += mutation to oldValue
+                client.setField(mutation.objectSpec, mutation.field, mutation.value)
+            }
+            if (case.delayBeforeMutatedInvokeMs > 0) {
+                delay(case.delayBeforeMutatedInvokeMs)
+            }
+            mutated = invokeReturn(case)
+        } catch (failure: Throwable) {
+            error = failure.message ?: failure.javaClass.simpleName
+        } finally {
+            for ((mutation, oldValue) in originals.asReversed()) {
+                runCatching {
+                    val restoreResponse = client.setField(mutation.objectSpec, mutation.field, oldValue)
+                    if (restoreResponse["ok"]?.jsonPrimitive?.booleanOrNull != true) {
+                        restored = false
+                    }
+                }.onFailure {
+                    restored = false
+                }
+            }
+        }
+        return V3ProbeEvaluator.evaluate(case, baseline, mutated, restored, error)
+    }
+
+    private suspend fun invokeReturn(case: V3ProbeCase): Double {
+        val argument = case.secondObjectSpec
+        val response = client.invokeHook(case.hookId, case.objectSpec, argument)
+        if (response["ok"]?.jsonPrimitive?.booleanOrNull != true) {
+            error("invoke failed for ${case.hookId}: ${response["error"]}")
+        }
+        val returnElement = response["return"]
+        return returnElement?.jsonPrimitive?.doubleOrNull
+            ?: error("hook ${case.hookId} did not return a float")
+    }
+
+    private fun responseValueRaw(response: JsonObject): String {
+        val value: JsonElement = response["value"] ?: error("get response missing value: $response")
+        return when (value) {
+            is JsonNull -> error("get response returned null value")
+            is JsonPrimitive -> value.content
+            else -> error("get response value is not scalar: $value")
+        }
+    }
+}
+
+object V3ProbeReport {
+    fun render(
+        results: List<V3ProbeResult>,
+        arkVersion: String = "102.5",
+        asaApiVersion: String = "2.11",
+        collectedAt: String = "2026-12-17",
+        manifestPath: String = "tools/verification/v3/probes.json",
+    ): String {
+        val root = buildJsonObject {
+            put("schema_version", 1)
+            put("ark_version", arkVersion)
+            put("asa_api_version", asaApiVersion)
+            put("collected_at", collectedAt)
+            put("probe_manifest", manifestPath)
+            put("summary", buildJsonObject {
+                put("total", results.size)
+                put("pass", results.count { it.verdict == "pass" })
+                put("fail", results.count { it.verdict == "fail" })
+                put("inconclusive", results.count { it.verdict == "inconclusive" })
+            })
+            put("cases", buildJsonArray {
+                results.forEach { result ->
+                    add(buildJsonObject {
+                        put("id", result.case.id)
+                        put("family", result.case.family)
+                        put("options", JsonArray(result.case.options.map { JsonPrimitive(it) }))
+                        put("hook_id", result.case.hookId)
+                        put("object_spec", result.case.objectSpec)
+                        result.case.secondObjectSpec?.let { put("second_object_spec", it) }
+                        put("mutations", buildJsonArray {
+                            result.case.mutations.forEach { mutation ->
+                                add(buildJsonObject {
+                                    put("object", mutation.objectSpec)
+                                    put("field", mutation.field)
+                                    put("value", mutation.value)
+                                })
+                            }
+                        })
+                        put("expected", buildJsonObject {
+                            put("kind", result.case.expect.kind)
+                            result.case.expect.factor?.let { put("factor", it) }
+                            result.case.expect.expectedValue?.let { put("value", it) }
+                            put("tolerance", result.case.expect.tolerance)
+                        })
+                        put("baseline_return", result.baselineReturn)
+                        put("mutated_return", result.mutatedReturn)
+                        put("ratio", result.ratio)
+                        put("verdict", result.verdict)
+                        put("restored", result.restored)
+                        result.error?.let { put("error", it) }
+                        put("hook_events_note", result.hookEventsNote)
+                    })
+                }
+            })
+        }
+        return Json { prettyPrint = true }.encodeToString(JsonObject.serializer(), root) + "\n"
+    }
+}

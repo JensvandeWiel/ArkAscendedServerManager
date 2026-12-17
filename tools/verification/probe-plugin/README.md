@@ -31,6 +31,8 @@ aasm.probe <nonce> ping
 aasm.probe <nonce> dump
 aasm.probe <nonce> reflect [ClassName ...]
 aasm.probe <nonce> invoke <hook-id> <object-spec> [arg]
+aasm.probe <nonce> get <object-spec> <field>
+aasm.probe <nonce> set <object-spec> <field> <value>
 ```
 
 - `dump` writes a `probe_dump` snapshot (resolved config objects) to the JSONL artifact
@@ -44,8 +46,12 @@ aasm.probe <nonce> invoke <hook-id> <object-spec> [arg]
   append them under labels such as `class:UPrimalGameSettingsData[0]`.
 - `invoke` calls a configured hook symbol with a resolved object spec and argument. The
   hook detour logs `hook` events with `phase` = `before`/`after`, `class`, `fields`
-  (captured from the object via reflection) and `options` (resolved from the game mode /
-  state / user settings via reflection or native fields).
+  (captured from the object via reflection/native fallback), `options` (resolved from the
+  game mode / state / user settings via reflection or native fields) and `return` for
+  return-value hooks.
+- `get`/`set` read and mutate one scalar field on a resolved object spec (reflection or
+  native field manifest; sensitive names are refused). `set` emits a sanitized `field_set`
+  event and returns `old`/`new`; V3 probes restore every mutated value.
 
 Supported `object-spec` values for `invoke`:
 
@@ -76,15 +82,24 @@ Example:
 ]
 ```
 
-Supported generic signatures: `object`, `object_float`, `object_int`, `object_bool`.
+Supported generic signatures: `object`, `object_float`, `object_int`, `object_bool`,
+`object_return_float`, `object_object_return_float`, `object_int_return_float`,
+`object_object_return_int`, `object_float_pointer`. Return-value signatures expose the
+engine-computed value in both the RCON response and hook events. Hooks only log after
+`server_ready`; `max_events: 0` installs a detour (for RCON return probes) without event
+logging. Several apparently-safe native methods (e.g. status-component stat recalc/mutagen
+application) are not stable to invoke on a headless test server and were removed from the
+manifest.
 Adding verification hooks means adding a manifest entry and symbol/signature metadata,
-not adding plugin C++ per option. `default.json` contains the baby maturation hook example; `phase3.json` contains the wave-1
-multi-family hook set (10 hooks: breeding/imprinting, taming/food, dino/combat, progression/XP,
-structures, items/spoiling, world/time, tribes/PvP, server/admin/logging) used to collect
-`tools/verification/evidence/ark-102.5-phase3-hooks.json`. External-service URL verification
-still uses a local mock HTTP service instead of a hook. Hooks only log once the server is
-ready, so startup-phase calls do not consume the event budget or reflect partly initialized
-config objects.
+not adding plugin C++ per option. `default.json` contains the baby maturation hook example;
+`phase3.json` contains the multi-family hook + engine getter set (26 hooks: breeding/imprinting,
+taming/food, dino/combat, progression/XP, structures, items/spoiling, world/time, tribes/PvP,
+server/admin/logging, plus return-value getter probes for V3 mutation checks) used to collect
+`tools/verification/evidence/ark-102.5-phase3-hooks.json` and
+`ark-102.5-v3-probes.json`. External-service URL verification still uses a local mock HTTP
+service instead of a hook. Hooks only log once the server is ready, so startup-phase calls do
+not consume the event budget or reflect partly initialized config objects; `max_events: 0`
+keeps noisy getter detours available to RCON return probes without event logging.
 
 ## Build
 
@@ -153,13 +168,21 @@ $env:AASM_VERIFY_PROBE_NONCE = "test-nonce"
 options from `startup.bat` against the live process command line (plus the `-mods` mirror
 of `ActiveMods`).
 
-To reduce a live phase3 probe log to sanitized hook evidence and regenerate the Phase 3
-evidence ledger:
+To run controlled V3 behavior probes (mutation + engine getter/hook, restores fields) and
+regenerate the Phase 3 evidence ledger:
 
 ```powershell
+$env:AASM_PROBE_PASSWORD = "<admin-password>"
+$env:AASM_VERIFY_PROBE_NONCE = "test-nonce"
+.\gradlew.bat :core:runPhase3V3Probes
+.\gradlew.bat :core:generatePhase3Closures
 .\gradlew.bat :core:extractPhase3Evidence -PprobeLog=C:\temp\aasm_probe.jsonl
 .\gradlew.bat :core:generatePhase3Evidence
 ```
+
+The V3 manifest is `tools/verification/v3/probes.json`; results are written to
+`tools/verification/evidence/ark-102.5-v3-probes.json`. A pass requires the controlled
+mutation to change the engine-reported value by the expected factor and all fields restored.
 
 `discoveryReport` writes `docs/settings-runtime-discovery.md/.csv` and
 `docs/settings-usecases.csv`: runtime-only fields (new/unmodeled candidates), modelled

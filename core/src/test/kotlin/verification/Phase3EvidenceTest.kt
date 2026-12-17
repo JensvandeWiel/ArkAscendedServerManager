@@ -26,18 +26,24 @@ class Phase3EvidenceTest {
         val findings = Phase3Evidence.readFindings(
             repoRoot.resolve("tools/verification/evidence/ark-102.5-known-findings.json"),
         )
-        return Phase3Evidence.build(matrix, discovery, hooks, findings) to hooks
+        val v3Probes = Phase3Evidence.readV3Probes(
+            repoRoot.resolve("tools/verification/evidence/ark-102.5-v3-probes.json"),
+        )
+        val closures = Phase3Evidence.readClosures(
+            repoRoot.resolve("tools/verification/evidence/phase3-closures.json"),
+        )
+        return Phase3Evidence.build(matrix, discovery, hooks, findings, v3Probes, closures) to hooks
     }
 
     @Test
     fun `builds cross-family evidence ledger without fabricating v3 evidence`() {
         val (rows, hooks) = loadRows()
         assertEquals(293, rows.size)
-        assertEquals(10, hooks.hooks.size)
-        assertTrue(hooks.hooks.all { it.observed })
+        assertEquals(26, hooks.hooks.size)
+        assertEquals(22, hooks.hooks.count { it.observed })
 
         val hookObserved = rows.filter { it.v2Status == "hook-observed" }
-        assertEquals(36, hookObserved.size)
+        assertEquals(47, hookObserved.size)
         val coveredFamilies = hookObserved.map { it.family }.toSet()
         assertEquals(10, coveredFamilies.size)
         assertFalse("External Services & URLs" in coveredFamilies)
@@ -54,10 +60,22 @@ class Phase3EvidenceTest {
         assertEquals("hook-observed", playerDamage.v2Status)
         assertEquals("behavior-probe-required", playerDamage.v3Status)
 
+        val verified = rows.filter { it.v3Status == "verified-effective" }
+        assertEquals(
+            setOf("BabyCuddleIntervalMultiplier", "DinoDamageMultiplier", "DayCycleSpeedScale"),
+            verified.map { it.option }.toSet(),
+        )
+        assertTrue(verified.all { it.gateStatus == "closed" })
+
         assertEquals(61, rows.count { it.v1Status == "launch-line-verified" })
         assertTrue(rows.filter { it.v1Status == "launch-line-verified" }.all { it.category == "launch-only" })
-        assertTrue(rows.filter { it.category == "client-only" }.all { it.v3Status == "manual-client-required" })
-        assertTrue(rows.filter { it.category == "external-service" }.all { it.v3Status == "mock-service-required" })
+        assertEquals(17, rows.count { it.v3Status == "closed-client-only" })
+        assertEquals(8, rows.count { it.v3Status == "closed-external-service" })
+        assertEquals(9, rows.count { it.v3Status == "closed-app-only" })
+        assertEquals(256, rows.count { it.gateStatus == "blocked" })
+        assertTrue(rows.any { it.option == "ServerCrosshair" && it.v3Status == "closed-client-only" })
+        assertTrue(rows.any { it.option == "BanListURL" && it.v3Status == "closed-external-service" })
+        assertTrue(rows.any { it.option == "OldConsole" && it.v3Status == "closed-app-only" })
         assertTrue(rows.none { it.v3Status == "behavior-verified" })
     }
 
@@ -85,5 +103,30 @@ class Phase3EvidenceTest {
         assertFalse(artifact.contains("a90abf15b72abb51"))
         assertTrue(markdown.contains("Families with observed V2 hook options: **10/11**"))
         assertTrue(markdown.contains("External Services & URLs"))
+        assertTrue(markdown.contains("## Phase 3 gate: **BLOCKED**"))
+        assertTrue(markdown.contains("verified-effective"))
+    }
+
+    @Test
+    fun `closure artifacts and checklists are deterministic and complete`() {
+        val matrix = VerificationMatrix.build(repoRoot)
+        val closures = Phase3Closures.build(matrix)
+        assertEquals(34, closures.size)
+        assertEquals(17, closures.count { it.reason == "client-only" })
+        assertEquals(8, closures.count { it.reason == "external-service-mock-required" })
+        assertEquals(9, closures.count { it.reason == "app-only-not-server-option" })
+        assertEquals(closures.size, closures.map { it.option.lowercase() + it.reason }.toSet().size + 0)
+        assertEquals(
+            Phase3Closures.renderJson(closures),
+            String(Files.readAllBytes(repoRoot.resolve("tools/verification/evidence/phase3-closures.json")), StandardCharsets.UTF_8),
+        )
+        assertEquals(
+            Phase3Closures.renderClientChecklist(matrix),
+            String(Files.readAllBytes(repoRoot.resolve("docs/verification/client-checklist.md")), StandardCharsets.UTF_8),
+        )
+        assertEquals(
+            Phase3Closures.renderExternalChecklist(matrix),
+            String(Files.readAllBytes(repoRoot.resolve("docs/verification/external-service-checklist.md")), StandardCharsets.UTF_8),
+        )
     }
 }

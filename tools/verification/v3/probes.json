@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "probes": [
+    {
+      "id": "day-cycle-speed-scale",
+      "family": "World, Time, Weather & Saving",
+      "options": [
+        "DayCycleSpeedScale"
+      ],
+      "hook_id": "day_cycle_speed_read",
+      "object_spec": "game_state",
+      "mutations": [
+        {
+          "object": "game_state",
+          "field": "DayCycleSpeedScale",
+          "value": "2.0"
+        }
+      ],
+      "expect": {
+        "kind": "ratio",
+        "factor": 2.0,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "dino-damage-multiplier",
+      "family": "Dino Stats, Combat & Spawns",
+      "options": [
+        "DinoDamageMultiplier"
+      ],
+      "hook_id": "dino_damage_multiplier_read",
+      "object_spec": "game_mode",
+      "second_object_spec": "actor:APrimalDinoCharacter?bIsBaby=True",
+      "mutations": [
+        {
+          "object": "game_mode",
+          "field": "DinoDamageMultiplier",
+          "value": "2.0"
+        }
+      ],
+      "expect": {
+        "kind": "ratio",
+        "factor": 2.0,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "baby-cuddle-interval-multiplier",
+      "family": "Breeding, Eggs & Imprinting",
+      "options": [
+        "BabyCuddleIntervalMultiplier"
+      ],
+      "hook_id": "baby_cuddle_interval_read",
+      "object_spec": "actor:APrimalDinoCharacter?bIsBaby=True",
+      "mutations": [
+        {
+          "object": "game_mode",
+          "field": "BabyCuddleIntervalMultiplier",
+          "value": "2.0"
+        }
+      ],
+      "expect": {
+        "kind": "ratio",
+        "factor": 2.0,
+        "tolerance": 0.05
+      }
+    }
+  ]
+}

@@ -7,6 +7,7 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.doubleOrNull
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
@@ -41,6 +42,42 @@ object Phase3Evidence {
         val evidence: String,
     )
 
+    data class V3CaseResult(
+        val id: String,
+        val family: String,
+        val options: List<String>,
+        val verdict: String,
+        val baselineReturn: Double?,
+        val mutatedReturn: Double?,
+        val ratio: Double?,
+        val restored: Boolean,
+        val error: String?,
+    ) {
+        fun describe(): String = buildString {
+            append(id)
+            append(": ")
+            append(verdict)
+            append(" (baseline=")
+            append(baselineReturn)
+            append(", mutated=")
+            append(mutatedReturn)
+            if (ratio != null) append(", ratio=$ratio")
+            append(", restored=")
+            append(restored)
+            if (!error.isNullOrBlank()) append(", error=$error")
+            append(")")
+        }
+    }
+
+    data class ClosureInfo(
+        val id: String,
+        val option: String,
+        val category: String,
+        val reason: String,
+        val summary: String,
+        val proofPath: String,
+    )
+
     data class Row(
         val priority: String,
         val family: String,
@@ -58,6 +95,7 @@ object Phase3Evidence {
         val v2Evidence: String,
         val v3Status: String,
         val v3Evidence: String,
+        val gateStatus: String,
         val nextStep: String,
     ) {
         fun values(): List<String> = listOf(
@@ -77,6 +115,7 @@ object Phase3Evidence {
             v2Evidence,
             v3Status,
             v3Evidence,
+            gateStatus,
             nextStep,
         )
     }
@@ -98,6 +137,7 @@ object Phase3Evidence {
         "v2_evidence",
         "v3_status",
         "v3_evidence",
+        "phase3_gate",
         "next_step",
     )
 
@@ -184,11 +224,66 @@ object Phase3Evidence {
         return result
     }
 
+    fun readV3Probes(path: Path): Map<String, List<V3CaseResult>> {
+        if (!Files.isRegularFile(path)) return emptyMap()
+        val root = Json.parseToJsonElement(Files.readString(path, StandardCharsets.UTF_8)).jsonObject
+        val result = linkedMapOf<String, MutableList<V3CaseResult>>()
+        root["cases"]?.jsonArray.orEmpty().forEach { element ->
+            val obj = element.jsonObject
+            val case = V3CaseResult(
+                id = obj["id"]?.jsonPrimitive?.contentOrNull.orEmpty(),
+                family = obj["family"]?.jsonPrimitive?.contentOrNull.orEmpty(),
+                options = obj["options"]?.jsonArray.orEmpty().mapNotNull { it.jsonPrimitive.contentOrNull },
+                verdict = obj["verdict"]?.jsonPrimitive?.contentOrNull.orEmpty(),
+                baselineReturn = parseOptionalDouble(obj["baseline_return"]),
+                mutatedReturn = parseOptionalDouble(obj["mutated_return"]),
+                ratio = parseOptionalDouble(obj["ratio"]),
+                restored = obj["restored"]?.jsonPrimitive?.booleanOrNull == true,
+                error = obj["error"]?.jsonPrimitive?.contentOrNull,
+            )
+            for (option in case.options) {
+                result.getOrPut(VerificationMatrix.normalizeOptionName(option)) { mutableListOf() } += case
+            }
+        }
+        return result
+    }
+
+    private fun parseOptionalDouble(element: JsonElement?): Double? {
+        if (element == null) return null
+        return runCatching { element.jsonPrimitive.doubleOrNull }.getOrNull()
+    }
+
+    fun readClosures(path: Path): Map<String, ClosureInfo> {
+        if (!Files.isRegularFile(path)) return emptyMap()
+        val root = Json.parseToJsonElement(Files.readString(path, StandardCharsets.UTF_8)).jsonObject
+        val result = linkedMapOf<String, ClosureInfo>()
+        root["closures"]?.jsonArray.orEmpty().forEach { element ->
+            val obj = element.jsonObject
+            val options = obj["options"]?.jsonArray.orEmpty().mapNotNull { it.jsonPrimitive.contentOrNull }
+            val category = obj["category"]?.jsonPrimitive?.contentOrNull.orEmpty()
+            val proofPath = obj["proof_ref"]?.jsonObject?.get("path")?.jsonPrimitive?.contentOrNull.orEmpty()
+            val closure = ClosureInfo(
+                id = obj["id"]?.jsonPrimitive?.contentOrNull.orEmpty(),
+                option = options.firstOrNull().orEmpty(),
+                category = category,
+                reason = obj["reason"]?.jsonPrimitive?.contentOrNull.orEmpty(),
+                summary = obj["summary"]?.jsonPrimitive?.contentOrNull.orEmpty(),
+                proofPath = proofPath,
+            )
+            for (option in options) {
+                result["$category|${VerificationMatrix.normalizeOptionName(option)}"] = closure
+            }
+        }
+        return result
+    }
+
     fun build(
         matrixRows: List<VerificationMatrix.Row>,
         directEvidence: Map<String, List<Phase3Triage.RuntimeEvidence>>,
         hooks: HookEvidence,
         findings: Map<String, Finding>,
+        v3Probes: Map<String, List<V3CaseResult>> = emptyMap(),
+        closures: Map<String, ClosureInfo> = emptyMap(),
     ): List<Row> {
         val rows = matrixRows.map { row ->
             val norm = VerificationMatrix.normalizeOptionName(row.name)
@@ -239,12 +334,33 @@ object Phase3Evidence {
             }
 
             val finding = findings[norm]
+            val caseResults = v3Probes[norm].orEmpty()
+            val passingCase = caseResults.firstOrNull { it.verdict == "pass" && it.restored }
+            val failedCase = caseResults.firstOrNull { it.verdict == "fail" }
+            val closure = closures["${row.category}|$norm"]
             val v3Status: String
             val v3Evidence: String
             when {
                 finding != null -> {
                     v3Status = finding.status
                     v3Evidence = finding.evidence
+                }
+                passingCase != null -> {
+                    v3Status = "verified-effective"
+                    v3Evidence = "${passingCase.describe()} [controlled mutation -> engine getter/behavior probe]"
+                }
+                failedCase != null -> {
+                    v3Status = "probe-fail-finding"
+                    v3Evidence = failedCase.describe()
+                }
+                closure != null -> {
+                    v3Status = when (closure.reason) {
+                        "client-only" -> "closed-client-only"
+                        "external-service-mock-required" -> "closed-external-service"
+                        "app-only-not-server-option" -> "closed-app-only"
+                        else -> "closed-documented"
+                    }
+                    v3Evidence = "${closure.id}: ${closure.summary} [proof: ${closure.proofPath}]"
                 }
                 row.category == "client-only" -> {
                     v3Status = "manual-client-required"
@@ -272,9 +388,21 @@ object Phase3Evidence {
                 }
             }
 
+            val priority = Phase3Backlog.priorityFor(row)
+            val gateClosed = v3Status in setOf(
+                "verified-effective",
+                "closed-client-only",
+                "closed-external-service",
+                "closed-app-only",
+                "not-server-option",
+            )
+            val gateStatus = when {
+                priority.startsWith("P0") || priority.startsWith("P1") -> if (gateClosed) "closed" else "blocked"
+                else -> "not-in-p0-p1-gate"
+            }
             val nextStep = nextStepFor(row, v1Status, v2Status, v3Status, hookObs)
             Row(
-                priority = Phase3Backlog.priorityFor(row),
+                priority = priority,
                 family = Phase3Backlog.familyFor(row),
                 option = row.name,
                 category = row.category,
@@ -290,6 +418,7 @@ object Phase3Evidence {
                 v2Evidence = v2Evidence,
                 v3Status = v3Status,
                 v3Evidence = v3Evidence,
+                gateStatus = gateStatus,
                 nextStep = nextStep,
             )
         }
@@ -312,7 +441,11 @@ object Phase3Evidence {
         v3: String,
         hookObs: List<HookObservation>,
     ): String = when {
-        v3.contains("finding") -> "Resolve documented finding with native/behavior analysis"
+        v3 == "verified-effective" -> "Keep regression probe in Phase 4/5; no open V3 work for this option"
+        v3.contains("finding") || v3 == "probe-fail-finding" -> "Resolve documented finding with native/behavior analysis"
+        v3 == "closed-client-only" -> "Run manual real-client checklist (server-side V3 not applicable)"
+        v3 == "closed-external-service" -> "Run local mock HTTP service checklist (gameplay V3 not applicable)"
+        v3 == "closed-app-only" -> "Confirm app-only helper emits no ASA server option"
         v2 == "hook-observed" -> "Add controlled V3 behavior probe for hook ${hookObs.first().hookId} option family ${hookObs.first().family}"
         row.category == "client-only" -> "Manual client checklist after server V1"
         row.category == "external-service" -> "Add local mock HTTP service probe"
@@ -333,20 +466,36 @@ object Phase3Evidence {
         val v1Counts = rows.groupingBy { it.v1Status }.eachCount()
         val v2Counts = rows.groupingBy { it.v2Status }.eachCount()
         val v3Counts = rows.groupingBy { it.v3Status }.eachCount()
+        val gateCounts = rows.groupingBy { it.gateStatus }.eachCount()
+        val blockers = rows.filter { it.gateStatus == "blocked" }
         val hookCoveredFamilies = rows.filter { it.v2Status == "hook-observed" }
             .map { it.family }.distinct().sortedBy { Phase3Backlog.familyOrder.indexOf(it) }
         val allFamilies = Phase3Backlog.familyOrder.filter { family -> rows.any { it.family == family } }
         val missingFamilies = allFamilies.filterNot { it in hookCoveredFamilies }
+        val v3VerifiedFamilies = rows.filter { it.v3Status == "verified-effective" }
+            .map { it.family }.distinct().sortedBy { Phase3Backlog.familyOrder.indexOf(it) }
+        val gateVerdict = if (blockers.isEmpty()) "PASS" else "BLOCKED"
         appendLine("# Phase 3 verification evidence ledger")
         appendLine()
         appendLine("Generated by `./gradlew :core:generatePhase3Evidence` from the matrix, live discovery snapshot,")
-        appendLine("sanitized live hook evidence (`tools/verification/evidence/ark-102.5-phase3-hooks.json`) and documented findings.")
+        appendLine("sanitized live hook evidence (`tools/verification/evidence/ark-102.5-phase3-hooks.json`),")
+        appendLine("V3 probe results (`ark-102.5-v3-probes.json`), closures (`phase3-closures.json`) and documented findings.")
         appendLine()
         if (hooks.arkVersion.isNotBlank()) {
             appendLine("Evidence source: ARK `${hooks.arkVersion}`, AsaApi `${hooks.asaApiVersion}`, collected `${hooks.collectedAt}`.")
             appendLine()
         }
-        appendLine("V3 is never inferred from a hook event alone: options without a controlled behavior probe remain `planned` / `behavior-probe-required`.")
+        appendLine("V3 is never inferred from a hook event alone: only executed controlled mutation/probe cases marked `pass` with restored fields count as `verified-effective`.")
+        appendLine()
+        appendLine("## Phase 3 gate: **$gateVerdict**")
+        appendLine()
+        appendLine("- P0/P1 blockers: **${blockers.size}**")
+        for (priority in Phase3Backlog.priorityOrder.filter { it.startsWith("P0") || it.startsWith("P1") }) {
+            val group = rows.filter { it.priority == priority }
+            if (group.isEmpty()) continue
+            appendLine("- `$priority`: **${group.count { it.gateStatus == "blocked" }}** blocked / ${group.size} total")
+        }
+        appendLine("- V3 verified-effective families: **${v3VerifiedFamilies.size}/${allFamilies.size}** (${v3VerifiedFamilies.joinToString(", ").ifBlank { "none" }})")
         appendLine()
         appendLine("## Summary")
         appendLine()
@@ -354,6 +503,7 @@ object Phase3Evidence {
         appendLine("- V1: " + v1Counts.entries.joinToString(", ") { "`${it.key}`=${it.value}" })
         appendLine("- V2: " + v2Counts.entries.joinToString(", ") { "`${it.key}`=${it.value}" })
         appendLine("- V3: " + v3Counts.entries.joinToString(", ") { "`${it.key}`=${it.value}" })
+        appendLine("- Gate: " + gateCounts.entries.joinToString(", ") { "`${it.key}`=${it.value}" })
         appendLine("- Hook manifest: **${hooks.hooks.count { it.observed }}/${hooks.hooks.size}** hooks observed")
         appendLine("- Families with observed V2 hook options: **${hookCoveredFamilies.size}/${allFamilies.size}**")
         appendLine()
@@ -372,6 +522,25 @@ object Phase3Evidence {
         appendLine("### Families without observed V2 hook coverage")
         appendLine()
         appendLine(missingFamilies.joinToString(", ").ifBlank { "none" })
+        appendLine()
+        appendLine("## V3 verified-effective options")
+        appendLine()
+        appendLine("| Option | Family | V3 evidence |")
+        appendLine("|---|---|---|")
+        rows.filter { it.v3Status == "verified-effective" }.forEach { row ->
+            appendLine("| `${row.option}` | ${row.family} | ${row.v3Evidence.replace("|", "\\|")} |")
+        }
+        appendLine()
+        appendLine("## V3 closures (documented non-server rows)")
+        appendLine()
+        appendLine("| Option | Category | V3 status | Proof / reason |")
+        appendLine("|---|---|---|---|")
+        rows.filter { it.v3Status.startsWith("closed-") }.forEach { row ->
+            appendLine(
+                "| `${row.option}` | `${row.category}` | `${row.v3Status}` | " +
+                    "${row.v3Evidence.take(220).replace("|", "\\|")} |",
+            )
+        }
         appendLine()
         appendLine("## V3 findings")
         appendLine()
@@ -402,6 +571,17 @@ object Phase3Evidence {
                     "`${row.v2Status}` | ${row.nextStep} |",
             )
         }
+        appendLine()
+        appendLine("## P0/P1 gate blockers")
+        appendLine()
+        appendLine("| Priority | Option | Category | Family | V1 | V2 | V3 | Gate | Next step |")
+        appendLine("|---|---|---|---|---|---|---|---|---|")
+        rows.filter { it.gateStatus == "blocked" }.take(220).forEach { row ->
+            appendLine(
+                "| `${row.priority}` | `${row.option}` | `${row.category}` | ${row.family} | " +
+                    "`${row.v1Status}` | `${row.v2Status}` | `${row.v3Status}` | `blocked` | ${row.nextStep} |",
+            )
+        }
     }
 }
 
@@ -418,7 +598,9 @@ fun main(args: Array<String>) {
     val discovery = Phase3Triage.readDiscoveryEvidence(repoRoot.resolve("docs/settings-runtime-discovery.csv"))
     val hooks = Phase3Evidence.readHookEvidence(repoRoot.resolve("tools/verification/evidence/ark-102.5-phase3-hooks.json"))
     val findings = Phase3Evidence.readFindings(repoRoot.resolve("tools/verification/evidence/ark-102.5-known-findings.json"))
-    val rows = Phase3Evidence.build(matrix, discovery, hooks, findings)
+    val v3Probes = Phase3Evidence.readV3Probes(repoRoot.resolve("tools/verification/evidence/ark-102.5-v3-probes.json"))
+    val closures = Phase3Evidence.readClosures(repoRoot.resolve("tools/verification/evidence/phase3-closures.json"))
+    val rows = Phase3Evidence.build(matrix, discovery, hooks, findings, v3Probes, closures)
     val csv = Phase3Evidence.renderCsv(rows)
     val markdown = Phase3Evidence.renderMarkdown(rows, hooks)
     val csvPath = repoRoot.resolve("docs/settings-verification-phase3-evidence.csv")

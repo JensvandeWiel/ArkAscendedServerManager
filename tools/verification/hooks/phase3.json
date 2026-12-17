@@ -164,5 +164,247 @@
     ],
     "capture_fields": [],
     "max_events": 8
+  },
+  {
+    "id": "dino_damage_multiplier_read",
+    "symbol": "AShooterGameMode.GetDinoDamageMultiplier(APrimalDinoCharacter*)",
+    "signature": "object_object_return_float",
+    "family": "Dino Stats, Combat & Spawns",
+    "options": [
+      "DinoDamageMultiplier",
+      "TamedDinoDamageMultiplier",
+      "DinoClassDamageMultipliers",
+      "TamedDinoClassDamageMultipliers"
+    ],
+    "capture_fields": [
+      "DinoDamageMultiplier",
+      "TamedDinoDamageMultiplier"
+    ],
+    "max_events": 16
+  },
+  {
+    "id": "dino_resistance_multiplier_read",
+    "symbol": "AShooterGameMode.GetDinoResistanceMultiplier(APrimalDinoCharacter*)",
+    "signature": "object_object_return_float",
+    "family": "Dino Stats, Combat & Spawns",
+    "options": [
+      "DinoResistanceMultiplier",
+      "TamedDinoResistanceMultiplier",
+      "DinoClassResistanceMultipliers",
+      "TamedDinoClassResistanceMultipliers"
+    ],
+    "capture_fields": [
+      "DinoResistanceMultiplier",
+      "TamedDinoResistanceMultiplier"
+    ],
+    "max_events": 16
+  },
+  {
+    "id": "dino_xp_multiplier_read",
+    "symbol": "APrimalDinoCharacter.GetXPMultiplier()",
+    "signature": "object_return_float",
+    "family": "Characters, XP & Progression",
+    "options": [
+      "XPMultiplier",
+      "GenericXPMultiplier",
+      "KillXPMultiplier",
+      "HarvestXPMultiplier",
+      "CraftXPMultiplier",
+      "SpecialXPMultiplier"
+    ],
+    "capture_fields": [
+      "BabyAge",
+      "BabyAgeSpeed",
+      "bIsBaby"
+    ],
+    "max_events": 16
+  },
+  {
+    "id": "baby_cuddle_interval_read",
+    "symbol": "APrimalDinoCharacter.GetBabyCuddleInterval()",
+    "signature": "object_return_float",
+    "family": "Breeding, Eggs & Imprinting",
+    "options": [
+      "BabyCuddleIntervalMultiplier",
+      "BabyCuddleGracePeriodMultiplier",
+      "BabyCuddleLoseImprintQualitySpeedMultiplier"
+    ],
+    "capture_fields": [
+      "BabyAge",
+      "BabyAgeSpeed",
+      "bIsBaby"
+    ],
+    "max_events": 16
+  },
+  {
+    "id": "imprint_quality_increase_read",
+    "symbol": "APrimalDinoCharacter.GetImprintingQualityIncreasePerImprint()",
+    "signature": "object_return_float",
+    "family": "Breeding, Eggs & Imprinting",
+    "options": [
+      "BabyImprintAmountMultiplier",
+      "BabyImprintingStatScaleMultiplier"
+    ],
+    "capture_fields": [
+      "BabyAge",
+      "BabyAgeSpeed",
+      "bIsBaby"
+    ],
+    "max_events": 16
+  },
+  {
+    "id": "day_cycle_speed_read",
+    "symbol": "AShooterGameState.GetDayCycleSpeed()",
+    "signature": "object_return_float",
+    "family": "World, Time, Weather & Saving",
+    "options": [
+      "DayCycleSpeedScale",
+      "DayTimeSpeedScale",
+      "NightTimeSpeedScale"
+    ],
+    "capture_fields": [
+      "DayCycleSpeedScale",
+      "DayTimeSpeedScale",
+      "NightTimeSpeedScale"
+    ],
+    "max_events": 0
+  },
+  {
+    "id": "inventory_spoiling_multiplier_read",
+    "symbol": "UPrimalInventoryComponent.GetSpoilingTimeMultiplier(UPrimalItem*)",
+    "signature": "object_object_return_float",
+    "family": "Items, Crops, Loot & Spoiling",
+    "options": [
+      "GlobalSpoilingTimeMultiplier",
+      "GlobalItemDecompositionTimeMultiplier",
+      "ClampItemSpoilingTimes"
+    ],
+    "capture_fields": [],
+    "max_events": 0
+  },
+  {
+    "id": "offline_damage_prevention_read",
+    "symbol": "AShooterGameState.GetOfflineDamagePreventionTime(int)",
+    "signature": "object_int_return_float",
+    "family": "Tribes, PvP & Tribute",
+    "options": [
+      "PreventOfflinePvP",
+      "PreventOfflinePvPInterval"
+    ],
+    "capture_fields": [
+      "bPreventOfflinePvP",
+      "PreventOfflinePvPInterval"
+    ],
+    "max_events": 16
+  },
+  {
+    "id": "dino_saddled_spoil_read",
+    "symbol": "APrimalDinoCharacter.GetItemSpoilTimeMultiplierForSaddledContainers()",
+    "signature": "object_return_float",
+    "family": "Items, Crops, Loot & Spoiling",
+    "options": [
+      "GlobalSpoilingTimeMultiplier",
+      "ClampItemSpoilingTimes"
+    ],
+    "capture_fields": [
+      "BabyAge",
+      "bIsBaby"
+    ],
+    "max_events": 16
+  },
+  {
+    "id": "world_item_spoil_read",
+    "symbol": "APrimalWorldSettings.GetItemGlobalSpoilingTimeMultiplier(UPrimalItem*)",
+    "signature": "object_object_return_float",
+    "family": "Items, Crops, Loot & Spoiling",
+    "options": [
+      "GlobalSpoilingTimeMultiplier",
+      "ClampItemSpoilingTimes"
+    ],
+    "capture_fields": [],
+    "max_events": 0
+  },
+  {
+    "id": "structure_demolish_time_read",
+    "symbol": "APrimalStructure.GetStructureDemolishTime()",
+    "signature": "object_return_float",
+    "family": "Structures, Building & Decay",
+    "options": [
+      "AutoDestroyOldStructuresMultiplier",
+      "PvEStructureDecayPeriodMultiplier",
+      "PvPStructureDecay",
+      "DisableStructureDecayPvE"
+    ],
+    "capture_fields": [],
+    "max_events": 16
+  },
+  {
+    "id": "inventory_crafting_speed_read",
+    "symbol": "UPrimalInventoryComponent.GetCraftingSpeed()",
+    "signature": "object_return_float",
+    "family": "Characters, XP & Progression",
+    "options": [
+      "CraftingSkillBonusMultiplier"
+    ],
+    "capture_fields": [],
+    "max_events": 16
+  },
+  {
+    "id": "item_max_quantity_read",
+    "symbol": "UPrimalItem.GetMaxItemQuantity(UObject*)",
+    "signature": "object_object_return_int",
+    "family": "Items, Crops, Loot & Spoiling",
+    "options": [
+      "ItemStackSizeMultiplier",
+      "ConfigOverrideItemMaxQuantity"
+    ],
+    "capture_fields": [],
+    "max_events": 0
+  },
+  {
+    "id": "item_spoiling_time_read",
+    "symbol": "UPrimalItem.GetSpoilingTime()",
+    "signature": "object_return_float",
+    "family": "Items, Crops, Loot & Spoiling",
+    "options": [
+      "GlobalSpoilingTimeMultiplier",
+      "ClampItemSpoilingTimes"
+    ],
+    "capture_fields": [],
+    "max_events": 16
+  },
+  {
+    "id": "temperature_refresh",
+    "symbol": "UPrimalCharacterStatusComponent.RefreshTemperature()",
+    "signature": "object",
+    "family": "World, Time, Weather & Saving",
+    "options": [
+      "BaseTemperatureMultiplier"
+    ],
+    "capture_fields": [
+      "HyperCharacterInsulationValue",
+      "HypoCharacterInsulationValue",
+      "LastHyperthermalCharacterInsulationValue",
+      "LastHypothermalCharacterInsulationValue"
+    ],
+    "max_events": 16
+  },
+  {
+    "id": "damage_logging_toggle",
+    "symbol": "AShooterGameMode.SetDamageEventLoggingEnabled(bool)",
+    "signature": "object_bool",
+    "family": "Server, Network, Admin & Logging",
+    "options": [
+      "AllowHideDamageSourceFromLogs",
+      "AdminLogging",
+      "RCONServerGameLogBuffer"
+    ],
+    "capture_fields": [
+      "bDamageEventLoggingEnabled",
+      "bAdminLogging",
+      "bAllowHideDamageSourceFromLogs",
+      "RCONServerGameLogBuffer"
+    ],
+    "max_events": 16
   }
 ]

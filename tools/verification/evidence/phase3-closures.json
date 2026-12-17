@@ -1,0 +1,518 @@
+{
+    "schema_version": 1,
+    "ark_version": "102.5",
+    "asa_api_version": "2.11",
+    "collected_at": "2026-12-17",
+    "closures": [
+        {
+            "id": "app-only-perlevelstatsmultiplier-dinotamed-add",
+            "options": [
+                "PerLevelStatsMultiplier_DinoTamed_Add"
+            ],
+            "category": "server-effective",
+            "family": "Dino Stats, Combat & Spawns",
+            "reason": "app-only-not-server-option",
+            "summary": "AASM-only helper/plumbing option (implemented=app-only); confirm it emits no ASA server INI key/launch flag and has no server-side V3 behavior.",
+            "proof_ref": {
+                "type": "matrix-app-only",
+                "path": "docs/settings-verification-matrix.csv",
+                "documented": true
+            }
+        },
+        {
+            "id": "app-only-perlevelstatsmultiplier-dinotamed-affinity",
+            "options": [
+                "PerLevelStatsMultiplier_DinoTamed_Affinity"
+            ],
+            "category": "server-effective",
+            "family": "Dino Stats, Combat & Spawns",
+            "reason": "app-only-not-server-option",
+            "summary": "AASM-only helper/plumbing option (implemented=app-only); confirm it emits no ASA server INI key/launch flag and has no server-side V3 behavior.",
+            "proof_ref": {
+                "type": "matrix-app-only",
+                "path": "docs/settings-verification-matrix.csv",
+                "documented": true
+            }
+        },
+        {
+            "id": "app-only-tameddinoclassspeedmultipliers",
+            "options": [
+                "TamedDinoClassSpeedMultipliers"
+            ],
+            "category": "server-effective",
+            "family": "Dino Stats, Combat & Spawns",
+            "reason": "app-only-not-server-option",
+            "summary": "AASM-only helper/plumbing option (implemented=app-only); confirm it emits no ASA server INI key/launch flag and has no server-side V3 behavior.",
+            "proof_ref": {
+                "type": "matrix-app-only",
+                "path": "docs/settings-verification-matrix.csv",
+                "documented": true
+            }
+        },
+        {
+            "id": "app-only-tameddinoclassstaminamultipliers",
+            "options": [
+                "TamedDinoClassStaminaMultipliers"
+            ],
+            "category": "server-effective",
+            "family": "Dino Stats, Combat & Spawns",
+            "reason": "app-only-not-server-option",
+            "summary": "AASM-only helper/plumbing option (implemented=app-only); confirm it emits no ASA server INI key/launch flag and has no server-side V3 behavior.",
+            "proof_ref": {
+                "type": "matrix-app-only",
+                "path": "docs/settings-verification-matrix.csv",
+                "documented": true
+            }
+        },
+        {
+            "id": "app-only-map",
+            "options": [
+                "Map"
+            ],
+            "category": "launch-only",
+            "family": "Server, Network, Admin & Logging",
+            "reason": "app-only-not-server-option",
+            "summary": "AASM-only helper/plumbing option (implemented=app-only); confirm it emits no ASA server INI key/launch flag and has no server-side V3 behavior.",
+            "proof_ref": {
+                "type": "matrix-app-only",
+                "path": "docs/settings-verification-matrix.csv",
+                "documented": true
+            }
+        },
+        {
+            "id": "app-only-nogameanalytics",
+            "options": [
+                "NoGameAnalytics"
+            ],
+            "category": "launch-only",
+            "family": "Server, Network, Admin & Logging",
+            "reason": "app-only-not-server-option",
+            "summary": "AASM-only helper/plumbing option (implemented=app-only); confirm it emits no ASA server INI key/launch flag and has no server-side V3 behavior.",
+            "proof_ref": {
+                "type": "matrix-app-only",
+                "path": "docs/settings-verification-matrix.csv",
+                "documented": true
+            }
+        },
+        {
+            "id": "app-only-oldconsole",
+            "options": [
+                "OldConsole"
+            ],
+            "category": "launch-only",
+            "family": "Server, Network, Admin & Logging",
+            "reason": "app-only-not-server-option",
+            "summary": "AASM-only helper/plumbing option (implemented=app-only); confirm it emits no ASA server INI key/launch flag and has no server-side V3 behavior.",
+            "proof_ref": {
+                "type": "matrix-app-only",
+                "path": "docs/settings-verification-matrix.csv",
+                "documented": true
+            }
+        },
+        {
+            "id": "app-only-port",
+            "options": [
+                "Port"
+            ],
+            "category": "launch-only",
+            "family": "Server, Network, Admin & Logging",
+            "reason": "app-only-not-server-option",
+            "summary": "AASM-only helper/plumbing option (implemented=app-only); confirm it emits no ASA server INI key/launch flag and has no server-side V3 behavior.",
+            "proof_ref": {
+                "type": "matrix-app-only",
+                "path": "docs/settings-verification-matrix.csv",
+                "documented": true
+            }
+        },
+        {
+            "id": "app-only-multihome",
+            "options": [
+                "MULTIHOME"
+            ],
+            "category": "launch-only",
+            "family": "Tribes, PvP & Tribute",
+            "reason": "app-only-not-server-option",
+            "summary": "AASM-only helper/plumbing option (implemented=app-only); confirm it emits no ASA server INI key/launch flag and has no server-side V3 behavior.",
+            "proof_ref": {
+                "type": "matrix-app-only",
+                "path": "docs/settings-verification-matrix.csv",
+                "documented": true
+            }
+        },
+        {
+            "id": "client-only-allowthirdpersonplayer",
+            "options": [
+                "AllowThirdPersonPlayer"
+            ],
+            "category": "client-only",
+            "family": "Player Stats & Combat",
+            "reason": "client-only",
+            "summary": "Client HUD/visual/audio setting; server-side V3 is not defined. Track with manual real-client checklist; never claim server-side effective evidence.",
+            "proof_ref": {
+                "type": "manual-client-checklist",
+                "path": "docs/verification/client-checklist.md#allowthirdpersonplayer",
+                "documented": true
+            }
+        },
+        {
+            "id": "client-only-dontalwaysnotifyplayerjoined",
+            "options": [
+                "DontAlwaysNotifyPlayerJoined"
+            ],
+            "category": "client-only",
+            "family": "Player Stats & Combat",
+            "reason": "client-only",
+            "summary": "Client HUD/visual/audio setting; server-side V3 is not defined. Track with manual real-client checklist; never claim server-side effective evidence.",
+            "proof_ref": {
+                "type": "manual-client-checklist",
+                "path": "docs/verification/client-checklist.md#dontalwaysnotifyplayerjoined",
+                "documented": true
+            }
+        },
+        {
+            "id": "client-only-servercrosshair",
+            "options": [
+                "ServerCrosshair"
+            ],
+            "category": "client-only",
+            "family": "Player Stats & Combat",
+            "reason": "client-only",
+            "summary": "Client HUD/visual/audio setting; server-side V3 is not defined. Track with manual real-client checklist; never claim server-side effective evidence.",
+            "proof_ref": {
+                "type": "manual-client-checklist",
+                "path": "docs/verification/client-checklist.md#servercrosshair",
+                "documented": true
+            }
+        },
+        {
+            "id": "client-only-showfloatingdamagetext",
+            "options": [
+                "ShowFloatingDamageText"
+            ],
+            "category": "client-only",
+            "family": "Player Stats & Combat",
+            "reason": "client-only",
+            "summary": "Client HUD/visual/audio setting; server-side V3 is not defined. Track with manual real-client checklist; never claim server-side effective evidence.",
+            "proof_ref": {
+                "type": "manual-client-checklist",
+                "path": "docs/verification/client-checklist.md#showfloatingdamagetext",
+                "documented": true
+            }
+        },
+        {
+            "id": "client-only-showmapplayerlocation",
+            "options": [
+                "ShowMapPlayerLocation"
+            ],
+            "category": "client-only",
+            "family": "Player Stats & Combat",
+            "reason": "client-only",
+            "summary": "Client HUD/visual/audio setting; server-side V3 is not defined. Track with manual real-client checklist; never claim server-side effective evidence.",
+            "proof_ref": {
+                "type": "manual-client-checklist",
+                "path": "docs/verification/client-checklist.md#showmapplayerlocation",
+                "documented": true
+            }
+        },
+        {
+            "id": "client-only-allowhitmarkers",
+            "options": [
+                "AllowHitMarkers"
+            ],
+            "category": "client-only",
+            "family": "Server, Network, Admin & Logging",
+            "reason": "client-only",
+            "summary": "Client HUD/visual/audio setting; server-side V3 is not defined. Track with manual real-client checklist; never claim server-side effective evidence.",
+            "proof_ref": {
+                "type": "manual-client-checklist",
+                "path": "docs/verification/client-checklist.md#allowhitmarkers",
+                "documented": true
+            }
+        },
+        {
+            "id": "client-only-bdisablephotomode",
+            "options": [
+                "bDisablePhotoMode"
+            ],
+            "category": "client-only",
+            "family": "Server, Network, Admin & Logging",
+            "reason": "client-only",
+            "summary": "Client HUD/visual/audio setting; server-side V3 is not defined. Track with manual real-client checklist; never claim server-side effective evidence.",
+            "proof_ref": {
+                "type": "manual-client-checklist",
+                "path": "docs/verification/client-checklist.md#bdisablephotomode",
+                "documented": true
+            }
+        },
+        {
+            "id": "client-only-globalvoicechat",
+            "options": [
+                "globalVoiceChat"
+            ],
+            "category": "client-only",
+            "family": "Server, Network, Admin & Logging",
+            "reason": "client-only",
+            "summary": "Client HUD/visual/audio setting; server-side V3 is not defined. Track with manual real-client checklist; never claim server-side effective evidence.",
+            "proof_ref": {
+                "type": "manual-client-checklist",
+                "path": "docs/verification/client-checklist.md#globalvoicechat",
+                "documented": true
+            }
+        },
+        {
+            "id": "client-only-proximitychat",
+            "options": [
+                "ProximityChat"
+            ],
+            "category": "client-only",
+            "family": "Server, Network, Admin & Logging",
+            "reason": "client-only",
+            "summary": "Client HUD/visual/audio setting; server-side V3 is not defined. Track with manual real-client checklist; never claim server-side effective evidence.",
+            "proof_ref": {
+                "type": "manual-client-checklist",
+                "path": "docs/verification/client-checklist.md#proximitychat",
+                "documented": true
+            }
+        },
+        {
+            "id": "client-only-serverforcenohud",
+            "options": [
+                "ServerForceNoHUD"
+            ],
+            "category": "client-only",
+            "family": "Server, Network, Admin & Logging",
+            "reason": "client-only",
+            "summary": "Client HUD/visual/audio setting; server-side V3 is not defined. Track with manual real-client checklist; never claim server-side effective evidence.",
+            "proof_ref": {
+                "type": "manual-client-checklist",
+                "path": "docs/verification/client-checklist.md#serverforcenohud",
+                "documented": true
+            }
+        },
+        {
+            "id": "client-only-photomoderangelimit",
+            "options": [
+                "PhotoModeRangeLimit"
+            ],
+            "category": "client-only",
+            "family": "Structures, Building & Decay",
+            "reason": "client-only",
+            "summary": "Client HUD/visual/audio setting; server-side V3 is not defined. Track with manual real-client checklist; never claim server-side effective evidence.",
+            "proof_ref": {
+                "type": "manual-client-checklist",
+                "path": "docs/verification/client-checklist.md#photomoderangelimit",
+                "documented": true
+            }
+        },
+        {
+            "id": "client-only-disablepvegamma",
+            "options": [
+                "DisablePvEGamma"
+            ],
+            "category": "client-only",
+            "family": "Tribes, PvP & Tribute",
+            "reason": "client-only",
+            "summary": "Client HUD/visual/audio setting; server-side V3 is not defined. Track with manual real-client checklist; never claim server-side effective evidence.",
+            "proof_ref": {
+                "type": "manual-client-checklist",
+                "path": "docs/verification/client-checklist.md#disablepvegamma",
+                "documented": true
+            }
+        },
+        {
+            "id": "client-only-enablepvpgamma",
+            "options": [
+                "EnablePvPGamma"
+            ],
+            "category": "client-only",
+            "family": "Tribes, PvP & Tribute",
+            "reason": "client-only",
+            "summary": "Client HUD/visual/audio setting; server-side V3 is not defined. Track with manual real-client checklist; never claim server-side effective evidence.",
+            "proof_ref": {
+                "type": "manual-client-checklist",
+                "path": "docs/verification/client-checklist.md#enablepvpgamma",
+                "documented": true
+            }
+        },
+        {
+            "id": "client-only-sessionname",
+            "options": [
+                "SessionName"
+            ],
+            "category": "client-only",
+            "family": "Tribes, PvP & Tribute",
+            "reason": "client-only",
+            "summary": "Client HUD/visual/audio setting; server-side V3 is not defined. Track with manual real-client checklist; never claim server-side effective evidence.",
+            "proof_ref": {
+                "type": "manual-client-checklist",
+                "path": "docs/verification/client-checklist.md#sessionname",
+                "documented": true
+            }
+        },
+        {
+            "id": "client-only-duration",
+            "options": [
+                "Duration"
+            ],
+            "category": "client-only",
+            "family": "World, Time, Weather & Saving",
+            "reason": "client-only",
+            "summary": "Client HUD/visual/audio setting; server-side V3 is not defined. Track with manual real-client checklist; never claim server-side effective evidence.",
+            "proof_ref": {
+                "type": "manual-client-checklist",
+                "path": "docs/verification/client-checklist.md#duration",
+                "documented": true
+            }
+        },
+        {
+            "id": "client-only-message",
+            "options": [
+                "Message"
+            ],
+            "category": "client-only",
+            "family": "World, Time, Weather & Saving",
+            "reason": "client-only",
+            "summary": "Client HUD/visual/audio setting; server-side V3 is not defined. Track with manual real-client checklist; never claim server-side effective evidence.",
+            "proof_ref": {
+                "type": "manual-client-checklist",
+                "path": "docs/verification/client-checklist.md#message",
+                "documented": true
+            }
+        },
+        {
+            "id": "client-only-preventspawnanimations",
+            "options": [
+                "PreventSpawnAnimations"
+            ],
+            "category": "client-only",
+            "family": "World, Time, Weather & Saving",
+            "reason": "client-only",
+            "summary": "Client HUD/visual/audio setting; server-side V3 is not defined. Track with manual real-client checklist; never claim server-side effective evidence.",
+            "proof_ref": {
+                "type": "manual-client-checklist",
+                "path": "docs/verification/client-checklist.md#preventspawnanimations",
+                "documented": true
+            }
+        },
+        {
+            "id": "external-service-adminlisturl",
+            "options": [
+                "AdminListURL"
+            ],
+            "category": "external-service",
+            "family": "External Services & URLs",
+            "reason": "external-service-mock-required",
+            "summary": "Remote HTTP endpoint/list/webhook setting; server-side V3 requires a local mock HTTP service request/response check rather than gameplay behavior.",
+            "proof_ref": {
+                "type": "mock-http-checklist",
+                "path": "docs/verification/external-service-checklist.md#adminlisturl",
+                "documented": true
+            }
+        },
+        {
+            "id": "external-service-badwordlisturl",
+            "options": [
+                "BadWordListURL"
+            ],
+            "category": "external-service",
+            "family": "External Services & URLs",
+            "reason": "external-service-mock-required",
+            "summary": "Remote HTTP endpoint/list/webhook setting; server-side V3 requires a local mock HTTP service request/response check rather than gameplay behavior.",
+            "proof_ref": {
+                "type": "mock-http-checklist",
+                "path": "docs/verification/external-service-checklist.md#badwordlisturl",
+                "documented": true
+            }
+        },
+        {
+            "id": "external-service-badwordwhitelisturl",
+            "options": [
+                "BadWordWhiteListURL"
+            ],
+            "category": "external-service",
+            "family": "External Services & URLs",
+            "reason": "external-service-mock-required",
+            "summary": "Remote HTTP endpoint/list/webhook setting; server-side V3 requires a local mock HTTP service request/response check rather than gameplay behavior.",
+            "proof_ref": {
+                "type": "mock-http-checklist",
+                "path": "docs/verification/external-service-checklist.md#badwordwhitelisturl",
+                "documented": true
+            }
+        },
+        {
+            "id": "external-service-banlisturl",
+            "options": [
+                "BanListURL"
+            ],
+            "category": "external-service",
+            "family": "External Services & URLs",
+            "reason": "external-service-mock-required",
+            "summary": "Remote HTTP endpoint/list/webhook setting; server-side V3 requires a local mock HTTP service request/response check rather than gameplay behavior.",
+            "proof_ref": {
+                "type": "mock-http-checklist",
+                "path": "docs/verification/external-service-checklist.md#banlisturl",
+                "documented": true
+            }
+        },
+        {
+            "id": "external-service-cosmeticwhitelistoverride",
+            "options": [
+                "CosmeticWhitelistOverride"
+            ],
+            "category": "external-service",
+            "family": "External Services & URLs",
+            "reason": "external-service-mock-required",
+            "summary": "Remote HTTP endpoint/list/webhook setting; server-side V3 requires a local mock HTTP service request/response check rather than gameplay behavior.",
+            "proof_ref": {
+                "type": "mock-http-checklist",
+                "path": "docs/verification/external-service-checklist.md#cosmeticwhitelistoverride",
+                "documented": true
+            }
+        },
+        {
+            "id": "external-service-customdynamicconfigurl",
+            "options": [
+                "CustomDynamicConfigUrl"
+            ],
+            "category": "external-service",
+            "family": "External Services & URLs",
+            "reason": "external-service-mock-required",
+            "summary": "Remote HTTP endpoint/list/webhook setting; server-side V3 requires a local mock HTTP service request/response check rather than gameplay behavior.",
+            "proof_ref": {
+                "type": "mock-http-checklist",
+                "path": "docs/verification/external-service-checklist.md#customdynamicconfigurl",
+                "documented": true
+            }
+        },
+        {
+            "id": "external-service-customlivetuningurl",
+            "options": [
+                "CustomLiveTuningUrl"
+            ],
+            "category": "external-service",
+            "family": "External Services & URLs",
+            "reason": "external-service-mock-required",
+            "summary": "Remote HTTP endpoint/list/webhook setting; server-side V3 requires a local mock HTTP service request/response check rather than gameplay behavior.",
+            "proof_ref": {
+                "type": "mock-http-checklist",
+                "path": "docs/verification/external-service-checklist.md#customlivetuningurl",
+                "documented": true
+            }
+        },
+        {
+            "id": "external-service-customnotificationurl",
+            "options": [
+                "CustomNotificationURL"
+            ],
+            "category": "external-service",
+            "family": "External Services & URLs",
+            "reason": "external-service-mock-required",
+            "summary": "Remote HTTP endpoint/list/webhook setting; server-side V3 requires a local mock HTTP service request/response check rather than gameplay behavior.",
+            "proof_ref": {
+                "type": "mock-http-checklist",
+                "path": "docs/verification/external-service-checklist.md#customnotificationurl",
+                "documented": true
+            }
+        }
+    ]
+}
