@@ -45,9 +45,9 @@ This expands the L5 real-server acceptance section in
     dimensions and `FBoolProperty` layout). It also reads **native C++ fields** that are
     not UPROPERTYs: `:generateNativeFieldManifest` (in the probe-plugin Gradle build)
     parses all simple fields from the AsaApi `API/ARK/AShooterGameMode.h`,
-    `AShooterGameState.h` and `UShooterGameUserSettings.h` headers into a generated
-    `AasmNativeFields.inc`; at runtime the plugin resolves offsets from AsaApi's
-    `cached_offsets.cache`. The latest live reflection dump has **1,749 properties**
+    `AShooterGameState.h`, `UShooterGameUserSettings.h` and `UPrimalGameSettingsData.h`
+    headers into a generated `AasmNativeFields.inc`; at runtime the plugin resolves
+    offsets from AsaApi's `cached_offsets.cache`. The latest live reflection dump has **1,749 properties**
     across the three classes (game mode 897 incl. 203 native-only, game state 524 incl.
     23 native-only, user settings 328 incl. 8 native-only). Sensitive-looking names are
     masked and string native fields are not dumped.
@@ -61,14 +61,24 @@ This expands the L5 real-server acceptance section in
     before/after hook events with `BabyMatureSpeedMultiplier`, `EggHatchSpeedMultiplier`,
     `BabyAgeSpeed`, `ExtraBabyAgeSpeedMultiplier` and `bIsBaby=true`.
   - `SettingsProbeClient` wraps `ArkRconClient` for `ping`/`dump`/`reflect`/`invoke`
-    (`./gradlew :core:probeCommand`). `SettingsProbeRunner` reads the server's
-    `GameUserSettings.ini` / `Game.ini`, requests a dump and compares mapped values
+    (`./gradlew :core:probeCommand`). `reflect [ClassName ...]` can also resolve and
+    reflect instances of arbitrary classes via `Globals::GetObjectsOfClass` (used to inspect
+    `UPrimalGameSettingsData`; its live instance held defaults/zeros, so it is not used for
+    V1 values). `SettingsProbeRunner` reads the server's `GameUserSettings.ini` /
+    `Game.ini`, requests a dump and compares mapped values
     (`./gradlew :core:probeVerify -PserverDir=<install>`); `ProbeSnapshotVerifier`
-    performs the comparison automatically for every scalar modelled option present in
-    the snapshot. Latest live run: **126/126 mapped checks passing**, including
-    `PerPlatformMaxStructuresMultiplier=1.0` from the native `AShooterGameMode` field
-    (the `AShooterGameState` mirror remained `0.0`, showing why generic UPROPERTY-only
-    reflection was not sufficient).
+    performs the runtime-property comparison automatically for every scalar modelled
+    option present in the snapshot. Latest live runtime-property run:
+    **126/126 checks passing**, including `PerPlatformMaxStructuresMultiplier=1.0` from
+    the native `AShooterGameMode` field (the `AShooterGameState` mirror remained `0.0`,
+    showing why generic UPROPERTY-only reflection was not sufficient).
+  - **Launch-line verification:** `LaunchArgumentVerifier` reflects every `@ArgOption`
+    field on `Administration` and `Options` and compares the serialized expected launch
+    arguments with the actual process command line captured by the probe; it also verifies
+    the `-mods` mirror against `GameUserSettings.ini` `ActiveMods`. Secret-bearing fields
+    are verified presence-only and masked (`***`) in reports. Latest live run:
+    **189/189 total probe checks passing** (126 runtime properties + 62 launch arguments +
+    `ActiveMods`).
   - **Discovery:** `./gradlew :core:discoveryReport -PreflectionFile=<probe.jsonl>` diffs a
     live `reflection_dump` against the verification matrix and `ArkServerOptions.csv`,
     writing `docs/settings-runtime-discovery.md/.csv` (runtime-only new/unmodeled
@@ -80,8 +90,9 @@ This expands the L5 real-server acceptance section in
     direct matching property (`ActiveMapMod`, `ActiveMods`,
     `DestroyTamesOverTheSoftTameLimit`, `DifficultyOffset`, `MultiHome`,
     `NoTributeDownloads`, `OverrideStructurePlatformPrevention` - may map indirectly,
-    live on another object, be CLI/session-only, or indicate removal), and 263
-    ASA/Unknown wiki options not modelled.
+    live on another object, be CLI/session-only, or indicate removal; `ActiveMods` is
+    additionally verified through the launch-line `-mods` mirror), and 263 ASA/Unknown
+    wiki options not modelled.
 - **RCON size handling:** the expanded dump exceeded the 4096-byte Source RCON packet
   budget. The plugin writes the full snapshot/reflection to the JSONL artifact and
   returns `snapshot_file` + `snapshot_event` in the RCON reply (inline `snapshot` only

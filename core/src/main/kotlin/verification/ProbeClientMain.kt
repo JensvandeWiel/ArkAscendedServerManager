@@ -51,7 +51,7 @@ fun main(args: Array<String>) {
         when (action) {
             "ping" -> client.ping()
             "dump" -> client.dump()
-            "reflect" -> client.reflect()
+            "reflect" -> client.reflect(positional.drop(1))
             "invoke" -> {
                 val hookId = positional.getOrNull(1) ?: error("invoke requires <hook-id> <object-spec> [arg]")
                 val objectSpec = positional.getOrNull(2) ?: error("invoke requires <hook-id> <object-spec> [arg]")

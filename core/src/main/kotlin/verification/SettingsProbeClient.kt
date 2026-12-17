@@ -40,7 +40,15 @@ class SettingsProbeClient(
     suspend fun dump(): JsonObject = eventFromCommand("dump", "probe_dump")
 
     /** Returns the generic reflection dump (`reflection_dump` event). */
-    suspend fun reflect(): JsonObject = eventFromCommand("reflect", "reflection_dump")
+    suspend fun reflect(extraClasses: List<String> = emptyList()): JsonObject {
+        extraClasses.forEach { className ->
+            require(className.isNotBlank() && !className.contains(' ')) {
+                "reflected class name must not contain spaces"
+            }
+        }
+        val action = if (extraClasses.isEmpty()) "reflect" else "reflect ${extraClasses.joinToString(" ")}"
+        return eventFromCommand(action, "reflection_dump")
+    }
 
     /**
      * Invokes a data-driven hooked function. The probe plugin logs before/after

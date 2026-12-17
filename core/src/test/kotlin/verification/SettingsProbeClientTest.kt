@@ -95,7 +95,8 @@ class SettingsProbeClientTest {
                 val escaped = temp.toString().replace("\\", "\\\\")
                 FakeProbeRconServer { command ->
                     when (command) {
-                        "aasm.probe test-nonce reflect" ->
+                        "aasm.probe test-nonce reflect",
+                        "aasm.probe test-nonce reflect UPrimalGameSettingsData" ->
                             listOf("""{"ok":true,"schema_version":2,"snapshot_event":"reflection_dump","snapshot_file":"$escaped"}""")
                         "aasm.probe test-nonce invoke baby_age_update actor:APrimalDinoCharacter?bIsBaby=true 0.0" ->
                             listOf("""{"ok":true,"schema_version":2,"id":"baby_age_update","invoked":true}""")
@@ -118,6 +119,13 @@ class SettingsProbeClientTest {
                             "aasm.probe test-nonce invoke baby_age_update actor:APrimalDinoCharacter?bIsBaby=true 0.0",
                         ),
                         server.commands,
+                    )
+
+                    val extra = client.reflect(listOf("UPrimalGameSettingsData"))
+                    assertEquals("reflection_dump", extra["event"]?.jsonPrimitive?.content)
+                    assertEquals(
+                        "aasm.probe test-nonce reflect UPrimalGameSettingsData",
+                        server.commands.last(),
                     )
                 }
             } finally {

@@ -29,7 +29,7 @@ When enabled it:
 ```text
 aasm.probe <nonce> ping
 aasm.probe <nonce> dump
-aasm.probe <nonce> reflect
+aasm.probe <nonce> reflect [ClassName ...]
 aasm.probe <nonce> invoke <hook-id> <object-spec> [arg]
 ```
 
@@ -39,7 +39,9 @@ aasm.probe <nonce> invoke <hook-id> <object-spec> [arg]
   limit.
 - `reflect` writes a `reflection_dump` event with per-class property metadata (`name`,
   `type`, `offset`, `array_dim`, `source` = `uproperty`/`native`, current `value`) and
-  returns its file reference. It is the input for the Kotlin discovery report.
+  returns its file reference. It is the input for the Kotlin discovery report. Optional
+  class names after `reflect` resolve live instances via `Globals::GetObjectsOfClass` and
+  append them under labels such as `class:UPrimalGameSettingsData[0]`.
 - `invoke` calls a configured hook symbol with a resolved object spec and argument. The
   hook detour logs `hook` events with `phase` = `before`/`after`, `class`, `fields`
   (captured from the object via reflection) and `options` (resolved from the game mode /
@@ -138,8 +140,13 @@ $env:AASM_VERIFY_PROBE_NONCE = "test-nonce"
 
 # Generic reflection dump and discovery report
 .\gradlew.bat :core:probeCommand -PprobePort=27020 -PprobeAction=reflect
+.\gradlew.bat :core:probeCommand -PprobePort=27020 -PprobeAction=reflect -PprobeArgs=UPrimalGameSettingsData
 .\gradlew.bat :core:discoveryReport -PreflectionFile=C:\temp\aasm_probe.jsonl
 ```
+
+`probeVerify` compares both INI-backed runtime properties and all annotated launch-line
+options from `startup.bat` against the live process command line (plus the `-mods` mirror
+of `ActiveMods`).
 
 `discoveryReport` writes `docs/settings-runtime-discovery.md/.csv` and
 `docs/settings-usecases.csv`: runtime-only fields (new/unmodeled candidates), modelled

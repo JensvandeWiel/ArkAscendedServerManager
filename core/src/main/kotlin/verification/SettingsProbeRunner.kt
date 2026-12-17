@@ -2,7 +2,10 @@ package eu.wynq.arkascendedservermanager.core.verification
 
 import eu.wynq.arkascendedservermanager.core.ini.Game
 import eu.wynq.arkascendedservermanager.core.ini.GameUserSettings
+import eu.wynq.arkascendedservermanager.core.server.Settings
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.jsonPrimitive
 import serialization.IniSerializer
 import java.nio.file.Files
 import java.nio.file.Path
@@ -36,7 +39,29 @@ object SettingsProbeRunner {
         require(Files.isRegularFile(gamePath)) { "Game.ini not found at $gamePath" }
         val gus = IniSerializer.deserialize<GameUserSettings>(Files.readString(gameUserSettingsPath))
         val game = IniSerializer.deserialize<Game>(Files.readString(gamePath))
-        val checks = ProbeSnapshotVerifier.verify(snapshot, game.shooterGameMode, gus.serverSettings)
+        val checks = ProbeSnapshotVerifier.verify(snapshot, game.shooterGameMode, gus.serverSettings).toMutableList()
+
+        val startupScriptPath = installationDir.resolve("ShooterGame/Binaries/Win64/startup.bat")
+        if (Files.isRegularFile(startupScriptPath)) {
+            val commandLine = snapshot["command_line"]?.jsonPrimitive?.contentOrNull
+            if (commandLine == null) {
+                checks += ProbeSnapshotVerifier.Check(
+                    option = "command_line",
+                    snapshotPath = "command_line",
+                    expected = "running process command line",
+                    actual = null,
+                    passed = false,
+                    message = "snapshot has no command_line value",
+                )
+            } else {
+                val settings = Settings.fromStartupScriptString(Files.readString(startupScriptPath))
+                checks += LaunchArgumentVerifier.verify(
+                    settings = settings,
+                    commandLine = commandLine,
+                    activeMods = gus.serverSettings.activeMods,
+                )
+            }
+        }
         return ProbeVerificationReport(checks)
     }
 

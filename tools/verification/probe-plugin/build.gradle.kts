@@ -103,6 +103,7 @@ val nativeFieldClasses = listOf(
     "game_mode" to "AShooterGameMode",
     "game_state" to "AShooterGameState",
     "game_user_settings" to "UShooterGameUserSettings",
+    "game_settings_data" to "UPrimalGameSettingsData",
 )
 val nativeFieldManifest = layout.buildDirectory.file("generated/AasmNativeFields.inc")
 

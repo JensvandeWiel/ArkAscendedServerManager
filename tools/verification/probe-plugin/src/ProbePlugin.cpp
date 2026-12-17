@@ -14,6 +14,7 @@
 //   object, object_float, object_int, object_bool
 
 #include <API/ARK/Ark.h>
+#include <API/ARK/Globals.h>
 #include <ICommands.h>
 #include <IHooks.h>
 #include <Tools.h>
@@ -787,13 +788,59 @@ namespace
 		return snapshot;
 	}
 
-	nlohmann::json build_reflection_dump()
+	std::string manifest_label_for_class(const std::string& class_name)
+	{
+		for (const NativeFieldDescriptor& descriptor : kNativeFields)
+		{
+			if (class_name == descriptor.class_name)
+				return descriptor.object_label;
+		}
+		return {};
+	}
+
+	void add_class_reflection(nlohmann::json& objects, const std::string& class_name)
+	{
+		UClass* resolved = AsaApi::ResolveClass(class_name.c_str());
+		if (resolved == nullptr)
+		{
+			objects["class:" + class_name] = {
+				{"available", false},
+				{"error", "class not found"},
+			};
+			return;
+		}
+		TArray<UObject*> instances;
+		Globals::GetObjectsOfClass(resolved, instances, false,
+			EObjectFlags::RF_NoFlags, EInternalObjectFlags::None);
+		if (instances.Num() == 0)
+		{
+			objects["class:" + class_name] = {
+				{"available", false},
+				{"error", "no instances"},
+			};
+			return;
+		}
+		const std::string manifest_label = manifest_label_for_class(class_name);
+		const char* native_label = manifest_label.empty() ? nullptr : manifest_label.c_str();
+		for (int index = 0; index < instances.Num(); ++index)
+		{
+			UObjectBase* object = static_cast<UObjectBase*>(instances[index]);
+			if (object == nullptr)
+				continue;
+			const std::string label = "class:" + class_name + "[" + std::to_string(index) + "]";
+			objects[label] = reflect_object(object, true, native_label);
+		}
+	}
+
+	nlohmann::json build_reflection_dump(const std::vector<std::string>& extra_classes = {})
 	{
 		nlohmann::json dump = base_event("reflection_dump");
 		dump["api_version"] = AsaApi::Tools::GetApiVersion();
 		try
 		{
 			dump["objects"] = reflect_objects(true);
+			for (const std::string& class_name : extra_classes)
+				add_class_reflection(dump["objects"], class_name);
 		}
 		catch (const std::exception& error)
 		{
@@ -1341,7 +1388,10 @@ namespace
 				if (action == "reflect")
 				{
 					response["ok"] = true;
-					nlohmann::json reflection = build_reflection_dump();
+					std::vector<std::string> extra_classes;
+					for (int index = 2; index < tokens.Num(); ++index)
+						extra_classes.push_back(tokens[index].ToStringUTF8());
+					nlohmann::json reflection = build_reflection_dump(extra_classes);
 					send_file_event_response(connection, packet, response, reflection);
 					return;
 				}

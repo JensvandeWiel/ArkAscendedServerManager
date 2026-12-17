@@ -9,7 +9,12 @@ import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 
-internal fun snapshotFor(game: ShooterGameMode, settings: ServerSettings): JsonObject = buildJsonObject {
+internal fun snapshotFor(
+    game: ShooterGameMode,
+    settings: ServerSettings,
+    commandLine: String? = null,
+): JsonObject = buildJsonObject {
+    if (commandLine != null) put("command_line", commandLine)
     put(
         "game_mode",
         buildJsonObject {

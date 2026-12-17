@@ -308,6 +308,10 @@ private fun parseStartupScript(startupScript: String): ParsedStartupScript {
         }
     }
 
+    return parseArgumentTokens(argumentTokens)
+}
+
+internal fun parseArgumentTokens(argumentTokens: List<String>): ParsedStartupScript {
     var parsedMap: String? = null
     val queryValues = linkedMapOf<String, String>()
     val dashValues = linkedMapOf<String, String>()
@@ -338,6 +342,12 @@ private fun parseStartupScript(startupScript: String): ParsedStartupScript {
         dashValues = dashValues,
         flags = flags,
     )
+}
+
+/** Parses the actual process command line (executable path followed by server launch arguments). */
+internal fun parseProcessCommandLine(commandLine: String): ParsedStartupScript {
+    val tokens = tokenizeStartupString(commandLine)
+    return parseArgumentTokens(tokens.drop(1))
 }
 
 private fun tokenizeStartupString(input: String): List<String> {
