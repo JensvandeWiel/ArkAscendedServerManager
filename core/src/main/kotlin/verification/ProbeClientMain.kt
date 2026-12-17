@@ -35,7 +35,9 @@ fun main(args: Array<String>) {
         index++
     }
     val action = positional.singleOrNull() ?: "dump"
-    if (action != "ping" && action != "dump") error("action must be ping or dump")
+    if (action !in setOf("ping", "dump", "baby_probe", "baby_result")) {
+        error("action must be ping, dump, baby_probe or baby_result")
+    }
     if (nonce.isBlank()) error("--nonce or AASM_VERIFY_PROBE_NONCE is required")
     if (password.isBlank()) error("AASM_PROBE_PASSWORD or --password is required")
 
@@ -46,7 +48,13 @@ fun main(args: Array<String>) {
         prettyPrint = pretty
     }
     val result = runBlocking<JsonObject> {
-        if (action == "ping") client.ping() else client.dump()
+        when (action) {
+            "ping" -> client.ping()
+            "dump" -> client.dump()
+            "baby_probe" -> client.startBabyProbe()
+            "baby_result" -> client.babyProbeResult()
+            else -> error("unsupported action $action")
+        }
     }
     println(json.encodeToString(JsonElement.serializer(), result))
 }

@@ -59,6 +59,12 @@ class SettingsProbeClient(
         )
     }
 
+    /** Starts the V2/V3 baby maturation probe on an existing baby dino. */
+    suspend fun startBabyProbe(): JsonObject = command("baby_probe")
+
+    /** Returns `{ready, result}` for the baby maturation probe. */
+    suspend fun babyProbeResult(): JsonObject = command("baby_result")
+
     private suspend fun command(action: String): JsonObject {
         require(config.password.isNotEmpty()) { "RCON password must not be empty" }
         require(config.nonce.isNotEmpty()) { "AASM_VERIFY_PROBE_NONCE must not be empty" }

@@ -52,6 +52,20 @@ This expands the L5 real-server acceptance section in
   budget. The plugin writes the full snapshot to the JSONL artifact and returns
   `snapshot_file` + `snapshot_event` in the RCON reply (inline `snapshot` only when <=3000
   bytes); `SettingsProbeClient` reads the latest matching JSONL event transparently.
+- **Phase 2 started (first V2 hook + V3 attempt):** `APrimalDinoCharacter.ServerUpdateBabyAge(float)`
+  is hooked by name through AsaApi (hook install reported in `plugin_init`). Live run on
+  ARK 102.5 found `25655` dino actors with `2741` babies; `baby_probe`/`baby_result` RCON
+  commands (`SettingsProbeClient.startBabyProbe()`/`babyProbeResult()`) trigger and read
+  the probe. Hook events (`v2_baby_age_hook`) confirm the baby path calls
+  `ServerUpdateBabyAge` and expose the resolved `BabyMatureSpeedMultiplier` (`1.0`),
+  `ExtraBabyAgeSpeedMultiplier` (`4.4`), `BabyAgeSpeed` (`3e-6`) and `is_baby=true` — V2
+  evidence for `BabyMatureSpeedMultiplier` being present on the consumption path. Open V3
+  finding: the probe's direct `ServerUpdateBabyAge(0)` call updated
+  `LastUpdatedBabyAgeAtTime` and wrote back the expected-field state but did **not**
+  change `BabyAge` (`delta=0.0` vs expected `~5.99e-5`). Restored all modified baby
+  fields after the run. Further native analysis (check the virtual/consumer calls inside
+  the function and whether stasis gates age advancement) is needed before claiming V3
+  behavior verification.
 - **Semantics finding (open):** with `MaxPersonalTamedDinos=0` ("disables limit" per wiki)
   the engine field `AShooterGameMode.MaxPersonalTamedDinos` is `250`. Direct comparison of
   the 0 value is excluded pending a dedicated V2/V3 semantics probe; non-zero values remain

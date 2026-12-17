@@ -255,6 +255,219 @@ namespace
 			log_ready_once();
 	}
 
+	struct BabyProbeState
+	{
+		std::mutex mutex;
+		APrimalDinoCharacter* dino = nullptr;
+		unsigned long long baseline_tick_ms = 0;
+		float original_baby_age = 0.0f;
+		float original_last_baby_age = 0.0f;
+		long double original_last_updated = 0.0L;
+		bool active = false;
+		bool complete = false;
+		nlohmann::json result;
+	};
+
+	BabyProbeState g_baby_probe;
+
+	DECLARE_HOOK(APrimalDinoCharacter_ServerUpdateBabyAge, void, APrimalDinoCharacter*, float);
+
+	float current_baby_mature_multiplier()
+	{
+		auto* game_mode = AsaApi::GetApiUtils().GetShooterGameMode();
+		return game_mode != nullptr ? game_mode->BabyMatureSpeedMultiplierField() : 0.0f;
+	}
+
+	nlohmann::json baby_observation(
+		APrimalDinoCharacter* dino,
+		const char* event_name,
+		const char* phase,
+		float override_age_percent)
+	{
+		nlohmann::json event;
+		event["schema_version"] = kSchemaVersion;
+		event["event"] = event_name;
+		event["phase"] = phase;
+		event["pid"] = static_cast<unsigned long>(GetCurrentProcessId());
+		event["timestamp_ms"] = now_ms();
+		event["override_age_percent"] = override_age_percent;
+		event["game_mode_baby_mature_speed_multiplier"] = current_baby_mature_multiplier();
+		if (dino != nullptr)
+		{
+			event["baby_age"] = dino->BabyAgeField();
+			event["last_baby_age"] = dino->LastBabyAgeField();
+			event["baby_age_speed"] = dino->BabyAgeSpeedField();
+			event["extra_baby_age_speed_multiplier"] = dino->ExtraBabyAgeSpeedMultiplierField();
+			event["is_baby"] = dino->IsBaby();
+			event["last_updated_baby_age_at_time"] = static_cast<double>(dino->LastUpdatedBabyAgeAtTimeField());
+		}
+		return event;
+	}
+
+	void Hook_APrimalDinoCharacter_ServerUpdateBabyAge(APrimalDinoCharacter* dino, float override_age_percent)
+	{
+		if (g_enabled)
+			write_event(baby_observation(dino, "v2_baby_age_hook", "before", override_age_percent));
+		APrimalDinoCharacter_ServerUpdateBabyAge_original(dino, override_age_percent);
+		if (g_enabled)
+			write_event(baby_observation(dino, "v2_baby_age_hook", "after", override_age_percent));
+	}
+
+	APrimalDinoCharacter* find_baby_dino(size_t& dino_count, size_t& baby_count)
+	{
+		dino_count = 0;
+		baby_count = 0;
+		auto* world = AsaApi::GetApiUtils().GetWorld();
+		if (world == nullptr)
+			return nullptr;
+		auto* level = world->PersistentLevelField().Get();
+		if (level == nullptr)
+			return nullptr;
+		APrimalDinoCharacter* first_baby = nullptr;
+		const auto& actors = level->ActorsField();
+		for (auto* actor : actors)
+		{
+			if (actor == nullptr || !actor->IsA(APrimalDinoCharacter::GetPrivateStaticClass()))
+				continue;
+			++dino_count;
+			auto* dino = static_cast<APrimalDinoCharacter*>(actor);
+			if (dino->IsBaby() || dino->BabyAgeField() < 1.0f)
+			{
+				++baby_count;
+				if (first_baby == nullptr)
+					first_baby = dino;
+			}
+		}
+		return first_baby;
+	}
+
+	double baby_age_expected_delta(
+		double elapsed_seconds,
+		float baby_age_speed,
+		float extra_baby_age_speed_multiplier,
+		float baby_mature_multiplier);
+
+	void on_baby_probe_timer()
+	{
+		APrimalDinoCharacter* dino = nullptr;
+		float original_baby_age = 0.0f;
+		float original_last_baby_age = 0.0f;
+		long double original_last_updated = 0.0L;
+		{
+			std::lock_guard<std::mutex> lock(g_baby_probe.mutex);
+			if (!g_baby_probe.active || g_baby_probe.complete)
+				return;
+			if (GetTickCount64() - g_baby_probe.baseline_tick_ms < 2000)
+				return;
+			dino = g_baby_probe.dino;
+			original_baby_age = g_baby_probe.original_baby_age;
+			original_last_baby_age = g_baby_probe.original_last_baby_age;
+			original_last_updated = g_baby_probe.original_last_updated;
+		}
+		if (dino == nullptr)
+			return;
+
+		try
+		{
+			auto* world = AsaApi::GetApiUtils().GetWorld();
+			const float before = dino->BabyAgeField();
+			const long double last_updated_before = dino->LastUpdatedBabyAgeAtTimeField();
+			const double persistent_time = world != nullptr
+				? static_cast<double>(world->PersistentTimeField())
+				: 0.0;
+			const double raw_elapsed = persistent_time - static_cast<double>(last_updated_before);
+			const double elapsed_for_expected = raw_elapsed > 0.0 ? raw_elapsed : 0.0;
+
+			dino->ServerUpdateBabyAge(0.0f);
+			const float after = dino->BabyAgeField();
+			const double delta = static_cast<double>(after) - static_cast<double>(before);
+			nlohmann::json result = baby_observation(dino, "v3_baby_probe_result", "result", 0.0f);
+			result["baby_age_before"] = before;
+			result["baby_age_after"] = after;
+			result["baby_age_delta"] = delta;
+			result["last_updated_before"] = static_cast<double>(last_updated_before);
+			result["world_persistent_time"] = persistent_time;
+			result["elapsed_for_expected_seconds"] = elapsed_for_expected;
+			result["baby_mature_expected_delta"] = baby_age_expected_delta(
+				elapsed_for_expected,
+				dino->BabyAgeSpeedField(),
+				dino->ExtraBabyAgeSpeedMultiplierField(),
+				current_baby_mature_multiplier());
+			result["native_call_advanced_age"] = delta != 0.0;
+			write_event(result);
+
+			try
+			{
+				dino->BabyAgeField() = original_baby_age;
+				dino->LastBabyAgeField() = original_last_baby_age;
+				dino->LastUpdatedBabyAgeAtTimeField() = original_last_updated;
+			}
+			catch (...)
+			{
+			}
+
+			{
+				std::lock_guard<std::mutex> lock(g_baby_probe.mutex);
+				g_baby_probe.dino = nullptr;
+				g_baby_probe.complete = true;
+				g_baby_probe.result = result;
+			}
+		}
+		catch (const std::exception& error)
+		{
+			nlohmann::json result;
+			result["event"] = "v3_baby_probe_result";
+			result["error"] = error.what();
+			write_event(result);
+			std::lock_guard<std::mutex> lock(g_baby_probe.mutex);
+			g_baby_probe.complete = true;
+			g_baby_probe.result = result;
+		}
+		AsaApi::GetCommands().RemoveOnTimerCallback("AasmVerificationProbe.BabyProbe");
+	}
+
+	double baby_age_expected_delta(
+		double elapsed_seconds,
+		float baby_age_speed,
+		float extra_baby_age_speed_multiplier,
+		float baby_mature_multiplier)
+	{
+		return elapsed_seconds *
+			static_cast<double>(baby_age_speed) *
+			static_cast<double>(extra_baby_age_speed_multiplier) *
+			static_cast<double>(baby_mature_multiplier);
+	}
+
+	void start_baby_probe()
+	{
+		size_t dino_count = 0;
+		size_t baby_count = 0;
+		auto* baby = find_baby_dino(dino_count, baby_count);
+		write_event({{"event", "v3_baby_probe_scan"}, {"dino_count", dino_count}, {"baby_count", baby_count}});
+		if (baby == nullptr)
+			throw std::runtime_error(
+				"no existing baby dino actor found (scanned " + std::to_string(dino_count) + " dinos)");
+
+		auto start_event = baby_observation(baby, "v3_baby_probe_start", "start", 0.0f);
+		start_event["dino_count"] = dino_count;
+		start_event["baby_count"] = baby_count;
+		write_event(start_event);
+
+		{
+			std::lock_guard<std::mutex> lock(g_baby_probe.mutex);
+			g_baby_probe.dino = baby;
+			g_baby_probe.baseline_tick_ms = GetTickCount64();
+			g_baby_probe.original_baby_age = baby->BabyAgeField();
+			g_baby_probe.original_last_baby_age = baby->LastBabyAgeField();
+			g_baby_probe.original_last_updated = baby->LastUpdatedBabyAgeAtTimeField();
+			g_baby_probe.active = true;
+			g_baby_probe.complete = false;
+			g_baby_probe.result = nlohmann::json::object();
+		}
+		AsaApi::GetCommands().RemoveOnTimerCallback("AasmVerificationProbe.BabyProbe");
+		AsaApi::GetCommands().AddOnTimerCallback("AasmVerificationProbe.BabyProbe", &on_baby_probe_timer);
+	}
+
 	void send_rcon(RCONClientConnection* connection, int packet_id, const nlohmann::json& response)
 	{
 		FString reply = FString::FromStringUTF8(response.dump());
@@ -265,8 +478,12 @@ namespace
 	{
 		if (!g_enabled)
 			return;
+		AsaApi::GetCommands().RemoveOnTimerCallback("AasmVerificationProbe.BabyProbe");
 		AsaApi::GetCommands().RemoveRconCommand("aasm.probe");
 		AsaApi::GetHooks().DisableHook("AShooterGameMode.BeginPlay()", Hook_AShooterGameMode_BeginPlay);
+		AsaApi::GetHooks().DisableHook(
+			"APrimalDinoCharacter.ServerUpdateBabyAge(float)",
+			Hook_APrimalDinoCharacter_ServerUpdateBabyAge);
 	}
 
 	class ProbeCommand
@@ -319,8 +536,28 @@ namespace
 					return;
 				}
 
+				if (action == "baby_probe")
+				{
+					start_baby_probe();
+					response["ok"] = true;
+					response["started"] = true;
+					send_rcon(connection, packet->Id, response);
+					return;
+				}
+
+				if (action == "baby_result")
+				{
+					std::lock_guard<std::mutex> lock(g_baby_probe.mutex);
+					response["ok"] = true;
+					response["ready"] = g_baby_probe.complete;
+					if (g_baby_probe.complete)
+						response["result"] = g_baby_probe.result;
+					send_rcon(connection, packet->Id, response);
+					return;
+				}
+
 				response["ok"] = false;
-				response["error"] = "usage: aasm.probe <nonce> ping|dump";
+				response["error"] = "usage: aasm.probe <nonce> ping|dump|baby_probe|baby_result";
 			}
 			catch (const std::exception& error)
 			{
@@ -367,12 +604,16 @@ extern "C" __declspec(dllexport) void Plugin_Init()
 	init["api_version"] = AsaApi::Tools::GetApiVersion();
 	init["command_line"] = command_line_utf8();
 	init["output_path"] = g_output_path.string();
-	write_event(init);
 
 	AsaApi::GetHooks().SetHook(
 		"AShooterGameMode.BeginPlay()",
 		Hook_AShooterGameMode_BeginPlay,
 		&AShooterGameMode_BeginPlay_original);
+	init["v2_baby_age_hook_installed"] = AsaApi::GetHooks().SetHook(
+		"APrimalDinoCharacter.ServerUpdateBabyAge(float)",
+		Hook_APrimalDinoCharacter_ServerUpdateBabyAge,
+		&APrimalDinoCharacter_ServerUpdateBabyAge_original);
+	write_event(init);
 	AsaApi::GetCommands().AddRconCommand("aasm.probe", &ProbeCommand::rcon);
 
 	if (AsaApi::GetApiUtils().GetStatus() == AsaApi::ServerStatus::Ready)
