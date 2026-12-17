@@ -63,7 +63,7 @@ class V3ProbeRunnerTest {
             current
         }
         val cases = V3ProbeManifest.parse(repoRoot.resolve("tools/verification/v3/probes.json"))
-        assertEquals(5, cases.size)
+        assertEquals(6, cases.size)
         assertTrue(cases.any { it.id == "day-cycle-speed-scale" })
         assertTrue(cases.any { it.id == "dino-damage-multiplier" && it.secondObjectSpec != null })
         assertTrue(cases.any { it.id == "baby-cuddle-interval-multiplier" })
@@ -74,12 +74,14 @@ class V3ProbeRunnerTest {
             V3ProbeEvaluator.evaluate(cases[2], 28800.0, 57600.0, restored = true),
             V3ProbeEvaluator.evaluate(cases[3], 14400.0, 7200.0, restored = true),
             V3ProbeEvaluator.evaluate(cases[4], 1.0, 2.0, restored = true),
+            V3ProbeEvaluator.evaluate(cases[5], 0.77, 1.54, restored = true),
         )
         val rendered = V3ProbeReport.render(results)
         val parsed = Json.parseToJsonElement(rendered).jsonObject
-        assertEquals(5, parsed["summary"]?.jsonObject?.get("pass")?.jsonPrimitive?.content?.toInt())
+        assertEquals(6, parsed["summary"]?.jsonObject?.get("pass")?.jsonPrimitive?.content?.toInt())
         assertTrue(rendered.contains("day-cycle-speed-scale"))
         assertTrue(rendered.contains("dino-damage-multiplier"))
+        assertTrue(rendered.contains("day-time-speed-scale"))
         assertFalse(rendered.contains("a90abf15b72abb51"))
         assertEquals(rendered, V3ProbeReport.render(results))
     }

@@ -10,12 +10,12 @@ V3 is never inferred from a hook event alone: only executed controlled mutation/
 
 ## Phase 3 gate: **BLOCKED**
 
-- P0/P1 blockers: **254**
+- P0/P1 blockers: **253**
 - `P0-unknown-server`: **58** blocked / 59 total
 - `P0-unknown-launch`: **8** blocked / 8 total
 - `P0-unknown-external`: **0** blocked / 1 total
 - `P1-unsure-known`: **0** blocked / 4 total
-- `P1-server-effective`: **140** blocked / 144 total
+- `P1-server-effective`: **139** blocked / 144 total
 - `P1-launch`: **48** blocked / 48 total
 - V3 verified-effective families: **3/11** (Breeding, Eggs & Imprinting, Dino Stats, Combat & Spawns, World, Time, Weather & Saving)
 
@@ -24,8 +24,8 @@ V3 is never inferred from a hook event alone: only executed controlled mutation/
 - Total options: **293**
 - V1: `loaded-observed`=202, `not-observed-direct`=13, `launch-line-verified`=61, `runtime-property-observed`=11, `manual-client-required`=6
 - V2: `planned-family-probe`=155, `hook-observed`=48, `planned-engine-parser-probe`=61, `mock-service-required`=8, `app-only-no-server-behavior`=4, `manual-client-required`=17
-- V3: `planned`=154, `behavior-probe-required`=42, `verified-effective`=5, `planned-engine-behavior-probe`=56, `closed-external-service`=8, `closed-app-only`=9, `v3-finding-open`=1, `semantics-finding-open`=1, `closed-client-only`=17
-- Gate: `blocked`=254, `closed`=10, `not-in-p0-p1-gate`=29
+- V3: `planned`=154, `behavior-probe-required`=41, `verified-effective`=6, `planned-engine-behavior-probe`=56, `closed-external-service`=8, `closed-app-only`=9, `v3-finding-open`=1, `semantics-finding-open`=1, `closed-client-only`=17
+- Gate: `blocked`=253, `closed`=11, `not-in-p0-p1-gate`=29
 - Hook manifest: **25/29** hooks observed
 - Families with observed V2 hook options: **10/11**
 
@@ -76,6 +76,7 @@ External Services & URLs
 | `EggHatchSpeedMultiplier` | Breeding, Eggs & Imprinting | egg-hatch-speed-multiplier: pass (baseline=28800.0, mutated=14400.0, ratio=0.5, restored=true) [controlled mutation -> engine getter/behavior probe] |
 | `DinoDamageMultiplier` | Dino Stats, Combat & Spawns | dino-damage-multiplier: pass (baseline=1.0, mutated=2.0, ratio=2.0, restored=true) [controlled mutation -> engine getter/behavior probe] |
 | `DayCycleSpeedScale` | World, Time, Weather & Saving | day-cycle-speed-scale: pass (baseline=0.7699999809265137, mutated=1.5399999618530273, ratio=2.0, restored=true) [controlled mutation -> engine getter/behavior probe] |
+| `DayTimeSpeedScale` | World, Time, Weather & Saving | day-time-speed-scale: pass (baseline=0.7699999809265137, mutated=1.5399999618530273, ratio=2.0, restored=true) [controlled mutation -> engine getter/behavior probe] |
 
 ## V3 closures (documented non-server rows)
 
@@ -162,7 +163,7 @@ External Services & URLs
 | `GlobalItemDecompositionTimeMultiplier` | `P1-server-effective` | Items, Crops, Loot & Spoiling | loaded-observed | inventory_spoiling | inventory_spoiling (PrimalInventoryBP_TekCaveTribute_C, PrimalInventoryBP_TributeTerminal_Blue_C, PrimalInventoryBP_TributeTerminal_Green_C, PrimalInventoryBP_TributeTerminal_Red_C | behavior-probe-required |
 | `GlobalSpoilingTimeMultiplier` | `P1-server-effective` | Items, Crops, Loot & Spoiling | loaded-observed | inventory_spoiling, dino_saddled_spoil_read, item_spoiling_time_read | inventory_spoiling (PrimalInventoryBP_TekCaveTribute_C, PrimalInventoryBP_TributeTerminal_Blue_C, PrimalInventoryBP_TributeTerminal_Green_C, PrimalInventoryBP_TributeTerminal_Red_C | behavior-probe-required |
 | `DayCycleSpeedScale` | `P1-server-effective` | World, Time, Weather & Saving | loaded-observed | day_cycle_speed | day_cycle_speed (TestGameMode_C)=1.0 | verified-effective |
-| `DayTimeSpeedScale` | `P1-server-effective` | World, Time, Weather & Saving | loaded-observed | day_cycle_speed | day_cycle_speed (TestGameMode_C)=1.0 | behavior-probe-required |
+| `DayTimeSpeedScale` | `P1-server-effective` | World, Time, Weather & Saving | loaded-observed | day_cycle_speed | day_cycle_speed (TestGameMode_C)=1.0 | verified-effective |
 | `NightTimeSpeedScale` | `P1-server-effective` | World, Time, Weather & Saving | loaded-observed | day_cycle_speed | day_cycle_speed (TestGameMode_C)=1.0 | behavior-probe-required |
 | `PreventOfflinePvP` | `P1-server-effective` | World, Time, Weather & Saving | loaded-observed | offline_pvp_status, offline_damage_prevention_read | offline_pvp_status (ShooterGameState)=false; offline_damage_prevention_read (ShooterGameState)=false | behavior-probe-required |
 | `PreventOfflinePvPInterval` | `P1-server-effective` | World, Time, Weather & Saving | loaded-observed | offline_pvp_status, offline_damage_prevention_read | offline_pvp_status (ShooterGameState)=0.0; offline_damage_prevention_read (ShooterGameState)=0.0 | behavior-probe-required |
@@ -381,7 +382,6 @@ External Services & URLs
 | `P1-server-effective` | `ResourcesRespawnPeriodMultiplier` | `server-effective` | Items, Crops, Loot & Spoiling | `loaded-observed` | `planned-family-probe` | `planned` | `blocked` | Add V2 hook and V3 behavior probe for Items, Crops, Loot & Spoiling |
 | `P1-server-effective` | `AutoSavePeriodMinutes` | `server-effective` | World, Time, Weather & Saving | `loaded-observed` | `planned-family-probe` | `planned` | `blocked` | Add V2 hook and V3 behavior probe for World, Time, Weather & Saving |
 | `P1-server-effective` | `bUseSingleplayerSettings` | `server-effective` | World, Time, Weather & Saving | `loaded-observed` | `planned-family-probe` | `planned` | `blocked` | Add V2 hook and V3 behavior probe for World, Time, Weather & Saving |
-| `P1-server-effective` | `DayTimeSpeedScale` | `server-effective` | World, Time, Weather & Saving | `loaded-observed` | `hook-observed` | `behavior-probe-required` | `blocked` | Add controlled V3 behavior probe for hook day_cycle_speed option family World, Time, Weather & Saving |
 | `P1-server-effective` | `DifficultyOffset` | `server-effective` | World, Time, Weather & Saving | `not-observed-direct` | `planned-family-probe` | `planned` | `blocked` | Confirm indirect mapping/rename/removal first |
 | `P1-server-effective` | `DisableWeatherFog` | `server-effective` | World, Time, Weather & Saving | `loaded-observed` | `planned-family-probe` | `planned` | `blocked` | Add V2 hook and V3 behavior probe for World, Time, Weather & Saving |
 | `P1-server-effective` | `NightTimeSpeedScale` | `server-effective` | World, Time, Weather & Saving | `loaded-observed` | `hook-observed` | `behavior-probe-required` | `blocked` | Add controlled V3 behavior probe for hook day_cycle_speed option family World, Time, Weather & Saving |
@@ -447,3 +447,4 @@ External Services & URLs
 | `P1-launch` | `disabledinonetrangescaling` | `launch-only` | Structures, Building & Decay | `launch-line-verified` | `planned-engine-parser-probe` | `planned-engine-behavior-probe` | `blocked` | Add engine parser/behavior probe after launch-line V1 |
 | `P1-launch` | `ForceAllowCaveFlyers` | `launch-only` | Structures, Building & Decay | `launch-line-verified` | `planned-engine-parser-probe` | `planned-engine-behavior-probe` | `blocked` | Add engine parser/behavior probe after launch-line V1 |
 | `P1-launch` | `ServerPlatform` | `launch-only` | Structures, Building & Decay | `launch-line-verified` | `planned-engine-parser-probe` | `planned-engine-behavior-probe` | `blocked` | Add engine parser/behavior probe after launch-line V1 |
+| `P1-launch` | `DisableCustomCosmetics` | `launch-only` | Items, Crops, Loot & Spoiling | `launch-line-verified` | `planned-engine-parser-probe` | `planned-engine-behavior-probe` | `blocked` | Add engine parser/behavior probe after launch-line V1 |

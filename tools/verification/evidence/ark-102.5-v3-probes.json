@@ -5,8 +5,8 @@
     "collected_at": "2026-12-17",
     "probe_manifest": "tools/verification/v3/probes.json",
     "summary": {
-        "total": 5,
-        "pass": 5,
+        "total": 6,
+        "pass": 6,
         "fail": 0,
         "inconclusive": 0
     },
@@ -153,6 +153,33 @@
             },
             "baseline_return": 1.0,
             "mutated_return": 2.0,
+            "ratio": 2.0,
+            "verdict": "pass",
+            "restored": true,
+            "hook_events_note": "hook before/after events written to probe JSONL by plugin"
+        },
+        {
+            "id": "day-time-speed-scale",
+            "family": "World, Time, Weather & Saving",
+            "options": [
+                "DayTimeSpeedScale"
+            ],
+            "hook_id": "day_cycle_speed_read",
+            "object_spec": "game_state",
+            "mutations": [
+                {
+                    "object": "game_state",
+                    "field": "DayTimeSpeedScale",
+                    "value": "2.0"
+                }
+            ],
+            "expected": {
+                "kind": "ratio",
+                "factor": 2.0,
+                "tolerance": 0.05
+            },
+            "baseline_return": 0.7699999809265137,
+            "mutated_return": 1.5399999618530273,
             "ratio": 2.0,
             "verdict": "pass",
             "restored": true,

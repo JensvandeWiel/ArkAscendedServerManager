@@ -117,6 +117,27 @@
         "factor": 2.0,
         "tolerance": 0.05
       }
+    },
+    {
+      "id": "day-time-speed-scale",
+      "family": "World, Time, Weather & Saving",
+      "options": [
+        "DayTimeSpeedScale"
+      ],
+      "hook_id": "day_cycle_speed_read",
+      "object_spec": "game_state",
+      "mutations": [
+        {
+          "object": "game_state",
+          "field": "DayTimeSpeedScale",
+          "value": "2.0"
+        }
+      ],
+      "expect": {
+        "kind": "ratio",
+        "factor": 2.0,
+        "tolerance": 0.05
+      }
     }
   ]
 }

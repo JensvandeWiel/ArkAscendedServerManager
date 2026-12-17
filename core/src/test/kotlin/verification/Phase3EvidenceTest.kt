@@ -66,6 +66,7 @@ class Phase3EvidenceTest {
                 "BabyCuddleIntervalMultiplier",
                 "DinoDamageMultiplier",
                 "DayCycleSpeedScale",
+                "DayTimeSpeedScale",
                 "EggHatchSpeedMultiplier",
                 "TamedDinoDamageMultiplier",
             ),
@@ -78,7 +79,7 @@ class Phase3EvidenceTest {
         assertEquals(17, rows.count { it.v3Status == "closed-client-only" })
         assertEquals(8, rows.count { it.v3Status == "closed-external-service" })
         assertEquals(9, rows.count { it.v3Status == "closed-app-only" })
-        assertEquals(254, rows.count { it.gateStatus == "blocked" })
+        assertEquals(253, rows.count { it.gateStatus == "blocked" })
         assertTrue(rows.any { it.option == "ServerCrosshair" && it.v3Status == "closed-client-only" })
         assertTrue(rows.any { it.option == "BanListURL" && it.v3Status == "closed-external-service" })
         assertTrue(rows.any { it.option == "OldConsole" && it.v3Status == "closed-app-only" })
