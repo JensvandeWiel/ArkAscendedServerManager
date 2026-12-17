@@ -102,11 +102,6 @@
       "second_object_spec": "actor:APrimalDinoCharacter?bIsBaby=True",
       "mutations": [
         {
-          "object": "actor:APrimalDinoCharacter?bIsBaby=True",
-          "field": "TargetingTeam",
-          "value": "50001"
-        },
-        {
           "object": "game_mode",
           "field": "TamedDinoDamageMultiplier",
           "value": "2.0"
@@ -116,7 +111,14 @@
         "kind": "ratio",
         "factor": 2.0,
         "tolerance": 0.05
-      }
+      },
+      "fixture_mutations": [
+        {
+          "object": "actor:APrimalDinoCharacter?bIsBaby=True",
+          "field": "TargetingTeam",
+          "value": "50001"
+        }
+      ]
     },
     {
       "id": "day-time-speed-scale",
@@ -224,6 +226,34 @@
       "expect": {
         "kind": "ratio-at-least",
         "factor": 3.0
+      }
+    },
+    {
+      "id": "night-time-speed-scale",
+      "family": "World, Time, Weather & Saving",
+      "options": [
+        "NightTimeSpeedScale"
+      ],
+      "hook_id": "day_cycle_speed_read",
+      "object_spec": "game_state",
+      "fixture_mutations": [
+        {
+          "object": "class:ADayCycleManager",
+          "field": "CurrentTime",
+          "value": "0.0"
+        }
+      ],
+      "mutations": [
+        {
+          "object": "game_state",
+          "field": "NightTimeSpeedScale",
+          "value": "2.0"
+        }
+      ],
+      "expect": {
+        "kind": "ratio",
+        "factor": 2.0,
+        "tolerance": 0.05
       }
     }
   ]

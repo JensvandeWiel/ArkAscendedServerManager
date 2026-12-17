@@ -63,11 +63,12 @@ class V3ProbeRunnerTest {
             current
         }
         val cases = V3ProbeManifest.parse(repoRoot.resolve("tools/verification/v3/probes.json"))
-        assertEquals(10, cases.size)
+        assertEquals(11, cases.size)
         assertTrue(cases.any { it.id == "day-cycle-speed-scale" })
         assertTrue(cases.any { it.id == "dino-damage-multiplier" && it.secondObjectSpec != null })
         assertTrue(cases.any { it.id == "baby-cuddle-interval-multiplier" })
         assertTrue(cases.any { it.id == "mating-interval-multiplier" && it.observeField == "NextAllowedMatingTime" })
+        assertTrue(cases.any { it.id == "night-time-speed-scale" && it.fixtureMutations.isNotEmpty() })
 
         val results = listOf(
             V3ProbeEvaluator.evaluate(cases[0], 0.77, 1.54, restored = true),
@@ -80,10 +81,11 @@ class V3ProbeRunnerTest {
             V3ProbeEvaluator.evaluate(cases[7], 345600.0, 691200.0, restored = true),
             V3ProbeEvaluator.evaluate(cases[8], 100.0, 200.0, restored = true),
             V3ProbeEvaluator.evaluate(cases[9], 118366.578125, 762601.875, restored = true),
+            V3ProbeEvaluator.evaluate(cases[10], 1.0, 2.0, restored = true),
         )
         val rendered = V3ProbeReport.render(results)
         val parsed = Json.parseToJsonElement(rendered).jsonObject
-        assertEquals(10, parsed["summary"]?.jsonObject?.get("pass")?.jsonPrimitive?.content?.toInt())
+        assertEquals(11, parsed["summary"]?.jsonObject?.get("pass")?.jsonPrimitive?.content?.toInt())
         assertTrue(rendered.contains("day-cycle-speed-scale"))
         assertTrue(rendered.contains("dino-damage-multiplier"))
         assertTrue(rendered.contains("day-time-speed-scale"))
@@ -92,6 +94,8 @@ class V3ProbeRunnerTest {
         assertTrue(rendered.contains("item-stack-size-multiplier"))
         assertTrue(rendered.contains("mating-interval-multiplier"))
         assertTrue(rendered.contains("observe_field"))
+        assertTrue(rendered.contains("night-time-speed-scale"))
+        assertTrue(rendered.contains("fixture_mutations"))
         assertFalse(rendered.contains("a90abf15b72abb51"))
         assertEquals(rendered, V3ProbeReport.render(results))
     }

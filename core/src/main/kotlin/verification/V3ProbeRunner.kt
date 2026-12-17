@@ -44,6 +44,7 @@ data class V3ProbeCase(
     val invokeArg: String? = null,
     val observeObjectSpec: String? = null,
     val observeField: String? = null,
+    val fixtureMutations: List<V3Mutation> = emptyList(),
     val mutations: List<V3Mutation>,
     val expect: V3Expectation,
     val delayBeforeMutatedInvokeMs: Long = 0,
@@ -66,14 +67,15 @@ object V3ProbeManifest {
         val probes = root["probes"]?.jsonArray ?: error("V3 manifest missing 'probes' array: $path")
         return probes.map { element ->
             val obj = element.jsonObject
-            val mutations = obj["mutations"]?.jsonArray.orEmpty().map { mutationEl ->
+            fun parseMutations(key: String) = obj[key]?.jsonArray.orEmpty().map { mutationEl ->
                 val m = mutationEl.jsonObject
                 V3Mutation(
-                    objectSpec = m["object"]?.jsonPrimitive?.contentOrNull ?: error("mutation missing object"),
-                    field = m["field"]?.jsonPrimitive?.contentOrNull ?: error("mutation missing field"),
-                    value = m["value"]?.jsonPrimitive?.contentOrNull ?: error("mutation missing value"),
+                    objectSpec = m["object"]?.jsonPrimitive?.contentOrNull ?: error("$key missing object"),
+                    field = m["field"]?.jsonPrimitive?.contentOrNull ?: error("$key missing field"),
+                    value = m["value"]?.jsonPrimitive?.contentOrNull ?: error("$key missing value"),
                 )
             }
+            val mutations = parseMutations("mutations")
             val expectObj = obj["expect"]?.jsonObject ?: error("probe missing expect")
             V3ProbeCase(
                 id = obj["id"]?.jsonPrimitive?.contentOrNull ?: error("probe missing id"),
@@ -85,6 +87,7 @@ object V3ProbeManifest {
                 invokeArg = obj["invoke_arg"]?.jsonPrimitive?.contentOrNull?.takeIf { it.isNotBlank() },
                 observeObjectSpec = obj["observe_object"]?.jsonPrimitive?.contentOrNull?.takeIf { it.isNotBlank() },
                 observeField = obj["observe_field"]?.jsonPrimitive?.contentOrNull?.takeIf { it.isNotBlank() },
+                fixtureMutations = parseMutations("fixture_mutations"),
                 mutations = mutations,
                 expect = V3Expectation(
                     kind = expectObj["kind"]?.jsonPrimitive?.contentOrNull ?: error("expect missing kind"),
@@ -151,6 +154,7 @@ class Phase3V3Runner(
     private suspend fun runCase(case: V3ProbeCase): V3ProbeResult {
         var baseline: Double? = null
         var mutated: Double? = null
+        val fixtureOriginals = mutableListOf<Pair<V3Mutation, String>>()
         val originals = mutableListOf<Pair<V3Mutation, String>>()
         var observeOriginal: String? = null
         var restored = true
@@ -160,6 +164,12 @@ class Phase3V3Runner(
         try {
             if (observeObject != null && observeField != null) {
                 observeOriginal = responseValueRaw(client.getField(observeObject, observeField))
+            }
+            for (fixture in case.fixtureMutations) {
+                val oldResponse = client.getField(fixture.objectSpec, fixture.field)
+                val oldValue = responseValueRaw(oldResponse)
+                fixtureOriginals += fixture to oldValue
+                client.setField(fixture.objectSpec, fixture.field, fixture.value)
             }
             baseline = invokeValue(case)
             for (mutation in case.mutations) {
@@ -178,6 +188,16 @@ class Phase3V3Runner(
             for ((mutation, oldValue) in originals.asReversed()) {
                 runCatching {
                     val restoreResponse = client.setField(mutation.objectSpec, mutation.field, oldValue)
+                    if (restoreResponse["ok"]?.jsonPrimitive?.booleanOrNull != true) {
+                        restored = false
+                    }
+                }.onFailure {
+                    restored = false
+                }
+            }
+            for ((fixture, oldValue) in fixtureOriginals.asReversed()) {
+                runCatching {
+                    val restoreResponse = client.setField(fixture.objectSpec, fixture.field, oldValue)
                     if (restoreResponse["ok"]?.jsonPrimitive?.booleanOrNull != true) {
                         restored = false
                     }
@@ -263,6 +283,17 @@ object V3ProbeReport {
                         result.case.invokeArg?.let { put("invoke_arg", it) }
                         result.case.observeObjectSpec?.let { put("observe_object", it) }
                         result.case.observeField?.let { put("observe_field", it) }
+                        if (result.case.fixtureMutations.isNotEmpty()) {
+                            put("fixture_mutations", buildJsonArray {
+                                result.case.fixtureMutations.forEach { fixture ->
+                                    add(buildJsonObject {
+                                        put("object", fixture.objectSpec)
+                                        put("field", fixture.field)
+                                        put("value", fixture.value)
+                                    })
+                                }
+                            })
+                        }
                         put("mutations", buildJsonArray {
                             result.case.mutations.forEach { mutation ->
                                 add(buildJsonObject {

@@ -5,8 +5,8 @@
     "collected_at": "2026-12-17",
     "probe_manifest": "tools/verification/v3/probes.json",
     "summary": {
-        "total": 10,
-        "pass": 10,
+        "total": 11,
+        "pass": 11,
         "fail": 0,
         "inconclusive": 0
     },
@@ -134,12 +134,14 @@
             "hook_id": "dino_damage_multiplier_read",
             "object_spec": "game_mode",
             "second_object_spec": "actor:APrimalDinoCharacter?bIsBaby=True",
-            "mutations": [
+            "fixture_mutations": [
                 {
                     "object": "actor:APrimalDinoCharacter?bIsBaby=True",
                     "field": "TargetingTeam",
                     "value": "50001"
-                },
+                }
+            ],
+            "mutations": [
                 {
                     "object": "game_mode",
                     "field": "TamedDinoDamageMultiplier",
@@ -290,9 +292,43 @@
                 "factor": 3.0,
                 "tolerance": 0.05
             },
-            "baseline_return": 68896.9296875,
-            "mutated_return": 904230.9375,
-            "ratio": 13.124401066947037,
+            "baseline_return": 143745.765625,
+            "mutated_return": 1112373.28125,
+            "ratio": 7.738476861655381,
+            "verdict": "pass",
+            "restored": true,
+            "hook_events_note": "hook before/after events written to probe JSONL by plugin"
+        },
+        {
+            "id": "night-time-speed-scale",
+            "family": "World, Time, Weather & Saving",
+            "options": [
+                "NightTimeSpeedScale"
+            ],
+            "hook_id": "day_cycle_speed_read",
+            "object_spec": "game_state",
+            "fixture_mutations": [
+                {
+                    "object": "class:ADayCycleManager",
+                    "field": "CurrentTime",
+                    "value": "0.0"
+                }
+            ],
+            "mutations": [
+                {
+                    "object": "game_state",
+                    "field": "NightTimeSpeedScale",
+                    "value": "2.0"
+                }
+            ],
+            "expected": {
+                "kind": "ratio",
+                "factor": 2.0,
+                "tolerance": 0.05
+            },
+            "baseline_return": 1.0,
+            "mutated_return": 2.0,
+            "ratio": 2.0,
             "verdict": "pass",
             "restored": true,
             "hook_events_note": "hook before/after events written to probe JSONL by plugin"

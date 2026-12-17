@@ -184,7 +184,8 @@ The V3 manifest is `tools/verification/v3/probes.json`; results are written to
 `tools/verification/evidence/ark-102.5-v3-probes.json`. A pass requires the controlled
 mutation to change the engine-reported value by the expected factor (or `ratio-at-least` for
 randomized engine formulas) and all mutated/observed fields restored. Probes can also use
-`invoke_arg`, `observe_object` and `observe_field` to read an engine field after a void setter.
+`invoke_arg`, `observe_object` and `observe_field` to read an engine field after a void setter,
+and `fixture_mutations` for pre-baseline fixture changes restored after the probe.
 
 `discoveryReport` writes `docs/settings-runtime-discovery.md/.csv` and
 `docs/settings-usecases.csv`: runtime-only fields (new/unmodeled candidates), modelled
