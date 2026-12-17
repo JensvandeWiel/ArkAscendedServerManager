@@ -98,7 +98,14 @@ This expands the L5 real-server acceptance section in
   returns `snapshot_file` + `snapshot_event` in the RCON reply (inline `snapshot` only
   when <=3000 bytes); `SettingsProbeClient` reads the latest matching JSONL event
   transparently. The probe is inert unless `AASM_VERIFY_PROBE_NONCE` is set.
-- **Phase 2 started (first V2 hook + V3 attempt):** `APrimalDinoCharacter.ServerUpdateBabyAge(float)`
+- **Phase 3 prioritization (all systems):** `:core:generatePhase3Backlog` generates
+  `docs/settings-verification-phase3-backlog.csv/.md` from the matrix, prioritizing 68
+  `inASA=Unknown` options (59 server-effective, 8 launch-only, 1 external-service) and
+  4 `@Unsure` known-status assumptions first, then 144 known server-effective, 48
+  launch-only, 7 external-service, 17 client-only and 5 app-only options across 12 system
+  families. The roadmap explicitly treats breeding/baby maturation as one representative
+  family, not the focus.
+- **Phase 2/3 behavior start (first V2 hook + V3 attempt):** `APrimalDinoCharacter.ServerUpdateBabyAge(float)`
   is hooked by name through the generic hook manifest (hook install reported in
   `plugin_init`). Live run on ARK 102.5 found `25655` dino actors with `2741` babies;
   hook events confirm the baby path calls `ServerUpdateBabyAge` and expose the resolved
@@ -337,16 +344,46 @@ Probe techniques to prefer (fast and deterministic):
   rejected/misnamed keys and a check against `inASA=Unknown` assumptions. Any mismatch
   updates the app/wiki/CSV rather than being ignored.
 
-### Phase 3 — RE wave 2 and V2/V3 "used" verification
+### Phase 3 - RE wave 2 and V2/V3 "used" verification (all systems)
 
-- Reverse and hook consumer/accessor families starting with dino/breeding, wild
-  levels/difficulty, stat multipliers, tame limits, decay, tables.
-- Implement probe actions for V3 (spawn/stat/time/console-driven checks) and record
-  evidence per test case.
+Phase 3 is not a baby-maturation-only spike: it covers every system family, with
+prioritization generated from the static matrix into
+`docs/settings-verification-phase3-backlog.csv` / `.md` via
+`./gradlew :core:generatePhase3Backlog`. Earliest hooks in each family are just the first
+representatives.
+
+Priority order (metadata-driven, unknown first):
+
+1. **P0 ? `inASA=Unknown` / `@Unsure` options**: 68 unknown options (59 server-effective,
+   8 launch-only, 1 external-service) plus 4 known-status `@Unsure` model assumptions.
+   Resolve whether ASA still loads/uses them or whether they were renamed, ignored or
+   removed before spending time on deep behavior probes.
+2. **P1 ? known `server-effective` / `launch-only` options**: 144 server-effective and
+   48 launch-only options; add V2 consumption/call-site evidence and V3 controlled
+   behavior probes, grouped by system family.
+3. **P2 ? external-service (7 known + 1 unknown) and client-only (17)**: HTTP fetch/log
+   evidence against a local mock service for external options; manual client checklist
+   for client-only options (never claim server-side V3).
+4. **P3 ? app-only (5)**: AASM helper/plumbing options; confirm no server option is
+   expected.
+
+All system families tracked by the backlog: breeding/eggs/imprinting, taming/food/torpor,
+dino stats/combat/spawns, player stats/combat, structures/building/decay, items/crops/
+loot/spoiling, world/time/weather/saving, tribes/PvP/tribute, characters/XP/progression,
+server/network/admin/logging, external services/URLs, and launch/process flags.
+
+- Reverse and hook consumer/accessor paths per family; add descriptors to the generic
+  hook manifest (`AASM_VERIFY_PROBE_HOOKS`) rather than option-specific plugin code.
+  Baby maturation (`APrimalDinoCharacter.ServerUpdateBabyAge`) is the first representative
+  hook; next hooks are selected from the P0/P1 backlog across all families.
+- Implement generic probe actions for V3 (spawn/stat/time/console-driven checks) and record
+  evidence per test case, including "loaded but ignored", "clamped", "renamed" and
+  "removed" outcomes.
 - Run grouped test cases per server boot; restart only when boot-time config changes
   require it; capture parse warnings as failures.
-- Gate: the high-value families have V2+V3 evidence on the target ASA build; ambiguous
-  options get real findings (including "loaded but ignored" / "clamped").
+- Gate: every P0/P1 option has V1 plus V2/V3 evidence or a documented reason it cannot
+  (removed/ignored/client-only/external); every family has at least one V2+V3 probe;
+  ambiguous options get real findings rather than "assumed working".
 
 ### Phase 4 — Runner integration and CI/nightly gate
 

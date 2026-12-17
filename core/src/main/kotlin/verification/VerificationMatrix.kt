@@ -379,7 +379,7 @@ object VerificationMatrix {
         }
     }
 
-    private fun csvEscape(value: String): String =
+    internal fun csvEscape(value: String): String =
         if (value.any { it == ',' || it == '"' || it == '\r' || it == '\n' }) {
             "\"" + value.replace("\"", "\"\"") + "\""
         } else {
