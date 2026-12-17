@@ -10,8 +10,8 @@ V3 is never inferred from a hook event alone: only executed controlled mutation/
 
 ## Phase 3 gate: **BLOCKED**
 
-- P0/P1 blockers: **255**
-- `P0-unknown-server`: **59** blocked / 59 total
+- P0/P1 blockers: **254**
+- `P0-unknown-server`: **58** blocked / 59 total
 - `P0-unknown-launch`: **8** blocked / 8 total
 - `P0-unknown-external`: **0** blocked / 1 total
 - `P1-unsure-known`: **0** blocked / 4 total
@@ -24,8 +24,8 @@ V3 is never inferred from a hook event alone: only executed controlled mutation/
 - Total options: **293**
 - V1: `loaded-observed`=202, `not-observed-direct`=13, `launch-line-verified`=61, `runtime-property-observed`=11, `manual-client-required`=6
 - V2: `planned-family-probe`=155, `hook-observed`=48, `planned-engine-parser-probe`=61, `mock-service-required`=8, `app-only-no-server-behavior`=4, `manual-client-required`=17
-- V3: `planned`=154, `behavior-probe-required`=43, `planned-engine-behavior-probe`=56, `closed-external-service`=8, `closed-app-only`=9, `verified-effective`=4, `v3-finding-open`=1, `semantics-finding-open`=1, `closed-client-only`=17
-- Gate: `blocked`=255, `closed`=9, `not-in-p0-p1-gate`=29
+- V3: `planned`=154, `behavior-probe-required`=42, `verified-effective`=5, `planned-engine-behavior-probe`=56, `closed-external-service`=8, `closed-app-only`=9, `v3-finding-open`=1, `semantics-finding-open`=1, `closed-client-only`=17
+- Gate: `blocked`=254, `closed`=10, `not-in-p0-p1-gate`=29
 - Hook manifest: **25/29** hooks observed
 - Families with observed V2 hook options: **10/11**
 
@@ -71,8 +71,9 @@ External Services & URLs
 
 | Option | Family | V3 evidence |
 |---|---|---|
+| `TamedDinoDamageMultiplier` | Dino Stats, Combat & Spawns | tamed-dino-damage-multiplier: pass (baseline=1.0, mutated=2.0, ratio=2.0, restored=true) [controlled mutation -> engine getter/behavior probe] |
 | `BabyCuddleIntervalMultiplier` | Breeding, Eggs & Imprinting | baby-cuddle-interval-multiplier: pass (baseline=28800.0, mutated=57600.0, ratio=2.0, restored=true) [controlled mutation -> engine getter/behavior probe] |
-| `EggHatchSpeedMultiplier` | Breeding, Eggs & Imprinting | egg-hatch-speed-multiplier: pass (baseline=14400.0, mutated=7200.0, ratio=0.5, restored=true) [controlled mutation -> engine getter/behavior probe] |
+| `EggHatchSpeedMultiplier` | Breeding, Eggs & Imprinting | egg-hatch-speed-multiplier: pass (baseline=28800.0, mutated=14400.0, ratio=0.5, restored=true) [controlled mutation -> engine getter/behavior probe] |
 | `DinoDamageMultiplier` | Dino Stats, Combat & Spawns | dino-damage-multiplier: pass (baseline=1.0, mutated=2.0, ratio=2.0, restored=true) [controlled mutation -> engine getter/behavior probe] |
 | `DayCycleSpeedScale` | World, Time, Weather & Saving | day-cycle-speed-scale: pass (baseline=0.7699999809265137, mutated=1.5399999618530273, ratio=2.0, restored=true) [controlled mutation -> engine getter/behavior probe] |
 
@@ -131,7 +132,7 @@ External Services & URLs
 | `WildDinoTorporDrainMultiplier` | `P0-unknown-server` | Taming, Food & Torpor | loaded-observed | tamed_food_consumption | tamed_food_consumption (Carno_Character_BP_C)=1.0 | behavior-probe-required |
 | `PerLevelStatsMultiplier_DinoTamed` | `P0-unknown-server` | Dino Stats, Combat & Spawns | loaded-observed | dino_levels_removed | dino_levels_removed (Carno_Character_BP_C)=[0.20000000298023224, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.17000000178813934, 0.0, 0.0, 0.0] | behavior-probe-required |
 | `PerLevelStatsMultiplier_DinoWild` | `P0-unknown-server` | Dino Stats, Combat & Spawns | loaded-observed | dino_levels_removed | dino_levels_removed (Carno_Character_BP_C)=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] | behavior-probe-required |
-| `TamedDinoDamageMultiplier` | `P0-unknown-server` | Dino Stats, Combat & Spawns | loaded-observed | dino_damage_effect, dino_damage_multiplier_read | dino_damage_effect (Carno_Character_BP_C)=1.0; dino_damage_multiplier_read (TestGameMode_C)=1.0 | behavior-probe-required |
+| `TamedDinoDamageMultiplier` | `P0-unknown-server` | Dino Stats, Combat & Spawns | loaded-observed | dino_damage_effect, dino_damage_multiplier_read | dino_damage_effect (Carno_Character_BP_C)=1.0; dino_damage_multiplier_read (TestGameMode_C)=1.0 | verified-effective |
 | `TamedDinoResistanceMultiplier` | `P0-unknown-server` | Dino Stats, Combat & Spawns | loaded-observed | dino_damage_effect, dino_resistance_multiplier_read | dino_damage_effect (Carno_Character_BP_C)=1.0; dino_resistance_multiplier_read (TestGameMode_C)=1.0 | behavior-probe-required |
 | `PlayerBaseStatMultipliers` | `P0-unknown-server` | Player Stats & Combat | loaded-observed | dino_levels_removed | dino_levels_removed (Carno_Character_BP_C)=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] | behavior-probe-required |
 | `AutoDestroyOldStructuresMultiplier` | `P0-unknown-server` | Structures, Building & Decay | loaded-observed | structure_demolish_time_read | structure_demolish_time_read (StructureTekCavePortalTerminal_C)=0.0 | behavior-probe-required |
@@ -241,7 +242,6 @@ External Services & URLs
 | `P0-unknown-server` | `PerLevelStatsMultiplier_DinoWild` | `server-effective` | Dino Stats, Combat & Spawns | `loaded-observed` | `hook-observed` | `behavior-probe-required` | `blocked` | Add controlled V3 behavior probe for hook dino_levels_removed option family Characters, XP & Progression |
 | `P0-unknown-server` | `TamedDinoClassDamageMultipliers` | `server-effective` | Dino Stats, Combat & Spawns | `loaded-observed` | `planned-family-probe` | `planned` | `blocked` | Add V2 hook and V3 behavior probe for Dino Stats, Combat & Spawns |
 | `P0-unknown-server` | `TamedDinoClassResistanceMultipliers` | `server-effective` | Dino Stats, Combat & Spawns | `loaded-observed` | `planned-family-probe` | `planned` | `blocked` | Add V2 hook and V3 behavior probe for Dino Stats, Combat & Spawns |
-| `P0-unknown-server` | `TamedDinoDamageMultiplier` | `server-effective` | Dino Stats, Combat & Spawns | `loaded-observed` | `hook-observed` | `behavior-probe-required` | `blocked` | Add controlled V3 behavior probe for hook dino_damage_effect option family Dino Stats, Combat & Spawns |
 | `P0-unknown-server` | `TamedDinoResistanceMultiplier` | `server-effective` | Dino Stats, Combat & Spawns | `loaded-observed` | `hook-observed` | `behavior-probe-required` | `blocked` | Add controlled V3 behavior probe for hook dino_damage_effect option family Dino Stats, Combat & Spawns |
 | `P0-unknown-server` | `PlayerBaseStatMultipliers` | `server-effective` | Player Stats & Combat | `loaded-observed` | `hook-observed` | `behavior-probe-required` | `blocked` | Add controlled V3 behavior probe for hook dino_levels_removed option family Characters, XP & Progression |
 | `P0-unknown-server` | `AllowCrateSpawnsOnTopOfStructures` | `server-effective` | Structures, Building & Decay | `loaded-observed` | `planned-family-probe` | `planned` | `blocked` | Add V2 hook and V3 behavior probe for Structures, Building & Decay |
@@ -446,3 +446,4 @@ External Services & URLs
 | `P1-launch` | `AutoDestroyStructures` | `launch-only` | Structures, Building & Decay | `launch-line-verified` | `planned-engine-parser-probe` | `planned-engine-behavior-probe` | `blocked` | Add engine parser/behavior probe after launch-line V1 |
 | `P1-launch` | `disabledinonetrangescaling` | `launch-only` | Structures, Building & Decay | `launch-line-verified` | `planned-engine-parser-probe` | `planned-engine-behavior-probe` | `blocked` | Add engine parser/behavior probe after launch-line V1 |
 | `P1-launch` | `ForceAllowCaveFlyers` | `launch-only` | Structures, Building & Decay | `launch-line-verified` | `planned-engine-parser-probe` | `planned-engine-behavior-probe` | `blocked` | Add engine parser/behavior probe after launch-line V1 |
+| `P1-launch` | `ServerPlatform` | `launch-only` | Structures, Building & Decay | `launch-line-verified` | `planned-engine-parser-probe` | `planned-engine-behavior-probe` | `blocked` | Add engine parser/behavior probe after launch-line V1 |

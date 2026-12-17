@@ -90,6 +90,33 @@
         "factor": 0.5,
         "tolerance": 0.05
       }
+    },
+    {
+      "id": "tamed-dino-damage-multiplier",
+      "family": "Dino Stats, Combat & Spawns",
+      "options": [
+        "TamedDinoDamageMultiplier"
+      ],
+      "hook_id": "dino_damage_multiplier_read",
+      "object_spec": "game_mode",
+      "second_object_spec": "actor:APrimalDinoCharacter?bIsBaby=True",
+      "mutations": [
+        {
+          "object": "actor:APrimalDinoCharacter?bIsBaby=True",
+          "field": "TargetingTeam",
+          "value": "50001"
+        },
+        {
+          "object": "game_mode",
+          "field": "TamedDinoDamageMultiplier",
+          "value": "2.0"
+        }
+      ],
+      "expect": {
+        "kind": "ratio",
+        "factor": 2.0,
+        "tolerance": 0.05
+      }
     }
   ]
 }
