@@ -18,23 +18,29 @@ When enabled it:
 
 ## Build
 
-Requires Visual Studio with the C++ workload. The script downloads the matching AsaApi
-source tag and release library (`Lib/AsaApi.lib`) into `.deps/` on first run.
+This is a standalone Gradle project. Build it with the repository wrapper:
 
 ```powershell
-.\tools\verification\probe-plugin\build.ps1
+.\gradlew.bat -p tools\verification\probe-plugin build
 ```
 
-Output: `tools/verification/probe-plugin/build/AasmVerificationProbe/` containing
+Requires Windows with Visual Studio (Desktop development with C++) installed. On the
+first build Gradle downloads the AsaApi source tag and release library (`Lib/AsaApi.lib`)
+for the `asaApiVersion` property (default `2.11`) into `.deps/` and builds
+`build/plugin/AasmVerificationProbe/AasmVerificationProbe.dll`.
+
+Output: `tools/verification/probe-plugin/build/plugin/AasmVerificationProbe/` containing
 `AasmVerificationProbe.dll` and `PluginInfo.json`.
 
 To use a local AsaApi checkout/library:
 
 ```powershell
-.\tools\verification\probe-plugin\build.ps1 `
-  -AsaApiSourceDir C:\path\to\AsaApi `
-  -AsaApiLibPath C:\path\to\AsaApi\out_lib\AsaApi.lib
+.\gradlew.bat -p tools\verification\probe-plugin build `
+  -PasaApiSourceDir=C:\path\to\AsaApi `
+  -PasaApiLib=C:\path\to\AsaApi\out_lib\AsaApi.lib
 ```
+
+Use `-PasaApiVersion=2.12` (for example) to target a different AsaApi release.
 
 ## Install for a test run
 
@@ -53,17 +59,17 @@ $env:AASM_VERIFY_PROBE_OUT = "C:\temp\aasm_probe.jsonl"
 
 The probe is loaded during `UGameEngine::Init`; the `server_ready` event is written from
 the `AShooterGameMode.BeginPlay` hook. The RCON command is available after the server is
-ready. Query it without the app using the bundled stdlib-only client:
+ready. Query it from the Kotlin client with:
 
 ```powershell
-python tools\verification\probe-client.py `
-  --host 127.0.0.1 --port 27020 --password <admin-password> `
-  --nonce test-nonce --pretty dump
+$env:AASM_PROBE_PASSWORD = "<admin-password>"
+$env:AASM_VERIFY_PROBE_NONCE = "test-nonce"
+.\gradlew.bat :core:probeCommand -PprobePort=27020 -PprobeAction=dump
 ```
 
 ## Next spikes
 
-- Verify the built DLL against the test AsaApi version on a disposable server.
+- Extend the dump mapping toward all server-effective options.
 - Add a first consumption hook (`V2`) for one option family (start with baby maturation).
-- Add runner support so the test runner sets the env vars, installs the probe, waits for
-  `server_ready`, sends `aasm.probe ... dump`, and archives the JSONL artifact.
+- Add runner support so a test runner sets the env vars, installs the probe, waits for
+  `server_ready`, invokes `dump`, compares against the fixture and archives the artifact.

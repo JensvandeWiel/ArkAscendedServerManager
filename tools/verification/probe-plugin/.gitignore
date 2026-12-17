@@ -1,4 +1,5 @@
 .deps/
+.gradle/
 build/
 *.obj
 *.exp

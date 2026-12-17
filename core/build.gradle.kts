@@ -51,6 +51,50 @@ java {
     }
 }
 
+tasks.register<JavaExec>("generateVerificationMatrix") {
+    group = "verification"
+    description = "Regenerate docs/settings-verification-matrix.csv and .md from the Kotlin models."
+    mainClass.set("eu.wynq.arkascendedservermanager.core.verification.GenerateVerificationMatrixKt")
+    classpath = sourceSets["main"].runtimeClasspath
+    workingDir = rootProject.projectDir
+}
+
+tasks.register<JavaExec>("probeCommand") {
+    group = "verification"
+    description = "Run the QA verification probe over RCON. Password comes from AASM_PROBE_PASSWORD; nonce from AASM_VERIFY_PROBE_NONCE or -PprobeNonce."
+    mainClass.set("eu.wynq.arkascendedservermanager.core.verification.ProbeClientMainKt")
+    classpath = sourceSets["main"].runtimeClasspath
+    workingDir = rootProject.projectDir
+    val host = providers.gradleProperty("probeHost").orElse("127.0.0.1")
+    val port = providers.gradleProperty("probePort").orElse("27020")
+    val nonce = providers.gradleProperty("probeNonce").orElse(providers.environmentVariable("AASM_VERIFY_PROBE_NONCE").orElse(""))
+    val action = providers.gradleProperty("probeAction").orElse("dump")
+    args(
+        "--host", host.get(),
+        "--port", port.get(),
+        "--nonce", nonce.get(),
+        action.get(),
+    )
+}
+
+tasks.register<JavaExec>("probeVerify") {
+    group = "verification"
+    description = "Verify loaded settings of a running server with the probe. Pass -PserverDir=...; password from AASM_PROBE_PASSWORD, nonce from AASM_VERIFY_PROBE_NONCE or -PprobeNonce."
+    mainClass.set("eu.wynq.arkascendedservermanager.core.verification.ProbeVerifyMainKt")
+    classpath = sourceSets["main"].runtimeClasspath
+    workingDir = rootProject.projectDir
+    val host = providers.gradleProperty("probeHost").orElse("127.0.0.1")
+    val port = providers.gradleProperty("probePort").orElse("27020")
+    val nonce = providers.gradleProperty("probeNonce").orElse(providers.environmentVariable("AASM_VERIFY_PROBE_NONCE").orElse(""))
+    val serverDir = providers.gradleProperty("serverDir").orElse("")
+    args(
+        "--host", host.get(),
+        "--port", port.get(),
+        "--nonce", nonce.get(),
+        "--server-dir", serverDir.get(),
+    )
+}
+
 dependencies {
     implementation(libs.kotlin.reflect)
     implementation(libs.kotlinLogging)

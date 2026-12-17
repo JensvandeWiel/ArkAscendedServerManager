@@ -18,12 +18,16 @@ This expands the L5 real-server acceptance section in
 
 ## Progress
 
-- **Phase 0 (classification/report contract):** started. `tools/build-verification-matrix.py`
-  classifies all 293 modelled options into `docs/settings-verification-matrix.csv` and
-  `.md` (207 server-effective, 61 launch-only, 17 client-only, 8 external-service,
-  0 loaded-only).
+- **Phase 0 (classification/report contract):** done in Kotlin. Reflection over the real
+  `@IniProperty` / `@ArgOption` / `@Unsure` models in `core/src/main/kotlin/verification/`
+  generates `docs/settings-verification-matrix.csv` and `.md` via
+  `./gradlew :core:generateVerificationMatrix` (293 options: 207 server-effective,
+  61 launch-only, 17 client-only, 8 external-service, 0 loaded-only). Kotlin tests assert
+  the classification and that the committed matrix is in sync.
 - **Phase 1 (probe plugin spike):** live-tested on a disposable server (`ARK Version 102.5`,
-  AsaApi `2.11`). The plugin built with MSVC loaded through `AsaApiLoader`, wrote
+  AsaApi `2.11`). `tools/verification/probe-plugin/` is a standalone Gradle project
+  (`./gradlew -p tools\verification\probe-plugin build`) that builds
+  `AasmVerificationProbe.dll` with MSVC. The plugin loaded through `AsaApiLoader`, wrote
   `plugin_init` and `server_ready` JSONL events, and answered `aasm.probe <nonce> ping|dump`
   over RCON. A mutation pass changed `Game.ini` / `GameUserSettings.ini` values
   (`BabyMatureSpeedMultiplier=3.5`, `EggHatchSpeedMultiplier=2.25`,
@@ -34,6 +38,18 @@ This expands the L5 real-server acceptance section in
   passwords are redacted in probe output (`***`) before writing/returning snapshots.
   Observed follow-up: `DoExit` saved the world but the server process did not exit within
   20 seconds; the test runner must handle graceful-stop timeout with a forced cleanup path.
+- **Phase 1 tooling in Kotlin:** `SettingsProbeClient` wraps the existing `ArkRconClient`
+  for `ping`/`dump` (`./gradlew :core:probeCommand`); `SettingsProbeRunner` reads the
+  server's `GameUserSettings.ini` / `Game.ini`, requests a dump and compares mapped values
+  (`./gradlew :core:probeVerify -PserverDir=<install>`); `ProbeSnapshotVerifier` performs
+  the comparison. Live `probeVerify` run against the default test profile returned
+  30/31 checks passing and exposed a real semantics finding: with
+  `MaxPersonalTamedDinos=0` ("disables limit" per wiki) the engine field
+  `AShooterGameMode.MaxPersonalTamedDinos` is `250`. Direct comparison of the 0 value is
+  excluded pending a dedicated V2/V3 semantics probe; non-zero values remain checked.
+  Tests cover the RCON command protocol, INI/snapshot comparison, mismatch reporting and
+  the runner. The Python verification scripts were removed; all verification tooling and
+  tests are Kotlin/Gradle now.
 - **AsaApi finding (reduces RE scope):** AsaApi 2.11 already ships generated typed field
   accessors for `AShooterGameMode` / `AShooterGameState` (including the breeding/difficulty/
   tame-limit fields and per-level multiplier arrays). V1 "loaded" checks can read these
