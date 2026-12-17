@@ -10,22 +10,22 @@ V3 is never inferred from a hook event alone: only executed controlled mutation/
 
 ## Phase 3 gate: **BLOCKED**
 
-- P0/P1 blockers: **253**
-- `P0-unknown-server`: **58** blocked / 59 total
+- P0/P1 blockers: **251**
+- `P0-unknown-server`: **57** blocked / 59 total
 - `P0-unknown-launch`: **8** blocked / 8 total
 - `P0-unknown-external`: **0** blocked / 1 total
 - `P1-unsure-known`: **0** blocked / 4 total
-- `P1-server-effective`: **139** blocked / 144 total
+- `P1-server-effective`: **138** blocked / 144 total
 - `P1-launch`: **48** blocked / 48 total
-- V3 verified-effective families: **3/11** (Breeding, Eggs & Imprinting, Dino Stats, Combat & Spawns, World, Time, Weather & Saving)
+- V3 verified-effective families: **4/11** (Breeding, Eggs & Imprinting, Dino Stats, Combat & Spawns, Structures, Building & Decay, World, Time, Weather & Saving)
 
 ## Summary
 
 - Total options: **293**
 - V1: `loaded-observed`=202, `not-observed-direct`=13, `launch-line-verified`=61, `runtime-property-observed`=11, `manual-client-required`=6
 - V2: `planned-family-probe`=155, `hook-observed`=48, `planned-engine-parser-probe`=61, `mock-service-required`=8, `app-only-no-server-behavior`=4, `manual-client-required`=17
-- V3: `planned`=154, `behavior-probe-required`=41, `verified-effective`=6, `planned-engine-behavior-probe`=56, `closed-external-service`=8, `closed-app-only`=9, `v3-finding-open`=1, `semantics-finding-open`=1, `closed-client-only`=17
-- Gate: `blocked`=253, `closed`=11, `not-in-p0-p1-gate`=29
+- V3: `planned`=154, `behavior-probe-required`=39, `verified-effective`=8, `planned-engine-behavior-probe`=56, `closed-external-service`=8, `closed-app-only`=9, `v3-finding-open`=1, `semantics-finding-open`=1, `closed-client-only`=17
+- Gate: `blocked`=251, `closed`=13, `not-in-p0-p1-gate`=29
 - Hook manifest: **25/29** hooks observed
 - Families with observed V2 hook options: **10/11**
 
@@ -72,7 +72,9 @@ External Services & URLs
 | Option | Family | V3 evidence |
 |---|---|---|
 | `TamedDinoDamageMultiplier` | Dino Stats, Combat & Spawns | tamed-dino-damage-multiplier: pass (baseline=1.0, mutated=2.0, ratio=2.0, restored=true) [controlled mutation -> engine getter/behavior probe] |
+| `PvEStructureDecayPeriodMultiplier` | Structures, Building & Decay | pve-structure-decay-period-multiplier: pass (baseline=345600.0, mutated=691200.0, ratio=2.0, restored=true) [controlled mutation -> engine getter/behavior probe] |
 | `BabyCuddleIntervalMultiplier` | Breeding, Eggs & Imprinting | baby-cuddle-interval-multiplier: pass (baseline=28800.0, mutated=57600.0, ratio=2.0, restored=true) [controlled mutation -> engine getter/behavior probe] |
+| `BabyImprintAmountMultiplier` | Breeding, Eggs & Imprinting | baby-imprint-amount-multiplier: pass (baseline=0.3333333432674408, mutated=0.6666666865348816, ratio=2.0, restored=true) [controlled mutation -> engine getter/behavior probe] |
 | `EggHatchSpeedMultiplier` | Breeding, Eggs & Imprinting | egg-hatch-speed-multiplier: pass (baseline=28800.0, mutated=14400.0, ratio=0.5, restored=true) [controlled mutation -> engine getter/behavior probe] |
 | `DinoDamageMultiplier` | Dino Stats, Combat & Spawns | dino-damage-multiplier: pass (baseline=1.0, mutated=2.0, ratio=2.0, restored=true) [controlled mutation -> engine getter/behavior probe] |
 | `DayCycleSpeedScale` | World, Time, Weather & Saving | day-cycle-speed-scale: pass (baseline=0.7699999809265137, mutated=1.5399999618530273, ratio=2.0, restored=true) [controlled mutation -> engine getter/behavior probe] |
@@ -137,7 +139,7 @@ External Services & URLs
 | `TamedDinoResistanceMultiplier` | `P0-unknown-server` | Dino Stats, Combat & Spawns | loaded-observed | dino_damage_effect, dino_resistance_multiplier_read | dino_damage_effect (Carno_Character_BP_C)=1.0; dino_resistance_multiplier_read (TestGameMode_C)=1.0 | behavior-probe-required |
 | `PlayerBaseStatMultipliers` | `P0-unknown-server` | Player Stats & Combat | loaded-observed | dino_levels_removed | dino_levels_removed (Carno_Character_BP_C)=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] | behavior-probe-required |
 | `AutoDestroyOldStructuresMultiplier` | `P0-unknown-server` | Structures, Building & Decay | loaded-observed | structure_demolish_time_read | structure_demolish_time_read (StructureTekCavePortalTerminal_C)=0.0 | behavior-probe-required |
-| `PvEStructureDecayPeriodMultiplier` | `P0-unknown-server` | Structures, Building & Decay | loaded-observed | structure_demolish_time_read | structure_demolish_time_read (StructureTekCavePortalTerminal_C)=1.0 | behavior-probe-required |
+| `PvEStructureDecayPeriodMultiplier` | `P0-unknown-server` | Structures, Building & Decay | loaded-observed | structure_demolish_time_read | structure_demolish_time_read (StructureTekCavePortalTerminal_C)=1.0 | verified-effective |
 | `PvPStructureDecay` | `P0-unknown-server` | Structures, Building & Decay | loaded-observed | structure_demolish_time_read | structure_demolish_time_read (StructureTekCavePortalTerminal_C)=false | behavior-probe-required |
 | `BaseTemperatureMultiplier` | `P0-unknown-server` | World, Time, Weather & Saving | loaded-observed | temperature_refresh | temperature_refresh (DinoCharacterStatusComponent_BP_Bot_C)=1.0 | behavior-probe-required |
 | `GlobalCorpseDecompositionTimeMultiplier` | `P0-unknown-server` | World, Time, Weather & Saving | loaded-observed | dino_corpse_lifespan_read | dino_corpse_lifespan_read (Carno_Character_BP_C)=1.0 | behavior-probe-required |
@@ -148,7 +150,7 @@ External Services & URLs
 | `BabyCuddleGracePeriodMultiplier` | `P1-server-effective` | Breeding, Eggs & Imprinting | loaded-observed | baby_cuddle_interval_read | baby_cuddle_interval_read (Carno_Character_BP_C)=1.0 | behavior-probe-required |
 | `BabyCuddleIntervalMultiplier` | `P1-server-effective` | Breeding, Eggs & Imprinting | loaded-observed | baby_cuddle_interval_read | baby_cuddle_interval_read (Carno_Character_BP_C)=1.0 | verified-effective |
 | `BabyCuddleLoseImprintQualitySpeedMultiplier` | `P1-server-effective` | Breeding, Eggs & Imprinting | loaded-observed | baby_cuddle_interval_read | baby_cuddle_interval_read (Carno_Character_BP_C)=1.0 | behavior-probe-required |
-| `BabyImprintAmountMultiplier` | `P1-server-effective` | Breeding, Eggs & Imprinting | loaded-observed | imprint_quality_increase_read | imprint_quality_increase_read (Carno_Character_BP_C)=1.0 | behavior-probe-required |
+| `BabyImprintAmountMultiplier` | `P1-server-effective` | Breeding, Eggs & Imprinting | loaded-observed | imprint_quality_increase_read | imprint_quality_increase_read (Carno_Character_BP_C)=1.0 | verified-effective |
 | `BabyImprintingStatScaleMultiplier` | `P1-server-effective` | Breeding, Eggs & Imprinting | loaded-observed | imprint_quality_increase_read | imprint_quality_increase_read (Carno_Character_BP_C)=1.0 | behavior-probe-required |
 | `BabyMatureSpeedMultiplier` | `P1-server-effective` | Breeding, Eggs & Imprinting | loaded-observed | baby_age_update, dino_baby_scale_read | baby_age_update (Carno_Character_BP_C)=1.0; dino_baby_scale_read (Carno_Character_BP_C)=1.0 | v3-finding-open |
 | `EggHatchSpeedMultiplier` | `P1-server-effective` | Breeding, Eggs & Imprinting | loaded-observed | baby_age_update, dino_gestation_time_read, dino_baby_scale_read | baby_age_update (Carno_Character_BP_C)=1.0; dino_gestation_time_read (Carno_Character_BP_C)=1.0; dino_baby_scale_read (Carno_Character_BP_C)=1.0 | verified-effective |
@@ -253,7 +255,6 @@ External Services & URLs
 | `P0-unknown-server` | `EnableMeshBitingProtection` | `server-effective` | Structures, Building & Decay | `loaded-observed` | `planned-family-probe` | `planned` | `blocked` | Add V2 hook and V3 behavior probe for Structures, Building & Decay |
 | `P0-unknown-server` | `LimitTurretsNum` | `server-effective` | Structures, Building & Decay | `loaded-observed` | `planned-family-probe` | `planned` | `blocked` | Add V2 hook and V3 behavior probe for Structures, Building & Decay |
 | `P0-unknown-server` | `LimitTurretsRange` | `server-effective` | Structures, Building & Decay | `loaded-observed` | `planned-family-probe` | `planned` | `blocked` | Add V2 hook and V3 behavior probe for Structures, Building & Decay |
-| `P0-unknown-server` | `PvEStructureDecayPeriodMultiplier` | `server-effective` | Structures, Building & Decay | `loaded-observed` | `hook-observed` | `behavior-probe-required` | `blocked` | Add controlled V3 behavior probe for hook structure_demolish_time_read option family Structures, Building & Decay |
 | `P0-unknown-server` | `PvPStructureDecay` | `server-effective` | Structures, Building & Decay | `loaded-observed` | `hook-observed` | `behavior-probe-required` | `blocked` | Add controlled V3 behavior probe for hook structure_demolish_time_read option family Structures, Building & Decay |
 | `P0-unknown-server` | `ServerEnableMeshChecking` | `server-effective` | Structures, Building & Decay | `loaded-observed` | `planned-family-probe` | `planned` | `blocked` | Add V2 hook and V3 behavior probe for Structures, Building & Decay |
 | `P0-unknown-server` | `bAllowCustomRecipes` | `server-effective` | Items, Crops, Loot & Spoiling | `loaded-observed` | `planned-family-probe` | `planned` | `blocked` | Add V2 hook and V3 behavior probe for Items, Crops, Loot & Spoiling |
@@ -298,7 +299,6 @@ External Services & URLs
 | `P1-server-effective` | `BabyCuddleGracePeriodMultiplier` | `server-effective` | Breeding, Eggs & Imprinting | `loaded-observed` | `hook-observed` | `behavior-probe-required` | `blocked` | Add controlled V3 behavior probe for hook baby_cuddle_interval_read option family Breeding, Eggs & Imprinting |
 | `P1-server-effective` | `BabyCuddleLoseImprintQualitySpeedMultiplier` | `server-effective` | Breeding, Eggs & Imprinting | `loaded-observed` | `hook-observed` | `behavior-probe-required` | `blocked` | Add controlled V3 behavior probe for hook baby_cuddle_interval_read option family Breeding, Eggs & Imprinting |
 | `P1-server-effective` | `BabyFoodConsumptionSpeedMultiplier` | `server-effective` | Breeding, Eggs & Imprinting | `loaded-observed` | `planned-family-probe` | `planned` | `blocked` | Add V2 hook and V3 behavior probe for Breeding, Eggs & Imprinting |
-| `P1-server-effective` | `BabyImprintAmountMultiplier` | `server-effective` | Breeding, Eggs & Imprinting | `loaded-observed` | `hook-observed` | `behavior-probe-required` | `blocked` | Add controlled V3 behavior probe for hook imprint_quality_increase_read option family Breeding, Eggs & Imprinting |
 | `P1-server-effective` | `BabyImprintingStatScaleMultiplier` | `server-effective` | Breeding, Eggs & Imprinting | `loaded-observed` | `hook-observed` | `behavior-probe-required` | `blocked` | Add controlled V3 behavior probe for hook imprint_quality_increase_read option family Breeding, Eggs & Imprinting |
 | `P1-server-effective` | `BabyMatureSpeedMultiplier` | `server-effective` | Breeding, Eggs & Imprinting | `loaded-observed` | `hook-observed` | `v3-finding-open` | `blocked` | Resolve documented finding with native/behavior analysis |
 | `P1-server-effective` | `DisableImprintDinoBuff` | `server-effective` | Breeding, Eggs & Imprinting | `loaded-observed` | `planned-family-probe` | `planned` | `blocked` | Add V2 hook and V3 behavior probe for Breeding, Eggs & Imprinting |
@@ -448,3 +448,5 @@ External Services & URLs
 | `P1-launch` | `ForceAllowCaveFlyers` | `launch-only` | Structures, Building & Decay | `launch-line-verified` | `planned-engine-parser-probe` | `planned-engine-behavior-probe` | `blocked` | Add engine parser/behavior probe after launch-line V1 |
 | `P1-launch` | `ServerPlatform` | `launch-only` | Structures, Building & Decay | `launch-line-verified` | `planned-engine-parser-probe` | `planned-engine-behavior-probe` | `blocked` | Add engine parser/behavior probe after launch-line V1 |
 | `P1-launch` | `DisableCustomCosmetics` | `launch-only` | Items, Crops, Loot & Spoiling | `launch-line-verified` | `planned-engine-parser-probe` | `planned-engine-behavior-probe` | `blocked` | Add engine parser/behavior probe after launch-line V1 |
+| `P1-launch` | `ignoredupeditems` | `launch-only` | Items, Crops, Loot & Spoiling | `launch-line-verified` | `planned-engine-parser-probe` | `planned-engine-behavior-probe` | `blocked` | Add engine parser/behavior probe after launch-line V1 |
+| `P1-launch` | `ActiveEvent` | `launch-only` | World, Time, Weather & Saving | `launch-line-verified` | `planned-engine-parser-probe` | `planned-engine-behavior-probe` | `blocked` | Add engine parser/behavior probe after launch-line V1 |

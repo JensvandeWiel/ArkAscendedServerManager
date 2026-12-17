@@ -138,6 +138,48 @@
         "factor": 2.0,
         "tolerance": 0.05
       }
+    },
+    {
+      "id": "baby-imprint-amount-multiplier",
+      "family": "Breeding, Eggs & Imprinting",
+      "options": [
+        "BabyImprintAmountMultiplier"
+      ],
+      "hook_id": "imprint_quality_increase_read",
+      "object_spec": "actor:APrimalDinoCharacter?bIsBaby=True",
+      "mutations": [
+        {
+          "object": "game_mode",
+          "field": "BabyImprintAmountMultiplier",
+          "value": "2.0"
+        }
+      ],
+      "expect": {
+        "kind": "ratio",
+        "factor": 2.0,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "pve-structure-decay-period-multiplier",
+      "family": "Structures, Building & Decay",
+      "options": [
+        "PvEStructureDecayPeriodMultiplier"
+      ],
+      "hook_id": "structure_demolish_time_read",
+      "object_spec": "class:APrimalStructure",
+      "mutations": [
+        {
+          "object": "game_state",
+          "field": "PvEStructureDecayPeriodMultiplier",
+          "value": "2.0"
+        }
+      ],
+      "expect": {
+        "kind": "ratio",
+        "factor": 2.0,
+        "tolerance": 0.05
+      }
     }
   ]
 }

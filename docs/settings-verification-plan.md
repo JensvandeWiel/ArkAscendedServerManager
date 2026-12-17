@@ -134,21 +134,23 @@ This expands the L5 real-server acceptance section in
     (status-component stat recalc/mutagen apply, food-rate read hook) were removed rather
     than masked.
   - Added `tools/verification/v3/probes.json` and `:core:runPhase3V3Probes`. Live ARK 102.5
-    controlled mutation -> engine value probes: **6 V3 passes**:
+    controlled mutation -> engine value probes: **8 V3 passes**:
     `DayCycleSpeedScale` (GetDayCycleSpeed 0.77 -> 1.54 at 2x),
     `DayTimeSpeedScale` (GetDayCycleSpeed 0.77 -> 1.54 at 2x),
     `DinoDamageMultiplier` (GetDinoDamageMultiplier 1.0 -> 2.0 at 2x),
     `TamedDinoDamageMultiplier` (tamed TargetingTeam + GetDinoDamageMultiplier 1.0 -> 2.0 at 2x),
-    `BabyCuddleIntervalMultiplier` (GetBabyCuddleInterval 28800 -> 57600 at 2x), and
-    `EggHatchSpeedMultiplier` (GetGestationTimeRemaining ratio 0.5 at 2x), all restored.
+    `BabyCuddleIntervalMultiplier` (GetBabyCuddleInterval 28800 -> 57600 at 2x),
+    `BabyImprintAmountMultiplier` (GetImprintingQualityIncreasePerImprint 0.333 -> 0.667 at 2x),
+    `EggHatchSpeedMultiplier` (GetGestationTimeRemaining ratio 0.5 at 2x), and
+    `PvEStructureDecayPeriodMultiplier` (GetStructureDemolishTime 345600 -> 691200 at 2x), all restored.
   - Added structured closure artifacts `tools/verification/evidence/phase3-closures.json`,
     `docs/verification/client-checklist.md` and `docs/verification/external-service-checklist.md`:
     17 client-only, 8 external-service and 9 app-only options are documented as non-server
     V3 rows instead of being falsely marked effective.
   - The evidence ledger now reads V3 probes and closures and computes a fail-closed
-    `Phase 3 gate` line. Current honest status: **BLOCKED** ? 253 P0/P1 blockers (153 V3
-    planned, 42 behavior-probe-required after V2 hooks, 56 launch behavior probes, plus open
-    findings). V3 verified families: 3/11 (6 options). This is not marked complete until P0/P1 options
+    `Phase 3 gate` line. Current honest status: **BLOCKED** ? 251 P0/P1 blockers (153 V3
+    planned, 40 behavior-probe-required after V2 hooks, 56 launch behavior probes, plus open
+    findings). V3 verified families: 4/11 (8 options). This is not marked complete until P0/P1 options
     are probed or validly closed.
 - **Phase 2/3 behavior start (first V2 hook + V3 attempt):** `APrimalDinoCharacter.ServerUpdateBabyAge(float)`
   is hooked by name through the generic hook manifest (hook install reported in

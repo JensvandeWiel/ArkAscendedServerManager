@@ -5,8 +5,8 @@
     "collected_at": "2026-12-17",
     "probe_manifest": "tools/verification/v3/probes.json",
     "summary": {
-        "total": 6,
-        "pass": 6,
+        "total": 8,
+        "pass": 8,
         "fail": 0,
         "inconclusive": 0
     },
@@ -180,6 +180,60 @@
             },
             "baseline_return": 0.7699999809265137,
             "mutated_return": 1.5399999618530273,
+            "ratio": 2.0,
+            "verdict": "pass",
+            "restored": true,
+            "hook_events_note": "hook before/after events written to probe JSONL by plugin"
+        },
+        {
+            "id": "baby-imprint-amount-multiplier",
+            "family": "Breeding, Eggs & Imprinting",
+            "options": [
+                "BabyImprintAmountMultiplier"
+            ],
+            "hook_id": "imprint_quality_increase_read",
+            "object_spec": "actor:APrimalDinoCharacter?bIsBaby=True",
+            "mutations": [
+                {
+                    "object": "game_mode",
+                    "field": "BabyImprintAmountMultiplier",
+                    "value": "2.0"
+                }
+            ],
+            "expected": {
+                "kind": "ratio",
+                "factor": 2.0,
+                "tolerance": 0.05
+            },
+            "baseline_return": 0.3333333432674408,
+            "mutated_return": 0.6666666865348816,
+            "ratio": 2.0,
+            "verdict": "pass",
+            "restored": true,
+            "hook_events_note": "hook before/after events written to probe JSONL by plugin"
+        },
+        {
+            "id": "pve-structure-decay-period-multiplier",
+            "family": "Structures, Building & Decay",
+            "options": [
+                "PvEStructureDecayPeriodMultiplier"
+            ],
+            "hook_id": "structure_demolish_time_read",
+            "object_spec": "class:APrimalStructure",
+            "mutations": [
+                {
+                    "object": "game_state",
+                    "field": "PvEStructureDecayPeriodMultiplier",
+                    "value": "2.0"
+                }
+            ],
+            "expected": {
+                "kind": "ratio",
+                "factor": 2.0,
+                "tolerance": 0.05
+            },
+            "baseline_return": 345600.0,
+            "mutated_return": 691200.0,
             "ratio": 2.0,
             "verdict": "pass",
             "restored": true,

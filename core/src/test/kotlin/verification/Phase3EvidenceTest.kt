@@ -64,10 +64,12 @@ class Phase3EvidenceTest {
         assertEquals(
             setOf(
                 "BabyCuddleIntervalMultiplier",
+                "BabyImprintAmountMultiplier",
                 "DinoDamageMultiplier",
                 "DayCycleSpeedScale",
                 "DayTimeSpeedScale",
                 "EggHatchSpeedMultiplier",
+                "PvEStructureDecayPeriodMultiplier",
                 "TamedDinoDamageMultiplier",
             ),
             verified.map { it.option }.toSet(),
@@ -79,7 +81,7 @@ class Phase3EvidenceTest {
         assertEquals(17, rows.count { it.v3Status == "closed-client-only" })
         assertEquals(8, rows.count { it.v3Status == "closed-external-service" })
         assertEquals(9, rows.count { it.v3Status == "closed-app-only" })
-        assertEquals(253, rows.count { it.gateStatus == "blocked" })
+        assertEquals(251, rows.count { it.gateStatus == "blocked" })
         assertTrue(rows.any { it.option == "ServerCrosshair" && it.v3Status == "closed-client-only" })
         assertTrue(rows.any { it.option == "BanListURL" && it.v3Status == "closed-external-service" })
         assertTrue(rows.any { it.option == "OldConsole" && it.v3Status == "closed-app-only" })
