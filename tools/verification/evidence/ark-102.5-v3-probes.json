@@ -5,8 +5,8 @@
     "collected_at": "2026-12-17",
     "probe_manifest": "tools/verification/v3/probes.json",
     "summary": {
-        "total": 9,
-        "pass": 9,
+        "total": 10,
+        "pass": 10,
         "fail": 0,
         "inconclusive": 0
     },
@@ -197,17 +197,17 @@
                 {
                     "object": "game_mode",
                     "field": "BabyImprintAmountMultiplier",
-                    "value": "2.0"
+                    "value": "0.5"
                 }
             ],
             "expected": {
                 "kind": "ratio",
-                "factor": 2.0,
+                "factor": 0.5,
                 "tolerance": 0.05
             },
             "baseline_return": 0.3333333432674408,
-            "mutated_return": 0.6666666865348816,
-            "ratio": 2.0,
+            "mutated_return": 0.1666666716337204,
+            "ratio": 0.5,
             "verdict": "pass",
             "restored": true,
             "hook_events_note": "hook before/after events written to probe JSONL by plugin"
@@ -246,7 +246,7 @@
                 "ItemStackSizeMultiplier"
             ],
             "hook_id": "item_max_quantity_read",
-            "object_spec": "class:UPrimalItem",
+            "object_spec": "class:UPrimalItem?MaxItemQuantity=100",
             "second_object_spec": "game_state",
             "mutations": [
                 {
@@ -263,6 +263,36 @@
             "baseline_return": 100.0,
             "mutated_return": 200.0,
             "ratio": 2.0,
+            "verdict": "pass",
+            "restored": true,
+            "hook_events_note": "hook before/after events written to probe JSONL by plugin"
+        },
+        {
+            "id": "mating-interval-multiplier",
+            "family": "Breeding, Eggs & Imprinting",
+            "options": [
+                "MatingIntervalMultiplier"
+            ],
+            "hook_id": "dino_next_mating_time_update",
+            "object_spec": "actor:APrimalDinoCharacter?bIsBaby=True",
+            "invoke_arg": "0",
+            "observe_object": "actor:APrimalDinoCharacter?bIsBaby=True",
+            "observe_field": "NextAllowedMatingTime",
+            "mutations": [
+                {
+                    "object": "game_mode",
+                    "field": "MatingIntervalMultiplier",
+                    "value": "10.0"
+                }
+            ],
+            "expected": {
+                "kind": "ratio-at-least",
+                "factor": 3.0,
+                "tolerance": 0.05
+            },
+            "baseline_return": 68896.9296875,
+            "mutated_return": 904230.9375,
+            "ratio": 13.124401066947037,
             "verdict": "pass",
             "restored": true,
             "hook_events_note": "hook before/after events written to probe JSONL by plugin"

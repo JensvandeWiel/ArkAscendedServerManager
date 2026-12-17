@@ -450,5 +450,19 @@
       "bIsBaby"
     ],
     "max_events": 8
+  },
+  {
+    "id": "dino_next_mating_time_update",
+    "symbol": "APrimalDinoCharacter.UpdateNextAllowedMatingTime(double)",
+    "signature": "object_double",
+    "family": "Breeding, Eggs & Imprinting",
+    "options": [
+      "MatingIntervalMultiplier"
+    ],
+    "capture_fields": [
+      "NextAllowedMatingTime",
+      "LastUpdatedMatingAtTime"
+    ],
+    "max_events": 8
   }
 ]

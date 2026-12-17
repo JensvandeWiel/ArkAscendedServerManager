@@ -60,7 +60,7 @@
             "signature": "object",
             "family": "Tribes, PvP & Tribute",
             "observed": true,
-            "events": 8,
+            "events": 16,
             "classes": [
                 "TestGameMode_C"
             ],
@@ -142,7 +142,7 @@
             "signature": "object",
             "family": "Items, Crops, Loot & Spoiling",
             "observed": true,
-            "events": 8,
+            "events": 16,
             "classes": [
                 "PrimalInventoryBP_TekCaveTribute_C",
                 "PrimalInventoryBP_TributeTerminal_Blue_C",
@@ -277,7 +277,7 @@
             "signature": "object_object_return_float",
             "family": "Dino Stats, Combat & Spawns",
             "observed": true,
-            "events": 6,
+            "events": 22,
             "classes": [
                 "TestGameMode_C"
             ],
@@ -348,9 +348,10 @@
             "signature": "object_return_float",
             "family": "Breeding, Eggs & Imprinting",
             "observed": true,
-            "events": 6,
+            "events": 14,
             "classes": [
-                "Carno_Character_BP_C"
+                "Carno_Character_BP_C",
+                "Para_Character_BP_C"
             ],
             "args": {},
             "options": {
@@ -370,9 +371,10 @@
             "signature": "object_return_float",
             "family": "Breeding, Eggs & Imprinting",
             "observed": true,
-            "events": 2,
+            "events": 10,
             "classes": [
-                "Carno_Character_BP_C"
+                "Carno_Character_BP_C",
+                "Para_Character_BP_C"
             ],
             "args": {},
             "options": {
@@ -468,7 +470,7 @@
             "signature": "object_return_float",
             "family": "Structures, Building & Decay",
             "observed": true,
-            "events": 2,
+            "events": 10,
             "classes": [
                 "StructureTekCavePortalTerminal_C"
             ],
@@ -578,9 +580,10 @@
             "signature": "object_return_float",
             "family": "Breeding, Eggs & Imprinting",
             "observed": true,
-            "events": 8,
+            "events": 16,
             "classes": [
-                "Carno_Character_BP_C"
+                "Carno_Character_BP_C",
+                "Para_Character_BP_C"
             ],
             "args": {},
             "options": {
@@ -629,6 +632,27 @@
                 "BabyAge": 0.06265145540237427,
                 "BabyAgeSpeed": 3.000000106112566E-6,
                 "bIsBaby": true
+            }
+        },
+        {
+            "id": "dino_next_mating_time_update",
+            "symbol": "APrimalDinoCharacter.UpdateNextAllowedMatingTime(double)",
+            "signature": "object_double",
+            "family": "Breeding, Eggs & Imprinting",
+            "observed": true,
+            "events": 8,
+            "classes": [
+                "Para_Character_BP_C"
+            ],
+            "args": {
+                "double": 0.0
+            },
+            "options": {
+                "MatingIntervalMultiplier": 1.0
+            },
+            "fields": {
+                "LastUpdatedMatingAtTime": 2.0001659001481766E8,
+                "NextAllowedMatingTime": 0.0
             }
         }
     ]

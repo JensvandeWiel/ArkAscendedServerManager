@@ -63,10 +63,11 @@ class V3ProbeRunnerTest {
             current
         }
         val cases = V3ProbeManifest.parse(repoRoot.resolve("tools/verification/v3/probes.json"))
-        assertEquals(9, cases.size)
+        assertEquals(10, cases.size)
         assertTrue(cases.any { it.id == "day-cycle-speed-scale" })
         assertTrue(cases.any { it.id == "dino-damage-multiplier" && it.secondObjectSpec != null })
         assertTrue(cases.any { it.id == "baby-cuddle-interval-multiplier" })
+        assertTrue(cases.any { it.id == "mating-interval-multiplier" && it.observeField == "NextAllowedMatingTime" })
 
         val results = listOf(
             V3ProbeEvaluator.evaluate(cases[0], 0.77, 1.54, restored = true),
@@ -75,19 +76,22 @@ class V3ProbeRunnerTest {
             V3ProbeEvaluator.evaluate(cases[3], 14400.0, 7200.0, restored = true),
             V3ProbeEvaluator.evaluate(cases[4], 1.0, 2.0, restored = true),
             V3ProbeEvaluator.evaluate(cases[5], 0.77, 1.54, restored = true),
-            V3ProbeEvaluator.evaluate(cases[6], 0.3333333432674408, 0.6666666865348816, restored = true),
+            V3ProbeEvaluator.evaluate(cases[6], 0.3333333432674408, 0.1666666716337204, restored = true),
             V3ProbeEvaluator.evaluate(cases[7], 345600.0, 691200.0, restored = true),
             V3ProbeEvaluator.evaluate(cases[8], 100.0, 200.0, restored = true),
+            V3ProbeEvaluator.evaluate(cases[9], 118366.578125, 762601.875, restored = true),
         )
         val rendered = V3ProbeReport.render(results)
         val parsed = Json.parseToJsonElement(rendered).jsonObject
-        assertEquals(9, parsed["summary"]?.jsonObject?.get("pass")?.jsonPrimitive?.content?.toInt())
+        assertEquals(10, parsed["summary"]?.jsonObject?.get("pass")?.jsonPrimitive?.content?.toInt())
         assertTrue(rendered.contains("day-cycle-speed-scale"))
         assertTrue(rendered.contains("dino-damage-multiplier"))
         assertTrue(rendered.contains("day-time-speed-scale"))
         assertTrue(rendered.contains("baby-imprint-amount-multiplier"))
         assertTrue(rendered.contains("pve-structure-decay-period-multiplier"))
         assertTrue(rendered.contains("item-stack-size-multiplier"))
+        assertTrue(rendered.contains("mating-interval-multiplier"))
+        assertTrue(rendered.contains("observe_field"))
         assertFalse(rendered.contains("a90abf15b72abb51"))
         assertEquals(rendered, V3ProbeReport.render(results))
     }

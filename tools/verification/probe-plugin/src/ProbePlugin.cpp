@@ -11,7 +11,7 @@
 //   - exposes `aasm.probe <nonce> ping|dump|reflect|invoke ...` over RCON.
 //
 // Supported generic hook signatures:
-//   object, object_float, object_int, object_bool
+//   object, object_float, object_double, object_int, object_bool
 
 #include <API/ARK/Ark.h>
 #include <API/ARK/Globals.h>
@@ -56,7 +56,8 @@ namespace
 		SIG_OBJECT_INT_RET_FLOAT = 6,
 		SIG_OBJECT_OBJECT_RET_INT = 7,
 		SIG_OBJECT_FLOAT_POINTER = 8,
-		SIG_COUNT = 9,
+		SIG_OBJECT_DOUBLE = 9,
+		SIG_COUNT = 10,
 	};
 
 	struct NativeFieldDescriptor
@@ -1161,6 +1162,7 @@ namespace
 
 	using FnObject = void(__fastcall*)(UObjectBase*);
 	using FnObjectFloat = void(__fastcall*)(UObjectBase*, float);
+	using FnObjectDouble = void(__fastcall*)(UObjectBase*, double);
 	using FnObjectInt = void(__fastcall*)(UObjectBase*, int);
 	using FnObjectBool = void(__fastcall*)(UObjectBase*, bool);
 
@@ -1193,6 +1195,25 @@ namespace
 			HookRecord* record = hook_record_for(SIG_OBJECT_FLOAT, N);
 			const bool log = record != nullptr && should_log_hook(*record);
 			const nlohmann::json args = {{"float", static_cast<double>(argument)}};
+			if (log)
+				run_hook_before(*record, object, args);
+			if (original != nullptr)
+				original(object, argument);
+			if (log)
+				run_hook_after(*record, object, args);
+		}
+	};
+
+	template <int N>
+	struct ObjectDoubleSlot
+	{
+		static inline FnObjectDouble original = nullptr;
+
+		static void __fastcall detour(UObjectBase* object, double argument)
+		{
+			HookRecord* record = hook_record_for(SIG_OBJECT_DOUBLE, N);
+			const bool log = record != nullptr && should_log_hook(*record);
+			const nlohmann::json args = {{"double", argument}};
 			if (log)
 				run_hook_before(*record, object, args);
 			if (original != nullptr)
@@ -1399,6 +1420,8 @@ namespace
 			return SIG_OBJECT;
 		if (name == "object_float")
 			return SIG_OBJECT_FLOAT;
+		if (name == "object_double")
+			return SIG_OBJECT_DOUBLE;
 		if (name == "object_int")
 			return SIG_OBJECT_INT;
 		if (name == "object_bool")
@@ -1424,6 +1447,8 @@ namespace
 			return install_slot<ObjectSlot>(slot, symbol, installed);
 		case SIG_OBJECT_FLOAT:
 			return install_slot<ObjectFloatSlot>(slot, symbol, installed);
+		case SIG_OBJECT_DOUBLE:
+			return install_slot<ObjectDoubleSlot>(slot, symbol, installed);
 		case SIG_OBJECT_INT:
 			return install_slot<ObjectIntSlot>(slot, symbol, installed);
 		case SIG_OBJECT_BOOL:
@@ -1452,6 +1477,9 @@ namespace
 			break;
 		case SIG_OBJECT_FLOAT:
 			disable_slot<ObjectFloatSlot>(slot, symbol, detour);
+			break;
+		case SIG_OBJECT_DOUBLE:
+			disable_slot<ObjectDoubleSlot>(slot, symbol, detour);
 			break;
 		case SIG_OBJECT_INT:
 			disable_slot<ObjectIntSlot>(slot, symbol, detour);
@@ -1717,6 +1745,15 @@ namespace
 			if (arg.empty() || end == arg.c_str())
 				throw std::runtime_error("invoke requires a float argument");
 			reinterpret_cast<FnObjectFloat>(address)(object, value);
+			return nullptr;
+		}
+		if (record->signature == "object_double")
+		{
+			char* end = nullptr;
+			const double value = std::strtod(arg.c_str(), &end);
+			if (arg.empty() || end == arg.c_str())
+				throw std::runtime_error("invoke requires a double argument");
+			reinterpret_cast<FnObjectDouble>(address)(object, value);
 			return nullptr;
 		}
 		if (record->signature == "object_int")

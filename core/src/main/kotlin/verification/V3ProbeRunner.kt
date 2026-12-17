@@ -41,6 +41,9 @@ data class V3ProbeCase(
     val hookId: String,
     val objectSpec: String,
     val secondObjectSpec: String? = null,
+    val invokeArg: String? = null,
+    val observeObjectSpec: String? = null,
+    val observeField: String? = null,
     val mutations: List<V3Mutation>,
     val expect: V3Expectation,
     val delayBeforeMutatedInvokeMs: Long = 0,
@@ -79,6 +82,9 @@ object V3ProbeManifest {
                 hookId = obj["hook_id"]?.jsonPrimitive?.contentOrNull ?: error("probe missing hook_id"),
                 objectSpec = obj["object_spec"]?.jsonPrimitive?.contentOrNull ?: error("probe missing object_spec"),
                 secondObjectSpec = obj["second_object_spec"]?.jsonPrimitive?.contentOrNull?.takeIf { it.isNotBlank() },
+                invokeArg = obj["invoke_arg"]?.jsonPrimitive?.contentOrNull?.takeIf { it.isNotBlank() },
+                observeObjectSpec = obj["observe_object"]?.jsonPrimitive?.contentOrNull?.takeIf { it.isNotBlank() },
+                observeField = obj["observe_field"]?.jsonPrimitive?.contentOrNull?.takeIf { it.isNotBlank() },
                 mutations = mutations,
                 expect = V3Expectation(
                     kind = expectObj["kind"]?.jsonPrimitive?.contentOrNull ?: error("expect missing kind"),
@@ -109,6 +115,11 @@ object V3ProbeEvaluator {
                 val factor = case.expect.factor
                 baseline != null && mutated != null && factor != null &&
                     abs(baseline) > 1e-9 && abs((mutated / baseline) / factor - 1.0) <= case.expect.tolerance
+            }
+            "ratio-at-least" -> {
+                val factor = case.expect.factor
+                baseline != null && mutated != null && factor != null &&
+                    abs(baseline) > 1e-9 && (mutated / baseline) >= factor
             }
             "changed" -> baseline != null && mutated != null && abs(mutated - baseline) > case.expect.tolerance
             "equals" -> baseline != null && mutated != null && case.expect.expectedValue != null &&
@@ -141,10 +152,16 @@ class Phase3V3Runner(
         var baseline: Double? = null
         var mutated: Double? = null
         val originals = mutableListOf<Pair<V3Mutation, String>>()
+        var observeOriginal: String? = null
         var restored = true
         var error: String? = null
+        val observeObject = case.observeObjectSpec
+        val observeField = case.observeField
         try {
-            baseline = invokeReturn(case)
+            if (observeObject != null && observeField != null) {
+                observeOriginal = responseValueRaw(client.getField(observeObject, observeField))
+            }
+            baseline = invokeValue(case)
             for (mutation in case.mutations) {
                 val oldResponse = client.getField(mutation.objectSpec, mutation.field)
                 val oldValue = responseValueRaw(oldResponse)
@@ -154,7 +171,7 @@ class Phase3V3Runner(
             if (case.delayBeforeMutatedInvokeMs > 0) {
                 delay(case.delayBeforeMutatedInvokeMs)
             }
-            mutated = invokeReturn(case)
+            mutated = invokeValue(case)
         } catch (failure: Throwable) {
             error = failure.message ?: failure.javaClass.simpleName
         } finally {
@@ -168,19 +185,40 @@ class Phase3V3Runner(
                     restored = false
                 }
             }
+            if (observeObject != null && observeField != null && observeOriginal != null) {
+                runCatching {
+                    val restoreResponse = client.setField(observeObject, observeField, observeOriginal!!)
+                    if (restoreResponse["ok"]?.jsonPrimitive?.booleanOrNull != true) {
+                        restored = false
+                    }
+                }.onFailure {
+                    restored = false
+                }
+            }
         }
         return V3ProbeEvaluator.evaluate(case, baseline, mutated, restored, error)
     }
 
-    private suspend fun invokeReturn(case: V3ProbeCase): Double {
-        val argument = case.secondObjectSpec
+    private suspend fun invokeValue(case: V3ProbeCase): Double {
+        val argument = case.invokeArg ?: case.secondObjectSpec
         val response = client.invokeHook(case.hookId, case.objectSpec, argument)
         if (response["ok"]?.jsonPrimitive?.booleanOrNull != true) {
             error("invoke failed for ${case.hookId}: ${response["error"]}")
         }
+        val observeObject = case.observeObjectSpec
+        val observeField = case.observeField
+        if (observeObject != null && observeField != null) {
+            return readNumericField(observeObject, observeField)
+        }
         val returnElement = response["return"]
         return returnElement?.jsonPrimitive?.doubleOrNull
             ?: error("hook ${case.hookId} did not return a float")
+    }
+
+    private suspend fun readNumericField(objectSpec: String, field: String): Double {
+        val value = client.getField(objectSpec, field)["value"]?.jsonPrimitive?.doubleOrNull
+            ?: error("field $objectSpec.$field is not numeric")
+        return value
     }
 
     private fun responseValueRaw(response: JsonObject): String {
@@ -222,6 +260,9 @@ object V3ProbeReport {
                         put("hook_id", result.case.hookId)
                         put("object_spec", result.case.objectSpec)
                         result.case.secondObjectSpec?.let { put("second_object_spec", it) }
+                        result.case.invokeArg?.let { put("invoke_arg", it) }
+                        result.case.observeObjectSpec?.let { put("observe_object", it) }
+                        result.case.observeField?.let { put("observe_field", it) }
                         put("mutations", buildJsonArray {
                             result.case.mutations.forEach { mutation ->
                                 add(buildJsonObject {

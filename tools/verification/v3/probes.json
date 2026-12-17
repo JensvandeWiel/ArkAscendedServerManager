@@ -151,12 +151,12 @@
         {
           "object": "game_mode",
           "field": "BabyImprintAmountMultiplier",
-          "value": "2.0"
+          "value": "0.5"
         }
       ],
       "expect": {
         "kind": "ratio",
-        "factor": 2.0,
+        "factor": 0.5,
         "tolerance": 0.05
       }
     },
@@ -188,7 +188,7 @@
         "ItemStackSizeMultiplier"
       ],
       "hook_id": "item_max_quantity_read",
-      "object_spec": "class:UPrimalItem",
+      "object_spec": "class:UPrimalItem?MaxItemQuantity=100",
       "second_object_spec": "game_state",
       "mutations": [
         {
@@ -201,6 +201,29 @@
         "kind": "ratio",
         "factor": 2.0,
         "tolerance": 0.05
+      }
+    },
+    {
+      "id": "mating-interval-multiplier",
+      "family": "Breeding, Eggs & Imprinting",
+      "options": [
+        "MatingIntervalMultiplier"
+      ],
+      "hook_id": "dino_next_mating_time_update",
+      "object_spec": "actor:APrimalDinoCharacter?bIsBaby=True",
+      "invoke_arg": "0",
+      "observe_object": "actor:APrimalDinoCharacter?bIsBaby=True",
+      "observe_field": "NextAllowedMatingTime",
+      "mutations": [
+        {
+          "object": "game_mode",
+          "field": "MatingIntervalMultiplier",
+          "value": "10.0"
+        }
+      ],
+      "expect": {
+        "kind": "ratio-at-least",
+        "factor": 3.0
       }
     }
   ]
