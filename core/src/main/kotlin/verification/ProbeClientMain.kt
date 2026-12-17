@@ -34,9 +34,9 @@ fun main(args: Array<String>) {
         }
         index++
     }
-    val action = positional.singleOrNull() ?: "dump"
-    if (action !in setOf("ping", "dump", "baby_probe", "baby_result")) {
-        error("action must be ping, dump, baby_probe or baby_result")
+    val action = positional.firstOrNull() ?: "dump"
+    if (action !in setOf("ping", "dump", "reflect", "invoke")) {
+        error("action must be ping, dump, reflect or invoke")
     }
     if (nonce.isBlank()) error("--nonce or AASM_VERIFY_PROBE_NONCE is required")
     if (password.isBlank()) error("AASM_PROBE_PASSWORD or --password is required")
@@ -51,8 +51,12 @@ fun main(args: Array<String>) {
         when (action) {
             "ping" -> client.ping()
             "dump" -> client.dump()
-            "baby_probe" -> client.startBabyProbe()
-            "baby_result" -> client.babyProbeResult()
+            "reflect" -> client.reflect()
+            "invoke" -> {
+                val hookId = positional.getOrNull(1) ?: error("invoke requires <hook-id> <object-spec> [arg]")
+                val objectSpec = positional.getOrNull(2) ?: error("invoke requires <hook-id> <object-spec> [arg]")
+                client.invokeHook(hookId, objectSpec, positional.getOrNull(3))
+            }
             else -> error("unsupported action $action")
         }
     }

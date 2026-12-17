@@ -1,0 +1,10 @@
+[
+  {
+    "id": "baby_age_update",
+    "symbol": "APrimalDinoCharacter.ServerUpdateBabyAge(float)",
+    "signature": "object_float",
+    "options": ["BabyMatureSpeedMultiplier", "EggHatchSpeedMultiplier"],
+    "capture_fields": ["BabyAge", "LastBabyAge", "LastUpdatedBabyAgeAtTime", "BabyAgeSpeed", "ExtraBabyAgeSpeedMultiplier", "bIsBaby"],
+    "max_events": 8
+  }
+]

@@ -69,12 +69,27 @@ tasks.register<JavaExec>("probeCommand") {
     val port = providers.gradleProperty("probePort").orElse("27020")
     val nonce = providers.gradleProperty("probeNonce").orElse(providers.environmentVariable("AASM_VERIFY_PROBE_NONCE").orElse(""))
     val action = providers.gradleProperty("probeAction").orElse("dump")
+    val extraArgs = providers.gradleProperty("probeArgs").orElse("").get()
+        .split(" ")
+        .filter { it.isNotBlank() }
     args(
-        "--host", host.get(),
-        "--port", port.get(),
-        "--nonce", nonce.get(),
-        action.get(),
+        listOf(
+            "--host", host.get(),
+            "--port", port.get(),
+            "--nonce", nonce.get(),
+            action.get(),
+        ) + extraArgs,
     )
+}
+
+tasks.register<JavaExec>("discoveryReport") {
+    group = "verification"
+    description = "Diff reflected runtime properties against the modelled options and wiki CSV. Pass -PreflectionFile=<probe.jsonl>."
+    mainClass.set("eu.wynq.arkascendedservermanager.core.verification.DiscoveryReportMainKt")
+    classpath = sourceSets["main"].runtimeClasspath
+    workingDir = rootProject.projectDir
+    val reflectionFile = providers.gradleProperty("reflectionFile").orElse("").get()
+    args("--reflection", reflectionFile, "--out-dir", rootProject.projectDir.resolve("docs").absolutePath)
 }
 
 tasks.register<JavaExec>("probeVerify") {

@@ -81,31 +81,47 @@ class SettingsProbeClientTest {
     }
 
     @Test
-    fun `baby probe commands use the expected RCON actions`() {
+    fun `reflect and invoke commands use the generic RCON actions`() {
         runBlocking {
-            FakeProbeRconServer { command ->
-                when (command) {
-                    "aasm.probe test-nonce baby_probe" -> listOf("""{"ok":true,"schema_version":1,"started":true}""")
-                    "aasm.probe test-nonce baby_result" ->
-                        listOf("""{"ok":true,"schema_version":1,"ready":true,"result":{"baby_age_delta":0.0,"native_call_advanced_age":false}}""")
-                    else -> listOf("""{"ok":false,"error":"unexpected command: $command"}""")
-                }
-            }.use { server ->
-                val client = SettingsProbeClient(
-                    SettingsProbeConfig(port = server.port, password = "secret", nonce = "test-nonce")
+            val temp = java.nio.file.Files.createTempFile("aasm-probe-reflect", ".jsonl")
+            try {
+                java.nio.file.Files.writeString(
+                    temp,
+                    listOf(
+                        """{"event":"plugin_init"}""",
+                        """{"event":"reflection_dump","objects":{"game_mode":{"class":"TestGameMode_C","properties":[{"name":"BabyMatureSpeedMultiplier","type":"FloatProperty","offset":1,"array_dim":1,"value":1.0}]}}}""",
+                    ).joinToString("\n"),
                 )
-                val started = client.startBabyProbe()
-                assertEquals(true, started["ok"]?.jsonPrimitive?.booleanOrNull)
-                assertEquals(true, started["started"]?.jsonPrimitive?.booleanOrNull)
+                val escaped = temp.toString().replace("\\", "\\\\")
+                FakeProbeRconServer { command ->
+                    when (command) {
+                        "aasm.probe test-nonce reflect" ->
+                            listOf("""{"ok":true,"schema_version":2,"snapshot_event":"reflection_dump","snapshot_file":"$escaped"}""")
+                        "aasm.probe test-nonce invoke baby_age_update actor:APrimalDinoCharacter?bIsBaby=true 0.0" ->
+                            listOf("""{"ok":true,"schema_version":2,"id":"baby_age_update","invoked":true}""")
+                        else -> listOf("""{"ok":false,"error":"unexpected command: $command"}""")
+                    }
+                }.use { server ->
+                    val client = SettingsProbeClient(
+                        SettingsProbeConfig(port = server.port, password = "secret", nonce = "test-nonce")
+                    )
+                    val reflection = client.reflect()
+                    val objects = reflection["objects"]?.jsonObject
+                    val gameMode = objects?.get("game_mode")?.jsonObject
+                    assertEquals("TestGameMode_C", gameMode?.get("class")?.jsonPrimitive?.content)
 
-                val result = client.babyProbeResult()
-                assertEquals(true, result["ready"]?.jsonPrimitive?.booleanOrNull)
-                val probeResult = result["result"]?.jsonObject
-                assertEquals(false, probeResult?.get("native_call_advanced_age")?.jsonPrimitive?.booleanOrNull)
-                assertEquals(
-                    listOf("aasm.probe test-nonce baby_probe", "aasm.probe test-nonce baby_result"),
-                    server.commands,
-                )
+                    val invoked = client.invokeHook("baby_age_update", "actor:APrimalDinoCharacter?bIsBaby=true", "0.0")
+                    assertEquals(true, invoked["invoked"]?.jsonPrimitive?.booleanOrNull)
+                    assertEquals(
+                        listOf(
+                            "aasm.probe test-nonce reflect",
+                            "aasm.probe test-nonce invoke baby_age_update actor:APrimalDinoCharacter?bIsBaby=true 0.0",
+                        ),
+                        server.commands,
+                    )
+                }
+            } finally {
+                java.nio.file.Files.deleteIfExists(temp)
             }
         }
     }

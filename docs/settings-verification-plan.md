@@ -28,56 +28,91 @@ This expands the L5 real-server acceptance section in
   AsaApi `2.11`). `tools/verification/probe-plugin/` is a standalone Gradle project
   (`./gradlew -p tools\verification\probe-plugin build`) that builds
   `AasmVerificationProbe.dll` with MSVC. The plugin loaded through `AsaApiLoader`, wrote
-  `plugin_init` and `server_ready` JSONL events, and answered `aasm.probe <nonce> ping|dump`
-  over RCON. A mutation pass changed `Game.ini` / `GameUserSettings.ini` values
-  (`BabyMatureSpeedMultiplier=3.5`, `EggHatchSpeedMultiplier=2.25`,
-  `MatingIntervalMultiplier=0.5`, `DestroyTamesOverLevelClamp=450`,
-  `OverrideOfficialDifficulty=5.0`, and per-level array entries), restarted, and observed
-  the exact loaded values plus `DifficultyValue=5.0` and `game_state.EggHatchSpeedMultiplier=2.25`.
-  Test server config was restored and the plugin was removed afterwards. Command-line
-  passwords are redacted in probe output (`***`) before writing/returning snapshots.
-  Observed follow-up: `DoExit` saved the world but the server process did not exit within
-  20 seconds; the test runner must handle graceful-stop timeout with a forced cleanup path.
-- **Phase 1 tooling in Kotlin:** `SettingsProbeClient` wraps the existing `ArkRconClient`
-  for `ping`/`dump` (`./gradlew :core:probeCommand`); `SettingsProbeRunner` reads the
-  server's `GameUserSettings.ini` / `Game.ini`, requests a dump and compares mapped values
-  (`./gradlew :core:probeVerify -PserverDir=<install>`); `ProbeSnapshotVerifier` performs
-  the comparison. A live `probeVerify` run against the default test profile returned
-  **169/169 mapped checks passing** after expanding the dump to ~173 typed
-  `AShooterGameMode` fields (via `src/GameModeFields.inc`) plus the per-level arrays and
-  `AShooterGameState` mirrors. Reflection in `ProbeSnapshotVerifier` auto-covers every
-  scalar/boolean `@IniProperty` option present in the snapshot, so extending the plugin
-  mapping automatically extends V1 coverage.
+  `plugin_init`, `server_ready`, `reflection_dump` and `probe_dump` JSONL events, and
+  answered `aasm.probe <nonce> ping|dump|reflect|invoke` over RCON. A mutation pass changed
+  `Game.ini` / `GameUserSettings.ini` values (`BabyMatureSpeedMultiplier=3.5`,
+  `EggHatchSpeedMultiplier=2.25`, `MatingIntervalMultiplier=0.5`,
+  `DestroyTamesOverLevelClamp=450`, `OverrideOfficialDifficulty=5.0`, and per-level array
+  entries), restarted, and observed the exact loaded values plus `DifficultyValue=5.0`
+  and `game_state.EggHatchSpeedMultiplier=2.25`. Test server config was restored and the
+  plugin was removed afterwards. Command-line passwords are redacted in probe output
+  (`***`) before writing/returning snapshots. Observed follow-up: `DoExit` saved the world
+  but the server process did not exit within 20 seconds; the test runner must handle
+  graceful-stop timeout with a forced cleanup path.
+- **Generic verification architecture (no per-option probe code):**
+  - `ProbePlugin.cpp` reflects every scalar `UCLASS` UPROPERTY generically through
+    `PropertyLinkField` / `ExportText_Direct` / raw field reads (including array
+    dimensions and `FBoolProperty` layout). It also reads **native C++ fields** that are
+    not UPROPERTYs: `:generateNativeFieldManifest` (in the probe-plugin Gradle build)
+    parses all simple fields from the AsaApi `API/ARK/AShooterGameMode.h`,
+    `AShooterGameState.h` and `UShooterGameUserSettings.h` headers into a generated
+    `AasmNativeFields.inc`; at runtime the plugin resolves offsets from AsaApi's
+    `cached_offsets.cache`. The latest live reflection dump has **1,749 properties**
+    across the three classes (game mode 897 incl. 203 native-only, game state 524 incl.
+    23 native-only, user settings 328 incl. 8 native-only). Sensitive-looking names are
+    masked and string native fields are not dumped.
+  - Hooks are data-driven too: `AASM_VERIFY_PROBE_HOOKS` points to a JSON array of hook
+    descriptors (`id`, `symbol`, `signature`, `options`, `capture_fields`,
+    `max_events`). The plugin has only generic detour adapters for the signatures
+    `object`, `object_float`, `object_int` and `object_bool`; hook events capture
+    `fields` by reflection and resolve `options` from the config objects. The previous
+    option-specific baby hook/probe code was removed; `tools/verification/hooks/default.json`
+    describes the baby maturation hook as data. A live sanity invocation produced
+    before/after hook events with `BabyMatureSpeedMultiplier`, `EggHatchSpeedMultiplier`,
+    `BabyAgeSpeed`, `ExtraBabyAgeSpeedMultiplier` and `bIsBaby=true`.
+  - `SettingsProbeClient` wraps `ArkRconClient` for `ping`/`dump`/`reflect`/`invoke`
+    (`./gradlew :core:probeCommand`). `SettingsProbeRunner` reads the server's
+    `GameUserSettings.ini` / `Game.ini`, requests a dump and compares mapped values
+    (`./gradlew :core:probeVerify -PserverDir=<install>`); `ProbeSnapshotVerifier`
+    performs the comparison automatically for every scalar modelled option present in
+    the snapshot. Latest live run: **126/126 mapped checks passing**, including
+    `PerPlatformMaxStructuresMultiplier=1.0` from the native `AShooterGameMode` field
+    (the `AShooterGameState` mirror remained `0.0`, showing why generic UPROPERTY-only
+    reflection was not sufficient).
+  - **Discovery:** `./gradlew :core:discoveryReport -PreflectionFile=<probe.jsonl>` diffs a
+    live `reflection_dump` against the verification matrix and `ArkServerOptions.csv`,
+    writing `docs/settings-runtime-discovery.md/.csv` (runtime-only new/unmodeled
+    candidates, modelled options without a direct runtime property) and
+    `docs/settings-usecases.csv` (all modelled + wiki options with runtime fields and wiki
+    use-case text). Latest live report from ARK 102.5: 1,749 reflected properties,
+    469 matched model/wiki properties, 1,060 runtime-only scalar candidates (review list
+    including engine/internal state), 7 server-effective modelled options without a
+    direct matching property (`ActiveMapMod`, `ActiveMods`,
+    `DestroyTamesOverTheSoftTameLimit`, `DifficultyOffset`, `MultiHome`,
+    `NoTributeDownloads`, `OverrideStructurePlatformPrevention` - may map indirectly,
+    live on another object, be CLI/session-only, or indicate removal), and 263
+    ASA/Unknown wiki options not modelled.
 - **RCON size handling:** the expanded dump exceeded the 4096-byte Source RCON packet
-  budget. The plugin writes the full snapshot to the JSONL artifact and returns
-  `snapshot_file` + `snapshot_event` in the RCON reply (inline `snapshot` only when <=3000
-  bytes); `SettingsProbeClient` reads the latest matching JSONL event transparently.
+  budget. The plugin writes the full snapshot/reflection to the JSONL artifact and
+  returns `snapshot_file` + `snapshot_event` in the RCON reply (inline `snapshot` only
+  when <=3000 bytes); `SettingsProbeClient` reads the latest matching JSONL event
+  transparently. The probe is inert unless `AASM_VERIFY_PROBE_NONCE` is set.
 - **Phase 2 started (first V2 hook + V3 attempt):** `APrimalDinoCharacter.ServerUpdateBabyAge(float)`
-  is hooked by name through AsaApi (hook install reported in `plugin_init`). Live run on
-  ARK 102.5 found `25655` dino actors with `2741` babies; `baby_probe`/`baby_result` RCON
-  commands (`SettingsProbeClient.startBabyProbe()`/`babyProbeResult()`) trigger and read
-  the probe. Hook events (`v2_baby_age_hook`) confirm the baby path calls
-  `ServerUpdateBabyAge` and expose the resolved `BabyMatureSpeedMultiplier` (`1.0`),
-  `ExtraBabyAgeSpeedMultiplier` (`4.4`), `BabyAgeSpeed` (`3e-6`) and `is_baby=true` — V2
-  evidence for `BabyMatureSpeedMultiplier` being present on the consumption path. Open V3
-  finding: the probe's direct `ServerUpdateBabyAge(0)` call updated
-  `LastUpdatedBabyAgeAtTime` and wrote back the expected-field state but did **not**
-  change `BabyAge` (`delta=0.0` vs expected `~5.99e-5`). Restored all modified baby
-  fields after the run. Further native analysis (check the virtual/consumer calls inside
-  the function and whether stasis gates age advancement) is needed before claiming V3
-  behavior verification.
+  is hooked by name through the generic hook manifest (hook install reported in
+  `plugin_init`). Live run on ARK 102.5 found `25655` dino actors with `2741` babies;
+  hook events confirm the baby path calls `ServerUpdateBabyAge` and expose the resolved
+  `BabyMatureSpeedMultiplier` (`1.0`), `ExtraBabyAgeSpeedMultiplier` (`4.4`),
+  `BabyAgeSpeed` (`3e-6`) and `is_baby=true` - V2 evidence for
+  `BabyMatureSpeedMultiplier` being present on the consumption path. Open V3 finding:
+  the probe's direct `ServerUpdateBabyAge(0)` call updated `LastUpdatedBabyAgeAtTime` and
+  wrote back the expected-field state but did **not** change `BabyAge` (`delta=0.0` vs
+  expected `~5.99e-5`). Restored all modified baby fields after the run. Further native
+  analysis (check the virtual/consumer calls inside the function and whether stasis gates
+  age advancement) is needed before claiming V3 behavior verification.
 - **Semantics finding (open):** with `MaxPersonalTamedDinos=0` ("disables limit" per wiki)
   the engine field `AShooterGameMode.MaxPersonalTamedDinos` is `250`. Direct comparison of
   the 0 value is excluded pending a dedicated V2/V3 semantics probe; non-zero values remain
   checked.
 - Tests cover the RCON command protocol, file-backed snapshot fallback, INI/snapshot
-  comparison, mismatch reporting and the runner. The Python verification scripts were
-  removed; all verification tooling and tests are Kotlin/Gradle now.
+  comparison, mismatch reporting, the runner, and the runtime discovery analysis/matching
+  rules. The Python verification scripts were removed; all verification tooling and tests
+  are Kotlin/Gradle now.
 - **AsaApi finding (reduces RE scope):** AsaApi 2.11 already ships generated typed field
   accessors for `AShooterGameMode` / `AShooterGameState` (including the breeding/difficulty/
-  tame-limit fields and per-level multiplier arrays). V1 "loaded" checks can read these
-  directly; PDB/native RE is focused on consumption hooks (`V2`) and behavior probes
-  (`V3`) not already exposed by AsaApi.
+  tame-limit fields and per-level multiplier arrays) and exposes the PDB-derived field
+  offsets in `cached_offsets.cache`. V1 "loaded" checks can read both UPROPERTY and native
+  fields generically; PDB/native RE is focused on consumption hooks (`V2`) and behavior
+  probes (`V3`) not already exposed by AsaApi.
 
 ---
 

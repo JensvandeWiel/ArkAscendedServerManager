@@ -99,14 +99,98 @@ val prepareAsaApi = tasks.register("prepareAsaApi") {
     }
 }
 
+val nativeFieldClasses = listOf(
+    "game_mode" to "AShooterGameMode",
+    "game_state" to "AShooterGameState",
+    "game_user_settings" to "UShooterGameUserSettings",
+)
+val nativeFieldManifest = layout.buildDirectory.file("generated/AasmNativeFields.inc")
+
+val generateNativeFieldManifest = tasks.register("generateNativeFieldManifest") {
+    group = "build"
+    description = "Generate the generic native field manifest from the AsaApi headers."
+    dependsOn(prepareAsaApi)
+
+    val headerFiles = nativeFieldClasses.map { (_, className) ->
+        File(headersDir, "API/ARK/$className.h")
+    }
+    inputs.files(headerFiles)
+    inputs.property("asaApiVersion", asaApiVersion)
+    outputs.file(nativeFieldManifest)
+
+    doLast {
+        val accessorRegex = Regex(
+            """^\s*(.+?)&?\s+(\w+)Field\(\)\s*\{\s*return \*GetNativePointerField<\s*(.+?)\s*>\(this,\s*"([^"]+)"\);\s*\}""",
+        )
+        val arrayRegex = Regex("""FieldArray<\s*([^,]+?)\s*,\s*(\d+)\s*>""")
+        val scalarTypes = mapOf(
+            "bool" to "BoolProperty",
+            "int" to "IntProperty",
+            "float" to "FloatProperty",
+            "double" to "DoubleProperty",
+            "unsigned int" to "UInt32Property",
+            "__int64" to "Int64Property",
+        )
+        val arrayElementTypes = mapOf(
+            "bool" to "BoolProperty",
+            "int" to "IntProperty",
+            "float" to "FloatProperty",
+            "double" to "DoubleProperty",
+            "unsigned int" to "UInt32Property",
+            "__int64" to "Int64Property",
+            "unsigned char" to "ByteProperty",
+        )
+
+        val lines = mutableListOf(
+            "// Generated from AsaApi $asaApiVersion headers by :generateNativeFieldManifest.",
+            "// Do not edit by hand.",
+            "static const NativeFieldDescriptor kNativeFields[] = {",
+        )
+        for ((label, className) in nativeFieldClasses) {
+            val header = File(headersDir, "API/ARK/$className.h")
+            check(header.isFile) { "AsaApi header not found: $header" }
+            val headerLines = header.readLines(Charsets.UTF_8)
+            headerLines.forEach { rawLine ->
+                val line = rawLine.trim()
+                val match = accessorRegex.find(line) ?: return@forEach
+                val rawType = match.groupValues[3]
+                val key = match.groupValues[4]
+                val type = rawType.trim().removeSuffix("*").trim()
+                val fieldName = key.substringAfter("$className.", missingDelimiterValue = "")
+                if (fieldName.isEmpty()) return@forEach
+                val arrayMatch = arrayRegex.matchEntire(type)
+                val (propertyType, arrayDim) = when {
+                    arrayMatch != null -> {
+                        val (elementType, dim) = arrayMatch.destructured
+                        val mapped = arrayElementTypes[elementType.trim()] ?: return@forEach
+                        mapped to dim.toInt()
+                    }
+                    scalarTypes.containsKey(type) -> scalarTypes.getValue(type) to 1
+                    else -> return@forEach
+                }
+                val escapedLabel = label.replace("\\", "\\\\").replace("\"", "\\\"")
+                val escapedClass = className.replace("\\", "\\\\").replace("\"", "\\\"")
+                val escapedField = fieldName.replace("\\", "\\\\").replace("\"", "\\\"")
+                val escapedKey = key.replace("\\", "\\\\").replace("\"", "\\\"")
+                lines += """    { "$escapedLabel", "$escapedClass", "$escapedField", "$propertyType", $arrayDim, "$escapedKey" },"""
+            }
+        }
+        lines += "};"
+        val output = nativeFieldManifest.get().asFile
+        output.parentFile.mkdirs()
+        output.writeText(lines.joinToString("\n") + "\n")
+        println("Generated ${output.absolutePath} with ${lines.size - 4} native fields")
+    }
+}
+
 val buildProbePlugin = tasks.register("buildProbePlugin") {
     group = "build"
     description = "Build $pluginName.dll against AsaApi $asaApiVersion with MSVC."
-    dependsOn(prepareAsaApi)
+    dependsOn(prepareAsaApi, generateNativeFieldManifest)
 
     inputs.file(File(projectDirFile, "src/ProbePlugin.cpp"))
-    inputs.file(File(projectDirFile, "src/GameModeFields.inc"))
     inputs.file(File(projectDirFile, "PluginInfo.json"))
+    inputs.file(nativeFieldManifest)
     inputs.property("asaApiVersion", asaApiVersion)
     outputs.file(pluginDll)
 
@@ -150,6 +234,7 @@ val buildProbePlugin = tasks.register("buildProbePlugin") {
             append("/I\"${headersDir.absolutePath}\" ")
             append("/I\"${File(headersDir, "API/UE").absolutePath}\" ")
             append("/I\"${shimDir.absolutePath}\" ")
+            append("/I\"${nativeFieldManifest.get().asFile.parentFile.absolutePath}\" ")
             append("\"${source.absolutePath}\" ")
             append("/Fe:\"${dll.absolutePath}\" ")
             append("/link /LIBPATH:\"${asaApiLib.parentFile.absolutePath}\" AsaApi.lib")

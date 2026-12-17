@@ -37,12 +37,32 @@ class SettingsProbeClient(
 ) {
     suspend fun ping(): JsonObject = command("ping")
 
-    suspend fun dump(): JsonObject {
-        val response = command("dump")
+    suspend fun dump(): JsonObject = eventFromCommand("dump", "probe_dump")
+
+    /** Returns the generic reflection dump (`reflection_dump` event). */
+    suspend fun reflect(): JsonObject = eventFromCommand("reflect", "reflection_dump")
+
+    /**
+     * Invokes a data-driven hooked function. The probe plugin logs before/after
+     * events for every invocation; no option-specific plugin code is involved.
+     */
+    suspend fun invokeHook(hookId: String, objectSpec: String, argument: String? = null): JsonObject {
+        require(hookId.isNotBlank() && !hookId.contains(' ')) { "hookId must not contain spaces" }
+        require(objectSpec.isNotBlank() && !objectSpec.contains(' ')) { "objectSpec must not contain spaces" }
+        val command = if (argument == null) {
+            "invoke $hookId $objectSpec"
+        } else {
+            "invoke $hookId $objectSpec $argument"
+        }
+        return commandRaw(command)
+    }
+
+    private suspend fun eventFromCommand(action: String, defaultEvent: String): JsonObject {
+        val response = command(action)
         response["snapshot"]?.jsonObject?.let { return it }
         val snapshotFile = response["snapshot_file"]?.jsonPrimitive?.content
-            ?: throw SettingsProbeException("probe dump response did not contain a snapshot", response)
-        val snapshotEvent = response["snapshot_event"]?.jsonPrimitive?.content ?: "probe_dump"
+            ?: throw SettingsProbeException("probe $action response did not contain a snapshot", response)
+        val snapshotEvent = response["snapshot_event"]?.jsonPrimitive?.content ?: defaultEvent
         val path = java.nio.file.Path.of(snapshotFile)
         if (!java.nio.file.Files.isRegularFile(path)) {
             throw SettingsProbeException("probe snapshot file not found: $snapshotFile", response)
@@ -59,13 +79,9 @@ class SettingsProbeClient(
         )
     }
 
-    /** Starts the V2/V3 baby maturation probe on an existing baby dino. */
-    suspend fun startBabyProbe(): JsonObject = command("baby_probe")
+    private suspend fun command(action: String): JsonObject = commandRaw(action)
 
-    /** Returns `{ready, result}` for the baby maturation probe. */
-    suspend fun babyProbeResult(): JsonObject = command("baby_result")
-
-    private suspend fun command(action: String): JsonObject {
+    private suspend fun commandRaw(action: String): JsonObject {
         require(config.password.isNotEmpty()) { "RCON password must not be empty" }
         require(config.nonce.isNotEmpty()) { "AASM_VERIFY_PROBE_NONCE must not be empty" }
         val config = ArkRconConfig(
