@@ -1,0 +1,271 @@
+{
+    "schema_version": 1,
+    "ark_version": "102.5",
+    "asa_api_version": "2.11",
+    "collected_at": "2026-12-17",
+    "probe_manifest": "tools/verification/hooks/phase3.json",
+    "hooks": [
+        {
+            "id": "baby_age_update",
+            "symbol": "APrimalDinoCharacter.ServerUpdateBabyAge(float)",
+            "signature": "object_float",
+            "family": "Breeding, Eggs & Imprinting",
+            "observed": true,
+            "events": 2,
+            "classes": [
+                "Monkey_Character_BP_C"
+            ],
+            "args": {
+                "float": 0.0
+            },
+            "options": {
+                "BabyMatureSpeedMultiplier": 1.0,
+                "EggHatchSpeedMultiplier": 1.0
+            },
+            "fields": {
+                "BabyAge": 0.2496383786201477,
+                "BabyAgeSpeed": 3.000000106112566E-6,
+                "ExtraBabyAgeSpeedMultiplier": 3.0,
+                "LastUpdatedBabyAgeAtTime": 2.000114467981847E8,
+                "bIsBaby": true
+            }
+        },
+        {
+            "id": "day_cycle_speed",
+            "symbol": "AShooterGameMode.SetDayCycleSpeed(float)",
+            "signature": "object_float",
+            "family": "World, Time, Weather & Saving",
+            "observed": true,
+            "events": 2,
+            "classes": [
+                "TestGameMode_C"
+            ],
+            "args": {
+                "float": 1.0
+            },
+            "options": {
+                "DayCycleSpeedScale": 1.0,
+                "DayTimeSpeedScale": 1.0,
+                "NightTimeSpeedScale": 1.0
+            },
+            "fields": {}
+        },
+        {
+            "id": "tribe_wars",
+            "symbol": "AShooterGameMode.UpdateTribeWars()",
+            "signature": "object",
+            "family": "Tribes, PvP & Tribute",
+            "observed": true,
+            "events": 8,
+            "classes": [
+                "TestGameMode_C"
+            ],
+            "args": {},
+            "options": {
+                "MaxAlliancesPerTribe": 0,
+                "MaxTribesPerAlliance": 0,
+                "bPvEAllowTribeWar": true,
+                "bPvEAllowTribeWarCancel": false
+            },
+            "fields": {
+                "bPvEAllowTribeWar": true,
+                "bPvEAllowTribeWarCancel": false
+            }
+        },
+        {
+            "id": "offline_pvp_status",
+            "symbol": "AShooterGameState.UpdatePreventOfflinePvPStatus()",
+            "signature": "object",
+            "family": "Tribes, PvP & Tribute",
+            "observed": true,
+            "events": 2,
+            "classes": [
+                "ShooterGameState"
+            ],
+            "args": {},
+            "options": {
+                "PreventOfflinePvP": false,
+                "PreventOfflinePvPInterval": 0.0
+            },
+            "fields": {
+                "bPreventOfflinePvP": false
+            }
+        },
+        {
+            "id": "tamed_food_consumption",
+            "symbol": "APrimalDinoCharacter.CheckForTamedFoodConsumption(int)",
+            "signature": "object_int",
+            "family": "Taming, Food & Torpor",
+            "observed": true,
+            "events": 2,
+            "classes": [
+                "Monkey_Character_BP_C"
+            ],
+            "args": {
+                "int": 0
+            },
+            "options": {
+                "TamedDinoCharacterFoodDrainMultiplier": 1.0,
+                "TamedDinoTorporDrainMultiplier": 1.0,
+                "WildDinoTorporDrainMultiplier": 1.0
+            },
+            "fields": {
+                "BabyAge": 0.2496383786201477,
+                "BabyAgeSpeed": 3.000000106112566E-6,
+                "bIsBaby": true
+            }
+        },
+        {
+            "id": "structure_effects_damage",
+            "symbol": "APrimalStructure.RecomputeActiveEffectsDamageMult()",
+            "signature": "object",
+            "family": "Structures, Building & Decay",
+            "observed": true,
+            "events": 2,
+            "classes": [
+                "StructureTekCavePortalTerminal_C"
+            ],
+            "args": {},
+            "options": {
+                "StructureDamageMultiplier": 1.0,
+                "StructureResistanceMultiplier": 1.0
+            },
+            "fields": {}
+        },
+        {
+            "id": "inventory_spoiling",
+            "symbol": "UPrimalInventoryComponent.RefreshItemSpoilingTimes()",
+            "signature": "object",
+            "family": "Items, Crops, Loot & Spoiling",
+            "observed": true,
+            "events": 8,
+            "classes": [
+                "PrimalInventoryBP_TekCaveTribute_C",
+                "PrimalInventoryBP_TributeTerminal_Blue_C",
+                "PrimalInventoryBP_TributeTerminal_Green_C",
+                "PrimalInventoryBP_TributeTerminal_Red_C"
+            ],
+            "args": {},
+            "options": {
+                "ClampItemSpoilingTimes": false,
+                "GlobalItemDecompositionTimeMultiplier": 1.0,
+                "GlobalSpoilingTimeMultiplier": 1.0
+            },
+            "fields": {}
+        },
+        {
+            "id": "dino_damage_effect",
+            "symbol": "APrimalDinoCharacter.ApplyMaterailDamageEffect(float)",
+            "signature": "object_float",
+            "family": "Dino Stats, Combat & Spawns",
+            "observed": true,
+            "events": 2,
+            "classes": [
+                "Monkey_Character_BP_C"
+            ],
+            "args": {
+                "float": 0.0
+            },
+            "options": {
+                "DinoDamageMultiplier": 1.0,
+                "DinoResistanceMultiplier": 1.0,
+                "PlayerDamageMultiplier": 1.0,
+                "PlayerResistanceMultiplier": 1.0,
+                "TamedDinoDamageMultiplier": 1.0,
+                "TamedDinoResistanceMultiplier": 1.0
+            },
+            "fields": {
+                "BabyAge": 0.2496383786201477,
+                "BabyAgeSpeed": 3.000000106112566E-6,
+                "bIsBaby": true
+            }
+        },
+        {
+            "id": "dino_levels_removed",
+            "symbol": "APrimalDinoCharacter.BPNotifyTamedLevelsRemoved(int)",
+            "signature": "object_int",
+            "family": "Characters, XP & Progression",
+            "observed": true,
+            "events": 2,
+            "classes": [
+                "Monkey_Character_BP_C"
+            ],
+            "args": {
+                "int": 0
+            },
+            "options": {
+                "CraftXPMultiplier": 1.0,
+                "GenericXPMultiplier": 1.0,
+                "HarvestXPMultiplier": 1.0,
+                "KillXPMultiplier": 1.0,
+                "PerLevelStatsMultiplier_DinoTamed": [
+                    0.20000000298023224,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.17000000178813934,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "PerLevelStatsMultiplier_DinoWild": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "PlayerBaseStatMultipliers": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "SpecialXPMultiplier": 1.0,
+                "XPMultiplier": 1.0
+            },
+            "fields": {
+                "BabyAge": 0.2496383786201477,
+                "BabyAgeSpeed": 3.000000106112566E-6,
+                "bIsBaby": true
+            }
+        },
+        {
+            "id": "chat_log_flush",
+            "symbol": "AShooterGameMode.ChatLogFlushOnTick()",
+            "signature": "object",
+            "family": "Server, Network, Admin & Logging",
+            "observed": true,
+            "events": 2,
+            "classes": [
+                "TestGameMode_C"
+            ],
+            "args": {},
+            "options": {
+                "AdminLogging": false,
+                "AllowHideDamageSourceFromLogs": true,
+                "RCONServerGameLogBuffer": 600.0
+            },
+            "fields": {}
+        }
+    ]
+}

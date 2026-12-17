@@ -113,6 +113,20 @@ This expands the L5 real-server acceptance section in
   flags (verify engine acceptance/use), 1 external-service URL (`CustomDynamicConfigUrl`;
   mock HTTP service), and `MultiHome` (SessionSettings server-effective option with no
   direct scalar property ? confirm launch/session mapping or removal).
+- **Phase 3 multi-family V2 hook wave 1:** `tools/verification/hooks/phase3.json` now
+  carries 10 generic hook descriptors spanning 10 of 11 system families (the remaining
+  family, external services/URLs, uses a local mock HTTP service rather than a hook).
+  Live ARK 102.5 run: all 10 hooks installed and observed, resolving **36 runtime options**
+  with V2 hook evidence (across breeding/imprinting, taming/food/torpor, dino stats/combat,
+  player stats/combat, structures/decay, items/spoiling, world/time, tribes/PvP,
+  progression/XP, and server/admin/logging). Probe now supports generic `class:<ClassName>`
+  object specs, ignores hooks until server Ready (avoids early-load crashes/budget use),
+  and resolves native capture fields. Live evidence is reduced by
+  `:core:extractPhase3Evidence` into `tools/verification/evidence/ark-102.5-phase3-hooks.json`
+  and published as `docs/settings-verification-phase3-evidence.csv/.md` by
+  `:core:generatePhase3Evidence`. The ledger is deliberately honest: **36** options have
+  V2 hook evidence, while V3 behavior probes remain documented findings/open work rather
+  than being inferred from hook calls alone.
 - **Phase 2/3 behavior start (first V2 hook + V3 attempt):** `APrimalDinoCharacter.ServerUpdateBabyAge(float)`
   is hooked by name through the generic hook manifest (hook install reported in
   `plugin_init`). Live run on ARK 102.5 found `25655` dino actors with `2741` babies;

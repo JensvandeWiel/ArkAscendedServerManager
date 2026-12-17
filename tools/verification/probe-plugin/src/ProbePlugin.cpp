@@ -717,12 +717,33 @@ namespace
 	{
 		nlohmann::json result = nlohmann::json::object();
 		auto* cls = object != nullptr ? object->ClassPrivateField() : nullptr;
+		const char* native_label = nullptr;
+		if (object != nullptr)
+		{
+			if (object == game_mode_object())
+				native_label = "game_mode";
+			else if (object == game_state_object())
+				native_label = "game_state";
+			else if (object == user_settings_object())
+				native_label = "game_user_settings";
+		}
 		for (const std::string& field : fields)
 		{
 			FProperty* property = find_property(cls, field);
-			result[field] = property != nullptr && object != nullptr
-				? export_property_json(property, object)
-				: nlohmann::json(nullptr);
+			if (property != nullptr)
+			{
+				const nlohmann::json value = export_property_json(property, object);
+				if (!value.is_null())
+				{
+					result[field] = value;
+					continue;
+				}
+			}
+			nlohmann::json native_value;
+			if (native_label != nullptr && find_native_value(object, native_label, field, native_value))
+				result[field] = native_value;
+			else
+				result[field] = nullptr;
 		}
 		return result;
 	}
@@ -909,10 +930,20 @@ namespace
 		event["signature"] = record.signature;
 		event["phase"] = phase;
 		event["object"] = reinterpret_cast<uintptr_t>(object);
-		event["class"] = class_name_of(object);
 		event["args"] = args;
-		event["fields"] = resolve_capture_fields(object, record.capture_fields);
-		event["options"] = resolve_option_values(record.options);
+		const bool ready = AsaApi::GetApiUtils().GetStatus() == AsaApi::ServerStatus::Ready;
+		if (ready)
+		{
+			event["class"] = class_name_of(object);
+			event["fields"] = resolve_capture_fields(object, record.capture_fields);
+			event["options"] = resolve_option_values(record.options);
+		}
+		else
+		{
+			event["class"] = nullptr;
+			event["fields"] = nlohmann::json::object();
+			event["options"] = nlohmann::json::object();
+		}
 		return event;
 	}
 
@@ -928,6 +959,8 @@ namespace
 
 	bool should_log_hook(HookRecord& record)
 	{
+		if (AsaApi::GetApiUtils().GetStatus() != AsaApi::ServerStatus::Ready)
+			return false;
 		if (record.event_count.load() + 2 > record.max_events)
 			return false;
 		record.event_count.fetch_add(2);
@@ -1269,6 +1302,46 @@ namespace
 				if (actor == nullptr || !actor->IsA(resolved))
 					continue;
 				auto* object = static_cast<UObjectBase*>(actor);
+				if (filter_field.empty() || property_matches_filter(object, filter_field, filter_value))
+					return object;
+			}
+			return nullptr;
+		}
+
+		const std::string class_prefix = "class:";
+		if (spec.rfind(class_prefix, 0) == 0)
+		{
+			std::string rest = spec.substr(class_prefix.size());
+			std::string class_name;
+			std::string filter_field;
+			std::string filter_value;
+			const size_t query = rest.find('?');
+			if (query == std::string::npos)
+			{
+				class_name = rest;
+			}
+			else
+			{
+				class_name = rest.substr(0, query);
+				const std::string filter = rest.substr(query + 1);
+				const size_t equals = filter.find('=');
+				if (equals == std::string::npos)
+					throw std::runtime_error("class filter must be field=value");
+				filter_field = filter.substr(0, equals);
+				filter_value = filter.substr(equals + 1);
+			}
+
+			UClass* resolved = AsaApi::ResolveClass(class_name.c_str());
+			if (resolved == nullptr)
+				return nullptr;
+			TArray<UObject*> objects;
+			Globals::GetObjectsOfClass(resolved, objects, true,
+				EObjectFlags::RF_ClassDefaultObject, EInternalObjectFlags::None);
+			for (int index = 0; index < objects.Num(); ++index)
+			{
+				auto* object = static_cast<UObjectBase*>(objects[index]);
+				if (object == nullptr)
+					continue;
 				if (filter_field.empty() || property_matches_filter(object, filter_field, filter_value))
 					return object;
 			}

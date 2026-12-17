@@ -75,6 +75,26 @@ tasks.register<JavaExec>("generatePhase3Triage") {
     workingDir = rootProject.projectDir
 }
 
+tasks.register<JavaExec>("extractPhase3Evidence") {
+    group = "verification"
+    description = "Extract sanitized Phase 3 hook evidence JSON from a live probe JSONL file. Pass -PprobeLog=<probe.jsonl>."
+    mainClass.set("eu.wynq.arkascendedservermanager.core.verification.ExtractPhase3EvidenceKt")
+    classpath = sourceSets["main"].runtimeClasspath
+    workingDir = rootProject.projectDir
+    val probeLog = providers.gradleProperty("probeLog").orElse("").get()
+    val manifest = providers.gradleProperty("probeManifest").orElse("tools/verification/hooks/phase3.json").get()
+    val out = providers.gradleProperty("probeEvidenceOut").orElse("tools/verification/evidence/ark-102.5-phase3-hooks.json").get()
+    args("--probe-log", probeLog, "--manifest", manifest, "--out", out)
+}
+
+tasks.register<JavaExec>("generatePhase3Evidence") {
+    group = "verification"
+    description = "Regenerate docs/settings-verification-phase3-evidence.csv and .md from committed evidence artifacts."
+    mainClass.set("eu.wynq.arkascendedservermanager.core.verification.Phase3EvidenceKt")
+    classpath = sourceSets["main"].runtimeClasspath
+    workingDir = rootProject.projectDir
+}
+
 tasks.register<JavaExec>("probeCommand") {
     group = "verification"
     description = "Run the QA verification probe over RCON. Password comes from AASM_PROBE_PASSWORD; nonce from AASM_VERIFY_PROBE_NONCE or -PprobeNonce."

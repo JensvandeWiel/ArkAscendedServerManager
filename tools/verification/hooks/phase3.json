@@ -1,0 +1,168 @@
+[
+  {
+    "id": "baby_age_update",
+    "symbol": "APrimalDinoCharacter.ServerUpdateBabyAge(float)",
+    "signature": "object_float",
+    "family": "Breeding, Eggs & Imprinting",
+    "options": [
+      "BabyMatureSpeedMultiplier",
+      "EggHatchSpeedMultiplier"
+    ],
+    "capture_fields": [
+      "BabyAge",
+      "LastBabyAge",
+      "LastUpdatedBabyAgeAtTime",
+      "BabyAgeSpeed",
+      "ExtraBabyAgeSpeedMultiplier",
+      "bIsBaby"
+    ],
+    "max_events": 8
+  },
+  {
+    "id": "day_cycle_speed",
+    "symbol": "AShooterGameMode.SetDayCycleSpeed(float)",
+    "signature": "object_float",
+    "family": "World, Time, Weather & Saving",
+    "options": [
+      "DayCycleSpeedScale",
+      "DayTimeSpeedScale",
+      "NightTimeSpeedScale"
+    ],
+    "capture_fields": [
+      "DayCycleSpeedScale",
+      "DayTimeSpeedScale",
+      "NightTimeSpeedScale"
+    ],
+    "max_events": 8
+  },
+  {
+    "id": "tribe_wars",
+    "symbol": "AShooterGameMode.UpdateTribeWars()",
+    "signature": "object",
+    "family": "Tribes, PvP & Tribute",
+    "options": [
+      "bPvEAllowTribeWar",
+      "bPvEAllowTribeWarCancel",
+      "MaxAlliancesPerTribe",
+      "MaxTribesPerAlliance"
+    ],
+    "capture_fields": [
+      "bPvEAllowTribeWar",
+      "bPvEAllowTribeWarCancel"
+    ],
+    "max_events": 8
+  },
+  {
+    "id": "offline_pvp_status",
+    "symbol": "AShooterGameState.UpdatePreventOfflinePvPStatus()",
+    "signature": "object",
+    "family": "Tribes, PvP & Tribute",
+    "options": [
+      "PreventOfflinePvP",
+      "PreventOfflinePvPInterval"
+    ],
+    "capture_fields": [
+      "bPreventOfflinePvP",
+      "PreventOfflinePvPInterval"
+    ],
+    "max_events": 8
+  },
+  {
+    "id": "tamed_food_consumption",
+    "symbol": "APrimalDinoCharacter.CheckForTamedFoodConsumption(int)",
+    "signature": "object_int",
+    "family": "Taming, Food & Torpor",
+    "options": [
+      "TamedDinoCharacterFoodDrainMultiplier",
+      "TamedDinoTorporDrainMultiplier",
+      "WildDinoTorporDrainMultiplier"
+    ],
+    "capture_fields": [
+      "bIsBaby",
+      "BabyAge",
+      "BabyAgeSpeed"
+    ],
+    "max_events": 8
+  },
+  {
+    "id": "structure_effects_damage",
+    "symbol": "APrimalStructure.RecomputeActiveEffectsDamageMult()",
+    "signature": "object",
+    "family": "Structures, Building & Decay",
+    "options": [
+      "StructureDamageMultiplier",
+      "StructureResistanceMultiplier"
+    ],
+    "capture_fields": [],
+    "max_events": 8
+  },
+  {
+    "id": "inventory_spoiling",
+    "symbol": "UPrimalInventoryComponent.RefreshItemSpoilingTimes()",
+    "signature": "object",
+    "family": "Items, Crops, Loot & Spoiling",
+    "options": [
+      "GlobalSpoilingTimeMultiplier",
+      "GlobalItemDecompositionTimeMultiplier",
+      "ClampItemSpoilingTimes"
+    ],
+    "capture_fields": [],
+    "max_events": 8
+  },
+  {
+    "id": "dino_damage_effect",
+    "symbol": "APrimalDinoCharacter.ApplyMaterailDamageEffect(float)",
+    "signature": "object_float",
+    "family": "Dino Stats, Combat & Spawns",
+    "options": [
+      "DinoDamageMultiplier",
+      "TamedDinoDamageMultiplier",
+      "DinoResistanceMultiplier",
+      "TamedDinoResistanceMultiplier",
+      "PlayerDamageMultiplier",
+      "PlayerResistanceMultiplier"
+    ],
+    "capture_fields": [
+      "BabyAge",
+      "BabyAgeSpeed",
+      "bIsBaby"
+    ],
+    "max_events": 8
+  },
+  {
+    "id": "dino_levels_removed",
+    "symbol": "APrimalDinoCharacter.BPNotifyTamedLevelsRemoved(int)",
+    "signature": "object_int",
+    "family": "Characters, XP & Progression",
+    "options": [
+      "PerLevelStatsMultiplier_DinoTamed",
+      "PerLevelStatsMultiplier_DinoWild",
+      "PlayerBaseStatMultipliers",
+      "CraftXPMultiplier",
+      "XPMultiplier",
+      "GenericXPMultiplier",
+      "SpecialXPMultiplier",
+      "KillXPMultiplier",
+      "HarvestXPMultiplier"
+    ],
+    "capture_fields": [
+      "bIsBaby",
+      "BabyAge",
+      "BabyAgeSpeed"
+    ],
+    "max_events": 8
+  },
+  {
+    "id": "chat_log_flush",
+    "symbol": "AShooterGameMode.ChatLogFlushOnTick()",
+    "signature": "object",
+    "family": "Server, Network, Admin & Logging",
+    "options": [
+      "RCONServerGameLogBuffer",
+      "AllowHideDamageSourceFromLogs",
+      "AdminLogging"
+    ],
+    "capture_fields": [],
+    "max_events": 8
+  }
+]

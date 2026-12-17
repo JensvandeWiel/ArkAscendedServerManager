@@ -78,8 +78,13 @@ Example:
 
 Supported generic signatures: `object`, `object_float`, `object_int`, `object_bool`.
 Adding verification hooks means adding a manifest entry and symbol/signature metadata,
-not adding plugin C++ per option. `default.json` contains the current baby maturation
-hook.
+not adding plugin C++ per option. `default.json` contains the baby maturation hook example; `phase3.json` contains the wave-1
+multi-family hook set (10 hooks: breeding/imprinting, taming/food, dino/combat, progression/XP,
+structures, items/spoiling, world/time, tribes/PvP, server/admin/logging) used to collect
+`tools/verification/evidence/ark-102.5-phase3-hooks.json`. External-service URL verification
+still uses a local mock HTTP service instead of a hook. Hooks only log once the server is
+ready, so startup-phase calls do not consume the event budget or reflect partly initialized
+config objects.
 
 ## Build
 
@@ -147,6 +152,14 @@ $env:AASM_VERIFY_PROBE_NONCE = "test-nonce"
 `probeVerify` compares both INI-backed runtime properties and all annotated launch-line
 options from `startup.bat` against the live process command line (plus the `-mods` mirror
 of `ActiveMods`).
+
+To reduce a live phase3 probe log to sanitized hook evidence and regenerate the Phase 3
+evidence ledger:
+
+```powershell
+.\gradlew.bat :core:extractPhase3Evidence -PprobeLog=C:\temp\aasm_probe.jsonl
+.\gradlew.bat :core:generatePhase3Evidence
+```
 
 `discoveryReport` writes `docs/settings-runtime-discovery.md/.csv` and
 `docs/settings-usecases.csv`: runtime-only fields (new/unmodeled candidates), modelled

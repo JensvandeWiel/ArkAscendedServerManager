@@ -1,0 +1,12 @@
+[
+  {
+    "option": "BabyMatureSpeedMultiplier",
+    "status": "v3-finding-open",
+    "evidence": "Live ARK 102.5 hook on real baby resolved BabyMatureSpeedMultiplier and related fields, but direct ServerUpdateBabyAge(0) invocation updated LastUpdatedBabyAgeAtTime while BabyAge delta stayed 0.0 (expected ~5.99e-5); fields restored after run."
+  },
+  {
+    "option": "MaxPersonalTamedDinos",
+    "status": "semantics-finding-open",
+    "evidence": "Configured MaxPersonalTamedDinos=0 (wiki: disables limit) leaves AShooterGameMode.MaxPersonalTamedDinos at engine default 250 on ARK 102.5; direct zero-value comparison excluded pending dedicated behavior probe."
+  }
+]
