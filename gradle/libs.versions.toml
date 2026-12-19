@@ -25,9 +25,12 @@ oshi = "7.9.0"
 inisaur = "0.6.0"
 foundationDesktop = "1.7.0"
 filekit = "0.17.1"
+# Keep in sync with Compose Multiplatform's Skiko version.
+skiko = "0.156.1"
 
 [libraries]
 filekit-dialogs-compose = { module = "io.github.vinceglb:filekit-dialogs-compose", version.ref = "filekit" }
+skiko-awt-runtime-windows-x64 = { module = "org.jetbrains.skiko:skiko-awt-runtime-windows-x64", version.ref = "skiko" }
 inisaur = { module = "eu.wynq:inisaur", version.ref = "inisaur" }
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
 kotlin-reflect = { module = "org.jetbrains.kotlin:kotlin-reflect", version.ref = "kotlin" }

@@ -14,6 +14,7 @@
 ### Fix
 
 - restore Overseer log capture with portable-pty
+- bundle Skiko native runtime libraries in packaged Windows builds
 - use full build version for update checks
 - correct Overseer version checks and AsaApi display version
 - bound textarea size inside vertically scrollable tabs

@@ -39,7 +39,14 @@ val nativeRuntimeConfig = configurations.create("nativeRuntime") {
     }
 }
 
+configurations.configureEach {
+    // Compose 1.13 resolves the all-platform Skiko runtime jar, but Nucleus 1.15.7
+    // only unpacks the per-platform runtime jar into the packaged app directory.
+    exclude(group = "org.jetbrains.skiko", module = "skiko-awt-runtime-all")
+}
+
 dependencies {
+    implementation(libs.skiko.awt.runtime.windows.x64)
     implementation(libs.compose.runtime)
     implementation(libs.compose.foundation)
     implementation(libs.compose.ui)
@@ -82,6 +89,31 @@ dependencies {
     implementation(libs.filekit.dialogs.compose)
     implementation(libs.jewel.intUiStandaloneMarkdownStyling)
     implementation(libs.semver)
+}
+
+val verifyPackagedSkikoRuntime = tasks.register("verifyPackagedSkikoRuntime") {
+    group = "verification"
+    description = "Checks the packaged app contains Skiko natives and the bundled JVM."
+    dependsOn("createReleaseDistributable")
+    notCompatibleWithConfigurationCache("Checks packaged files produced by createReleaseDistributable")
+    doLast {
+        val appRoot = layout.buildDirectory
+            .dir("compose/binaries/main-release/app/ArkAscendedServerManager")
+            .get().asFile
+        val required = listOf(
+            "app/skiko-windows-x64.dll",
+            "app/icudtl.dat",
+            "runtime/bin/server/jvm.dll",
+        )
+        val missing = required.filterNot { File(appRoot, it).isFile }
+        check(missing.isEmpty()) {
+            "Packaged app is missing required runtime files: ${missing.joinToString()}"
+        }
+    }
+}
+
+tasks.matching { it.name == "packageReleaseNsis" || it.name == "packageReleaseDistributionForCurrentOS" }.configureEach {
+    dependsOn(verifyPackagedSkikoRuntime)
 }
 
 val nativeLibsDir = layout.buildDirectory.dir("native-libs")
