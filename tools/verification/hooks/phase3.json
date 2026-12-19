@@ -486,5 +486,16 @@
     ],
     "capture_fields": [],
     "max_events": 8
+  },
+  {
+    "id": "engram_required_level_read",
+    "symbol": "UPrimalEngramEntry.GetRequiredLevel()",
+    "signature": "object_return_int",
+    "family": "Characters, XP & Progression",
+    "options": [
+      "OverrideEngramEntries"
+    ],
+    "capture_fields": [],
+    "max_events": 8
   }
 ]

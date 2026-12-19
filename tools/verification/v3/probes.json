@@ -415,6 +415,27 @@
         "factor": 2.0,
         "tolerance": 0.05
       }
+    },
+    {
+      "id": "override-engram-entries",
+      "family": "Characters, XP & Progression",
+      "options": [
+        "OverrideEngramEntries"
+      ],
+      "hook_id": "engram_required_level_read",
+      "object_spec": "class:UPrimalEngramEntry",
+      "mutations": [
+        {
+          "object": "game_mode",
+          "field": "OverrideEngramEntries",
+          "value": "((EngramIndex={{field:class:UPrimalEngramEntry|MyEngramIndex}},EngramLevelRequirement=99))"
+        }
+      ],
+      "expect": {
+        "kind": "equals",
+        "value": 99.0,
+        "tolerance": 0.0
+      }
     }
   ]
 }

@@ -85,7 +85,7 @@ Example:
 
 Supported generic signatures: `object`, `object_float`, `object_double`, `object_int`, `object_bool`,
 `object_return_float`, `object_object_return_float`, `object_int_return_float`,
-`object_object_return_int`, `object_float_pointer`, `object_double`,
+`object_object_return_int`, `object_return_int`, `object_float_pointer`, `object_double`,
 `object_class_return_float`, `object_fname_return_float`. Return-value signatures expose the
 engine-computed value in both the RCON response and hook events. Hooks only log after
 `server_ready`; `max_events: 0` installs a detour (for RCON return probes) without event
@@ -94,7 +94,7 @@ application) are not stable to invoke on a headless test server and were removed
 manifest.
 Adding verification hooks means adding a manifest entry and symbol/signature metadata,
 not adding plugin C++ per option. `default.json` contains the baby maturation hook example;
-`phase3.json` contains the multi-family hook + engine getter set (32 hooks: breeding/imprinting,
+`phase3.json` contains the multi-family hook + engine getter set (33 hooks: breeding/imprinting,
 taming/food, dino/combat, progression/XP, structures, items/spoiling, world/time, tribes/PvP,
 server/admin/logging, plus return-value getter probes for V3 mutation checks) used to collect
 `tools/verification/evidence/ark-102.5-phase3-hooks.json` and
