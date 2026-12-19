@@ -112,10 +112,9 @@ jobs:
       - name: Setup Nucleus
         uses: kdroidFilter/Nucleus/.github/actions/setup-nucleus@main
         with:
-          jbr-version: '25.0.2b329.66'
+          java-version: '25'
           packaging-tools: 'false'
           setup-gradle: 'true'
-          setup-node: 'true'
 
       - name: Generate changelog and release notes
         shell: bash
