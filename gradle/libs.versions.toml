@@ -26,7 +26,7 @@ inisaur = "0.6.0"
 foundationDesktop = "1.7.0"
 filekit = "0.17.1"
 # Keep in sync with Compose Multiplatform's Skiko version.
-skiko = "0.156.1"
+skiko = "0.158.0"
 
 [libraries]
 filekit-dialogs-compose = { module = "io.github.vinceglb:filekit-dialogs-compose", version.ref = "filekit" }
