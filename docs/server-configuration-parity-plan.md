@@ -973,9 +973,8 @@ value. The test plan targets each separately.
 | L5 system | real ASA server boot + config parse + gameplay spot-checks | disposable Windows VM / self-hosted runner | manual checklist |
 | L6 CI | L0-L4 on PR, live scrape drift on schedule | GitHub Actions | â€” |
 
-Today: **57 core tests** pass (`IniRoundTripTest` 25, `SettingsStartupScriptTest` 15,
-`ServerIoTest` 7, RCON 5, catalog 4, table spike 1) plus **11 Python tests**; `:ui:compileKotlin`
-passes. The tests cover
+Today: **116 core tests**, **32 UI tests**, **4 core-native Rust tests**, **10 overseer Rust
+tests**, and **15 Python tests** pass; `:ui:compileKotlin` passes. The tests cover
 existing behaviour, not only the new options:
 
 - model round-trip for existing sections/fields, defaults, validation, URL validation;
@@ -985,8 +984,9 @@ existing behaviour, not only the new options:
 - RCON protocol/authentication against a fake server;
 - scraper/audit/CSV invariants.
 
-Still uncovered: `ServersRepository`/H2 (the DB path is global `~/.aasm`), `PowerManager` process
-control, SteamCMD/install flows, and Compose UI. Those are phase 1/3 items (see Â§8.5/Â§8.6).
+Still uncovered: live `ServersRepository`/H2 integration (the DB path is global `~/.aasm`),
+process control/SteamCMD/install flows, and rendered Compose UI tests. Those are phase 1/3 items
+(see sections 8.5/8.6).
 
 ### 8.2 Fixtures (build these once, reuse everywhere)
 
@@ -1376,7 +1376,7 @@ When the wiki template changes, save the raw page (`?action=raw`) to
 ### 12.3 Measurement snippets
 
 Fresh scrape: 554 rows = 279 `Yes` + 245 `Unknown` + 30 `No`; 227 INI properties + 62 launch
-arguments modelled. Current tests: 57 core, 5 UI and 15 Python tests.
+arguments modelled. Current tests: 116 core, 32 UI, 14 Rust and 15 Python tests.
 
 Count modelled options:
 

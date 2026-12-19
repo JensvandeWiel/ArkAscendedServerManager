@@ -186,7 +186,7 @@ data class Administration(
     companion object {
         internal fun fromParsedStartupScript(parsed: ParsedStartupScript): Administration {
             return parseByArgOptions(
-                parsed, customValues = mapOf(
+                parsed, customValues = mapOf<String, () -> Any?>(
                 "rconEnabled" to {
                     parsed.queryValues["RCONEnabled"]?.toBooleanOrNull()
                         ?: if (parsed.queryValues["RCONPort"]?.toIntOrNull() != null) true else Administration().rconEnabled

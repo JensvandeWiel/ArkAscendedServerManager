@@ -21,6 +21,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import eu.wynq.arkascendedservermanager.ui.LocalAppWindow
 import io.github.vinceglb.filekit.absolutePath
+import io.github.vinceglb.filekit.dialogs.FileKitDialogParent
 import io.github.vinceglb.filekit.dialogs.FileKitDialogSettings
 import io.github.vinceglb.filekit.dialogs.compose.rememberDirectoryPickerLauncher
 import kotlinx.coroutines.flow.drop
@@ -946,7 +947,7 @@ fun FormPathField(
     val fileLauncher = rememberDirectoryPickerLauncher(
         dialogSettings = FileKitDialogSettings(
             title = selectDirectoryTitle,
-            parentWindow = LocalAppWindow.current
+            parent = LocalAppWindow.current?.let { FileKitDialogParent.awt(it) },
         )
     ) { directory ->
         val path = directory?.absolutePath()

@@ -16,14 +16,14 @@ fun main(args: Array<String>) {
     if (check) {
         val stale = buildList {
             if (Files.exists(csvPath)) {
-                if (String(Files.readAllBytes(csvPath), StandardCharsets.UTF_8) != csv) {
+                if (readUtf8Normalized(csvPath) != csv) {
                     add(repoRoot.relativize(csvPath).toString())
                 }
             } else {
                 add(repoRoot.relativize(csvPath).toString())
             }
             if (Files.exists(markdownPath)) {
-                if (String(Files.readAllBytes(markdownPath), StandardCharsets.UTF_8) != markdown) {
+                if (readUtf8Normalized(markdownPath) != markdown) {
                     add(repoRoot.relativize(markdownPath).toString())
                 }
             } else {

@@ -19,10 +19,10 @@ data class ProbeVerificationReport(
     fun render(): String = buildString {
         checks.forEach { check ->
             val status = if (check.passed) "PASS" else "FAIL"
-            appendLine("$status ${check.option} @${check.snapshotPath}: expected=${check.expected} actual=${check.actual}")
-            check.message?.let { appendLine("     $it") }
+            appendLfLine("$status ${check.option} @${check.snapshotPath}: expected=${check.expected} actual=${check.actual}")
+            check.message?.let { appendLfLine("     $it") }
         }
-        appendLine("summary: ${checks.size - failures.size}/${checks.size} checks passed")
+        appendLfLine("summary: ${checks.size - failures.size}/${checks.size} checks passed")
     }
 }
 

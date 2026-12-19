@@ -110,7 +110,7 @@ class Phase3ClosuresTest {
             "docs/verification/external-service-checklist.md" to Phase3Closures.renderExternalChecklist(matrix),
         )
         expectedFiles.forEach { (relativePath, expected) ->
-            val actual = String(Files.readAllBytes(repoRoot.resolve(relativePath)), StandardCharsets.UTF_8)
+            val actual = readUtf8Normalized(repoRoot.resolve(relativePath))
             assertEquals(expected, actual, "$relativePath is stale; run ./gradlew :core:generatePhase3Closures")
         }
     }

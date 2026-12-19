@@ -58,12 +58,12 @@ class Phase3TriageTest {
         val markdown = Phase3Triage.renderMarkdown(rows)
         assertEquals(
             csv,
-            String(Files.readAllBytes(repoRoot.resolve("docs/settings-verification-p0-triage.csv")), StandardCharsets.UTF_8),
+            readUtf8Normalized(repoRoot.resolve("docs/settings-verification-p0-triage.csv")),
             "P0 triage CSV is stale; run ./gradlew :core:generatePhase3Triage",
         )
         assertEquals(
             markdown,
-            String(Files.readAllBytes(repoRoot.resolve("docs/settings-verification-p0-triage.md")), StandardCharsets.UTF_8),
+            readUtf8Normalized(repoRoot.resolve("docs/settings-verification-p0-triage.md")),
             "P0 triage markdown is stale; run ./gradlew :core:generatePhase3Triage",
         )
         assertTrue(markdown.contains("Direct runtime property observed (58)"))

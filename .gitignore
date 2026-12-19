@@ -50,3 +50,6 @@ __pycache__/
 
 .idea/dataSources.xml
 /.env
+
+### Rust build output (overseer crate lacks its own ignore file)
+/overseer/target/

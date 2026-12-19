@@ -53,14 +53,8 @@ class Phase3BacklogTest {
 
         val csv = Phase3Backlog.renderCsv(rows)
         val markdown = Phase3Backlog.renderMarkdown(rows)
-        val csvOnDisk = String(
-            Files.readAllBytes(repoRoot.resolve("docs/settings-verification-phase3-backlog.csv")),
-            StandardCharsets.UTF_8,
-        )
-        val mdOnDisk = String(
-            Files.readAllBytes(repoRoot.resolve("docs/settings-verification-phase3-backlog.md")),
-            StandardCharsets.UTF_8,
-        )
+        val csvOnDisk = readUtf8Normalized(repoRoot.resolve("docs/settings-verification-phase3-backlog.csv"))
+        val mdOnDisk = readUtf8Normalized(repoRoot.resolve("docs/settings-verification-phase3-backlog.md"))
         assertEquals(csv, csvOnDisk, "Phase 3 backlog CSV is stale; run ./gradlew :core:generatePhase3Backlog")
         assertEquals(markdown, mdOnDisk, "Phase 3 backlog markdown is stale; run ./gradlew :core:generatePhase3Backlog")
         assertTrue(markdown.contains("P0-unknown-server"))

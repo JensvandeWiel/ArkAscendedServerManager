@@ -101,34 +101,34 @@ object Phase3Closures {
                 }
             })
         }
-        return Json { prettyPrint = true }.encodeToString(JsonObject.serializer(), root) + "\n"
+        return normalizeLf(Json { prettyPrint = true }.encodeToString(JsonObject.serializer(), root) + "\n")
     }
 
     fun renderClientChecklist(rows: List<VerificationMatrix.Row>): String = buildString {
         val clientOptions = rows.filter { it.category == "client-only" }
-        appendLine("# Client-only manual verification checklist")
-        appendLine()
-        appendLine("Generated from verification matrix; these options are loaded server-side but their V3 effect is client-side (HUD, visual, audio, MOTD, camera). They are **not server-verifiable**; check them with a real ASA client before claiming client-side behavior.")
-        appendLine()
-        appendLine("| Option | Location | Checklist |")
-        appendLine("|---|---|---|")
+        appendLfLine("# Client-only manual verification checklist")
+        appendLfLine()
+        appendLfLine("Generated from verification matrix; these options are loaded server-side but their V3 effect is client-side (HUD, visual, audio, MOTD, camera). They are **not server-verifiable**; check them with a real ASA client before claiming client-side behavior.")
+        appendLfLine()
+        appendLfLine("| Option | Location | Checklist |")
+        appendLfLine("|---|---|---|")
         clientOptions.forEach { row ->
             val key = row.name.lowercase(Locale.ROOT).replace(Regex("[^a-z0-9]+"), "-").trim('-')
-            appendLine("| `${row.name}` (`#$key`) | ${row.location} | [ ] Connect real client; toggle option; confirm expected client-side effect |")
+            appendLfLine("| `${row.name}` (`#$key`) | ${row.location} | [ ] Connect real client; toggle option; confirm expected client-side effect |")
         }
     }
 
     fun renderExternalChecklist(rows: List<VerificationMatrix.Row>): String = buildString {
         val externalOptions = rows.filter { it.category == "external-service" }
-        appendLine("# External-service mock verification checklist")
-        appendLine()
-        appendLine("Generated from verification matrix; these options are URLs/endpoints/webhooks. Verify request/fetch behavior against a local mock HTTP service (no external network needed) and never claim gameplay V3.")
-        appendLine()
-        appendLine("| Option | Location | Checklist |")
-        appendLine("|---|---|---|")
+        appendLfLine("# External-service mock verification checklist")
+        appendLfLine()
+        appendLfLine("Generated from verification matrix; these options are URLs/endpoints/webhooks. Verify request/fetch behavior against a local mock HTTP service (no external network needed) and never claim gameplay V3.")
+        appendLfLine()
+        appendLfLine("| Option | Location | Checklist |")
+        appendLfLine("|---|---|---|")
         externalOptions.forEach { row ->
             val key = row.name.lowercase(Locale.ROOT).replace(Regex("[^a-z0-9]+"), "-").trim('-')
-            appendLine("| `${row.name}` (`#$key`) | ${row.location} | [ ] Point option at local mock HTTP endpoint; start server; confirm request path/headers/response handling/log outcome |")
+            appendLfLine("| `${row.name}` (`#$key`) | ${row.location} | [ ] Point option at local mock HTTP endpoint; start server; confirm request path/headers/response handling/log outcome |")
         }
     }
 }
@@ -147,7 +147,7 @@ fun main(args: Array<String>) {
     val outputs = linkedMapOf(jsonPath to json, clientPath to clientChecklist, externalPath to externalChecklist)
     if (check) {
         val stale = outputs.filter { (path, expected) ->
-            !Files.exists(path) || String(Files.readAllBytes(path), StandardCharsets.UTF_8) != expected
+            !Files.exists(path) || readUtf8Normalized(path) != expected
         }.keys.map { repoRoot.relativize(it).toString() }
         if (stale.isNotEmpty()) {
             System.err.println("stale Phase 3 closure artifacts: ${stale.joinToString(", ")}")

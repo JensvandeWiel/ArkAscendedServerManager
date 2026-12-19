@@ -59,8 +59,8 @@ class VerificationMatrixTest {
         val markdown = VerificationMatrix.renderMarkdown(rows)
         assertEquals(csv, VerificationMatrix.renderCsv(VerificationMatrix.build(repoRoot)))
 
-        val csvOnDisk = String(Files.readAllBytes(repoRoot.resolve("docs/settings-verification-matrix.csv")), StandardCharsets.UTF_8)
-        val mdOnDisk = String(Files.readAllBytes(repoRoot.resolve("docs/settings-verification-matrix.md")), StandardCharsets.UTF_8)
+        val csvOnDisk = readUtf8Normalized(repoRoot.resolve("docs/settings-verification-matrix.csv"))
+        val mdOnDisk = readUtf8Normalized(repoRoot.resolve("docs/settings-verification-matrix.md"))
         assertEquals(csv, csvOnDisk, "docs/settings-verification-matrix.csv is stale; run ./gradlew :core:generateVerificationMatrix")
         assertEquals(markdown, mdOnDisk, "docs/settings-verification-matrix.md is stale; run ./gradlew :core:generateVerificationMatrix")
         VerificationMatrix.categories.forEach { category ->

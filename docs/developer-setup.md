@@ -6,10 +6,12 @@ This project is still under active development, so the app is not ready for norm
 
 - **JBR 25 / JDK 25** — the `ui` module is configured to use Java 25.
 - **Rust toolchain** — install Rust with `rustup` so `rustc` and `cargo` are available on your PATH.
-- **Cargo** — used to build the native `core-native` module.
+- **Cargo** — used to build the native `core-native` and `overseer` crates.
 - **Visual Studio Build Tools** — install the C++ workload and Windows SDK for native Rust builds on Windows.
+- **Python 3.15** — used by the option/catalog tools and Python tests (standard library only for tests; catalog regeneration also uses `requests` and `beautifulsoup4`).
 - **Git** — for cloning the repository.
-- **Nuget** — used for managing .NET dependencies for building winpty-rs.
+
+Gradle itself is provided by the wrapper (`gradle/wrapper/gradle-wrapper.properties`, currently Gradle 9.9.4). NuGet is not required; `overseer` uses `portable-pty` and builds with Cargo/MSVC.
 
 ### Suggested Windows install steps
 
@@ -46,6 +48,7 @@ Run these commands in PowerShell:
 rustc --version
 cargo --version
 java -version
+python --version
 ```
 
 If you are using IntelliJ IDEA, confirm that the Gradle JVM is set to JBR 25.
@@ -66,6 +69,26 @@ Copy-Item .env.example .env
 ```
 
 The `core-native` module will invoke Cargo automatically during the build.
+
+## Tests
+
+```powershell
+# Kotlin core and UI tests (includes the native Rust builds)
+.\gradlew.bat :core:test :ui:test :ui:compileKotlin
+
+# Rust tests
+cargo test --manifest-path core-native/Cargo.toml
+cargo test --manifest-path overseer/Cargo.toml
+
+# Python tools and option audit
+python -m unittest discover -s tools -p "test_*.py"
+python tools/audit-options.py --check
+```
+
+Some verification tests compare committed generated CSV/Markdown artifacts in `docs/` and
+`tools/verification/evidence/`; regenerate them with the matching Gradle tasks
+(`generateVerificationMatrix`, `generatePhase3Backlog`, `generatePhase3Triage`,
+`generatePhase3Evidence`, `generatePhase3Closures`) if those tests report stale files.
 
 ## Notes
 

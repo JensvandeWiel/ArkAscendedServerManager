@@ -110,12 +110,12 @@ class Phase3EvidenceTest {
         val markdown = Phase3Evidence.renderMarkdown(rows, hooks)
         assertEquals(
             csv,
-            String(Files.readAllBytes(repoRoot.resolve("docs/settings-verification-phase3-evidence.csv")), StandardCharsets.UTF_8),
+            readUtf8Normalized(repoRoot.resolve("docs/settings-verification-phase3-evidence.csv")),
             "Phase 3 evidence CSV is stale; run ./gradlew :core:generatePhase3Evidence",
         )
         assertEquals(
             markdown,
-            String(Files.readAllBytes(repoRoot.resolve("docs/settings-verification-phase3-evidence.md")), StandardCharsets.UTF_8),
+            readUtf8Normalized(repoRoot.resolve("docs/settings-verification-phase3-evidence.md")),
             "Phase 3 evidence markdown is stale; run ./gradlew :core:generatePhase3Evidence",
         )
         val artifact = String(
@@ -142,15 +142,15 @@ class Phase3EvidenceTest {
         assertEquals(closures.size, closures.map { it.option.lowercase() + it.reason }.toSet().size + 0)
         assertEquals(
             Phase3Closures.renderJson(closures),
-            String(Files.readAllBytes(repoRoot.resolve("tools/verification/evidence/phase3-closures.json")), StandardCharsets.UTF_8),
+            readUtf8Normalized(repoRoot.resolve("tools/verification/evidence/phase3-closures.json")),
         )
         assertEquals(
             Phase3Closures.renderClientChecklist(matrix),
-            String(Files.readAllBytes(repoRoot.resolve("docs/verification/client-checklist.md")), StandardCharsets.UTF_8),
+            readUtf8Normalized(repoRoot.resolve("docs/verification/client-checklist.md")),
         )
         assertEquals(
             Phase3Closures.renderExternalChecklist(matrix),
-            String(Files.readAllBytes(repoRoot.resolve("docs/verification/external-service-checklist.md")), StandardCharsets.UTF_8),
+            readUtf8Normalized(repoRoot.resolve("docs/verification/external-service-checklist.md")),
         )
     }
 }
