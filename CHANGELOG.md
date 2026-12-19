@@ -1,3 +1,30 @@
+## v0.8.0
+
+### Feature
+
+- add ASA table editors, searchable class catalogs and inisaur 0.6.0
+- add global option search palette with jump-to and highlight
+- add Chat & HUD, Structures & Items, Admin & Security, and Advanced & Launch tabs
+- extend Environment, Players, Rules (offline PvP, decay, leveling) and Dinos (breeding, tame limits, cryo)
+- add official map picker and ActiveMapMod
+- add release candidate update channel
+- always mirror `ActiveMods` to `-mods`
+- add settings verification tooling and expand core, UI, and native test coverage
+
+### Fix
+
+- restore Overseer log capture with portable-pty
+- use full build version for update checks
+- correct Overseer version checks and AsaApi display version
+- bound textarea size inside vertically scrollable tabs
+- validate URLs, cover existing I/O, and store mods in `ActiveMods`
+- correct ASA defaults
+
+### Notes
+
+- Coming from a 0.8.0 RC? Install v0.8.0 directly from the GitHub release; the in-app updater may not treat the final build as newer. Future updates continue normally.
+- Back up your saves and configs before updating.
+
 ## v0.8.1-rc1
 
 ### Fix
