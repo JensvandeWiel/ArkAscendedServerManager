@@ -166,4 +166,45 @@ mod tests {
 
         assert_eq!(cleaned, b"A\n\nB\n\nC\n\nD\n");
     }
+
+    #[test]
+    fn strips_osc_sequences_terminated_by_bel_or_st() {
+        let mut sanitizer = OutputSanitizer::new();
+        let cleaned = sanitizer.filter(b"a\x1b]0;title\x07b\x1b]8;;https://example.com\x1b\\link\x1b]8;;\x1b\\c");
+
+        assert_eq!(cleaned, b"ablinkc");
+    }
+
+    #[test]
+    fn retains_tabs_and_lower_control_bytes_are_stripped() {
+        let mut sanitizer = OutputSanitizer::new();
+        let cleaned = sanitizer.filter(b"a\tb\x00c\x07d\x7fe");
+
+        assert_eq!(cleaned, b"a\tbcde");
+    }
+
+    #[test]
+    fn finish_flushes_pending_carriage_return_as_newline() {
+        let mut sanitizer = OutputSanitizer::new();
+
+        let first = sanitizer.filter(b"line\r");
+        assert_eq!(first, b"line");
+
+        let tail = sanitizer.finish();
+        assert_eq!(tail, b"\n");
+        assert!(sanitizer.finish().is_empty());
+    }
+
+    #[test]
+    fn incomplete_escape_sequences_do_not_leak_text() {
+        let mut sanitizer = OutputSanitizer::new();
+        let cleaned = sanitizer.filter(b"visible\x1b[31m");
+        assert_eq!(cleaned, b"visible");
+
+        // An incomplete CSI sequence is held until it is terminated.
+        let mut truncated = OutputSanitizer::new();
+        assert_eq!(truncated.filter(b"visible\x1b[31"), b"visible");
+        assert!(truncated.finish().is_empty());
+    }
+
 }

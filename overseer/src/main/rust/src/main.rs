@@ -376,6 +376,28 @@ mod tests {
         let _ = fs::remove_file(overseer_log_path);
     }
 
+
+    #[test]
+    fn stream_to_log_sanitizes_chunks_and_flushes_tail() {
+        use super::stream_to_log;
+        use std::fs::{File, read_to_string};
+        use std::io::Cursor;
+        use std::sync::{Arc, Mutex};
+
+        let path = unique_test_log_path("stream");
+        let input = b"first \x1b[32mgreen\x1b[0m\nsecond\r";
+        let expected = "first green\nsecond\n";
+        let bytes_written = {
+            let file = File::create(&path).expect("create stream log");
+            stream_to_log(Cursor::new(input), Arc::new(Mutex::new(file)))
+                .expect("stream_to_log should succeed")
+        };
+
+        assert_eq!(bytes_written, input.len());
+        assert_eq!(read_to_string(&path).expect("read stream log"), expected);
+        let _ = fs::remove_file(path);
+    }
+
     fn unique_test_log_path(kind: &str) -> PathBuf {
         let now = SystemTime::now()
             .duration_since(UNIX_EPOCH)

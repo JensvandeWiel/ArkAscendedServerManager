@@ -42,4 +42,27 @@ class UpdateChannelTest {
         assertTrue(UpdateChannel.fromStorage("stable") == UpdateChannel.STABLE)
         assertTrue(UpdateChannel.fromStorage("nonsense") == UpdateChannel.STABLE)
     }
+
+    @Test
+    fun `channel storage parsing is case-insensitive and defaults on null`() {
+        assertTrue(UpdateChannel.fromStorage("RC") == UpdateChannel.RC)
+        assertTrue(UpdateChannel.fromStorage("Stable") == UpdateChannel.STABLE)
+        assertTrue(UpdateChannel.fromStorage(null) == UpdateChannel.STABLE)
+    }
+
+    @Test
+    fun `channel metadata matches updater configuration`() {
+        assertTrue(UpdateChannel.STABLE.updaterChannel == "latest")
+        assertFalse(UpdateChannel.STABLE.allowPrerelease)
+        assertTrue(UpdateChannel.RC.updaterChannel == "rc")
+        assertTrue(UpdateChannel.RC.allowPrerelease)
+    }
+
+    @Test
+    fun `stable preference handles equals malformed and missing versions`() {
+        assertTrue(shouldPreferStable("0.8.1", "0.8.1"))
+        assertFalse(shouldPreferStable(null, null))
+        assertTrue(shouldPreferStable("0.8.1", "not-a-version"))
+        assertFalse(shouldPreferStable("not-a-version", null))
+    }
 }

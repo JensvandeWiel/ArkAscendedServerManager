@@ -28,6 +28,7 @@ import androidx.compose.ui.window.rememberDialogState
 import arkascendedservermanager.ui.generated.resources.*
 import eu.wynq.arkascendedservermanager.ui.components.FormTextField
 import eu.wynq.arkascendedservermanager.ui.features.server.search.OptionSearchEntry
+import eu.wynq.arkascendedservermanager.ui.features.server.search.filterOptionSearchEntries
 import eu.wynq.arkascendedservermanager.ui.features.server.search.optionSearchEntries
 import io.github.kdroidfilter.nucleus.window.jewel.JewelDecoratedDialog
 import io.github.kdroidfilter.nucleus.window.jewel.JewelDialogTitleBar
@@ -62,14 +63,7 @@ fun OptionSearchDialog(
         }
     }
     val filtered = remember(query, tabLabels) {
-        val tokens = query.trim().lowercase().split(Regex("\\s+")).filter { it.isNotEmpty() }
-        optionSearchEntries.filter { entry ->
-            tokens.all { token ->
-                entry.label.contains(token, ignoreCase = true) ||
-                        entry.hint?.contains(token, ignoreCase = true) == true ||
-                        tabLabels[entry.tab]?.contains(token, ignoreCase = true) == true
-            }
-        }.take(100)
+        filterOptionSearchEntries(query, optionSearchEntries, tabLabels)
     }
     val dialogState = rememberDialogState(size = DpSize(760.dp, 620.dp))
 

@@ -39,5 +39,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Core tests
         run: ./gradlew.bat :core:test --console=plain
+      - name: UI tests
+        run: ./gradlew.bat :ui:test --console=plain
       - name: UI compile
         run: ./gradlew.bat :ui:compileKotlin --console=plain
+      - name: Native Rust tests
+        run: |
+          cargo test --manifest-path core-native/Cargo.toml
+          cargo test --manifest-path overseer/Cargo.toml
