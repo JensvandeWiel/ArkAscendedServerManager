@@ -2,36 +2,28 @@
 
 ### Feature
 
-- verify food drain multipliers with component fixture ([0635c1d](https://github.com/JensvandeWiel/ArkAscendedServerManager/commit/0635c1d))
-- verify override engram entries with live V3 probe ([8bc0c72](https://github.com/JensvandeWiel/ArkAscendedServerManager/commit/8bc0c72))
-- add FName hook and dino spawn weight V3 probe ([f14fb2e](https://github.com/JensvandeWiel/ArkAscendedServerManager/commit/f14fb2e))
-- add array/class V3 probes and raw array text support ([4312f6f](https://github.com/JensvandeWiel/ArkAscendedServerManager/commit/4312f6f))
-- add fixture mutations and night speed V3 probe ([5910d8a](https://github.com/JensvandeWiel/ArkAscendedServerManager/commit/5910d8a))
-- add double hook and field observation for V3 probes ([fa7720e](https://github.com/JensvandeWiel/ArkAscendedServerManager/commit/fa7720e))
-- add item stack size V3 probe ([56256c8](https://github.com/JensvandeWiel/ArkAscendedServerManager/commit/56256c8))
-- add imprint and structure decay V3 probes ([02db392](https://github.com/JensvandeWiel/ArkAscendedServerManager/commit/02db392))
-- add day time speed V3 probe ([d8cd9e8](https://github.com/JensvandeWiel/ArkAscendedServerManager/commit/d8cd9e8))
-- add tamed dino damage V3 probe ([5d53ffc](https://github.com/JensvandeWiel/ArkAscendedServerManager/commit/5d53ffc))
-- add egg hatch V3 probe and refresh hook evidence ([96eeddf](https://github.com/JensvandeWiel/ArkAscendedServerManager/commit/96eeddf))
-- add V3 controlled probes, closures and gate ledger ([76c84e2](https://github.com/JensvandeWiel/ArkAscendedServerManager/commit/76c84e2))
-- add multi-family Phase 3 hook evidence ledger ([38a4295](https://github.com/JensvandeWiel/ArkAscendedServerManager/commit/38a4295))
-- triage P0 unknown options and update add-option skill ([fb2b624](https://github.com/JensvandeWiel/ArkAscendedServerManager/commit/fb2b624))
-- verify launch arguments and reflect extra classes ([c0120c3](https://github.com/JensvandeWiel/ArkAscendedServerManager/commit/c0120c3))
-- generalize verification probe and runtime option discovery ([fbcf6af](https://github.com/JensvandeWiel/ArkAscendedServerManager/commit/fbcf6af))
-- add baby maturation V2 hook and probe command ([076d575](https://github.com/JensvandeWiel/ArkAscendedServerManager/commit/076d575))
-- expand V1 probe coverage to 169 mapped settings ([7a43ad9](https://github.com/JensvandeWiel/ArkAscendedServerManager/commit/7a43ad9))
-- live-test verification probe and redact command-line secrets ([a06d020](https://github.com/JensvandeWiel/ArkAscendedServerManager/commit/a06d020))
-- start settings verification harness ([d55d237](https://github.com/JensvandeWiel/ArkAscendedServerManager/commit/d55d237))
+- add ASA table editors, searchable class catalogs and inisaur 0.6.0
+- add global option search palette with jump-to and highlight
+- add Chat & HUD, Structures & Items, Admin & Security, and Advanced & Launch tabs
+- extend Environment, Players, Rules (offline PvP, decay, leveling) and Dinos (breeding, tame limits, cryo)
+- add official map picker and ActiveMapMod
+- add release candidate update channel
+- always mirror `ActiveMods` to `-mods`
+- add settings verification tooling and expand core, UI, and native test coverage
 
-### Chore
+### Fix
 
-- update dependencies, docs and CI test reliability ([c358641](https://github.com/JensvandeWiel/ArkAscendedServerManager/commit/c358641))
-- update changelog for v0.8.1-rc1 ([0937486](https://github.com/JensvandeWiel/ArkAscendedServerManager/commit/0937486))
+- restore Overseer log capture with portable-pty
+- use full build version for update checks
+- correct Overseer version checks and AsaApi display version
+- bound textarea size inside vertically scrollable tabs
+- validate URLs, cover existing I/O, and store mods in `ActiveMods`
+- correct ASA defaults
 
-### None
+### Notes
 
-- test: add ui core and native regression coverage ([bbdd932](https://github.com/JensvandeWiel/ArkAscendedServerManager/commit/bbdd932))
-
+- Coming from a 0.8.0 RC? Install v0.8.0 directly from the GitHub release; the in-app updater may not treat the final build as newer. Future updates continue normally.
+- Back up your saves and configs before updating.
 
 ## v0.8.1-rc1
 

@@ -123,9 +123,20 @@ jobs:
           set -euo pipefail
 
           TAG="${{ needs.release_meta.outputs.tag }}"
-          bash ./changelog.sh "$TAG" > RELEASE_CHANGELOG.md
-
-          cp RELEASE_CHANGELOG.md CHANGELOG.md
+          if grep -q "^## ${TAG}" CHANGELOG.md; then
+            awk -v heading="## ${TAG}" '
+              {
+                line = $0
+                sub(/\r$/, "", line)
+              }
+              line == heading { printing=1 }
+              printing && /^## / && line != heading { exit }
+              printing { print line }
+            ' CHANGELOG.md > RELEASE_CHANGELOG.md
+          else
+            bash ./changelog.sh "$TAG" > RELEASE_CHANGELOG.md
+            cp RELEASE_CHANGELOG.md CHANGELOG.md
+          fi
 
       - name: Build packages
         shell: bash
@@ -166,10 +177,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: actions/download-artifact@v8
+      - name: Download release notes artifact
+        uses: actions/download-artifact@v8
         with:
+          # Keep in sync with the build matrix (currently Windows / amd64).
+          name: release-notes-Windows-amd64
           path: release-notes
-          pattern: release-notes-*
 
       - name: Regenerate and commit CHANGELOG.md
         shell: bash
@@ -186,6 +199,11 @@ jobs:
           git fetch origin "$DEFAULT_BRANCH"
           git checkout -B "$DEFAULT_BRANCH" "origin/$DEFAULT_BRANCH"
           git fetch origin "refs/tags/${TAG}:refs/tags/${TAG}"
+
+          if grep -q "^## ${TAG}" CHANGELOG.md; then
+            echo "CHANGELOG.md already contains ${TAG}; keeping curated release notes."
+            exit 0
+          fi
 
           HEADER="## ${TAG}"
           SECTION_FILE="$(mktemp)"
@@ -226,10 +244,13 @@ jobs:
           git commit -m "chore: update changelog for $TAG"
           git push origin "HEAD:$DEFAULT_BRANCH"
 
-      - uses: actions/download-artifact@v8
+      - name: Download release assets artifact
+        uses: actions/download-artifact@v8
         with:
-          path: artifacts
-          pattern: release-assets-*
+          # Download-artifact v8 extracts directly to `path`; Nucleus expects the
+          # per-platform artifact directory under `artifacts/`.
+          name: release-assets-Windows-amd64
+          path: artifacts/release-assets-Windows-amd64
 
 
       - name: Generate update YML files
@@ -274,4 +295,6 @@ jobs:
             exit 1
           fi
 
-          gh release edit "${{ needs.release_meta.outputs.tag }}" --notes-file "$NOTES_FILE"
+          gh release edit "${{ needs.release_meta.outputs.tag }}" \
+            --title "${{ needs.release_meta.outputs.tag }}" \
+            --notes-file "$NOTES_FILE"
