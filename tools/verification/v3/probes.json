@@ -436,6 +436,101 @@
         "value": 99.0,
         "tolerance": 0.0
       }
+    },
+    {
+      "id": "baby-food-consumption-speed-multiplier",
+      "family": "Taming, Food & Torpor",
+      "options": [
+        "BabyFoodConsumptionSpeedMultiplier"
+      ],
+      "hook_id": "status_dino_food_consumption_multiplier_read",
+      "object_spec": "component:actor:APrimalDinoCharacter?bIsBaby=True:MyCharacterStatusComponent",
+      "invoke_arg": "1.0",
+      "mutations": [
+        {
+          "object": "game_mode",
+          "field": "BabyFoodConsumptionSpeedMultiplier",
+          "value": "2.0"
+        }
+      ],
+      "expect": {
+        "kind": "ratio",
+        "factor": 2.0,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "dino-character-food-drain-multiplier",
+      "family": "Taming, Food & Torpor",
+      "options": [
+        "DinoCharacterFoodDrainMultiplier"
+      ],
+      "hook_id": "status_dino_food_consumption_multiplier_read",
+      "object_spec": "component:actor:APrimalDinoCharacter?bIsBaby=True:MyCharacterStatusComponent",
+      "invoke_arg": "1.0",
+      "mutations": [
+        {
+          "object": "game_mode",
+          "field": "DinoCharacterFoodDrainMultiplier",
+          "value": "2.0"
+        }
+      ],
+      "expect": {
+        "kind": "ratio",
+        "factor": 2.0,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "wild-dino-character-food-drain-multiplier",
+      "family": "Taming, Food & Torpor",
+      "options": [
+        "WildDinoCharacterFoodDrainMultiplier"
+      ],
+      "hook_id": "status_dino_food_consumption_multiplier_read",
+      "object_spec": "component:actor:APrimalDinoCharacter?bIsBaby=True:MyCharacterStatusComponent",
+      "invoke_arg": "1.0",
+      "mutations": [
+        {
+          "object": "game_mode",
+          "field": "WildDinoCharacterFoodDrainMultiplier",
+          "value": "2.0"
+        }
+      ],
+      "expect": {
+        "kind": "ratio",
+        "factor": 2.0,
+        "tolerance": 0.05
+      }
+    },
+    {
+      "id": "tamed-dino-character-food-drain-multiplier",
+      "family": "Taming, Food & Torpor",
+      "options": [
+        "TamedDinoCharacterFoodDrainMultiplier"
+      ],
+      "hook_id": "status_dino_food_consumption_multiplier_read",
+      "object_spec": "component:actor:APrimalDinoCharacter?bIsBaby=True:MyCharacterStatusComponent",
+      "invoke_arg": "1.0",
+      "fixture_mutations": [
+        {
+          "object": "actor:APrimalDinoCharacter?bIsBaby=True",
+          "field": "TargetingTeam",
+          "value": "50001"
+        }
+      ],
+      "mutations": [
+        {
+          "object": "game_mode",
+          "field": "TamedDinoCharacterFoodDrainMultiplier",
+          "value": "2.0"
+        }
+      ],
+      "expect": {
+        "kind": "ratio",
+        "factor": 2.0,
+        "tolerance": 0.05
+      }
     }
   ]
 }

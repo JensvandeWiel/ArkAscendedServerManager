@@ -63,7 +63,7 @@ class V3ProbeRunnerTest {
             current
         }
         val cases = V3ProbeManifest.parse(repoRoot.resolve("tools/verification/v3/probes.json"))
-        assertEquals(18, cases.size)
+        assertEquals(22, cases.size)
         assertTrue(cases.any { it.id == "day-cycle-speed-scale" })
         assertTrue(cases.any { it.id == "dino-damage-multiplier" && it.secondObjectSpec != null })
         assertTrue(cases.any { it.id == "baby-cuddle-interval-multiplier" })
@@ -89,10 +89,14 @@ class V3ProbeRunnerTest {
             V3ProbeEvaluator.evaluate(cases[15], 1.0, 2.0, restored = true),
             V3ProbeEvaluator.evaluate(cases[16], 1.0, 2.0, restored = true),
             V3ProbeEvaluator.evaluate(cases[17], 48.0, 99.0, restored = true),
+            V3ProbeEvaluator.evaluate(cases[18], 407.68115234375, 815.1613159179688, restored = true),
+            V3ProbeEvaluator.evaluate(cases[19], 407.68115234375, 815.3623046875, restored = true),
+            V3ProbeEvaluator.evaluate(cases[20], 407.68115234375, 815.3623046875, restored = true),
+            V3ProbeEvaluator.evaluate(cases[21], 407.68115234375, 815.3623046875, restored = true),
         )
         val rendered = V3ProbeReport.render(results)
         val parsed = Json.parseToJsonElement(rendered).jsonObject
-        assertEquals(18, parsed["summary"]?.jsonObject?.get("pass")?.jsonPrimitive?.content?.toInt())
+        assertEquals(22, parsed["summary"]?.jsonObject?.get("pass")?.jsonPrimitive?.content?.toInt())
         assertTrue(rendered.contains("day-cycle-speed-scale"))
         assertTrue(rendered.contains("dino-damage-multiplier"))
         assertTrue(rendered.contains("day-time-speed-scale"))
@@ -107,6 +111,7 @@ class V3ProbeRunnerTest {
         assertTrue(cases.any { it.id == "dino-class-resistance-multipliers" })
         assertTrue(cases.any { it.id == "dino-spawn-weight-multipliers" })
         assertTrue(cases.any { it.id == "override-engram-entries" })
+        assertTrue(cases.any { it.id == "tamed-dino-character-food-drain-multiplier" && it.fixtureMutations.isNotEmpty() })
         assertTrue(cases.any { it.id == "override-engram-entries" })
         assertFalse(rendered.contains("a90abf15b72abb51"))
         assertEquals(rendered, V3ProbeReport.render(results))

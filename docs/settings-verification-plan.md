@@ -114,9 +114,9 @@ This expands the L5 real-server acceptance section in
   mock HTTP service), and `MultiHome` (SessionSettings server-effective option with no
   direct scalar property ? confirm launch/session mapping or removal).
 - **Phase 3 multi-family V2 hook wave 1/2:** `tools/verification/hooks/phase3.json`
-  carries 33 generic hook descriptors spanning 10 of 11 system families (the remaining
+  carries 34 generic hook descriptors spanning 10 of 11 system families (the remaining
   family, external services/URLs, uses a local mock HTTP service rather than a hook).
-  Live ARK 102.5 run: 29/33 hooks observed, resolving **52 runtime options** with V2 hook
+  Live ARK 102.5 run: 30/34 hooks observed, resolving **56 runtime options** with V2 hook
   evidence (across breeding/imprinting, taming/food/torpor, dino stats/combat, player
   stats/combat, structures/decay, items/spoiling, world/time, tribes/PvP, progression/XP,
   and server/admin/logging); 4 read-only hooks use `max_events: 0` so RCON return probes
@@ -136,7 +136,7 @@ This expands the L5 real-server acceptance section in
     (status-component stat recalc/mutagen apply, food-rate read hook) were removed rather
     than masked.
   - Added `tools/verification/v3/probes.json` and `:core:runPhase3V3Probes`. Live ARK 102.5
-    controlled mutation -> engine value probes: **18 V3 passes**:
+    controlled mutation -> engine value probes: **22 V3 passes**:
     `DayCycleSpeedScale` (GetDayCycleSpeed 0.77 -> 1.54 at 2x),
     `DayTimeSpeedScale` (GetDayCycleSpeed 0.77 -> 1.54 at 2x),
     `DinoDamageMultiplier` (GetDinoDamageMultiplier 1.0 -> 2.0 at 2x),
@@ -165,9 +165,9 @@ This expands the L5 real-server acceptance section in
     17 client-only, 8 external-service and 9 app-only options are documented as non-server
     V3 rows instead of being falsely marked effective.
   - The evidence ledger now reads V3 probes and closures and computes a fail-closed
-    `Phase 3 gate` line. Current honest status: **BLOCKED** ? 241 P0/P1 blockers (145 V3
+    `Phase 3 gate` line. Current honest status: **BLOCKED** ? 237 P0/P1 blockers (141 V3
     planned, 38 behavior-probe-required after V2 hooks, 56 launch behavior probes, plus open
-    findings). V3 verified families: 6/11 (18 options). This is not marked complete until P0/P1 options
+    findings). V3 verified families: 7/11 (22 options). This is not marked complete until P0/P1 options
     are probed or validly closed.
 - **Phase 2/3 behavior start (first V2 hook + V3 attempt):** `APrimalDinoCharacter.ServerUpdateBabyAge(float)`
   is hooked by name through the generic hook manifest (hook install reported in

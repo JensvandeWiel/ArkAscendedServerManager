@@ -1752,6 +1752,27 @@ namespace
 		if (spec == "game_user_settings")
 			return user_settings_object();
 
+		const std::string component_prefix = "component:";
+		if (spec.rfind(component_prefix, 0) == 0)
+		{
+			const std::string rest = spec.substr(component_prefix.size());
+			const size_t split = rest.rfind(':');
+			if (split == std::string::npos)
+				throw std::runtime_error("component spec must be component:<object>:<field>");
+			UObjectBase* owner = resolve_object_spec(rest.substr(0, split));
+			if (owner == nullptr)
+				return nullptr;
+			ResolvedField handle;
+			if (!resolve_field_handle(owner, rest.substr(split + 1), handle))
+				return nullptr;
+			char* address = reinterpret_cast<char*>(owner) + handle.offset;
+			return *reinterpret_cast<UObjectBase**>(address);
+		}
+		if (spec == "game_state")
+			return game_state_object();
+		if (spec == "game_user_settings")
+			return user_settings_object();
+
 		const std::string prefix = "actor:";
 		if (spec.rfind(prefix, 0) == 0)
 		{

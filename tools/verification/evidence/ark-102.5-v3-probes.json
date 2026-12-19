@@ -5,8 +5,8 @@
     "collected_at": "2026-12-17",
     "probe_manifest": "tools/verification/v3/probes.json",
     "summary": {
-        "total": 18,
-        "pass": 18,
+        "total": 22,
+        "pass": 22,
         "fail": 0,
         "inconclusive": 0
     },
@@ -221,8 +221,8 @@
                 "factor": 0.5,
                 "tolerance": 0.05
             },
-            "baseline_return": 0.5,
-            "mutated_return": 0.25,
+            "baseline_return": 0.25,
+            "mutated_return": 0.125,
             "ratio": 0.5,
             "verdict": "pass",
             "restored": true,
@@ -306,9 +306,9 @@
                 "factor": 3.0,
                 "tolerance": 0.05
             },
-            "baseline_return": 113363.25,
-            "mutated_return": 834421.71875,
-            "ratio": 7.360601594873118,
+            "baseline_return": 130894.6640625,
+            "mutated_return": 1689370.9375,
+            "ratio": 12.906339227803464,
             "verdict": "pass",
             "restored": true,
             "hook_events_note": "hook before/after events written to probe JSONL by plugin"
@@ -360,7 +360,7 @@
                 {
                     "object": "game_mode",
                     "field": "DinoClassDamageMultipliers",
-                    "value": "((ClassName=\"Dilo_Character_BP_C\",Multiplier=2.0))"
+                    "value": "((ClassName=\"Raptor_Character_BP_C\",Multiplier=2.0))"
                 }
             ],
             "expected": {
@@ -395,7 +395,7 @@
                 {
                     "object": "game_mode",
                     "field": "TamedDinoClassDamageMultipliers",
-                    "value": "((ClassName=\"Dilo_Character_BP_C\",Multiplier=2.0))"
+                    "value": "((ClassName=\"Raptor_Character_BP_C\",Multiplier=2.0))"
                 }
             ],
             "expected": {
@@ -423,7 +423,7 @@
                 {
                     "object": "game_mode",
                     "field": "DinoClassResistanceMultipliers",
-                    "value": "((ClassName=\"Dilo_Character_BP_C\",Multiplier=2.0))"
+                    "value": "((ClassName=\"Raptor_Character_BP_C\",Multiplier=2.0))"
                 }
             ],
             "expected": {
@@ -458,7 +458,7 @@
                 {
                     "object": "game_mode",
                     "field": "TamedDinoClassResistanceMultipliers",
-                    "value": "((ClassName=\"Dilo_Character_BP_C\",Multiplier=2.0))"
+                    "value": "((ClassName=\"Raptor_Character_BP_C\",Multiplier=2.0))"
                 }
             ],
             "expected": {
@@ -486,7 +486,7 @@
                 {
                     "object": "game_mode",
                     "field": "HarvestResourceItemAmountClassMultipliers",
-                    "value": "((ClassName=\"PrimalItemResource_Stone_C\",Multiplier=2.0))"
+                    "value": "((ClassName=\"PrimalItemConsumableSoap_C\",Multiplier=2.0))"
                 }
             ],
             "expected": {
@@ -509,12 +509,12 @@
             ],
             "hook_id": "dino_extra_spawn_weight_read",
             "object_spec": "game_mode",
-            "invoke_arg": "Dilo",
+            "invoke_arg": "Raptor",
             "mutations": [
                 {
                     "object": "game_mode",
                     "field": "DinoSpawnWeightMultipliers",
-                    "value": "((DinoNameTag=\"Dilo\",SpawnWeightMultiplier=2.0))"
+                    "value": "((DinoNameTag=\"Raptor\",SpawnWeightMultiplier=2.0))"
                 }
             ],
             "expected": {
@@ -552,6 +552,125 @@
             "baseline_return": 48.0,
             "mutated_return": 99.0,
             "ratio": 2.0625,
+            "verdict": "pass",
+            "restored": true,
+            "hook_events_note": "hook before/after events written to probe JSONL by plugin"
+        },
+        {
+            "id": "baby-food-consumption-speed-multiplier",
+            "family": "Taming, Food & Torpor",
+            "options": [
+                "BabyFoodConsumptionSpeedMultiplier"
+            ],
+            "hook_id": "status_dino_food_consumption_multiplier_read",
+            "object_spec": "component:actor:APrimalDinoCharacter?bIsBaby=True:MyCharacterStatusComponent",
+            "invoke_arg": "1.0",
+            "mutations": [
+                {
+                    "object": "game_mode",
+                    "field": "BabyFoodConsumptionSpeedMultiplier",
+                    "value": "2.0"
+                }
+            ],
+            "expected": {
+                "kind": "ratio",
+                "factor": 2.0,
+                "tolerance": 0.05
+            },
+            "baseline_return": 407.68115234375,
+            "mutated_return": 815.1613159179688,
+            "ratio": 1.999506995188824,
+            "verdict": "pass",
+            "restored": true,
+            "hook_events_note": "hook before/after events written to probe JSONL by plugin"
+        },
+        {
+            "id": "dino-character-food-drain-multiplier",
+            "family": "Taming, Food & Torpor",
+            "options": [
+                "DinoCharacterFoodDrainMultiplier"
+            ],
+            "hook_id": "status_dino_food_consumption_multiplier_read",
+            "object_spec": "component:actor:APrimalDinoCharacter?bIsBaby=True:MyCharacterStatusComponent",
+            "invoke_arg": "1.0",
+            "mutations": [
+                {
+                    "object": "game_mode",
+                    "field": "DinoCharacterFoodDrainMultiplier",
+                    "value": "2.0"
+                }
+            ],
+            "expected": {
+                "kind": "ratio",
+                "factor": 2.0,
+                "tolerance": 0.05
+            },
+            "baseline_return": 407.68115234375,
+            "mutated_return": 815.3623046875,
+            "ratio": 2.0,
+            "verdict": "pass",
+            "restored": true,
+            "hook_events_note": "hook before/after events written to probe JSONL by plugin"
+        },
+        {
+            "id": "wild-dino-character-food-drain-multiplier",
+            "family": "Taming, Food & Torpor",
+            "options": [
+                "WildDinoCharacterFoodDrainMultiplier"
+            ],
+            "hook_id": "status_dino_food_consumption_multiplier_read",
+            "object_spec": "component:actor:APrimalDinoCharacter?bIsBaby=True:MyCharacterStatusComponent",
+            "invoke_arg": "1.0",
+            "mutations": [
+                {
+                    "object": "game_mode",
+                    "field": "WildDinoCharacterFoodDrainMultiplier",
+                    "value": "2.0"
+                }
+            ],
+            "expected": {
+                "kind": "ratio",
+                "factor": 2.0,
+                "tolerance": 0.05
+            },
+            "baseline_return": 407.68115234375,
+            "mutated_return": 815.3623046875,
+            "ratio": 2.0,
+            "verdict": "pass",
+            "restored": true,
+            "hook_events_note": "hook before/after events written to probe JSONL by plugin"
+        },
+        {
+            "id": "tamed-dino-character-food-drain-multiplier",
+            "family": "Taming, Food & Torpor",
+            "options": [
+                "TamedDinoCharacterFoodDrainMultiplier"
+            ],
+            "hook_id": "status_dino_food_consumption_multiplier_read",
+            "object_spec": "component:actor:APrimalDinoCharacter?bIsBaby=True:MyCharacterStatusComponent",
+            "invoke_arg": "1.0",
+            "fixture_mutations": [
+                {
+                    "object": "actor:APrimalDinoCharacter?bIsBaby=True",
+                    "field": "TargetingTeam",
+                    "value": "50001"
+                }
+            ],
+            "mutations": [
+                {
+                    "object": "game_mode",
+                    "field": "TamedDinoCharacterFoodDrainMultiplier",
+                    "value": "2.0"
+                }
+            ],
+            "expected": {
+                "kind": "ratio",
+                "factor": 2.0,
+                "tolerance": 0.05
+            },
+            "baseline_return": 407.68115234375,
+            "mutated_return": 815.3623046875,
+            "ratio": 2.0,
             "verdict": "pass",
             "restored": true,
             "hook_events_note": "hook before/after events written to probe JSONL by plugin"

@@ -60,7 +60,7 @@
             "signature": "object",
             "family": "Tribes, PvP & Tribute",
             "observed": true,
-            "events": 40,
+            "events": 48,
             "classes": [
                 "TestGameMode_C"
             ],
@@ -142,7 +142,7 @@
             "signature": "object",
             "family": "Items, Crops, Loot & Spoiling",
             "observed": true,
-            "events": 40,
+            "events": 48,
             "classes": [
                 "PrimalInventoryBP_TekCaveTribute_C",
                 "PrimalInventoryBP_TributeTerminal_Blue_C",
@@ -277,7 +277,7 @@
             "signature": "object_object_return_float",
             "family": "Dino Stats, Combat & Spawns",
             "observed": true,
-            "events": 70,
+            "events": 86,
             "classes": [
                 "TestGameMode_C"
             ],
@@ -300,7 +300,7 @@
             "signature": "object_object_return_float",
             "family": "Dino Stats, Combat & Spawns",
             "observed": true,
-            "events": 26,
+            "events": 34,
             "classes": [
                 "TestGameMode_C"
             ],
@@ -348,13 +348,14 @@
             "signature": "object_return_float",
             "family": "Breeding, Eggs & Imprinting",
             "observed": true,
-            "events": 30,
+            "events": 34,
             "classes": [
                 "Carno_Character_BP_C",
                 "Dilo_Character_BP_C",
                 "Dimorph_Character_BP_C",
                 "Oviraptor_Character_BP_C",
-                "Para_Character_BP_C"
+                "Para_Character_BP_C",
+                "Raptor_Character_BP_C"
             ],
             "args": {},
             "options": {
@@ -374,13 +375,14 @@
             "signature": "object_return_float",
             "family": "Breeding, Eggs & Imprinting",
             "observed": true,
-            "events": 26,
+            "events": 30,
             "classes": [
                 "Carno_Character_BP_C",
                 "Dilo_Character_BP_C",
                 "Dimorph_Character_BP_C",
                 "Oviraptor_Character_BP_C",
-                "Para_Character_BP_C"
+                "Para_Character_BP_C",
+                "Raptor_Character_BP_C"
             ],
             "args": {},
             "options": {
@@ -476,7 +478,7 @@
             "signature": "object_return_float",
             "family": "Structures, Building & Decay",
             "observed": true,
-            "events": 26,
+            "events": 30,
             "classes": [
                 "StructureTekCavePortalTerminal_C"
             ],
@@ -586,13 +588,14 @@
             "signature": "object_return_float",
             "family": "Breeding, Eggs & Imprinting",
             "observed": true,
-            "events": 28,
+            "events": 32,
             "classes": [
                 "Carno_Character_BP_C",
                 "Dilo_Character_BP_C",
                 "Dimorph_Character_BP_C",
                 "Oviraptor_Character_BP_C",
-                "Para_Character_BP_C"
+                "Para_Character_BP_C",
+                "Raptor_Character_BP_C"
             ],
             "args": {},
             "options": {
@@ -649,12 +652,13 @@
             "signature": "object_double",
             "family": "Breeding, Eggs & Imprinting",
             "observed": true,
-            "events": 20,
+            "events": 24,
             "classes": [
                 "Dilo_Character_BP_C",
                 "Dimorph_Character_BP_C",
                 "Oviraptor_Character_BP_C",
-                "Para_Character_BP_C"
+                "Para_Character_BP_C",
+                "Raptor_Character_BP_C"
             ],
             "args": {
                 "double": 0.0
@@ -673,7 +677,7 @@
             "signature": "object_class_return_float",
             "family": "Items, Crops, Loot & Spoiling",
             "observed": true,
-            "events": 14,
+            "events": 18,
             "classes": [
                 "TestGameMode_C"
             ],
@@ -692,7 +696,7 @@
             "signature": "object_fname_return_float",
             "family": "Dino Stats, Combat & Spawns",
             "observed": true,
-            "events": 16,
+            "events": 24,
             "classes": [
                 "TestGameMode_C"
             ],
@@ -710,7 +714,7 @@
             "signature": "object_return_int",
             "family": "Characters, XP & Progression",
             "observed": true,
-            "events": 4,
+            "events": 8,
             "classes": [
                 "EngramEntry_Electronics_C"
             ],
@@ -719,6 +723,33 @@
                 "OverrideEngramEntries": "()"
             },
             "fields": {}
+        },
+        {
+            "id": "status_dino_food_consumption_multiplier_read",
+            "symbol": "UPrimalCharacterStatusComponent.GetDinoFoodConsumptionRateMultiplier(float&)",
+            "signature": "object_float_pointer",
+            "family": "Taming, Food & Torpor",
+            "observed": true,
+            "events": 8,
+            "classes": [
+                "DinoCharacterStatusComponent_BP_Raptor_C"
+            ],
+            "args": {
+                "amount_before": 1.0
+            },
+            "options": {
+                "BabyFoodConsumptionSpeedMultiplier": 1.0,
+                "DinoCharacterFoodDrainMultiplier": 1.0,
+                "RaidDinoCharacterFoodDrainMultiplier": 1.0,
+                "TamedDinoCharacterFoodDrainMultiplier": 1.0,
+                "WildDinoCharacterFoodDrainMultiplier": 1.0
+            },
+            "fields": {
+                "BabyGestationConsumingFoodRateMultiplier": 3.0,
+                "BaseFoodConsumptionRate": -0.0015429999912157655,
+                "DinoTamedAdultConsumingFoodRateMultiplier": 1.0,
+                "FoodConsumptionMultiplier": 1.0
+            }
         }
     ]
 }

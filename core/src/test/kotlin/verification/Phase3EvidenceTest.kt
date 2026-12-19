@@ -39,11 +39,11 @@ class Phase3EvidenceTest {
     fun `builds cross-family evidence ledger without fabricating v3 evidence`() {
         val (rows, hooks) = loadRows()
         assertEquals(293, rows.size)
-        assertEquals(33, hooks.hooks.size)
-        assertEquals(29, hooks.hooks.count { it.observed })
+        assertEquals(34, hooks.hooks.size)
+        assertEquals(30, hooks.hooks.count { it.observed })
 
         val hookObserved = rows.filter { it.v2Status == "hook-observed" }
-        assertEquals(52, hookObserved.size)
+        assertEquals(56, hookObserved.size)
         val coveredFamilies = hookObserved.map { it.family }.toSet()
         assertEquals(10, coveredFamilies.size)
         assertFalse("External Services & URLs" in coveredFamilies)
@@ -64,7 +64,9 @@ class Phase3EvidenceTest {
         assertEquals(
             setOf(
                 "BabyCuddleIntervalMultiplier",
+                "BabyFoodConsumptionSpeedMultiplier",
                 "BabyImprintAmountMultiplier",
+                "DinoCharacterFoodDrainMultiplier",
                 "DinoClassDamageMultipliers",
                 "DinoClassResistanceMultipliers",
                 "DinoDamageMultiplier",
@@ -79,9 +81,11 @@ class Phase3EvidenceTest {
                 "OverrideEngramEntries",
                 "NightTimeSpeedScale",
                 "PvEStructureDecayPeriodMultiplier",
+                "TamedDinoCharacterFoodDrainMultiplier",
                 "TamedDinoClassDamageMultipliers",
                 "TamedDinoClassResistanceMultipliers",
                 "TamedDinoDamageMultiplier",
+                "WildDinoCharacterFoodDrainMultiplier",
             ),
             verified.map { it.option }.toSet(),
         )
@@ -92,7 +96,7 @@ class Phase3EvidenceTest {
         assertEquals(17, rows.count { it.v3Status == "closed-client-only" })
         assertEquals(8, rows.count { it.v3Status == "closed-external-service" })
         assertEquals(9, rows.count { it.v3Status == "closed-app-only" })
-        assertEquals(241, rows.count { it.gateStatus == "blocked" })
+        assertEquals(237, rows.count { it.gateStatus == "blocked" })
         assertTrue(rows.any { it.option == "ServerCrosshair" && it.v3Status == "closed-client-only" })
         assertTrue(rows.any { it.option == "BanListURL" && it.v3Status == "closed-external-service" })
         assertTrue(rows.any { it.option == "OldConsole" && it.v3Status == "closed-app-only" })

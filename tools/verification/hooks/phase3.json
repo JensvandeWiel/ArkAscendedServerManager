@@ -497,5 +497,25 @@
     ],
     "capture_fields": [],
     "max_events": 8
+  },
+  {
+    "id": "status_dino_food_consumption_multiplier_read",
+    "symbol": "UPrimalCharacterStatusComponent.GetDinoFoodConsumptionRateMultiplier(float&)",
+    "signature": "object_float_pointer",
+    "family": "Taming, Food & Torpor",
+    "options": [
+      "TamedDinoCharacterFoodDrainMultiplier",
+      "WildDinoCharacterFoodDrainMultiplier",
+      "DinoCharacterFoodDrainMultiplier",
+      "RaidDinoCharacterFoodDrainMultiplier",
+      "BabyFoodConsumptionSpeedMultiplier"
+    ],
+    "capture_fields": [
+      "FoodConsumptionMultiplier",
+      "BaseFoodConsumptionRate",
+      "DinoTamedAdultConsumingFoodRateMultiplier",
+      "BabyGestationConsumingFoodRateMultiplier"
+    ],
+    "max_events": 8
   }
 ]

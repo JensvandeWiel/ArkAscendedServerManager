@@ -58,6 +58,8 @@ Supported `object-spec` values for `invoke`:
 
 - `game_mode`, `game_state`, `game_user_settings`
 - `actor:<ClassName>[?<field>=<value>]` (finds a matching actor in the persistent level)
+- `component:<object-spec>:<field>` (follows one object pointer field, e.g. a real dino
+  `MyCharacterStatusComponent` for status-component probes)
 
 Example:
 
@@ -94,7 +96,7 @@ application) are not stable to invoke on a headless test server and were removed
 manifest.
 Adding verification hooks means adding a manifest entry and symbol/signature metadata,
 not adding plugin C++ per option. `default.json` contains the baby maturation hook example;
-`phase3.json` contains the multi-family hook + engine getter set (33 hooks: breeding/imprinting,
+`phase3.json` contains the multi-family hook + engine getter set (34 hooks: breeding/imprinting,
 taming/food, dino/combat, progression/XP, structures, items/spoiling, world/time, tribes/PvP,
 server/admin/logging, plus return-value getter probes for V3 mutation checks) used to collect
 `tools/verification/evidence/ark-102.5-phase3-hooks.json` and
