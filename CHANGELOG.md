@@ -1,3 +1,17 @@
+## v0.8.1
+
+### Fix
+
+- bundle Skiko native runtime libraries in packaged Windows builds so the app launches again after updating
+- verify packaged Windows builds contain Skiko natives and the bundled JVM before publishing
+- keep release notes and artifact paths compatible with download-artifact v8
+- use current Nucleus setup inputs in the release workflow
+
+### Notes
+
+- Users who installed the broken 0.8.0 build must install v0.8.1 manually once; after that, in-app updates continue normally.
+- Back up your saves and configs before updating.
+
 ## v0.8.0
 
 ### Feature
