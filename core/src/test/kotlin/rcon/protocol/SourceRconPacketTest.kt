@@ -6,14 +6,14 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 
 class SourceRconPacketTest {
-
     @Test
     fun `encodes and decodes packet roundtrip`() {
-        val original = SourceRconPacket(
-            id = 7,
-            type = SourceRconPacketType.SERVERDATA_EXECCOMMAND,
-            body = "status".toByteArray(Charsets.US_ASCII)
-        )
+        val original =
+            SourceRconPacket(
+                id = 7,
+                type = SourceRconPacketType.SERVERDATA_EXECCOMMAND,
+                body = "status".toByteArray(Charsets.US_ASCII),
+            )
 
         val decoded = SourceRconPacket.readFrom(ByteArrayInputStream(original.encode()))
 
@@ -24,15 +24,24 @@ class SourceRconPacketTest {
 
     @Test
     fun `rejects invalid packet size`() {
-        val tooSmallPacket = byteArrayOf(
-            0x01, 0x00, 0x00, 0x00,
-            0x00, 0x00, 0x00, 0x00,
-            0x00, 0x00, 0x00, 0x00
-        )
+        val tooSmallPacket =
+            byteArrayOf(
+                0x01,
+                0x00,
+                0x00,
+                0x00,
+                0x00,
+                0x00,
+                0x00,
+                0x00,
+                0x00,
+                0x00,
+                0x00,
+                0x00,
+            )
 
         assertFailsWith<IllegalArgumentException> {
             SourceRconPacket.readFrom(ByteArrayInputStream(tooSmallPacket))
         }
     }
 }
-

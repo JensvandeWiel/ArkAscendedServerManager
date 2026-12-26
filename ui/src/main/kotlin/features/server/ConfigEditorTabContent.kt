@@ -1,25 +1,34 @@
 package eu.wynq.arkascendedservermanager.ui.features.server
 
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import arkascendedservermanager.ui.generated.resources.Res
+import arkascendedservermanager.ui.generated.resources.config_editor_apply_changes
+import arkascendedservermanager.ui.generated.resources.config_editor_game_ini_label
+import arkascendedservermanager.ui.generated.resources.config_editor_game_user_settings_ini_label
+import arkascendedservermanager.ui.generated.resources.config_editor_warning_custom_fields
+import arkascendedservermanager.ui.generated.resources.config_editor_warning_text
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
-import eu.wynq.arkascendedservermanager.ui.components.FormCheckboxField
-import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.jewel.ui.component.*
-import arkascendedservermanager.ui.generated.resources.*
-import eu.wynq.arkascendedservermanager.core.ini.Game
-import eu.wynq.arkascendedservermanager.core.ini.GameUserSettings
-import eu.wynq.arkascendedservermanager.ui.components.FormTextField
+import eu.wynq.arkascendedservermanager.core.support.ConfigCodec
 import eu.wynq.arkascendedservermanager.ui.components.FormTextarea
 import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerManager
 import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerType
+import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.jewel.ui.Outline
-import serialization.IniSerializer
+import org.jetbrains.jewel.ui.component.DefaultButton
+import org.jetbrains.jewel.ui.component.InlineWarningBanner
+import org.jetbrains.jewel.ui.component.Text
 import kotlin.uuid.ExperimentalUuidApi
 
 @OptIn(ExperimentalUuidApi::class)
@@ -28,8 +37,10 @@ fun ConfigEditorTabContent(component: ServerComponent) {
     val model = component.model.subscribeAsState().value
 
     model.server?.run {
-        val editedGameIni = remember(game) { mutableStateOf(IniSerializer.serialize(game)) }
-        val editedGameUserSettingsIni = remember(gameUserSettings) { mutableStateOf(IniSerializer.serialize(gameUserSettings)) }
+        val originalGameIni = remember(game) { ConfigCodec.serializeGame(game) }
+        val originalGusIni = remember(gameUserSettings) { ConfigCodec.serializeGameUserSettings(gameUserSettings) }
+        val editedGameIni = remember(game) { mutableStateOf(originalGameIni) }
+        val editedGameUserSettingsIni = remember(gameUserSettings) { mutableStateOf(originalGusIni) }
 
         Column(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             InlineWarningBanner {
@@ -44,7 +55,7 @@ fun ConfigEditorTabContent(component: ServerComponent) {
                         label = stringResource(Res.string.config_editor_game_ini_label),
                         modifier = Modifier.fillMaxWidth().weight(1f),
                         hint = stringResource(Res.string.config_editor_game_ini_label),
-                        outline = if (editedGameIni.value == IniSerializer.serialize(game)) null else Outline.Warning
+                        outline = if (editedGameIni.value == originalGameIni) null else Outline.Warning,
                     )
                 }
 
@@ -56,30 +67,37 @@ fun ConfigEditorTabContent(component: ServerComponent) {
                         label = stringResource(Res.string.config_editor_game_user_settings_ini_label),
                         modifier = Modifier.fillMaxWidth().weight(1f),
                         hint = stringResource(Res.string.config_editor_game_user_settings_ini_label),
-                        outline = if (editedGameUserSettingsIni.value == IniSerializer.serialize(gameUserSettings)) null else Outline.Warning
+                        outline = if (editedGameUserSettingsIni.value == originalGusIni) null else Outline.Warning,
                     )
                 }
             }
             DefaultButton(onClick = {
-                val gameResult = runCatching { IniSerializer.deserialize<Game>(editedGameIni.value) }
-                val gameUserSettingsResult = runCatching { IniSerializer.deserialize<GameUserSettings>(editedGameUserSettingsIni.value) }
+                val gameResult = ConfigCodec.deserializeGame(editedGameIni.value)
+                val gusResult = ConfigCodec.deserializeGameUserSettings(editedGameUserSettingsIni.value)
 
-                val errors = mutableListOf<String>()
-                if (gameResult.isFailure) {
-                    errors.add("Game.ini: (${gameResult.exceptionOrNull()!!::class}) ${gameResult.exceptionOrNull()!!.message}")
-                }
-                if (gameUserSettingsResult.isFailure) {
-                    errors.add("GameUserSettings.ini: (${gameUserSettingsResult.exceptionOrNull()!!::class}) ${gameUserSettingsResult.exceptionOrNull()!!.message}")
-                }
+                val errors =
+                    buildList {
+                        gameResult.exceptionOrNull()?.let { ex ->
+                            add("Game.ini: (${ex::class}) ${ex.message}")
+                        }
+                        gusResult.exceptionOrNull()?.let { ex ->
+                            add("GameUserSettings.ini: (${ex::class}) ${ex.message}")
+                        }
+                    }
 
                 if (errors.isEmpty()) {
-                    component.updateServerGame { gameResult.getOrThrow() }
-                    component.updateServerGameUserSettings {
-                        gameUserSettingsResult.getOrThrow()
-                    }
-                    ToastBannerManager.show(ToastBannerType.SUCCESS, "Configs applied successfully, make sure to save the profile as well, otherwise they won't be applied")
+                    gameResult.getOrNull()?.let { parsed -> component.updateServerGame { parsed } }
+                    gusResult.getOrNull()?.let { parsed -> component.updateServerGameUserSettings { parsed } }
+                    ToastBannerManager.show(
+                        ToastBannerType.SUCCESS,
+                        "Configs applied successfully, make sure to save the profile as well, otherwise they won't be applied",
+                    )
                 } else {
-                    ToastBannerManager.show(ToastBannerType.ERROR, "Invalid configs: ${errors.joinToString("; ")}", timeoutMillis = null)
+                    ToastBannerManager.show(
+                        ToastBannerType.ERROR,
+                        "Invalid configs: ${errors.joinToString("; ")}",
+                        timeoutMillis = null,
+                    )
                 }
             }) {
                 Text(stringResource(Res.string.config_editor_apply_changes))

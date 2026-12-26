@@ -27,7 +27,9 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 CSV_PATH = REPO_ROOT / "ArkServerOptions.csv"
 OUT_MD = REPO_ROOT / "docs" / "option-audit.md"
 OUT_CSV = REPO_ROOT / "docs" / "option-audit.csv"
-LEGACY_MANAGER = Path(r"C:\Users\jens\MyProjects\ServerManagers\src\ARKServerManager\Lib\ServerProfile.cs")
+LEGACY_MANAGER = Path(
+    r"C:\Users\jens\MyProjects\ServerManagers\src\ARKServerManager\Lib\ServerProfile.cs"
+)
 
 INI_FILES = [
     REPO_ROOT / "core/src/main/kotlin/ini/GameUserSettings.kt",
@@ -52,7 +54,11 @@ CLASS_FILES = {
 # Options the app deliberately sets on the launch line although the wiki lists
 # them under [ServerSettings].
 CLI_COVERED = {
-    "port", "queryport", "serverpassword", "serveradminpassword", "rconport",
+    "port",
+    "queryport",
+    "serverpassword",
+    "serveradminpassword",
+    "rconport",
     "activemods",  # until the mods model is switched to ActiveMods
 }
 
@@ -75,15 +81,23 @@ DEFAULT_EXCEPTIONS = {
 # The app intentionally sets these on the launch line although the wiki lists
 # them under [ServerSettings]. There must be exactly one source of truth.
 EXPECTED_CLI_LOCATIONS = {
-    "port", "queryport", "serverpassword", "serveradminpassword",
-    "rconport", "rconenabled",
+    "port",
+    "queryport",
+    "serverpassword",
+    "serveradminpassword",
+    "rconport",
+    "rconenabled",
 }
 
 # ARK documents these as floats but the value is a whole number; the model uses
 # Int on purpose (see the plan's unit notes).
 KNOWN_TYPE_DOWNGRADES = {
-    "autosaveperiodminutes", "kickidleplayersperiod", "rconservergamelogbuffer",
-    "maxtameddinos", "tribenamechangecooldown", "minimumdinoreuploadinterval",
+    "autosaveperiodminutes",
+    "kickidleplayersperiod",
+    "rconservergamelogbuffer",
+    "maxtameddinos",
+    "tribenamechangecooldown",
+    "minimumdinoreuploadinterval",
     "tribeslotreusecooldown",
 }
 
@@ -151,7 +165,7 @@ def parse_cli_models():
     pattern = re.compile(
         r"(?P<annos>(?:^\s*@(?!field:ArgOption)[^\n]*\n)*)"
         r'^\s*@field:ArgOption\(name = "([^"]+)"(?:,\s*kind = ArgKind\.(\w+))?'
-        r'(?:[^)]*)\)\s*\n\s*val (\w+): ([^=\n]+?)(?: = ([^\n,]+))?,',
+        r"(?:[^)]*)\)\s*\n\s*val (\w+): ([^=\n]+?)(?: = ([^\n,]+))?,",
         re.MULTILINE,
     )
     for match in pattern.finditer(text):
@@ -230,7 +244,8 @@ def parse_legacy(path: Path):
                 "property": match.group("prop"),
                 "location": location,
                 "scope": "ase-only"
-                if match.group("prop").startswith(("SOTF_", "PGM_")) or key == "NextExtinctionEventUTC"
+                if match.group("prop").startswith(("SOTF_", "PGM_"))
+                or key == "NextExtinctionEventUTC"
                 else "unverified",
             }
         )
@@ -312,15 +327,30 @@ def kotlin_family(kotlin_type: str):
 
 
 def is_repeated_or_struct(row: dict[str, str]) -> bool:
-    return "(...)" in (row.get("type") or "") or "[" in (row.get("name") or "") or "(" in (row.get("name") or "")
+    return (
+        "(...)" in (row.get("type") or "")
+        or "[" in (row.get("name") or "")
+        or "(" in (row.get("name") or "")
+    )
 
 
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true", help="exit 1 when action items exist")
-    parser.add_argument("--fix-implemented", action="store_true", help="set implemented=Yes for exposed, modelled options and rewrite the CSV")
-    parser.add_argument("--legacy-manager", type=Path, default=LEGACY_MANAGER, help="path to the legacy ARK Server Manager ServerProfile.cs")
-    parser.add_argument("--no-legacy", action="store_true", help="skip the legacy manager comparison")
+    parser.add_argument(
+        "--fix-implemented",
+        action="store_true",
+        help="set implemented=Yes for exposed, modelled options and rewrite the CSV",
+    )
+    parser.add_argument(
+        "--legacy-manager",
+        type=Path,
+        default=LEGACY_MANAGER,
+        help="path to the legacy ARK Server Manager ServerProfile.cs",
+    )
+    parser.add_argument(
+        "--no-legacy", action="store_true", help="skip the legacy manager comparison"
+    )
     args = parser.parse_args()
 
     rows = read_csv(CSV_PATH)
@@ -341,7 +371,6 @@ def main() -> int:
     for entry in ini + cli:
         model_by_norm[norm(entry["name"])].append(entry)
 
-    model_norms = set(model_by_norm)
     issues = []
     flags = []
     matrix = []
@@ -355,7 +384,10 @@ def main() -> int:
         entries = model_by_norm.get(key, [])
         if name.startswith("-"):
             # Prefer a launch-arg model when the wiki row is a dash option.
-            entry = next((item for item in entries if item["file"] == "Settings.kt"), entries[0] if entries else None)
+            entry = next(
+                (item for item in entries if item["file"] == "Settings.kt"),
+                entries[0] if entries else None,
+            )
         elif location.startswith("Configuration"):
             # Prefer the INI model for config-file rows; a CLI-only model means
             # the app deliberately sets it on the launch line.
@@ -398,18 +430,29 @@ def main() -> int:
                     row_issues.append(f"modeled as launch arg but CSV location is {location}")
                 elif name.startswith("?") and entry["kind"] not in ("QUERY", "BOOLEAN_QUERY"):
                     row_issues.append(f"CSV query option modeled as {entry['kind']}")
-                elif name.startswith("-") and key not in EXPECTED_CLI_LOCATIONS and entry["kind"] not in ("FLAG", "FLAG_VALUE", "LIST"):
+                elif (
+                    name.startswith("-")
+                    and key not in EXPECTED_CLI_LOCATIONS
+                    and entry["kind"] not in ("FLAG", "FLAG_VALUE", "LIST")
+                ):
                     row_issues.append(f"CSV dash option modeled as {entry['kind']}")
             else:
                 if location != entry["location"]:
                     if location.startswith("Command line"):
-                        row_issues.append(f"modeled in {entry['file']} but CSV is a command line option")
+                        row_issues.append(
+                            f"modeled in {entry['file']} but CSV is a command line option"
+                        )
                     elif location.startswith("Configuration") and entry["file"] == "Game.kt":
                         row_issues.append("modeled in Game.ini but CSV says GameUserSettings.ini")
-                    elif location.startswith("Configuration") and entry["file"] == "GameUserSettings.kt":
+                    elif (
+                        location.startswith("Configuration")
+                        and entry["file"] == "GameUserSettings.kt"
+                    ):
                         row_issues.append("modeled in GameUserSettings.ini but CSV says Game.ini")
                     else:
-                        row_issues.append(f"location mismatch: CSV {location!r}, model {entry['location']!r}")
+                        row_issues.append(
+                            f"location mismatch: CSV {location!r}, model {entry['location']!r}"
+                        )
 
             # 3. Default drift
             if key not in {exception.lower() for exception in DEFAULT_EXCEPTIONS}:
@@ -461,7 +504,9 @@ def main() -> int:
                 "issues": " | ".join(row_issues),
                 "flag": " | ".join(row_flags),
                 "legacy": "yes" if legacy_by_key.get(key) else "",
-                "legacy_location": legacy_by_key[key][0]["location"] if legacy_by_key.get(key) else "",
+                "legacy_location": legacy_by_key[key][0]["location"]
+                if legacy_by_key.get(key)
+                else "",
             }
         )
 
@@ -476,11 +521,13 @@ def main() -> int:
             legacy_only.append(entry)
             continue
         csv_location = matches[0]["Location"]
-        if entry["file"] == "GameUserSettings" and not csv_location.startswith("Configuration Files > GameUserSettings.ini"):
-            legacy_conflicts.append((entry, csv_location))
-        elif entry["file"] == "Game" and not csv_location.startswith("Configuration Files > Game.ini"):
-            legacy_conflicts.append((entry, csv_location))
-        elif entry["file"] == "Engine":
+        is_gus_conflict = entry["file"] == "GameUserSettings" and not csv_location.startswith(
+            "Configuration Files > GameUserSettings.ini"
+        )
+        is_game_conflict = entry["file"] == "Game" and not csv_location.startswith(
+            "Configuration Files > Game.ini"
+        )
+        if is_gus_conflict or is_game_conflict or entry["file"] == "Engine":
             legacy_conflicts.append((entry, csv_location))
 
     # Optionally reconcile the stale implemented column in one pass.
@@ -500,7 +547,11 @@ def main() -> int:
         flags = []
 
     # Model entries that the wiki table does not contain.
-    app_only = [entry for entry in ini + cli if not any(norm(row["name"]) == norm(entry["name"]) for row in rows)]
+    app_only = [
+        entry
+        for entry in ini + cli
+        if not any(norm(row["name"]) == norm(entry["name"]) for row in rows)
+    ]
 
     # Write the full matrix.
     with OUT_CSV.open("w", encoding="utf-8", newline="") as handle:
@@ -518,12 +569,18 @@ def main() -> int:
     lines.append("")
     lines.append("## Summary")
     lines.append("")
-    lines.append(f"- Wiki rows: **{total}** ({asa.get('Yes', 0)} ASA yes, {asa.get('Unknown', 0)} unknown, {asa.get('No', 0)} no)")
-    lines.append(f"- Modelled options: **{len(ini) + len(cli)}** ({len(ini)} INI, {len(cli)} launch)")
+    lines.append(
+        f"- Wiki rows: **{total}** ({asa.get('Yes', 0)} ASA yes, {asa.get('Unknown', 0)} unknown, {asa.get('No', 0)} no)"
+    )
+    lines.append(
+        f"- Modelled options: **{len(ini) + len(cli)}** ({len(ini)} INI, {len(cli)} launch)"
+    )
     for key, count in sorted(sections.items()):
         lines.append(f"- {key}: **{count}**")
     lines.append(f"- Action items: **{len(issues)}**")
-    lines.append(f"- Stale `implemented` flags: **{len(flags)}** (run `--fix-implemented` to reconcile)")
+    lines.append(
+        f"- Stale `implemented` flags: **{len(flags)}** (run `--fix-implemented` to reconcile)"
+    )
     if legacy:
         lines.append(
             f"- Legacy ARK Server Manager: **{len(legacy)}** entries, {len(legacy_only)} legacy-only, "
@@ -531,7 +588,7 @@ def main() -> int:
         )
     else:
         lines.append("- Legacy ARK Server Manager: not found (skipped)")
-    lines.append(f"- Full matrix: [`option-audit.csv`](option-audit.csv)")
+    lines.append("- Full matrix: [`option-audit.csv`](option-audit.csv)")
     lines.append("")
 
     lines.append("## Action required")
@@ -551,8 +608,12 @@ def main() -> int:
 
     lines.append("## Stale implemented flags")
     lines.append("")
-    lines.append("These options are modelled and exposed in the UI but the CSV does not say `implemented=Yes`.")
-    lines.append("They are not correctness bugs; run `python tools/audit-options.py --fix-implemented` to reconcile.")
+    lines.append(
+        "These options are modelled and exposed in the UI but the CSV does not say `implemented=Yes`."
+    )
+    lines.append(
+        "They are not correctness bugs; run `python tools/audit-options.py --fix-implemented` to reconcile."
+    )
     lines.append("")
     if flags:
         lines.append(f"<details><summary>Show {len(flags)} options</summary>")
@@ -575,8 +636,12 @@ def main() -> int:
     else:
         lines.append(f"Source: `{legacy_path}`.")
         lines.append("")
-        lines.append("The legacy manager is an ASE-era source. It can contradict the wiki; differences are")
-        lines.append("reported here, not silently resolved. `ase-only` rows are expected (SOTF/PGM/ASE events).")
+        lines.append(
+            "The legacy manager is an ASE-era source. It can contradict the wiki; differences are"
+        )
+        lines.append(
+            "reported here, not silently resolved. `ase-only` rows are expected (SOTF/PGM/ASE events)."
+        )
         lines.append("")
         lines.append("### Keys managed by the legacy manager but missing from the wiki CSV")
         lines.append("")
@@ -656,17 +721,27 @@ def main() -> int:
     lines.append("| Option | File | Type | Default |")
     lines.append("|---|---|---|---|")
     for entry in sorted(app_only, key=lambda item: (item["file"], item["field"])):
-        lines.append(f"| `{entry['name']}` | {entry['file']} | {entry['type']} | {entry['default'] or '-'} |")
+        lines.append(
+            f"| `{entry['name']}` | {entry['file']} | {entry['type']} | {entry['default'] or '-'} |"
+        )
     lines.append("")
-    lines.append("These are manager features (Discord, restart policy, cluster model, ...), not ARK keys.")
+    lines.append(
+        "These are manager features (Discord, restart policy, cluster model, ...), not ARK keys."
+    )
     lines.append("")
 
     lines.append("## Notes")
     lines.append("")
-    lines.append("- `status=covered-by-cli` means the wiki lists the key under `[ServerSettings]` but the app sets it on the launch line (ports, passwords). That is intentional, but it must never be written in both places.")
-    lines.append("- `status=missing-unknown` options are candidates for an experimental group; do not ship them as normal settings.")
+    lines.append(
+        "- `status=covered-by-cli` means the wiki lists the key under `[ServerSettings]` but the app sets it on the launch line (ports, passwords). That is intentional, but it must never be written in both places."
+    )
+    lines.append(
+        "- `status=missing-unknown` options are candidates for an experimental group; do not ship them as normal settings."
+    )
     lines.append("- Table options are tracked in `docs/server-configuration-parity-plan.md` §7.")
-    lines.append("- Stale `implemented` flags are expected until phase 0 finishes; the scraper preserves them.")
+    lines.append(
+        "- Stale `implemented` flags are expected until phase 0 finishes; the scraper preserves them."
+    )
     lines.append("")
 
     OUT_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -675,7 +750,9 @@ def main() -> int:
     print(f"modelled: {len(ini)} INI + {len(cli)} launch")
     print(f"action items: {len(issues)}")
     print(f"stale implemented flags: {len(flags)}")
-    print(f"legacy: {len(legacy)} entries, {len(legacy_only)} only, {len(legacy_conflicts)} conflicts")
+    print(
+        f"legacy: {len(legacy)} entries, {len(legacy_only)} only, {len(legacy_conflicts)} conflicts"
+    )
     print(f"status: {dict(sections)}")
     print(f"wrote {OUT_MD.relative_to(REPO_ROOT)} and {OUT_CSV.relative_to(REPO_ROOT)}")
     if issues and args.check:

@@ -2,12 +2,37 @@
 
 package eu.wynq.arkascendedservermanager.ui.features.servers
 
-import androidx.compose.foundation.*
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.TooltipPlacement
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusable
+import androidx.compose.foundation.hoverable
+import androidx.compose.foundation.indication
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.onClick
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -19,18 +44,29 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.rememberDialogState
-import arkascendedservermanager.ui.generated.resources.*
+import arkascendedservermanager.ui.generated.resources.Res
+import arkascendedservermanager.ui.generated.resources.action_add_server
+import arkascendedservermanager.ui.generated.resources.action_cancel
+import arkascendedservermanager.ui.generated.resources.action_import
+import arkascendedservermanager.ui.generated.resources.action_import_server
+import arkascendedservermanager.ui.generated.resources.action_kill_server
+import arkascendedservermanager.ui.generated.resources.action_start_server
+import arkascendedservermanager.ui.generated.resources.action_stop_server
+import arkascendedservermanager.ui.generated.resources.page_servers
+import arkascendedservermanager.ui.generated.resources.page_servers_empty_state
+import arkascendedservermanager.ui.generated.resources.server_details_go_to_server
+import arkascendedservermanager.ui.generated.resources.server_import_dialog_title
+import arkascendedservermanager.ui.generated.resources.server_import_installation_path_hint
+import arkascendedservermanager.ui.generated.resources.server_import_installation_path_label
+import arkascendedservermanager.ui.generated.resources.server_import_invalid_installation_path
+import arkascendedservermanager.ui.generated.resources.server_import_select_root_folder
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import eu.wynq.arkascendedservermanager.core.db.models.Server
 import eu.wynq.arkascendedservermanager.core.ini.Game
 import eu.wynq.arkascendedservermanager.core.ini.GameUserSettings
-import eu.wynq.arkascendedservermanager.core.managers.AsaApiInstallManager
-import eu.wynq.arkascendedservermanager.core.managers.InstallManager
-import eu.wynq.arkascendedservermanager.core.managers.PowerManager
 import eu.wynq.arkascendedservermanager.core.managers.PowerState
 import eu.wynq.arkascendedservermanager.core.server.Settings
 import eu.wynq.arkascendedservermanager.ui.components.FormPathField
-import eu.wynq.arkascendedservermanager.ui.helpers.AppBuildInfo
 import eu.wynq.arkascendedservermanager.ui.helpers.PreviewWrapper
 import eu.wynq.arkascendedservermanager.ui.helpers.getPowerStateLabel
 import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerManager
@@ -41,10 +77,15 @@ import io.github.oshai.kotlinlogging.KotlinLogging
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.jewel.foundation.theme.JewelTheme
 import org.jetbrains.jewel.ui.Orientation
-import org.jetbrains.jewel.ui.component.*
+import org.jetbrains.jewel.ui.component.DefaultButton
+import org.jetbrains.jewel.ui.component.Divider
+import org.jetbrains.jewel.ui.component.Icon
+import org.jetbrains.jewel.ui.component.IconActionButton
+import org.jetbrains.jewel.ui.component.OutlinedButton
+import org.jetbrains.jewel.ui.component.Text
+import org.jetbrains.jewel.ui.component.VerticallyScrollableContainer
 import org.jetbrains.jewel.ui.icons.AllIconsKeys
 import org.jetbrains.jewel.ui.typography
-import java.nio.file.Path
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
@@ -77,11 +118,12 @@ fun ServersScreen(component: ServersComponent) {
                 onClick = component::onServerAddClicked,
                 focusable = false,
                 tooltip = { Text(actionAddServer) },
-                tooltipPlacement = TooltipPlacement.ComponentRect(
-                    Alignment.CenterStart,
-                    Alignment.CenterStart,
-                    offset = DpOffset((-6).dp, 0.dp)
-                ),
+                tooltipPlacement =
+                    TooltipPlacement.ComponentRect(
+                        Alignment.CenterStart,
+                        Alignment.CenterStart,
+                        offset = DpOffset((-6).dp, 0.dp),
+                    ),
             )
             IconActionButton(
                 key = AllIconsKeys.ToolbarDecorator.Import,
@@ -89,23 +131,26 @@ fun ServersScreen(component: ServersComponent) {
                 onClick = component::onImportServerClicked,
                 focusable = false,
                 tooltip = { Text(actionImportServer) },
-                tooltipPlacement = TooltipPlacement.ComponentRect(
-                    Alignment.CenterStart,
-                    Alignment.CenterStart,
-                    offset = DpOffset((-6).dp, 0.dp)
-                ),
+                tooltipPlacement =
+                    TooltipPlacement.ComponentRect(
+                        Alignment.CenterStart,
+                        Alignment.CenterStart,
+                        offset = DpOffset((-6).dp, 0.dp),
+                    ),
             )
         }
         Divider(
-            Orientation.Horizontal, Modifier
-                .fillMaxWidth()
+            Orientation.Horizontal,
+            Modifier
+                .fillMaxWidth(),
         )
         VerticallyScrollableContainer(Modifier.fillMaxSize()) {
             if (servers.value.values.isEmpty()) {
                 Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(8.dp),
+                    modifier =
+                        Modifier
+                            .fillMaxSize()
+                            .padding(8.dp),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(pageServersEmptyState)
@@ -119,18 +164,9 @@ fun ServersScreen(component: ServersComponent) {
                         ServerCard(
                             server = server,
                             powerState = powerState,
-                            canStart = PowerManager.canStartServer(
-                                server = server,
-                                powerState = powerState,
-                                installStatus = installStatus,
-                                isInstalled = InstallManager.isInstalled(server),
-                                apiIsInstalled = AsaApiInstallManager.isInstalled(server),
-                                isOverseerInstalled = AsaApiInstallManager.isOverseerInstalled(server),
-                                overseerVersion = AsaApiInstallManager.getOverseerVersionAsString(server),
-                                currentAppVersion = AppBuildInfo.version
-                            ),
-                            canStop = PowerManager.canStopServer(powerState, installStatus),
-                            canKill = PowerManager.canKillServer(powerState, installStatus),
+                            canStart = component.canStartServer(server, powerState, installStatus),
+                            canStop = component.canStopServer(powerState, installStatus),
+                            canKill = component.canKillServer(powerState, installStatus),
                             onStart = { component.startServer(server) },
                             onStop = { component.stopServer(server) },
                             onKill = { component.killServer(server) },
@@ -146,7 +182,9 @@ fun ServersScreen(component: ServersComponent) {
 
 private fun isInstalledPath(path: String?): Boolean {
     val normalizedPath = path?.takeIf { it.isNotBlank() } ?: return false
-    return runCatching { InstallManager.isInstalled(Path.of(normalizedPath)) }
+    return eu.wynq.arkascendedservermanager.appcore
+        .ServerInfoService()
+        .isInstalledAtPath(normalizedPath)
         .onFailure { logger.warn(it) { "Invalid installation path input: $normalizedPath" } }
         .getOrDefault(false)
 }
@@ -166,11 +204,12 @@ fun ServerCard(
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val isHovered by interactionSource.collectIsHoveredAsState()
-    val backgroundColor = if (isHovered) {
-        JewelTheme.globalColors.panelBackground.copy(alpha = 0.82f)
-    } else {
-        JewelTheme.globalColors.panelBackground
-    }
+    val backgroundColor =
+        if (isHovered) {
+            JewelTheme.globalColors.panelBackground.copy(alpha = 0.82f)
+        } else {
+            JewelTheme.globalColors.panelBackground
+        }
     val goToServerDescription = stringResource(Res.string.server_details_go_to_server)
 
     val startServerLabel = stringResource(Res.string.action_start_server)
@@ -178,7 +217,11 @@ fun ServerCard(
     val killServerLabel = stringResource(Res.string.action_kill_server)
     val cloneServerLabel = "Clone server"
 
-    val statusBarColor = Color(PowerManager.getPowerStateColor(powerState))
+    val statusBarColor =
+        Color(
+            eu.wynq.arkascendedservermanager.ui.helpers.PowerStatePresentation
+                .powerStateColorArgb(powerState),
+        )
 
     Row(
         Modifier
@@ -189,20 +232,19 @@ fun ServerCard(
                 interactionSource = interactionSource,
                 indication = null,
                 onClick = onClick,
-            )
-            .background(
+            ).background(
                 color = backgroundColor,
                 shape = RoundedCornerShape(8.dp),
-            )
-            .clip(RoundedCornerShape(8.dp))
+            ).clip(RoundedCornerShape(8.dp))
             .height(94.dp),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
-            modifier = Modifier
-                .fillMaxHeight()
-                .width(6.dp)
-                .background(statusBarColor)
+            modifier =
+                Modifier
+                    .fillMaxHeight()
+                    .width(6.dp)
+                    .background(statusBarColor),
         )
 
         Column(
@@ -210,12 +252,12 @@ fun ServerCard(
                 .weight(1f)
                 .fillMaxHeight()
                 .padding(horizontal = 12.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.SpaceBetween
+            verticalArrangement = Arrangement.SpaceBetween,
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(server.profileName, style = JewelTheme.typography.h2TextStyle)
                 Icon(
@@ -228,21 +270,24 @@ fun ServerCard(
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
                     text = getPowerStateLabel(powerState),
                     style = JewelTheme.typography.labelTextStyle,
-                    color = JewelTheme.globalColors.text.disabled
+                    color = JewelTheme.globalColors.text.disabled,
                 )
 
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
                     IconActionButton(
                         key = AllIconsKeys.General.Layout,
                         contentDescription = cloneServerLabel,
                         onClick = onClone,
                         focusable = false,
-                        tooltip = { Text(cloneServerLabel) }
+                        tooltip = { Text(cloneServerLabel) },
                     )
                     DefaultButton(onClick = onStart, enabled = canStart) {
                         Text(startServerLabel)
@@ -262,12 +307,15 @@ fun ServerCard(
 @Composable
 @Preview
 private fun ServerCardPreview() {
-    val server = Server(
-        Uuid.random(), "Profile Name", "Installation Location",
-        settings = Settings.createForNewServer(),
-        gameUserSettings = GameUserSettings.createForNewServer("Profile Name"),
-        game = Game.createForNewServer(),
-    )
+    val server =
+        Server(
+            Uuid.random(),
+            "Profile Name",
+            "Installation Location",
+            settings = Settings.createForNewServer(),
+            gameUserSettings = GameUserSettings.createForNewServer("Profile Name"),
+            game = Game.createForNewServer(),
+        )
     PreviewWrapper {
         ServerCard(
             server = server,
@@ -275,7 +323,7 @@ private fun ServerCardPreview() {
             canStart = true,
             canStop = true,
             canKill = true,
-            onClick = {}
+            onClick = {},
         )
     }
 }
@@ -306,9 +354,10 @@ fun ImportServerDialog(
         state = importDialogState,
     ) {
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(JewelTheme.globalColors.panelBackground),
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .background(JewelTheme.globalColors.panelBackground),
         ) {
             JewelDialogTitleBar {
                 Text(importServerTitle)

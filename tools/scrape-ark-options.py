@@ -176,7 +176,9 @@ def normalize_presence(value: str, warnings: list[str], name: str) -> str:
     if lowered in mapping:
         canonical_lower = {"yes", "no", "unknown", "true", "false", "1", "0", "?"}
         if lowered not in canonical_lower:
-            warnings.append(f"normalised inASA/inASE value {raw!r} -> {mapping[lowered]!r} for {name}")
+            warnings.append(
+                f"normalised inASA/inASE value {raw!r} -> {mapping[lowered]!r} for {name}"
+            )
         return mapping[lowered]
     if raw:
         warnings.append(f"unrecognised inASA/inASE value {raw!r} for {name}")
@@ -224,7 +226,9 @@ def read_existing(path: Path) -> list[dict[str, str]]:
 
 def carry_over_implemented(new_rows, old_rows):
     """Keep previously ticked options ticked across a scrape."""
-    by_key = {(row.get("Location"), row.get("name")): row.get("implemented", "") for row in old_rows}
+    by_key = {
+        (row.get("Location"), row.get("name")): row.get("implemented", "") for row in old_rows
+    }
     name_counts = Counter(row.get("name") for row in old_rows)
     by_name = {
         row.get("name"): row.get("implemented", "")
@@ -259,14 +263,17 @@ def diff_rows(old_rows, new_rows, limit: int = 100):
     changed = []
     for key in sorted(set(old_map) & set(new_map)):
         old, new = old_map[key], new_map[key]
-        fields = [(column, old.get(column, ""), new.get(column, "")) for column in COLUMNS if column != "implemented"]
+        fields = [
+            (column, old.get(column, ""), new.get(column, ""))
+            for column in COLUMNS
+            if column != "implemented"
+        ]
         fields = [item for item in fields if normalized(item[1]) != normalized(item[2])]
         if fields:
             changed.append((key, fields))
 
     def show(items):
-        for item in items[:limit]:
-            yield item
+        yield from items[:limit]
         if len(items) > limit:
             yield f"... {len(items) - limit} more"
 
@@ -290,7 +297,9 @@ def write_csv(path: Path, rows: list[dict[str, str]]) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", type=Path, help="parse a saved wikitext file instead of fetching")
+    parser.add_argument(
+        "--input", type=Path, help="parse a saved wikitext file instead of fetching"
+    )
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT, help="CSV to write")
     parser.add_argument("--check", action="store_true", help="report drift without writing")
     parser.add_argument("--limit", type=int, default=100, help="max diff entries to print")

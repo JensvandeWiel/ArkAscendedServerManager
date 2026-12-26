@@ -1,0 +1,26 @@
+package eu.wynq.arkascendedservermanager.appcore
+
+import eu.wynq.arkascendedservermanager.core.db.DatabaseHelper
+import eu.wynq.arkascendedservermanager.core.db.repositories.SettingsRepository
+import eu.wynq.arkascendedservermanager.core.support.SteamCMDHelper
+
+/**
+ * Headless application bootstrap used by desktop UI (and future daemon/CLI).
+ */
+object AppBootstrap {
+    fun migrateDatabase() {
+        DatabaseHelper.migrate()
+    }
+
+    fun connectAndInitializeDatabase() {
+        DatabaseHelper.openConnection()
+        SettingsRepository.createDefaultSettings().getOrThrow()
+    }
+
+    suspend fun ensureSteamCmdReady() {
+        val settings = SettingsRepository.getSettings().getOrThrow()
+        val helper = SteamCMDHelper(settings)
+        helper.installSteamCMD().onFailure { throw it }
+        helper.updateSteamCMD().onFailure { throw it }
+    }
+}

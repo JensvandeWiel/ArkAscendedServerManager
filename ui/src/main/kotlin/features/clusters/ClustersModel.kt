@@ -1,10 +1,9 @@
 @file:OptIn(ExperimentalUuidApi::class)
 
-package features.clusters
+package eu.wynq.arkascendedservermanager.ui.features.clusters
 
-import db.models.Cluster
+import eu.wynq.arkascendedservermanager.core.db.models.Cluster
 import kotlin.uuid.ExperimentalUuidApi
-import kotlin.uuid.Uuid
 
 data class ClustersModel(
     val isDeleteClusterDialogOpen: Cluster? = null,

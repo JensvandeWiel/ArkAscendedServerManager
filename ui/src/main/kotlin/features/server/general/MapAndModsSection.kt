@@ -1,7 +1,18 @@
 package eu.wynq.arkascendedservermanager.ui.features.server.general
 
 import androidx.compose.runtime.Composable
-import arkascendedservermanager.ui.generated.resources.*
+import arkascendedservermanager.ui.generated.resources.Res
+import arkascendedservermanager.ui.generated.resources.server_details_active_map_mod_hint
+import arkascendedservermanager.ui.generated.resources.server_details_active_map_mod_label
+import arkascendedservermanager.ui.generated.resources.server_details_difficulty_offset_hint
+import arkascendedservermanager.ui.generated.resources.server_details_difficulty_offset_label
+import arkascendedservermanager.ui.generated.resources.server_details_group_map_and_mods
+import arkascendedservermanager.ui.generated.resources.server_details_map_hint
+import arkascendedservermanager.ui.generated.resources.server_details_map_label
+import arkascendedservermanager.ui.generated.resources.server_details_mods_hint
+import arkascendedservermanager.ui.generated.resources.server_details_mods_label
+import arkascendedservermanager.ui.generated.resources.server_details_official_map_hint
+import arkascendedservermanager.ui.generated.resources.server_details_official_map_label
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import eu.wynq.arkascendedservermanager.ui.components.FormFloatSliderField
 import eu.wynq.arkascendedservermanager.ui.components.FormSelectField
@@ -10,19 +21,20 @@ import eu.wynq.arkascendedservermanager.ui.features.server.ServerComponent
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.jewel.ui.component.GroupHeader
 
-private val officialAsaMaps = listOf(
-    "TheIsland_WP",
-    "ScorchedEarth_WP",
-    "TheCenter_WP",
-    "Aberration_WP",
-    "Extinction_WP",
-    "Ragnarok_WP",
-    "Valguero_WP",
-    "Genesis_WP",
-    "Astraeos_WP",
-    "LostColony_WP",
-    "BobsMissions_WP",
-)
+private val officialAsaMaps =
+    listOf(
+        "TheIsland_WP",
+        "ScorchedEarth_WP",
+        "TheCenter_WP",
+        "Aberration_WP",
+        "Extinction_WP",
+        "Ragnarok_WP",
+        "Valguero_WP",
+        "Genesis_WP",
+        "Astraeos_WP",
+        "LostColony_WP",
+        "BobsMissions_WP",
+    )
 
 @Composable
 fun MapAndModsSection(component: ServerComponent) {
@@ -71,7 +83,16 @@ fun MapAndModsSection(component: ServerComponent) {
             value = gameUserSettings.serverSettings.activeMapMod?.toString() ?: "",
             onValueChange = { newValue ->
                 component.updateServerGameUserSettings {
-                    it.copy(serverSettings = it.serverSettings.copy(activeMapMod = newValue.trim().toIntOrNull()?.takeIf { value -> value > 0 }))
+                    it.copy(
+                        serverSettings =
+                            it.serverSettings.copy(
+                                activeMapMod =
+                                    newValue.trim().toIntOrNull()?.takeIf { value ->
+                                        value >
+                                            0
+                                    },
+                            ),
+                    )
                 }
             },
             label = activeMapModLabel,
@@ -81,9 +102,11 @@ fun MapAndModsSection(component: ServerComponent) {
         FormTextField(
             value = gameUserSettings.serverSettings.activeMods.joinToString(","),
             onValueChange = { newValue ->
-                val mods = newValue.split(",")
-                    .mapNotNull { it.trim().toIntOrNull() }
-                    .filter { it > 0 }
+                val mods =
+                    newValue
+                        .split(",")
+                        .mapNotNull { it.trim().toIntOrNull() }
+                        .filter { it > 0 }
                 component.updateServerGameUserSettings {
                     it.copy(serverSettings = it.serverSettings.copy(activeMods = mods))
                 }

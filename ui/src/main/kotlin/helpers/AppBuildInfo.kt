@@ -14,4 +14,3 @@ object AppBuildInfo {
         properties.getProperty("version")?.takeIf { it.isNotBlank() } ?: "dev"
     }
 }
-

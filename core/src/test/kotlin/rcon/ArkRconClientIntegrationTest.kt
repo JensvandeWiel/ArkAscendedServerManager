@@ -19,13 +19,15 @@ class ArkRconClientIntegrationTest {
                     else -> listOf("unknown\n")
                 }
             }.use { server ->
-                val client = ArkRconClient(
-                    config = ArkRconConfig(
-                        host = "127.0.0.1",
-                        port = server.port,
-                        password = "secret"
+                val client =
+                    ArkRconClient(
+                        config =
+                            ArkRconConfig(
+                                host = "127.0.0.1",
+                                port = server.port,
+                                password = "secret",
+                            ),
                     )
-                )
 
                 client.use {
                     it.connectAndAuthenticate()
@@ -46,13 +48,15 @@ class ArkRconClientIntegrationTest {
                     else -> listOf("unknown\n")
                 }
             }.use { server ->
-                val client = ArkRconClient(
-                    config = ArkRconConfig(
-                        host = "127.0.0.1",
-                        port = server.port,
-                        password = "secret"
+                val client =
+                    ArkRconClient(
+                        config =
+                            ArkRconConfig(
+                                host = "127.0.0.1",
+                                port = server.port,
+                                password = "secret",
+                            ),
                     )
-                )
 
                 client.use {
                     it.connectAndAuthenticate()
@@ -68,13 +72,15 @@ class ArkRconClientIntegrationTest {
     fun `throws authentication exception for wrong password`() {
         runBlocking {
             FakeSourceRconServer(password = "secret") { listOf("ok") }.use { server ->
-                val client = ArkRconClient(
-                    config = ArkRconConfig(
-                        host = "127.0.0.1",
-                        port = server.port,
-                        password = "wrong"
+                val client =
+                    ArkRconClient(
+                        config =
+                            ArkRconConfig(
+                                host = "127.0.0.1",
+                                port = server.port,
+                                password = "wrong",
+                            ),
                     )
-                )
 
                 client.use {
                     assertFailsWith<ArkRconAuthenticationException> {
@@ -88,15 +94,16 @@ class ArkRconClientIntegrationTest {
 
 private class FakeSourceRconServer(
     private val password: String,
-    private val commandHandler: (String) -> List<String>
+    private val commandHandler: (String) -> List<String>,
 ) : AutoCloseable {
     private val serverSocket = ServerSocket(0)
-    private val worker = Thread {
-        serverSocket.accept().use { socket ->
-            socket.tcpNoDelay = true
-            handleClient(socket)
+    private val worker =
+        Thread {
+            serverSocket.accept().use { socket ->
+                socket.tcpNoDelay = true
+                handleClient(socket)
+            }
         }
-    }
 
     val port: Int = serverSocket.localPort
 
@@ -122,8 +129,8 @@ private class FakeSourceRconServer(
                         SourceRconPacket(
                             id = packet.id,
                             type = SourceRconPacketType.SERVERDATA_RESPONSE_VALUE,
-                            body = byteArrayOf()
-                        ).encode()
+                            body = byteArrayOf(),
+                        ).encode(),
                     )
 
                     val authResponseId = if (packet.bodyAsAscii() == password) packet.id else -1
@@ -131,8 +138,8 @@ private class FakeSourceRconServer(
                         SourceRconPacket(
                             id = authResponseId,
                             type = SourceRconPacketType.SERVERDATA_AUTH_RESPONSE,
-                            body = byteArrayOf()
-                        ).encode()
+                            body = byteArrayOf(),
+                        ).encode(),
                     )
                     output.flush()
                 }
@@ -143,8 +150,8 @@ private class FakeSourceRconServer(
                             SourceRconPacket(
                                 id = packet.id,
                                 type = SourceRconPacketType.SERVERDATA_RESPONSE_VALUE,
-                                body = part.toByteArray(Charsets.US_ASCII)
-                            ).encode()
+                                body = part.toByteArray(Charsets.US_ASCII),
+                            ).encode(),
                         )
                     }
                     output.flush()
@@ -156,15 +163,15 @@ private class FakeSourceRconServer(
                         SourceRconPacket(
                             id = packet.id,
                             type = SourceRconPacketType.SERVERDATA_RESPONSE_VALUE,
-                            body = byteArrayOf()
-                        ).encode()
+                            body = byteArrayOf(),
+                        ).encode(),
                     )
                     output.write(
                         SourceRconPacket(
                             id = packet.id,
                             type = SourceRconPacketType.SERVERDATA_RESPONSE_VALUE,
-                            body = byteArrayOf(1, 0, 0, 0)
-                        ).encode()
+                            body = byteArrayOf(1, 0, 0, 0),
+                        ).encode(),
                     )
                     output.flush()
                 }
@@ -172,5 +179,3 @@ private class FakeSourceRconServer(
         }
     }
 }
-
-

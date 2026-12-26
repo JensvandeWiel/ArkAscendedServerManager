@@ -18,6 +18,8 @@ data class ServerModel(
     val overseerUpdateStatus: UpdateStatus = UpdateStatus.Unknown,
 ) {
     fun isDirty() = server != initialServer
+
     fun isValid() = server != null && server.validate()
+
     fun canSave() = isValid() && isDirty()
 }

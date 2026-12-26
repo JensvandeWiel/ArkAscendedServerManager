@@ -10,7 +10,10 @@ data class ValidationResult(
 
 const val MAX_DEFAULT_PATH_LENGTH = 255
 
-fun validatePath(path: String, maxLength: Int = MAX_DEFAULT_PATH_LENGTH): ValidationResult {
+fun validatePath(
+    path: String,
+    maxLength: Int = MAX_DEFAULT_PATH_LENGTH,
+): ValidationResult {
     if (path.isBlank()) {
         return ValidationResult(isValid = false, reason = "Data path cannot be blank")
     }
@@ -22,11 +25,12 @@ fun validatePath(path: String, maxLength: Int = MAX_DEFAULT_PATH_LENGTH): Valida
         )
     }
 
-    val parsedPath = try {
-        Paths.get(path)
-    } catch (_: InvalidPathException) {
-        return ValidationResult(isValid = false, reason = "Data path is not a valid file system path")
-    }
+    val parsedPath =
+        try {
+            Paths.get(path)
+        } catch (_: InvalidPathException) {
+            return ValidationResult(isValid = false, reason = "Data path is not a valid file system path")
+        }
 
     if (!parsedPath.isAbsolute) {
         return ValidationResult(isValid = false, reason = "Data path must be absolute")
@@ -35,5 +39,7 @@ fun validatePath(path: String, maxLength: Int = MAX_DEFAULT_PATH_LENGTH): Valida
     return ValidationResult(isValid = true)
 }
 
-fun isValidPath(path: String, maxLength: Int = MAX_DEFAULT_PATH_LENGTH): Boolean = validatePath(path, maxLength).isValid
-
+fun isValidPath(
+    path: String,
+    maxLength: Int = MAX_DEFAULT_PATH_LENGTH,
+): Boolean = validatePath(path, maxLength).isValid

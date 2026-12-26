@@ -8,7 +8,34 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import arkascendedservermanager.ui.generated.resources.*
+import arkascendedservermanager.ui.generated.resources.Res
+import arkascendedservermanager.ui.generated.resources.server_details_active_event_hint
+import arkascendedservermanager.ui.generated.resources.server_details_active_event_label
+import arkascendedservermanager.ui.generated.resources.server_details_custom_dynamic_config_url_hint
+import arkascendedservermanager.ui.generated.resources.server_details_custom_live_tuning_url_hint
+import arkascendedservermanager.ui.generated.resources.server_details_custom_live_tuning_url_label
+import arkascendedservermanager.ui.generated.resources.server_details_disable_battleye_hint
+import arkascendedservermanager.ui.generated.resources.server_details_disable_battleye_label
+import arkascendedservermanager.ui.generated.resources.server_details_disable_custom_cosmetics_hint
+import arkascendedservermanager.ui.generated.resources.server_details_disable_custom_cosmetics_label
+import arkascendedservermanager.ui.generated.resources.server_details_easter_colors_hint
+import arkascendedservermanager.ui.generated.resources.server_details_easter_colors_label
+import arkascendedservermanager.ui.generated.resources.server_details_force_respawn_dinos_hint
+import arkascendedservermanager.ui.generated.resources.server_details_force_respawn_dinos_label
+import arkascendedservermanager.ui.generated.resources.server_details_group_server_options
+import arkascendedservermanager.ui.generated.resources.server_details_idle_player_kick_enabled_hint
+import arkascendedservermanager.ui.generated.resources.server_details_idle_player_kick_enabled_label
+import arkascendedservermanager.ui.generated.resources.server_details_idle_player_kick_time_hint
+import arkascendedservermanager.ui.generated.resources.server_details_no_dinos_hint
+import arkascendedservermanager.ui.generated.resources.server_details_no_dinos_label
+import arkascendedservermanager.ui.generated.resources.server_details_server_locale_hint
+import arkascendedservermanager.ui.generated.resources.server_details_server_locale_label
+import arkascendedservermanager.ui.generated.resources.server_details_slots_hint
+import arkascendedservermanager.ui.generated.resources.server_details_slots_label
+import arkascendedservermanager.ui.generated.resources.server_details_use_dynamic_config_hint
+import arkascendedservermanager.ui.generated.resources.server_details_use_dynamic_config_label
+import arkascendedservermanager.ui.generated.resources.server_details_use_event_colors_hint
+import arkascendedservermanager.ui.generated.resources.server_details_use_event_colors_label
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import eu.wynq.arkascendedservermanager.core.ini.ServerSettings
 import eu.wynq.arkascendedservermanager.core.server.defaultValueString
@@ -57,7 +84,7 @@ fun ServerOptionsSection(component: ServerComponent) {
         GroupHeader(serverOptionsGroupLabel)
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             FormCheckboxField(
                 settings.options.enableIdlePlayerKick,
@@ -82,7 +109,13 @@ fun ServerOptionsSection(component: ServerComponent) {
                 allowOutsideRange = true,
                 showManualInput = true,
                 enabled = settings.options.enableIdlePlayerKick,
-                error = if (settings.options.enableIdlePlayerKick) !gameUserSettings.serverSettings.validateKickIdlePlayersPeriod() else false,
+                error =
+                    if (settings.options.enableIdlePlayerKick) {
+                        !gameUserSettings.serverSettings
+                            .validateKickIdlePlayersPeriod()
+                    } else {
+                        false
+                    },
             )
         }
         FormToggleableNullableTextField(
@@ -110,7 +143,10 @@ fun ServerOptionsSection(component: ServerComponent) {
                     it.copy(serverSettings = it.serverSettings.copy(customLiveTuningUrl = newValue))
                 }
             },
-            defaultValue = ServerSettings::customLiveTuningUrl.defaultValueString!!,
+            defaultValue =
+                checkNotNull(ServerSettings::customLiveTuningUrl.defaultValueString) {
+                    "Missing default for customLiveTuningUrl"
+                },
             label = customLiveTuningUrlLabel,
             hint = customLiveTuningUrlHint,
         )
@@ -140,7 +176,7 @@ fun ServerOptionsSection(component: ServerComponent) {
                 localeOption ?: ""
             },
             label = serverLocaleLabel,
-            hint = serverLocaleHint
+            hint = serverLocaleHint,
         )
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Column(Modifier.fillMaxWidth().weight(1f)) {
@@ -172,7 +208,7 @@ fun ServerOptionsSection(component: ServerComponent) {
                         }
                     },
                     label = forceRespawnDinosLabel,
-                    hint = forceRespawnDinosHint
+                    hint = forceRespawnDinosHint,
                 )
             }
             Column(Modifier.fillMaxWidth().weight(1f)) {
@@ -204,7 +240,7 @@ fun ServerOptionsSection(component: ServerComponent) {
                         }
                     },
                     label = useEventColorsLabel,
-                    hint = useEventColorsHint
+                    hint = useEventColorsHint,
                 )
             }
         }
@@ -217,7 +253,7 @@ fun ServerOptionsSection(component: ServerComponent) {
             },
             label = activeEventLabel,
             hint = activeEventHint,
-            error = !settings.administration.validateActiveEvent()
+            error = !settings.administration.validateActiveEvent(),
         )
     }
 }

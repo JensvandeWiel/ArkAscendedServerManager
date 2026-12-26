@@ -6,8 +6,11 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class SettingsModelTest {
-
-    private val absolutePath = java.nio.file.Path.of("").toAbsolutePath().toString()
+    private val absolutePath =
+        java.nio.file.Path
+            .of("")
+            .toAbsolutePath()
+            .toString()
 
     @Test
     fun `default model is not dirty and has invalid blank paths`() {
@@ -20,14 +23,15 @@ class SettingsModelTest {
 
     @Test
     fun `dirty flag tracks path and update channel changes`() {
-        val base = SettingsModel(
-            dataPath = absolutePath,
-            initialDataPath = absolutePath,
-            steamCmdPath = absolutePath,
-            initialSteamCmdPath = absolutePath,
-            updateChannel = UpdateChannel.STABLE,
-            initialUpdateChannel = UpdateChannel.STABLE,
-        )
+        val base =
+            SettingsModel(
+                dataPath = absolutePath,
+                initialDataPath = absolutePath,
+                steamCmdPath = absolutePath,
+                initialSteamCmdPath = absolutePath,
+                updateChannel = UpdateChannel.STABLE,
+                initialUpdateChannel = UpdateChannel.STABLE,
+            )
         assertFalse(base.isDirty())
         assertTrue(base.isValid())
 
@@ -38,10 +42,11 @@ class SettingsModelTest {
 
     @Test
     fun `path validation rejects relative and accepts absolute paths`() {
-        val model = SettingsModel(
-            dataPath = absolutePath,
-            steamCmdPath = absolutePath,
-        )
+        val model =
+            SettingsModel(
+                dataPath = absolutePath,
+                steamCmdPath = absolutePath,
+            )
         assertTrue(model.isDataPathValid())
         assertTrue(model.isSteamCmdPathValid())
         assertTrue(model.isValid())

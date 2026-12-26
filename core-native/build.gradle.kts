@@ -15,3 +15,13 @@ rust {
     cargoProjectVersion.set(rootProject.version.toString())
 }
 
+tasks.withType<Test>().configureEach {
+    dependsOn("cargoBuild")
+    systemProperty(
+        "jna.library.path",
+        layout.buildDirectory
+            .dir("native")
+            .get()
+            .asFile.absolutePath,
+    )
+}

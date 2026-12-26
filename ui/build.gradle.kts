@@ -1,12 +1,12 @@
 import io.github.kdroidfilter.nucleus.desktop.application.dsl.ReleaseChannel
 import io.github.kdroidfilter.nucleus.desktop.application.dsl.ReleaseType
-import org.gradle.api.attributes.Usage
 import io.github.kdroidfilter.nucleus.desktop.application.dsl.TargetFormat
-import org.gradle.api.tasks.Sync
+import org.gradle.api.attributes.Usage
 import org.gradle.api.tasks.JavaExec
-import org.gradle.language.jvm.tasks.ProcessResources
+import org.gradle.api.tasks.Sync
 import org.gradle.api.tasks.testing.Test
 import org.gradle.internal.os.OperatingSystem
+import org.gradle.language.jvm.tasks.ProcessResources
 import org.gradle.nativeplatform.OperatingSystemFamily
 
 plugins {
@@ -20,24 +20,33 @@ plugins {
 
 fun operatingSystemFamilyName(): String = OperatingSystem.current().familyName
 
-inline fun <reified T : Enum<T>> parseEnumOption(value: String, optionName: String): T {
-    val normalized = value.trim().lowercase().replace("-", "").replace("_", "")
+inline fun <reified T : Enum<T>> parseEnumOption(
+    value: String,
+    optionName: String,
+): T {
+    val normalized =
+        value
+            .trim()
+            .lowercase()
+            .replace("-", "")
+            .replace("_", "")
     return enumValues<T>().firstOrNull {
         it.name.lowercase().replace("_", "") == normalized
     } ?: error("Unsupported $optionName='$value'. Expected one of: ${enumValues<T>().joinToString { it.name }}")
 }
 
-val nativeRuntimeConfig = configurations.create("nativeRuntime") {
-    isCanBeConsumed = false
-    isCanBeResolved = true
-    attributes {
-        attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage::class.java, Usage.NATIVE_RUNTIME))
-        attribute(
-            OperatingSystemFamily.OPERATING_SYSTEM_ATTRIBUTE,
-            objects.named(OperatingSystemFamily::class.java, operatingSystemFamilyName())
-        )
+val nativeRuntimeConfig =
+    configurations.create("nativeRuntime") {
+        isCanBeConsumed = false
+        isCanBeResolved = true
+        attributes {
+            attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage::class.java, Usage.NATIVE_RUNTIME))
+            attribute(
+                OperatingSystemFamily.OPERATING_SYSTEM_ATTRIBUTE,
+                objects.named(OperatingSystemFamily::class.java, operatingSystemFamilyName()),
+            )
+        }
     }
-}
 
 configurations.configureEach {
     // Compose 1.13 resolves the all-platform Skiko runtime jar, but Nucleus 1.15.7
@@ -75,46 +84,49 @@ dependencies {
     implementation(libs.slf4jApi)
     implementation(libs.logbackClassic)
     implementation(libs.logbackCore)
-    implementation(libs.exposed.core)
-    implementation(libs.exposed.jdbc)
     testImplementation(libs.kotlin.test)
-    implementation(project(":core"))
+    implementation(project(":app-core"))
     add("nativeRuntime", project(":core-native"))
     implementation(platform(libs.koin.bom))
     implementation(libs.koin.core)
     implementation(libs.koin.compose)
-    implementation(libs.steamCmd)
-    implementation(libs.inisaur)
     implementation(libs.nucleus.updaterRuntime)
     implementation(libs.filekit.dialogs.compose)
     implementation(libs.jewel.intUiStandaloneMarkdownStyling)
     implementation(libs.semver)
 }
 
-val verifyPackagedSkikoRuntime = tasks.register("verifyPackagedSkikoRuntime") {
-    group = "verification"
-    description = "Checks the packaged app contains Skiko natives and the bundled JVM."
-    dependsOn("createReleaseDistributable")
-    notCompatibleWithConfigurationCache("Checks packaged files produced by createReleaseDistributable")
-    doLast {
-        val appRoot = layout.buildDirectory
-            .dir("compose/binaries/main-release/app/ArkAscendedServerManager")
-            .get().asFile
-        val required = listOf(
-            "app/skiko-windows-x64.dll",
-            "app/icudtl.dat",
-            "runtime/bin/server/jvm.dll",
-        )
-        val missing = required.filterNot { File(appRoot, it).isFile }
-        check(missing.isEmpty()) {
-            "Packaged app is missing required runtime files: ${missing.joinToString()}"
+val verifyPackagedSkikoRuntime =
+    tasks.register("verifyPackagedSkikoRuntime") {
+        group = "verification"
+        description = "Checks the packaged app contains Skiko natives and the bundled JVM."
+        dependsOn("createReleaseDistributable")
+        notCompatibleWithConfigurationCache("Checks packaged files produced by createReleaseDistributable")
+        doLast {
+            val appRoot =
+                layout.buildDirectory
+                    .dir("compose/binaries/main-release/app/ArkAscendedServerManager")
+                    .get()
+                    .asFile
+            val required =
+                listOf(
+                    "app/skiko-windows-x64.dll",
+                    "app/icudtl.dat",
+                    "runtime/bin/server/jvm.dll",
+                )
+            val missing = required.filterNot { File(appRoot, it).isFile }
+            check(missing.isEmpty()) {
+                "Packaged app is missing required runtime files: ${missing.joinToString()}"
+            }
         }
     }
-}
 
-tasks.matching { it.name == "packageReleaseNsis" || it.name == "packageReleaseDistributionForCurrentOS" }.configureEach {
-    dependsOn(verifyPackagedSkikoRuntime)
-}
+tasks
+    .matching {
+        it.name == "packageReleaseNsis" || it.name == "packageReleaseDistributionForCurrentOS"
+    }.configureEach {
+        dependsOn(verifyPackagedSkikoRuntime)
+    }
 
 val nativeLibsDir = layout.buildDirectory.dir("native-libs")
 val generatedNativeResourcesDir = layout.buildDirectory.dir("generated/resources/native")
@@ -122,44 +134,52 @@ val appVersion = rootProject.version.toString()
 val installerVersion = appVersion.substringBefore('+').substringBefore('-').ifBlank { "0.0.0" }
 val generatedBuildInfoDir = layout.buildDirectory.dir("generated/resources/build-info")
 val generatedChangelogDir = layout.buildDirectory.dir("generated/resources/changelog")
-val configuredReleaseChannel = parseEnumOption<ReleaseChannel>(
-    providers.gradleProperty("releaseChannel").orElse("latest").get(),
-    "releaseChannel"
-)
-val configuredReleaseType = parseEnumOption<ReleaseType>(
-    providers.gradleProperty("releaseType").orElse("release").get(),
-    "releaseType"
-)
+val configuredReleaseChannel =
+    parseEnumOption<ReleaseChannel>(
+        providers.gradleProperty("releaseChannel").orElse("latest").get(),
+        "releaseChannel",
+    )
+val configuredReleaseType =
+    parseEnumOption<ReleaseType>(
+        providers.gradleProperty("releaseType").orElse("release").get(),
+        "releaseType",
+    )
 
-val generateBuildInfo = tasks.register("generateBuildInfo") {
-    val outputFile = generatedBuildInfoDir.map { it.file("app-build-info.properties") }
-    outputs.file(outputFile)
+abstract class GenerateBuildInfoTask : DefaultTask() {
+    @get:Input
+    abstract val appVersion: Property<String>
 
-    doLast {
+    @get:OutputFile
+    abstract val outputFile: RegularFileProperty
+
+    @TaskAction
+    fun generate() {
         val file = outputFile.get().asFile
         file.parentFile.mkdirs()
-        file.writeText("version=$appVersion\n")
+        file.writeText("version=${appVersion.get()}\n")
     }
 }
 
-val generateAppChangelog = tasks.register("generateAppChangelog") {
-    val changelogFile = rootProject.layout.projectDirectory.file("CHANGELOG.md")
-    val outputFile = generatedChangelogDir.map { it.file("app-changelog.md") }
-
-    inputs.file(changelogFile)
-    outputs.file(outputFile)
-
-    doLast {
-        val file = outputFile.get().asFile
-        file.parentFile.mkdirs()
-        file.writeText(changelogFile.asFile.readText())
+val generateBuildInfo =
+    tasks.register<GenerateBuildInfoTask>("generateBuildInfo") {
+        appVersion.set(rootProject.version.toString())
+        outputFile.set(generatedBuildInfoDir.map { it.file("app-build-info.properties") })
     }
-}
 
-// Mark the task as not compatible with configuration cache due to appVersion reference
-generateBuildInfo.configure {
-    notCompatibleWithConfigurationCache("Contains serialized Gradle objects")
-}
+val generateAppChangelog =
+    tasks.register("generateAppChangelog") {
+        val changelogFile = rootProject.layout.projectDirectory.file("CHANGELOG.md")
+        val outputFile = generatedChangelogDir.map { it.file("app-changelog.md") }
+
+        inputs.file(changelogFile)
+        outputs.file(outputFile)
+
+        doLast {
+            val file = outputFile.get().asFile
+            file.parentFile.mkdirs()
+            file.writeText(changelogFile.asFile.readText())
+        }
+    }
 
 sourceSets {
     named("main") {
@@ -169,10 +189,11 @@ sourceSets {
     }
 }
 
-val generateNativeResources = tasks.register<Sync>("generateNativeResources") {
-    from(nativeRuntimeConfig)
-    into(generatedNativeResourcesDir)
-}
+val generateNativeResources =
+    tasks.register<Sync>("generateNativeResources") {
+        from(nativeRuntimeConfig)
+        into(generatedNativeResourcesDir)
+    }
 
 tasks.named<ProcessResources>("processResources") {
     dependsOn(generateBuildInfo)
@@ -180,10 +201,11 @@ tasks.named<ProcessResources>("processResources") {
     dependsOn(generateNativeResources)
 }
 
-val syncNativeLibs = tasks.register<Sync>("syncNativeLibs") {
-    from(nativeRuntimeConfig)
-    into(nativeLibsDir)
-}
+val syncNativeLibs =
+    tasks.register<Sync>("syncNativeLibs") {
+        from(nativeRuntimeConfig)
+        into(nativeLibsDir)
+    }
 
 tasks.withType<JavaExec>().configureEach {
     dependsOn(syncNativeLibs)
@@ -194,7 +216,6 @@ tasks.withType<Test>().configureEach {
     dependsOn(syncNativeLibs)
     systemProperty("jna.library.path", nativeLibsDir.get().asFile.absolutePath)
 }
-
 
 nucleus.application {
     mainClass = "eu.wynq.arkascendedservermanager.ui.MainKt"
@@ -238,13 +259,8 @@ nucleus.application {
     }
 }
 
-
-
-
-
 java {
     toolchain {
         languageVersion.set(JavaLanguageVersion.of(25))
     }
 }
-

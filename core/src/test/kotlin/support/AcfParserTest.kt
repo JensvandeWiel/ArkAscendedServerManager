@@ -1,4 +1,4 @@
-package support
+package eu.wynq.arkascendedservermanager.core.support
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -6,10 +6,10 @@ import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
 
 class AcfParserTest {
-
     @Test
     fun `parses nested app manifest values`() {
-        val manifest = """
+        val manifest =
+            """
             "AppState"
             {
                 "appid"		"2430930"
@@ -20,7 +20,7 @@ class AcfParserTest {
                     "1002" "2003"
                 }
             }
-        """.trimIndent()
+            """.trimIndent()
 
         val parsed = AcfParser.parse(manifest)
         val appState = parsed["AppState"] as? Map<*, *>
@@ -33,12 +33,15 @@ class AcfParserTest {
 
     @Test
     fun `unescapes quoted keys and values`() {
-        val parsed = AcfParser.parse("""
-            "State"
-            {
-                "name" "quote \"inside\" and \\ path"
-            }
-        """.trimIndent())
+        val parsed =
+            AcfParser.parse(
+                """
+                "State"
+                {
+                    "name" "quote \"inside\" and \\ path"
+                }
+                """.trimIndent(),
+            )
 
         val state = parsed["State"] as? Map<*, *>
         assertEquals("quote \"inside\" and \\ path", state?.get("name"))
@@ -47,25 +50,31 @@ class AcfParserTest {
     @Test
     fun `empty document and empty objects parse to empty maps`() {
         assertEquals(emptyMap(), AcfParser.parse(""))
-        val empty = AcfParser.parse("""
-            "AppState"
-            {
-            }
-        """.trimIndent())
+        val empty =
+            AcfParser.parse(
+                """
+                "AppState"
+                {
+                }
+                """.trimIndent(),
+            )
         @Suppress("UNCHECKED_CAST")
         assertTrue((empty["AppState"] as Map<*, *>).isEmpty())
     }
 
     @Test
     fun `rejects a nested object without a preceding key`() {
-        val failure = assertFailsWith<IllegalArgumentException> {
-            AcfParser.parse("""
-                "AppState"
-                {
-                    { "bad" "value" }
-                }
-            """.trimIndent())
-        }
+        val failure =
+            assertFailsWith<IllegalArgumentException> {
+                AcfParser.parse(
+                    """
+                    "AppState"
+                    {
+                        { "bad" "value" }
+                    }
+                    """.trimIndent(),
+                )
+            }
         assertTrue(failure.message.orEmpty().contains("Found '{' without a preceding key"))
     }
 }

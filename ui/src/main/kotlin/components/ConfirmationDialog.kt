@@ -1,8 +1,5 @@
 package eu.wynq.arkascendedservermanager.ui.components
 
-import arkascendedservermanager.ui.generated.resources.Res
-import arkascendedservermanager.ui.generated.resources.action_cancel
-import arkascendedservermanager.ui.generated.resources.action_confirm
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -16,6 +13,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.rememberDialogState
+import arkascendedservermanager.ui.generated.resources.Res
+import arkascendedservermanager.ui.generated.resources.action_cancel
+import arkascendedservermanager.ui.generated.resources.action_confirm
 import io.github.kdroidfilter.nucleus.window.jewel.JewelDecoratedDialog
 import io.github.kdroidfilter.nucleus.window.jewel.JewelDialogTitleBar
 import org.jetbrains.compose.resources.stringResource
@@ -41,9 +41,10 @@ fun ConfirmationDialog(
         state = startupDialogState,
     ) {
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(JewelTheme.globalColors.panelBackground),
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .background(JewelTheme.globalColors.panelBackground),
         ) {
             JewelDialogTitleBar {
                 Text(title)

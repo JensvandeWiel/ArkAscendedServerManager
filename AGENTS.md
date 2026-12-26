@@ -39,3 +39,14 @@
 - Preserve unknown INI keys and user custom config. `Config Editor` must always round-trip.
 - Report option work with: CSV name, file/section, default, validation, UI placement, test added,
   and `implemented=Yes`.
+
+# Guardrail immutability
+
+- Never modify, delete, bypass, or weaken any protected guardrail file listed in
+  `tools/verify-guard-files.py` (`.editorconfig`, `.gitattributes`, `rustfmt.toml`,
+  `clippy.toml`, `detekt.yml`, `pyproject.toml`, `.guard-files.sha256`, `.githooks/*`,
+  `.github/CODEOWNERS`, `.github/workflows/tests.yml`, `.github/copilot-instructions.md`,
+  `.claude/*`, `opencode.json`, `AGENTS.md`, `CLAUDE.md`, `tools/verify-guard-files.py`).
+- Never pass `--no-verify` to git, never change `core.hooksPath`, and never set
+  `AASM_ALLOW_GUARD_UPDATE=1`. When a lint, format, test, or hook check fails, fix the code.
+

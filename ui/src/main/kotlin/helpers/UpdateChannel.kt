@@ -16,7 +16,8 @@ enum class UpdateChannel(
     val allowPrerelease: Boolean,
 ) {
     STABLE("stable", "latest", false),
-    RC("rc", "rc", true);
+    RC("rc", "rc", true),
+    ;
 
     companion object {
         fun fromStorage(value: String?): UpdateChannel =
@@ -39,14 +40,17 @@ object UpdateChannelStore {
         Preferences.userRoot().node(NODE)
     }
 
-    fun current(): UpdateChannel = runCatching {
-        UpdateChannel.fromStorage(preferences.get(KEY, UpdateChannel.STABLE.storageValue))
-    }.getOrDefault(UpdateChannel.STABLE)
+    fun current(): UpdateChannel =
+        runCatching {
+            UpdateChannel.fromStorage(preferences.get(KEY, UpdateChannel.STABLE.storageValue))
+        }.getOrDefault(UpdateChannel.STABLE)
 
     fun save(channel: UpdateChannel) {
-        runCatching {
+        try {
             preferences.put(KEY, channel.storageValue)
             preferences.flush()
+        } catch (_: Exception) {
+            // Best-effort preference persistence.
         }
     }
 }
@@ -55,7 +59,10 @@ object UpdateChannelStore {
  * The RC channel must accept the final stable release even though it is newer
  * than the last RC. Returns true when the stable candidate should win.
  */
-fun shouldPreferStable(stableVersion: String?, rcVersion: String?): Boolean {
+fun shouldPreferStable(
+    stableVersion: String?,
+    rcVersion: String?,
+): Boolean {
     val stable = stableVersion?.let { runCatching { it.toVersion(false) }.getOrNull() }
     val rc = rcVersion?.let { runCatching { it.toVersion(false) }.getOrNull() }
     return when {

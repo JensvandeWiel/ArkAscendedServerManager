@@ -1,0 +1,50 @@
+config:
+  validation: true
+  warningsAsErrors: true
+
+naming:
+  FunctionNaming:
+    active: true
+    ignoreAnnotated: ['Composable']
+  InvalidPackageDeclaration:
+    active: true
+    rootPackage: 'eu.wynq.arkascendedservermanager'
+    requireRootInDeclaration: true
+
+potential-bugs:
+  UnsafeCallOnNullableType:
+    active: true
+    excludes: ['**/test/**']
+
+exceptions:
+  SwallowedException:
+    active: true
+    excludes: ['**/test/**']
+
+style:
+  ForbiddenMethodCall:
+    active: true
+    excludes: ['**/test/**']
+    methods:
+      - reason: 'Use structured logging instead of print.'
+        value: 'kotlin.io.print'
+      - reason: 'Use structured logging instead of println.'
+        value: 'kotlin.io.println'
+      - reason: 'Avoid blocking threads with runBlocking; use suspend functions and coroutine scopes.'
+        value: 'kotlinx.coroutines.runBlocking'
+  UnusedImport:
+    active: true
+  MaxLineLength:
+    active: true
+    maxLineLength: 120
+    excludePackageStatements: true
+    excludeImportStatements: true
+    excludeCommentStatements: false
+
+complexity:
+  LongMethod:
+    active: true
+    allowedLines: 60
+  LargeClass:
+    active: true
+    allowedLines: 600

@@ -2,7 +2,13 @@ package eu.wynq.arkascendedservermanager.ui.features.info
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -14,8 +20,8 @@ import arkascendedservermanager.ui.generated.resources.info_changelog_title
 import arkascendedservermanager.ui.generated.resources.info_docs_link_label
 import arkascendedservermanager.ui.generated.resources.info_github_link_label
 import arkascendedservermanager.ui.generated.resources.page_info
-import eu.wynq.arkascendedservermanager.ui.helpers.AppChangelog
 import eu.wynq.arkascendedservermanager.ui.helpers.AppBuildInfo
+import eu.wynq.arkascendedservermanager.ui.helpers.AppChangelog
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.jewel.foundation.ExperimentalJewelApi
@@ -39,37 +45,47 @@ fun InfoScreen(component: InfoComponent) {
     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(pageInfo, style = JewelTheme.typography.h2TextStyle)
         Column(
-            modifier = Modifier.fillMaxWidth().background(
-                JewelTheme.globalColors.panelBackground,
-                RoundedCornerShape(12.dp)
-            ).padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .background(
+                        JewelTheme.globalColors.panelBackground,
+                        RoundedCornerShape(12.dp),
+                    ).padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Image(
                     painterResource(Res.drawable.aasm_sq_r),
                     contentDescription = null,
-                    modifier = Modifier.size(60.dp)
+                    modifier = Modifier.size(60.dp),
                 )
                 Column {
                     Text(appVersionLabel, style = JewelTheme.typography.h4TextStyle)
                     ExternalLink(
                         githubLabel,
-                        "https://github.com/JensvandeWiel/ArkAscendedServerManager/releases/tag/v${AppBuildInfo.version}"
+                        "https://github.com/JensvandeWiel/ArkAscendedServerManager/releases/tag/v${AppBuildInfo.version}",
                     )
                     ExternalLink(
                         docsLabel,
-                        "https://jensvandewiel.github.io/ArkAscendedServerManager"
+                        "https://jensvandewiel.github.io/ArkAscendedServerManager",
                     )
                 }
             }
         }
         Text(changelogLabel, style = JewelTheme.typography.h2TextStyle)
         VerticallyScrollableContainer(
-            modifier = Modifier.fillMaxSize().background(JewelTheme.globalColors.panelBackground, RoundedCornerShape(12.dp)).padding(12.dp)
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .background(
+                        JewelTheme.globalColors.panelBackground,
+                        RoundedCornerShape(12.dp),
+                    ).padding(12.dp),
         ) {
             ProvideMarkdownStyling {
                 Markdown(
-                    AppChangelog.forCurrentVersion(AppBuildInfo.version)
+                    AppChangelog.forCurrentVersion(AppBuildInfo.version),
                 )
             }
         }

@@ -1,10 +1,44 @@
 ﻿package eu.wynq.arkascendedservermanager.ui.features.server
 
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import arkascendedservermanager.ui.generated.resources.*
+import arkascendedservermanager.ui.generated.resources.Res
+import arkascendedservermanager.ui.generated.resources.server_details_admin_and_security_cheat_group
+import arkascendedservermanager.ui.generated.resources.server_details_admin_and_security_lists_group
+import arkascendedservermanager.ui.generated.resources.server_details_admin_and_security_mesh_group
+import arkascendedservermanager.ui.generated.resources.server_details_admin_and_security_tracking_group
+import arkascendedservermanager.ui.generated.resources.server_details_admin_list_url_hint
+import arkascendedservermanager.ui.generated.resources.server_details_admin_list_url_label
+import arkascendedservermanager.ui.generated.resources.server_details_ban_list_url_hint
+import arkascendedservermanager.ui.generated.resources.server_details_ban_list_url_label
+import arkascendedservermanager.ui.generated.resources.server_details_cosmetic_whitelist_override_hint
+import arkascendedservermanager.ui.generated.resources.server_details_cosmetic_whitelist_override_label
+import arkascendedservermanager.ui.generated.resources.server_details_disable_dupe_log_deletes_hint
+import arkascendedservermanager.ui.generated.resources.server_details_disable_dupe_log_deletes_label
+import arkascendedservermanager.ui.generated.resources.server_details_enable_mesh_biting_protection_hint
+import arkascendedservermanager.ui.generated.resources.server_details_enable_mesh_biting_protection_label
+import arkascendedservermanager.ui.generated.resources.server_details_force_dupe_log_hint
+import arkascendedservermanager.ui.generated.resources.server_details_force_dupe_log_label
+import arkascendedservermanager.ui.generated.resources.server_details_ignore_duped_items_hint
+import arkascendedservermanager.ui.generated.resources.server_details_ignore_duped_items_label
+import arkascendedservermanager.ui.generated.resources.server_details_no_under_mesh_checking_hint
+import arkascendedservermanager.ui.generated.resources.server_details_no_under_mesh_checking_label
+import arkascendedservermanager.ui.generated.resources.server_details_no_under_mesh_killing_hint
+import arkascendedservermanager.ui.generated.resources.server_details_no_under_mesh_killing_label
+import arkascendedservermanager.ui.generated.resources.server_details_server_enable_mesh_checking_hint
+import arkascendedservermanager.ui.generated.resources.server_details_server_enable_mesh_checking_label
+import arkascendedservermanager.ui.generated.resources.server_details_update_allowed_cheaters_interval_hint
+import arkascendedservermanager.ui.generated.resources.server_details_update_allowed_cheaters_interval_label
+import arkascendedservermanager.ui.generated.resources.server_details_use_character_tracker_hint
+import arkascendedservermanager.ui.generated.resources.server_details_use_character_tracker_label
+import arkascendedservermanager.ui.generated.resources.server_details_use_item_dupe_check_hint
+import arkascendedservermanager.ui.generated.resources.server_details_use_item_dupe_check_label
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import eu.wynq.arkascendedservermanager.core.ini.ServerSettings
 import eu.wynq.arkascendedservermanager.core.server.defaultValueString
@@ -13,9 +47,9 @@ import eu.wynq.arkascendedservermanager.ui.components.FormFloatSliderField
 import eu.wynq.arkascendedservermanager.ui.components.FormNullableTextField
 import eu.wynq.arkascendedservermanager.ui.components.FormOptionalTextField
 import eu.wynq.arkascendedservermanager.ui.components.LabelPosition
+import eu.wynq.arkascendedservermanager.ui.components.optionScrollState
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.jewel.ui.component.GroupHeader
-import eu.wynq.arkascendedservermanager.ui.components.optionScrollState
 import org.jetbrains.jewel.ui.component.VerticallyScrollableContainer
 import org.jetbrains.jewel.ui.component.scrollbarContentSafePadding
 
@@ -37,7 +71,10 @@ fun AdminAndSecurityTabContent(component: ServerComponent) {
                             it.copy(serverSettings = it.serverSettings.copy(banListUrl = newValue))
                         }
                     },
-                    defaultValue = ServerSettings::banListUrl.defaultValueString!!,
+                    defaultValue =
+                        checkNotNull(ServerSettings::banListUrl.defaultValueString) {
+                            "Missing default for banListUrl"
+                        },
                     label = stringResource(Res.string.server_details_ban_list_url_label),
                     hint = stringResource(Res.string.server_details_ban_list_url_hint),
                 )
@@ -46,9 +83,10 @@ fun AdminAndSecurityTabContent(component: ServerComponent) {
                     onValueChange = { newValue ->
                         component.updateServerGameUserSettings {
                             it.copy(
-                                serverSettings = it.serverSettings.copy(
-                                    adminListUrl = newValue?.takeIf { value -> value.isNotBlank() }
-                                )
+                                serverSettings =
+                                    it.serverSettings.copy(
+                                        adminListUrl = newValue?.takeIf { value -> value.isNotBlank() },
+                                    ),
                             )
                         }
                     },
@@ -61,9 +99,10 @@ fun AdminAndSecurityTabContent(component: ServerComponent) {
                     onValueChange = { newValue ->
                         component.updateServerGameUserSettings {
                             it.copy(
-                                serverSettings = it.serverSettings.copy(
-                                    cosmeticWhitelistOverride = newValue?.takeIf { value -> value.isNotBlank() }
-                                )
+                                serverSettings =
+                                    it.serverSettings.copy(
+                                        cosmeticWhitelistOverride = newValue?.takeIf { value -> value.isNotBlank() },
+                                    ),
                             )
                         }
                     },
@@ -145,7 +184,9 @@ fun AdminAndSecurityTabContent(component: ServerComponent) {
                             checked = gameUserSettings.serverSettings.serverEnableMeshChecking,
                             onCheckedChange = { newValue ->
                                 component.updateServerGameUserSettings {
-                                    it.copy(serverSettings = it.serverSettings.copy(serverEnableMeshChecking = newValue))
+                                    it.copy(
+                                        serverSettings = it.serverSettings.copy(serverEnableMeshChecking = newValue),
+                                    )
                                 }
                             },
                             label = stringResource(Res.string.server_details_server_enable_mesh_checking_label),
@@ -155,7 +196,9 @@ fun AdminAndSecurityTabContent(component: ServerComponent) {
                             checked = gameUserSettings.serverSettings.enableMeshBitingProtection,
                             onCheckedChange = { newValue ->
                                 component.updateServerGameUserSettings {
-                                    it.copy(serverSettings = it.serverSettings.copy(enableMeshBitingProtection = newValue))
+                                    it.copy(
+                                        serverSettings = it.serverSettings.copy(enableMeshBitingProtection = newValue),
+                                    )
                                 }
                             },
                             label = stringResource(Res.string.server_details_enable_mesh_biting_protection_label),
@@ -185,4 +228,3 @@ fun AdminAndSecurityTabContent(component: ServerComponent) {
         }
     }
 }
-

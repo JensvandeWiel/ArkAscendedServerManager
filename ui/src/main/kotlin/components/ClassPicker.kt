@@ -26,12 +26,12 @@ import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.rememberDialogState
 import arkascendedservermanager.ui.generated.resources.Res
+import arkascendedservermanager.ui.generated.resources.server_details_tables_catalog_button
 import arkascendedservermanager.ui.generated.resources.server_details_tables_catalog_cancel
 import arkascendedservermanager.ui.generated.resources.server_details_tables_catalog_custom
 import arkascendedservermanager.ui.generated.resources.server_details_tables_catalog_search
 import arkascendedservermanager.ui.generated.resources.server_details_tables_catalog_title
 import arkascendedservermanager.ui.generated.resources.server_details_tables_catalog_unverified
-import arkascendedservermanager.ui.generated.resources.server_details_tables_catalog_button
 import eu.wynq.arkascendedservermanager.core.catalog.ArkCatalogs
 import eu.wynq.arkascendedservermanager.core.catalog.CatalogEntry
 import io.github.kdroidfilter.nucleus.window.jewel.JewelDecoratedDialog
@@ -113,13 +113,13 @@ fun ClassPickerDialog(
             JewelDialogTitleBar { Text(title) }
             Column(Modifier.fillMaxSize().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .background(
-                            if (searchHovered) JewelTheme.globalColors.panelBackground else Color.Transparent,
-                        )
-                        .hoverable(searchInteraction)
-                        .padding(2.dp),
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .background(
+                                if (searchHovered) JewelTheme.globalColors.panelBackground else Color.Transparent,
+                            ).hoverable(searchInteraction)
+                            .padding(2.dp),
                 ) {
                     FormTextField(
                         value = query,
@@ -137,14 +137,17 @@ fun ClassPickerDialog(
                         val rowInteraction = remember { MutableInteractionSource() }
                         val hovered by rowInteraction.collectIsHoveredAsState()
                         Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .background(
-                                    if (hovered) JewelTheme.globalColors.panelBackground else Color.Transparent,
-                                )
-                                .hoverable(rowInteraction)
-                                .clickable(interactionSource = rowInteraction, indication = null) { onSelect(entry) }
-                                .padding(vertical = 6.dp, horizontal = 4.dp),
+                            modifier =
+                                Modifier
+                                    .fillMaxWidth()
+                                    .background(
+                                        if (hovered) JewelTheme.globalColors.panelBackground else Color.Transparent,
+                                    ).hoverable(rowInteraction)
+                                    .clickable(
+                                        interactionSource = rowInteraction,
+                                        indication = null,
+                                    ) { onSelect(entry) }
+                                    .padding(vertical = 6.dp, horizontal = 4.dp),
                         ) {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
@@ -179,7 +182,7 @@ fun ClassPickerDialog(
                                         name = query,
                                         className = query.trim(),
                                         category = null,
-                                    )
+                                    ),
                                 )
                             }
                         },
@@ -196,4 +199,3 @@ fun ClassPickerDialog(
         }
     }
 }
-

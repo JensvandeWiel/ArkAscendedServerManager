@@ -7,36 +7,41 @@ import arkascendedservermanager.ui.generated.resources.settings_update_channel_c
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
+import eu.wynq.arkascendedservermanager.appcore.SettingsService
 import eu.wynq.arkascendedservermanager.core.db.models.Settings
 import eu.wynq.arkascendedservermanager.ui.helpers.UpdateChannel
 import eu.wynq.arkascendedservermanager.ui.helpers.UpdateChannelStore
 import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerManager
 import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerType
-import eu.wynq.arkascendedservermanager.ui.stores.SettingsStore
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 
-class SettingsComponent(componentContext: ComponentContext) : ComponentContext by componentContext, KoinComponent {
-    val settingsStore: SettingsStore by inject()
+class SettingsComponent(
+    componentContext: ComponentContext,
+) : ComponentContext by componentContext,
+    KoinComponent {
+    val settingsService: SettingsService by inject()
+    private val appScope: CoroutineScope by inject()
     private val _model: MutableValue<SettingsModel>
     val model: Value<SettingsModel> get() = _model
 
-
     init {
-        val initialSettings = settingsStore.settings.value
+        val initialSettings = settingsService.settings.value
         val initialChannel = UpdateChannelStore.current()
-        _model = MutableValue(
-            SettingsModel(
-                dataPath = initialSettings?.dataPath ?: "",
-                initialDataPath = initialSettings?.dataPath ?: "",
-                steamCmdPath = initialSettings?.steamcmdPath ?: "",
-                initialSteamCmdPath = initialSettings?.steamcmdPath ?: "",
-                updateChannel = initialChannel,
-                initialUpdateChannel = initialChannel,
+        _model =
+            MutableValue(
+                SettingsModel(
+                    dataPath = initialSettings?.dataPath ?: "",
+                    initialDataPath = initialSettings?.dataPath ?: "",
+                    steamCmdPath = initialSettings?.steamcmdPath ?: "",
+                    initialSteamCmdPath = initialSettings?.steamcmdPath ?: "",
+                    updateChannel = initialChannel,
+                    initialUpdateChannel = initialChannel,
+                ),
             )
-        )
     }
 
     fun onDataPathChanged(value: String) {
@@ -67,43 +72,51 @@ class SettingsComponent(componentContext: ComponentContext) : ComponentContext b
 
         if (!currentModel.isDirty()) return
 
-        settingsStore.updateSettings(
-            Settings(
-                dataPath = currentModel.dataPath,
-                steamcmdPath = currentModel.steamCmdPath
+        val saveResult =
+            settingsService.updateSettings(
+                Settings(
+                    dataPath = currentModel.dataPath,
+                    steamcmdPath = currentModel.steamCmdPath,
+                ),
             )
-        )
 
-        val hasSaveError = settingsStore.error.value != null
-        _model.value = if (hasSaveError) {
-            ToastBannerManager.show(
-                type = ToastBannerType.ERROR,
-                title = runBlocking { getString(Res.string.settings_save_failed) },
-                text = settingsStore.error.value!!,
-            )
-            currentModel.copy(dataPathError = true, steamCmdPathError = true)
+        val saveError = saveResult.exceptionOrNull()?.message ?: settingsService.error.value
+        if (saveResult.isFailure || saveError != null) {
+            val message = saveError ?: "Unknown error"
+            appScope.launch {
+                ToastBannerManager.show(
+                    type = ToastBannerType.ERROR,
+                    title = getString(Res.string.settings_save_failed),
+                    text = message,
+                )
+            }
+            _model.value = currentModel.copy(dataPathError = true, steamCmdPathError = true)
         } else {
             UpdateChannelStore.save(currentModel.updateChannel)
-
             if (currentModel.steamCmdPath != currentModel.initialSteamCmdPath) {
-                ToastBannerManager.show(
-                    type = ToastBannerType.INFO,
-                    text = runBlocking { getString(Res.string.settings_steamcmd_path_changed_restart_required) },
-                )
+                appScope.launch {
+                    ToastBannerManager.show(
+                        type = ToastBannerType.INFO,
+                        text = getString(Res.string.settings_steamcmd_path_changed_restart_required),
+                    )
+                }
             }
             if (currentModel.updateChannel != currentModel.initialUpdateChannel) {
-                ToastBannerManager.show(
-                    type = ToastBannerType.INFO,
-                    text = runBlocking { getString(Res.string.settings_update_channel_changed_restart_required) },
-                )
+                appScope.launch {
+                    ToastBannerManager.show(
+                        type = ToastBannerType.INFO,
+                        text = getString(Res.string.settings_update_channel_changed_restart_required),
+                    )
+                }
             }
-            currentModel.copy(
-                dataPathError = false,
-                steamCmdPathError = false,
-                initialDataPath = currentModel.dataPath,
-                initialSteamCmdPath = currentModel.steamCmdPath,
-                initialUpdateChannel = currentModel.updateChannel,
-            )
+            _model.value =
+                currentModel.copy(
+                    dataPathError = false,
+                    steamCmdPathError = false,
+                    initialDataPath = currentModel.dataPath,
+                    initialSteamCmdPath = currentModel.steamCmdPath,
+                    initialUpdateChannel = currentModel.updateChannel,
+                )
         }
     }
 }

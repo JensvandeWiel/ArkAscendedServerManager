@@ -55,12 +55,22 @@ def load_strings() -> dict[str, str]:
 def tab_for(path: Path) -> str | None:
     if path.parent.name == "general":
         return "GENERAL"
+    if path.parent.name == "dino":
+        return "DINO_SETTINGS"
+    if path.parent.name == "tables":
+        return "TABLES"
     return TAB_BY_FILE.get(path.name)
 
 
 def collect_entries(strings: dict[str, str]) -> list[tuple[str, str, str | None]]:
     entries: dict[tuple[str, str], tuple[str, str, str | None]] = {}
-    for path in sorted(UI_SERVER.glob("*.kt")) + sorted((UI_SERVER / "general").glob("*.kt")):
+    paths = (
+        sorted(UI_SERVER.glob("*.kt"))
+        + sorted((UI_SERVER / "general").glob("*.kt"))
+        + sorted((UI_SERVER / "dino").glob("*.kt"))
+        + sorted((UI_SERVER / "tables").glob("*.kt"))
+    )
+    for path in paths:
         tab = tab_for(path)
         if tab is None:
             continue
@@ -95,14 +105,17 @@ def write_index(entries: list[tuple[str, str, str | None]]) -> None:
         "    val hint: String? = null,",
         ")",
         "",
-        "val optionSearchEntries: List<OptionSearchEntry> = listOf(",
+        "val optionSearchEntries: List<OptionSearchEntry> =",
+        "    listOf(",
     ]
     for tab, label, hint in entries:
         hint_value = "null" if hint is None else kotlin_string(hint)
-        lines.append(
-            f"    OptionSearchEntry(ServerDetailsTab.{tab}, {kotlin_string(label)}, {hint_value}),"
-        )
-    lines.append(")")
+        lines.append("        OptionSearchEntry(")
+        lines.append(f"            ServerDetailsTab.{tab},")
+        lines.append(f"            {kotlin_string(label)},")
+        lines.append(f"            {hint_value},")
+        lines.append("        ),")
+    lines.append("    )")
     lines.append("")
     OUT.write_text("\n".join(lines), encoding="utf-8")
     print(f"wrote {OUT.relative_to(ROOT)} ({len(entries)} entries)")
@@ -115,7 +128,6 @@ def main() -> int:
     strings = load_strings()
     entries = collect_entries(strings)
     if args.check:
-        expected = OUT.read_text(encoding="utf-8") if OUT.exists() else ""
         # Regenerate into a temporary file for comparison without touching the tree.
         before = OUT.read_text(encoding="utf-8") if OUT.exists() else None
         write_index(entries)

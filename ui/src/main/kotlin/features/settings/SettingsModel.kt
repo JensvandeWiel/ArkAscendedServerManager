@@ -11,9 +11,11 @@ data class SettingsModel(
     val updateChannel: UpdateChannel = UpdateChannel.STABLE,
     val initialUpdateChannel: UpdateChannel = UpdateChannel.STABLE,
     val initialSteamCmdPath: String = "",
-    val initialDataPath: String = ""
+    val initialDataPath: String = "",
 ) {
-    fun isDirty() = dataPath != initialDataPath || steamCmdPath != initialSteamCmdPath || updateChannel != initialUpdateChannel
+    fun isDirty() =
+        dataPath != initialDataPath || steamCmdPath != initialSteamCmdPath || updateChannel != initialUpdateChannel
+
     fun isDataPathValid() = isValidPath(dataPath)
 
     fun isSteamCmdPathValid() = isValidPath(steamCmdPath)

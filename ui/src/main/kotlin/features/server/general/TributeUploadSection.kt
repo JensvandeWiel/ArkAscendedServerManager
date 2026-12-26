@@ -5,7 +5,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import arkascendedservermanager.ui.generated.resources.*
+import arkascendedservermanager.ui.generated.resources.Res
+import arkascendedservermanager.ui.generated.resources.server_details_group_tribute_upload_options
+import arkascendedservermanager.ui.generated.resources.server_details_no_dinosaur_uploads_hint
+import arkascendedservermanager.ui.generated.resources.server_details_no_dinosaur_uploads_label
+import arkascendedservermanager.ui.generated.resources.server_details_no_item_uploads_hint
+import arkascendedservermanager.ui.generated.resources.server_details_no_item_uploads_label
+import arkascendedservermanager.ui.generated.resources.server_details_no_survivor_uploads_hint
+import arkascendedservermanager.ui.generated.resources.server_details_no_survivor_uploads_label
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import eu.wynq.arkascendedservermanager.ui.components.FormCheckboxField
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerComponent

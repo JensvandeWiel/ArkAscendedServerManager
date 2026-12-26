@@ -2,18 +2,21 @@
 
 package eu.wynq.arkascendedservermanager.ui.features.server
 
-import Committing
-import Downloading
-import Preallocating
-import Reconfiguring
-import SteamCMDInstalling
-import SteamCMDUpdating
-import Validating
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.TooltipPlacement
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -31,15 +34,59 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
-import arkascendedservermanager.ui.generated.resources.*
+import arkascendedservermanager.ui.generated.resources.Res
+import arkascendedservermanager.ui.generated.resources.action_install_server
+import arkascendedservermanager.ui.generated.resources.action_kill_server
+import arkascendedservermanager.ui.generated.resources.action_refresh_info
+import arkascendedservermanager.ui.generated.resources.action_start_server
+import arkascendedservermanager.ui.generated.resources.action_stop_server
+import arkascendedservermanager.ui.generated.resources.action_update_server
+import arkascendedservermanager.ui.generated.resources.action_validate_server
+import arkascendedservermanager.ui.generated.resources.server_details_api_not_installed
+import arkascendedservermanager.ui.generated.resources.server_details_api_update_status_label
+import arkascendedservermanager.ui.generated.resources.server_details_api_version_label
+import arkascendedservermanager.ui.generated.resources.server_details_installation_info_group
+import arkascendedservermanager.ui.generated.resources.server_details_installation_status_installed
+import arkascendedservermanager.ui.generated.resources.server_details_installation_status_label
+import arkascendedservermanager.ui.generated.resources.server_details_installation_status_not_installed
+import arkascendedservermanager.ui.generated.resources.server_details_logs_group
+import arkascendedservermanager.ui.generated.resources.server_details_not_enabled
+import arkascendedservermanager.ui.generated.resources.server_details_overseer_update_status_label
+import arkascendedservermanager.ui.generated.resources.server_details_overseer_version_label
+import arkascendedservermanager.ui.generated.resources.server_details_power_state_label
+import arkascendedservermanager.ui.generated.resources.server_details_progress_busy
+import arkascendedservermanager.ui.generated.resources.server_details_progress_committing
+import arkascendedservermanager.ui.generated.resources.server_details_progress_downloading
+import arkascendedservermanager.ui.generated.resources.server_details_progress_format
+import arkascendedservermanager.ui.generated.resources.server_details_progress_installing_api
+import arkascendedservermanager.ui.generated.resources.server_details_progress_installing_steamcmd
+import arkascendedservermanager.ui.generated.resources.server_details_progress_preallocating
+import arkascendedservermanager.ui.generated.resources.server_details_progress_preparing
+import arkascendedservermanager.ui.generated.resources.server_details_progress_reconfiguring
+import arkascendedservermanager.ui.generated.resources.server_details_progress_updating_steamcmd
+import arkascendedservermanager.ui.generated.resources.server_details_progress_validating
+import arkascendedservermanager.ui.generated.resources.server_details_unknown_short
+import arkascendedservermanager.ui.generated.resources.server_details_update_status_available
+import arkascendedservermanager.ui.generated.resources.server_details_update_status_label
+import arkascendedservermanager.ui.generated.resources.server_details_update_status_up_to_date
+import arkascendedservermanager.ui.generated.resources.server_details_version_label
+import arkascendedservermanager.ui.generated.resources.server_details_version_placeholder
+import arkascendedservermanager.ui.generated.resources.server_details_version_value_format
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
-import eu.wynq.arkascendedservermanager.core.managers.*
-import eu.wynq.arkascendedservermanager.ui.helpers.AppBuildInfo
+import eu.wynq.arkascendedservermanager.appapi.GameInstallPhase
+import eu.wynq.arkascendedservermanager.appapi.InstallProgressSnapshot
+import eu.wynq.arkascendedservermanager.core.managers.PowerState
+import eu.wynq.arkascendedservermanager.core.managers.UpdateStatus
+import eu.wynq.arkascendedservermanager.ui.helpers.PowerStatePresentation
 import eu.wynq.arkascendedservermanager.ui.helpers.getPowerStateLabel
-import io.github.oshai.kotlinlogging.KotlinLogging
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.jewel.foundation.theme.JewelTheme
-import org.jetbrains.jewel.ui.component.*
+import org.jetbrains.jewel.ui.component.DefaultButton
+import org.jetbrains.jewel.ui.component.GroupHeader
+import org.jetbrains.jewel.ui.component.HorizontalProgressBar
+import org.jetbrains.jewel.ui.component.IconActionButton
+import org.jetbrains.jewel.ui.component.IndeterminateHorizontalProgressBar
+import org.jetbrains.jewel.ui.component.Text
 import org.jetbrains.jewel.ui.icons.AllIconsKeys
 import org.jetbrains.jewel.ui.typography
 
@@ -69,7 +116,11 @@ fun InstallProgress(
 }
 
 @Composable
-private fun StatCell(label: String, value: String, modifier: Modifier = Modifier) {
+private fun StatCell(
+    label: String,
+    value: String,
+    modifier: Modifier = Modifier,
+) {
     Column(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(2.dp),
@@ -81,7 +132,12 @@ private fun StatCell(label: String, value: String, modifier: Modifier = Modifier
 }
 
 @Composable
-private fun StatusCell(label: String, value: String, color: Color, modifier: Modifier = Modifier) {
+private fun StatusCell(
+    label: String,
+    value: String,
+    color: Color,
+    modifier: Modifier = Modifier,
+) {
     Column(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(2.dp),
@@ -90,9 +146,10 @@ private fun StatusCell(label: String, value: String, color: Color, modifier: Mod
         Text(label, style = JewelTheme.typography.labelTextStyle, color = JewelTheme.globalColors.text.disabled)
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(
-                modifier = Modifier
-                    .size(8.dp)
-                    .background(color, shape = RoundedCornerShape(50))
+                modifier =
+                    Modifier
+                        .size(8.dp)
+                        .background(color, shape = RoundedCornerShape(50)),
             )
             Text(value)
         }
@@ -142,27 +199,22 @@ fun InstallationInfo(component: ServerComponent) {
     val validateLabel = stringResource(Res.string.action_validate_server)
     val refreshInfoLabel = stringResource(Res.string.action_refresh_info)
 
-    val runningColor = Color(PowerManager.getPowerStateColor(PowerState.Running))
-    val startingColor = Color(PowerManager.getPowerStateColor(PowerState.Starting))
-    val stoppedColor = Color(PowerManager.getPowerStateColor(PowerState.Stopped))
-    val unknownColor = Color(PowerManager.getPowerStateColor(PowerState.Unknown))
+    val runningColor = Color(PowerStatePresentation.powerStateColorArgb(PowerState.Running))
+    val startingColor = Color(PowerStatePresentation.powerStateColorArgb(PowerState.Starting))
+    val stoppedColor = Color(PowerStatePresentation.powerStateColorArgb(PowerState.Stopped))
+    val unknownColor = Color(PowerStatePresentation.powerStateColorArgb(PowerState.Unknown))
 
-    val canStartServer = PowerManager.canStartServer(
-        server = model.server ?: model.initialServer!!,
-        powerState = powerState,
-        installStatus = status,
-        isInstalled = model.isInstalled,
-        apiIsInstalled = model.apiIsInstalled,
-        isOverseerInstalled = model.isOverseerInstalled,
-        overseerVersion = model.overseerVersion,
-        currentAppVersion = AppBuildInfo.version
-    )
-    val canStopServer = PowerManager.canStopServer(powerState, status)
-    val canKillServer = PowerManager.canKillServer(powerState, status)
-    val canUpdateServer = PowerManager.canUpdateOrInstallServer(
-        powerState = powerState,
-        installStatus = status,
-    )
+    val initialServer = model.server ?: model.initialServer
+    val canStartServer =
+        initialServer != null &&
+            component.canStartServer(
+                server = initialServer,
+                powerState = powerState,
+                installStatus = status,
+            )
+    val canStopServer = component.canStopServer(powerState, status)
+    val canKillServer = component.canKillServer(powerState, status)
+    val canUpdateServer = component.canUpdateOrInstallServer(powerState, status)
 
     LaunchedEffect(model.server) {
         component.checkUpdateAvailable()
@@ -175,62 +227,75 @@ fun InstallationInfo(component: ServerComponent) {
                 StatusCell(
                     installationStatusLabel,
                     when (model.isInstalled) {
-                        true -> if (isAsaApiEnabled) {
-                            when (model.apiIsInstalled) {
-                                true -> installedStatus
-                                false -> apiNotInstalledStatus
-                                else -> unknownStatus
+                        true ->
+                            if (isAsaApiEnabled) {
+                                when (model.apiIsInstalled) {
+                                    true -> installedStatus
+                                    false -> apiNotInstalledStatus
+                                    else -> unknownStatus
+                                }
+                            } else {
+                                installedStatus
                             }
-                        } else {
-                            installedStatus
-                        }
 
                         false -> notInstalledStatus
                         null -> unknownStatus
                     },
-                    color = when (model.isInstalled) {
-                        true -> if (isAsaApiEnabled) {
-                            when (model.apiIsInstalled) {
-                                true -> runningColor
-                                false -> stoppedColor
-                                else -> unknownColor
-                            }
-                        } else {
-                            runningColor
-                        }
+                    color =
+                        when (model.isInstalled) {
+                            true ->
+                                if (isAsaApiEnabled) {
+                                    when (model.apiIsInstalled) {
+                                        true -> runningColor
+                                        false -> stoppedColor
+                                        else -> unknownColor
+                                    }
+                                } else {
+                                    runningColor
+                                }
 
-                        false -> stoppedColor
-                        null -> unknownColor
-                    }
+                            false -> stoppedColor
+                            null -> unknownColor
+                        },
                 )
                 StatCell(
                     versionLabel,
                     when (model.isInstalled) {
-                        true -> if (model.version != null) versionValueFormat.format(model.version) else versionPlaceholder
+                        true ->
+                            if (model.version !=
+                                null
+                            ) {
+                                versionValueFormat.format(model.version)
+                            } else {
+                                versionPlaceholder
+                            }
                         false -> notInstalledStatus
                         null -> unknownStatus
-                    }
+                    },
                 )
                 StatusCell(
                     updateStatusLabel,
                     when (model.isInstalled) {
-                        true -> when (model.hasUpdateAvailable) {
-                            UpdateStatus.Unknown -> unknownStatus
-                            UpdateStatus.Available -> updateStatusAvailable
-                            UpdateStatus.UpToDate -> updateStatusUpToDate
-                        }
+                        true ->
+                            when (model.hasUpdateAvailable) {
+                                UpdateStatus.Unknown -> unknownStatus
+                                UpdateStatus.Available -> updateStatusAvailable
+                                UpdateStatus.UpToDate -> updateStatusUpToDate
+                            }
                         false -> notInstalledStatus
                         null -> unknownStatus
                     },
-                    color = when (model.isInstalled) {
-                        true -> when (model.hasUpdateAvailable) {
-                            UpdateStatus.Unknown -> unknownColor
-                            UpdateStatus.Available -> startingColor
-                            UpdateStatus.UpToDate -> runningColor
-                        }
-                        false -> stoppedColor
-                        null -> unknownColor
-                    }
+                    color =
+                        when (model.isInstalled) {
+                            true ->
+                                when (model.hasUpdateAvailable) {
+                                    UpdateStatus.Unknown -> unknownColor
+                                    UpdateStatus.Available -> startingColor
+                                    UpdateStatus.UpToDate -> runningColor
+                                }
+                            false -> stoppedColor
+                            null -> unknownColor
+                        },
                 )
                 StatCell(powerStateLabel, getPowerStateLabel(powerState))
             }
@@ -242,11 +307,18 @@ fun InstallationInfo(component: ServerComponent) {
                         notEnabledStatus
                     } else {
                         when (model.apiIsInstalled) {
-                            true -> if (model.apiVersion != null) versionValueFormat.format(model.apiVersion) else versionPlaceholder
+                            true ->
+                                if (model.apiVersion !=
+                                    null
+                                ) {
+                                    versionValueFormat.format(model.apiVersion)
+                                } else {
+                                    versionPlaceholder
+                                }
                             false -> notInstalledStatus
                             null -> unknownStatus
                         }
-                    }
+                    },
                 )
 
                 if (isAsaApiEnabled) {
@@ -257,19 +329,27 @@ fun InstallationInfo(component: ServerComponent) {
                             UpdateStatus.Available -> updateStatusAvailable
                             UpdateStatus.UpToDate -> updateStatusUpToDate
                         },
-                        color = when (model.apiUpdateStatus) {
-                            UpdateStatus.Unknown -> unknownColor
-                            UpdateStatus.Available -> startingColor
-                            UpdateStatus.UpToDate -> runningColor
-                        }
+                        color =
+                            when (model.apiUpdateStatus) {
+                                UpdateStatus.Unknown -> unknownColor
+                                UpdateStatus.Available -> startingColor
+                                UpdateStatus.UpToDate -> runningColor
+                            },
                     )
                     StatCell(
                         overseerVersionLabel,
                         when (model.isOverseerInstalled) {
-                            true -> if (model.overseerVersion != null) versionValueFormat.format(model.overseerVersion) else versionPlaceholder
+                            true ->
+                                if (model.overseerVersion !=
+                                    null
+                                ) {
+                                    versionValueFormat.format(model.overseerVersion)
+                                } else {
+                                    versionPlaceholder
+                                }
                             false -> notInstalledStatus
                             null -> unknownStatus
-                        }
+                        },
                     )
                     StatusCell(
                         overseerUpdateStatusLabel,
@@ -278,11 +358,12 @@ fun InstallationInfo(component: ServerComponent) {
                             UpdateStatus.Available -> updateStatusAvailable
                             UpdateStatus.UpToDate -> updateStatusUpToDate
                         },
-                        color = when (model.overseerUpdateStatus) {
-                            UpdateStatus.Unknown -> unknownColor
-                            UpdateStatus.Available -> startingColor
-                            UpdateStatus.UpToDate -> runningColor
-                        }
+                        color =
+                            when (model.overseerUpdateStatus) {
+                                UpdateStatus.Unknown -> unknownColor
+                                UpdateStatus.Available -> startingColor
+                                UpdateStatus.UpToDate -> runningColor
+                            },
                     )
                 }
             }
@@ -294,103 +375,83 @@ fun InstallationInfo(component: ServerComponent) {
         ) {
             Box(Modifier.weight(1f)) {
                 when (status) {
-                    is Preparing -> {
+                    InstallProgressSnapshot.Preparing -> {
                         InstallProgress(preparingLabel, 0f, indeterminate = true, modifier = Modifier.fillMaxWidth())
                     }
 
-                    is InstallingAPI -> {
+                    InstallProgressSnapshot.InstallingApi -> {
                         InstallProgress(
                             installingApiLabel,
                             0f,
                             indeterminate = true,
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier.fillMaxWidth(),
                         )
                     }
 
-                    is InstallingGame -> {
-                        val gameStatus = status as InstallingGame
-                        when (gameStatus.status) {
-
-                            is SteamCMDUpdating -> {
+                    is InstallProgressSnapshot.InstallingGame -> {
+                        val gameStatus = status as InstallProgressSnapshot.InstallingGame
+                        val progress = (gameStatus.progressPercent ?: 0f) / 100f
+                        when (gameStatus.phase) {
+                            GameInstallPhase.STEAMCMD_UPDATING ->
                                 InstallProgress(
                                     updatingSteamCmdLabel,
-                                    (gameStatus.status as SteamCMDUpdating).progress / 100f,
+                                    progress,
                                     modifier = Modifier.fillMaxWidth(),
                                 )
-                            }
-
-                            is SteamCMDInstalling -> {
+                            GameInstallPhase.STEAMCMD_INSTALLING ->
                                 InstallProgress(
                                     installingSteamCmdLabel,
                                     0f,
                                     indeterminate = true,
-                                    modifier = Modifier.fillMaxWidth()
+                                    modifier = Modifier.fillMaxWidth(),
                                 )
-                            }
-
-                            is Downloading -> {
+                            GameInstallPhase.DOWNLOADING ->
                                 InstallProgress(
                                     downloadingLabel,
-                                    (gameStatus.status as Downloading).progress / 100f,
+                                    progress,
                                     modifier = Modifier.fillMaxWidth(),
                                 )
-                            }
-
-                            is Validating -> {
+                            GameInstallPhase.VALIDATING ->
                                 InstallProgress(
                                     validatingLabel,
-                                    (gameStatus.status as Validating).progress / 100f,
+                                    progress,
                                     modifier = Modifier.fillMaxWidth(),
                                 )
-                            }
-
-                            is Reconfiguring -> {
+                            GameInstallPhase.RECONFIGURING ->
                                 InstallProgress(
                                     reconfiguringLabel,
-                                    (gameStatus.status as Reconfiguring).progress / 100f,
+                                    progress,
                                     modifier = Modifier.fillMaxWidth(),
                                 )
-                            }
-
-                            is Preallocating -> {
+                            GameInstallPhase.PREALLOCATING ->
                                 InstallProgress(
                                     preallocatingLabel,
-                                    (gameStatus.status as Preallocating).progress / 100f,
+                                    progress,
                                     modifier = Modifier.fillMaxWidth(),
                                 )
-                            }
-
-                            is Committing -> {
+                            GameInstallPhase.COMMITTING ->
                                 InstallProgress(
                                     committingLabel,
-                                    (gameStatus.status as Committing).progress / 100f,
+                                    progress,
                                     modifier = Modifier.fillMaxWidth(),
                                 )
-                            }
-
-                            else -> {
-                                InstallProgress(busyLabel, 0f, modifier = Modifier.fillMaxWidth())
-                            }
+                            GameInstallPhase.OTHER ->
+                                InstallProgress(
+                                    busyLabel,
+                                    0f,
+                                    modifier = Modifier.fillMaxWidth(),
+                                )
                         }
                     }
 
-                    is InstallDone -> {
-                        // Don't show any progress, finish is reflected using popup.
-                    }
-
-                    is Idle -> {
-                        // Don't show any progress.
-                    }
-
-                    else -> {
-                        val logger = KotlinLogging.logger {}
-                        logger.error { "Unexpected install status in UI: $status" }
-                        throw IllegalStateException("Status should be handled before it reaches the ui: $status")
-                    }
+                    InstallProgressSnapshot.Done,
+                    InstallProgressSnapshot.Idle,
+                    is InstallProgressSnapshot.Failed,
+                    -> Unit
                 }
             }
             LaunchedEffect(status) {
-                if (status is InstallDone) {
+                if (status is InstallProgressSnapshot.Done) {
                     component.refreshInstallationInfo()
                     component.checkUpdateAvailable()
                 }
@@ -399,31 +460,35 @@ fun InstallationInfo(component: ServerComponent) {
                 AllIconsKeys.General.Refresh,
                 onClick = component::refreshInfo,
                 focusable = false,
-                tooltipPlacement = TooltipPlacement.ComponentRect(
-                    Alignment.CenterStart,
-                    Alignment.CenterStart, offset = DpOffset((-6).dp, 0.dp)
-                ),
+                tooltipPlacement =
+                    TooltipPlacement.ComponentRect(
+                        Alignment.CenterStart,
+                        Alignment.CenterStart,
+                        offset = DpOffset((-6).dp, 0.dp),
+                    ),
                 contentDescription = refreshInfoLabel,
-                tooltip = { Text(refreshInfoLabel) }
+                tooltip = { Text(refreshInfoLabel) },
             )
             DefaultButton(onClick = component::startInstall, enabled = canUpdateServer) {
-                Text(PowerManager.getUpdateButtonText(
-                    isInstalled = model.isInstalled,
-                    gameUpdateStatus = model.hasUpdateAvailable,
-                    apiUpdateStatus = model.apiUpdateStatus,
-                    overseerUpdateStatus = model.overseerUpdateStatus,
-                    apiIsInstalled = model.apiIsInstalled,
-                    isAsaApiEnabled = isAsaApiEnabled,
-                    installLabel = installLabel,
-                    updateLabel = updateLabel,
-                    validateLabel = validateLabel
-                ))
+                Text(
+                    PowerStatePresentation.updateButtonText(
+                        isInstalled = model.isInstalled,
+                        gameUpdateStatus = model.hasUpdateAvailable,
+                        apiUpdateStatus = model.apiUpdateStatus,
+                        overseerUpdateStatus = model.overseerUpdateStatus,
+                        apiIsInstalled = model.apiIsInstalled,
+                        isAsaApiEnabled = isAsaApiEnabled,
+                        installLabel = installLabel,
+                        updateLabel = updateLabel,
+                        validateLabel = validateLabel,
+                    ),
+                )
             }
         }
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Spacer(Modifier.weight(1f))
             DefaultButton(onClick = component::startServer, enabled = canStartServer) {
@@ -455,9 +520,8 @@ fun LogsSection(component: ServerComponent) {
                 .onSizeChanged { viewportHeightPx = it.height }
                 .background(
                     if (isSystemInDarkTheme()) Color(0xff000000) else Color(0xffffffff),
-                    shape = RoundedCornerShape(8.dp)
-                )
-                .padding(8.dp)
+                    shape = RoundedCornerShape(8.dp),
+                ).padding(8.dp),
         ) {
             LazyColumn(
                 state = listState,
@@ -468,7 +532,7 @@ fun LogsSection(component: ServerComponent) {
                     Text(
                         line,
                         Modifier.fillMaxWidth(),
-                        style = JewelTheme.typography.consoleTextStyle
+                        style = JewelTheme.typography.consoleTextStyle,
                     )
                 }
             }

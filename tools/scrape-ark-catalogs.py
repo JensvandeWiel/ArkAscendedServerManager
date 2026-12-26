@@ -23,8 +23,9 @@ import datetime as dt
 import json
 import re
 import sys
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any
 
 try:  # Optional so the unit tests run on a bare Python install.
     import requests
@@ -258,7 +259,9 @@ def merge(
             "aliases": sorted(aliases),
         }
 
-    return sorted(merged.values(), key=lambda item: (item["name"].lower(), item["className"].lower()))
+    return sorted(
+        merged.values(), key=lambda item: (item["name"].lower(), item["className"].lower())
+    )
 
 
 def write_catalog(out: Path, name: str, source: str, entries: list[dict[str, Any]]) -> None:

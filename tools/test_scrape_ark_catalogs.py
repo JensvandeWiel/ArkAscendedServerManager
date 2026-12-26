@@ -51,7 +51,9 @@ class CatalogScraperTest(unittest.TestCase):
             },
         ]
 
-        merged = {entry["className"]: entry for entry in self.module.merge(wiki, legacy, "creatures")}
+        merged = {
+            entry["className"]: entry for entry in self.module.merge(wiki, legacy, "creatures")
+        }
 
         self.assertEqual("yes", merged["Rex_Character_BP_C"]["asa"])
         self.assertEqual("unknown", merged["Old_ASE_Only_C"]["asa"])

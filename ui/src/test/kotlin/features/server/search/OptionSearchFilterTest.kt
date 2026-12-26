@@ -7,26 +7,29 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class OptionSearchFilterTest {
-
-    private val taming = OptionSearchEntry(
-        tab = ServerDetailsTab.DINO_SETTINGS,
-        label = "Taming Speed Multiplier",
-        hint = "How fast dinos tame",
-    )
-    private val serverName = OptionSearchEntry(
-        tab = ServerDetailsTab.GENERAL,
-        label = "Server Name",
-        hint = "Shown in the server browser",
-    )
-    private val secretlessEntry = OptionSearchEntry(
-        tab = ServerDetailsTab.GENERAL,
-        label = "No Hint Option",
-    )
+    private val taming =
+        OptionSearchEntry(
+            tab = ServerDetailsTab.DINO_SETTINGS,
+            label = "Taming Speed Multiplier",
+            hint = "How fast dinos tame",
+        )
+    private val serverName =
+        OptionSearchEntry(
+            tab = ServerDetailsTab.GENERAL,
+            label = "Server Name",
+            hint = "Shown in the server browser",
+        )
+    private val secretlessEntry =
+        OptionSearchEntry(
+            tab = ServerDetailsTab.GENERAL,
+            label = "No Hint Option",
+        )
     private val entries = listOf(taming, serverName, secretlessEntry)
-    private val tabLabels = mapOf(
-        ServerDetailsTab.DINO_SETTINGS to "Dino Settings",
-        ServerDetailsTab.GENERAL to "General",
-    )
+    private val tabLabels =
+        mapOf(
+            ServerDetailsTab.DINO_SETTINGS to "Dino Settings",
+            ServerDetailsTab.GENERAL to "General",
+        )
 
     @Test
     fun `blank query returns entries up to limit`() {
@@ -57,9 +60,11 @@ class OptionSearchFilterTest {
         assertEquals(keys.size, keys.toSet().size, "LazyColumn key collision in option search")
         assertTrue(optionSearchEntries.all { it.label.isNotBlank() })
         assertTrue(optionSearchEntries.all { it.tab in ServerDetailsTab.entries })
-        assertTrue(optionSearchEntries.all { entry ->
-            filterOptionSearchEntries(entry.label, listOf(entry), emptyMap()).contains(entry)
-        })
+        assertTrue(
+            optionSearchEntries.all { entry ->
+                filterOptionSearchEntries(entry.label, listOf(entry), emptyMap()).contains(entry)
+            },
+        )
         assertFalse(optionSearchEntries.any { it.label.contains("  ") })
     }
 }

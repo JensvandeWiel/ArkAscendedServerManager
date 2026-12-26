@@ -5,7 +5,6 @@ import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
 
 class AccentColorTest {
-
     @Test
     fun `preset accents have distinct dark and light colors`() {
         listOf(AccentColor.Teal, AccentColor.Green, AccentColor.Gold).forEach { accent ->

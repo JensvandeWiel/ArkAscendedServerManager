@@ -1,7 +1,22 @@
 package eu.wynq.arkascendedservermanager.ui.features.server.general
 
 import androidx.compose.runtime.Composable
-import arkascendedservermanager.ui.generated.resources.*
+import arkascendedservermanager.ui.generated.resources.Res
+import arkascendedservermanager.ui.generated.resources.server_details_group_cluster_tribute_options
+import arkascendedservermanager.ui.generated.resources.server_details_max_tribute_dino_uploads_hint
+import arkascendedservermanager.ui.generated.resources.server_details_max_tribute_dino_uploads_label
+import arkascendedservermanager.ui.generated.resources.server_details_max_tribute_item_uploads_hint
+import arkascendedservermanager.ui.generated.resources.server_details_max_tribute_item_uploads_label
+import arkascendedservermanager.ui.generated.resources.server_details_minimum_dino_reupload_interval_hint
+import arkascendedservermanager.ui.generated.resources.server_details_minimum_dino_reupload_interval_label
+import arkascendedservermanager.ui.generated.resources.server_details_no_transfer_from_filtering_hint
+import arkascendedservermanager.ui.generated.resources.server_details_no_transfer_from_filtering_label
+import arkascendedservermanager.ui.generated.resources.server_details_override_dino_upload_expiration_hint
+import arkascendedservermanager.ui.generated.resources.server_details_override_dino_upload_expiration_label
+import arkascendedservermanager.ui.generated.resources.server_details_override_item_upload_expiration_hint
+import arkascendedservermanager.ui.generated.resources.server_details_override_item_upload_expiration_label
+import arkascendedservermanager.ui.generated.resources.server_details_override_survivor_upload_expiration_hint
+import arkascendedservermanager.ui.generated.resources.server_details_override_survivor_upload_expiration_label
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import eu.wynq.arkascendedservermanager.core.ini.ServerSettings
 import eu.wynq.arkascendedservermanager.core.server.defaultValueInt
@@ -84,7 +99,10 @@ fun ClusterTributeSection(component: ServerComponent) {
                     it.copy(serverSettings = it.serverSettings.copy(minimumDinoReuploadInterval = newValue))
                 }
             },
-            defaultValue = ServerSettings::minimumDinoReuploadInterval.defaultValueInt!!,
+            defaultValue =
+                checkNotNull(ServerSettings::minimumDinoReuploadInterval.defaultValueInt) {
+                    "Missing default for minimumDinoReuploadInterval"
+                },
             label = minimumDinoReuploadIntervalLabel,
             hint = minimumDinoReuploadIntervalHint,
             valueRange = 0..86_400,
@@ -96,13 +114,17 @@ fun ClusterTributeSection(component: ServerComponent) {
             onValueChange = { newValue ->
                 component.updateServerGameUserSettings {
                     it.copy(
-                        serverSettings = it.serverSettings.copy(
-                            tributeCharacterExpirationSeconds = newValue?.times(60)
-                        )
+                        serverSettings =
+                            it.serverSettings.copy(
+                                tributeCharacterExpirationSeconds = newValue?.times(60),
+                            ),
                     )
                 }
             },
-            defaultValue = ServerSettings::tributeCharacterExpirationSeconds.defaultValueInt!! / 60,
+            defaultValue =
+                checkNotNull(ServerSettings::tributeCharacterExpirationSeconds.defaultValueInt) {
+                    "Missing default for tributeCharacterExpirationSeconds"
+                } / 60,
             label = overrideSurvivorUploadExpirationLabel,
             valueRange = 0..604_800 / 60,
             hint = overrideSurvivorUploadExpirationHint,
@@ -114,13 +136,17 @@ fun ClusterTributeSection(component: ServerComponent) {
             onValueChange = { newValue ->
                 component.updateServerGameUserSettings {
                     it.copy(
-                        serverSettings = it.serverSettings.copy(
-                            tributeDinoExpirationSeconds = newValue?.times(60)
-                        )
+                        serverSettings =
+                            it.serverSettings.copy(
+                                tributeDinoExpirationSeconds = newValue?.times(60),
+                            ),
                     )
                 }
             },
-            defaultValue = ServerSettings::tributeDinoExpirationSeconds.defaultValueInt!! / 60,
+            defaultValue =
+                checkNotNull(ServerSettings::tributeDinoExpirationSeconds.defaultValueInt) {
+                    "Missing default for tributeDinoExpirationSeconds"
+                } / 60,
             hint = overrideDinoUploadExpirationHint,
             label = overrideDinoUploadExpirationLabel,
             valueRange = 0..604_800 / 60,
@@ -132,19 +158,22 @@ fun ClusterTributeSection(component: ServerComponent) {
             onValueChange = { newValue ->
                 component.updateServerGameUserSettings {
                     it.copy(
-                        serverSettings = it.serverSettings.copy(
-                            tributeItemExpirationSeconds = newValue?.times(60)
-                        )
+                        serverSettings =
+                            it.serverSettings.copy(
+                                tributeItemExpirationSeconds = newValue?.times(60),
+                            ),
                     )
                 }
             },
-            defaultValue = ServerSettings::tributeItemExpirationSeconds.defaultValueInt!! / 60,
+            defaultValue =
+                checkNotNull(ServerSettings::tributeItemExpirationSeconds.defaultValueInt) {
+                    "Missing default for tributeItemExpirationSeconds"
+                } / 60,
             hint = overrideItemUploadExpirationHint,
             valueRange = 0..604_800 / 60,
             allowOutsideRange = true,
             showManualInput = true,
-            label = overrideItemUploadExpirationLabel
+            label = overrideItemUploadExpirationLabel,
         )
     }
 }
-

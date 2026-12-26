@@ -1,0 +1,23 @@
+import org.gradle.jvm.toolchain.JavaLanguageVersion
+
+plugins {
+    `java-library`
+    alias(libs.plugins.kotlinJvm)
+}
+
+java {
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(25))
+    }
+}
+
+dependencies {
+    api(project(":app-api"))
+    api(project(":core"))
+    implementation(libs.steamCmd)
+    implementation(libs.kotlinx.coroutinesCore)
+    implementation(libs.kotlinLogging)
+    implementation(libs.semver)
+    testImplementation(libs.kotlin.test)
+    testImplementation(libs.konsist)
+}

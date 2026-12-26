@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import eu.wynq.arkascendedservermanager.ui.components.optionScrollState
 import eu.wynq.arkascendedservermanager.ui.features.server.general.ClusterSection
 import eu.wynq.arkascendedservermanager.ui.features.server.general.ClusterTributeSection
 import eu.wynq.arkascendedservermanager.ui.features.server.general.MapAndModsSection
@@ -18,7 +19,6 @@ import eu.wynq.arkascendedservermanager.ui.features.server.general.SavesSection
 import eu.wynq.arkascendedservermanager.ui.features.server.general.ServerOptionsSection
 import eu.wynq.arkascendedservermanager.ui.features.server.general.TributeDownloadSection
 import eu.wynq.arkascendedservermanager.ui.features.server.general.TributeUploadSection
-import eu.wynq.arkascendedservermanager.ui.components.optionScrollState
 import org.jetbrains.jewel.ui.component.VerticallyScrollableContainer
 import org.jetbrains.jewel.ui.component.scrollbarContentSafePadding
 import kotlin.uuid.ExperimentalUuidApi
@@ -28,7 +28,7 @@ fun GeneralTabContent(component: ServerComponent) {
     VerticallyScrollableContainer(scrollState = optionScrollState()) {
         Column(
             modifier = Modifier.padding(end = scrollbarContentSafePadding(), bottom = 4.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
+            verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             NameAndPasswordsSection(component)
             PortsSection(component)

@@ -22,23 +22,37 @@ data class ArkRconConfig(
     val port: Int = 27015,
     val password: String,
     val connectTimeout: Duration = 10.seconds,
-    val readTimeout: Duration = 200.milliseconds
+    val readTimeout: Duration = 200.milliseconds,
 )
 
 data class ArkRconCommandResponse(
     val requestId: Int,
     val output: String,
-    val packetsReceived: Int
+    val packetsReceived: Int,
 )
 
-sealed class ArkRconException(message: String, cause: Throwable? = null) : RuntimeException(message, cause)
-class ArkRconAuthenticationException(message: String) : ArkRconException(message)
-class ArkRconProtocolException(message: String, cause: Throwable? = null) : ArkRconException(message, cause)
-class ArkRconConnectionException(message: String, cause: Throwable? = null) : ArkRconException(message, cause)
+sealed class ArkRconException(
+    message: String,
+    cause: Throwable? = null,
+) : RuntimeException(message, cause)
+
+class ArkRconAuthenticationException(
+    message: String,
+) : ArkRconException(message)
+
+class ArkRconProtocolException(
+    message: String,
+    cause: Throwable? = null,
+) : ArkRconException(message, cause)
+
+class ArkRconConnectionException(
+    message: String,
+    cause: Throwable? = null,
+) : ArkRconException(message, cause)
 
 class ArkRconClient(
     private val config: ArkRconConfig,
-    private val socketFactory: () -> Socket = { Socket() }
+    private val socketFactory: () -> Socket = { Socket() },
 ) : Closeable {
     private val requestId = AtomicInteger(1)
     private val mutex = Mutex()
@@ -53,130 +67,144 @@ class ArkRconClient(
         authenticate()
     }
 
-    suspend fun connect() = withContext(Dispatchers.IO) {
-        mutex.withLock {
-            if (socket?.isConnected == true && socket?.isClosed == false) return@withLock
+    suspend fun connect() =
+        withContext(Dispatchers.IO) {
+            mutex.withLock {
+                if (socket?.isConnected == true && socket?.isClosed == false) return@withLock
 
-            val client = socketFactory()
-            try {
-                val readTimeoutMillis = config.readTimeout.inWholeMilliseconds
-                    .coerceIn(1L, Int.MAX_VALUE.toLong())
-                    .toInt()
-                val connectTimeoutMillis = config.connectTimeout.inWholeMilliseconds
-                    .coerceIn(1L, Int.MAX_VALUE.toLong())
-                    .toInt()
+                val client = socketFactory()
+                try {
+                    val readTimeoutMillis =
+                        config.readTimeout.inWholeMilliseconds
+                            .coerceIn(1L, Int.MAX_VALUE.toLong())
+                            .toInt()
+                    val connectTimeoutMillis =
+                        config.connectTimeout.inWholeMilliseconds
+                            .coerceIn(1L, Int.MAX_VALUE.toLong())
+                            .toInt()
 
-                client.tcpNoDelay = true
-                client.soTimeout = readTimeoutMillis
-                client.connect(InetSocketAddress(config.host, config.port), connectTimeoutMillis)
-            } catch (error: Exception) {
-                client.close()
-                throw ArkRconConnectionException(
-                    "Failed to connect to RCON at ${config.host}:${config.port}",
-                    error
-                )
-            }
-
-            socket = client
-            input = client.getInputStream()
-            output = client.getOutputStream()
-            authenticated = false
-        }
-    }
-
-    suspend fun authenticate(password: String = config.password) = withContext(Dispatchers.IO) {
-        require(password.isNotEmpty()) { "RCON password must not be empty" }
-
-        mutex.withLock {
-            ensureConnected()
-
-            val authRequestId = nextRequestId()
-            writePacket(
-                SourceRconPacket(
-                    id = authRequestId,
-                    type = SourceRconPacketType.SERVERDATA_AUTH,
-                    body = password.requireAscii("RCON password")
-                )
-            )
-
-            while (true) {
-                val packet = readPacket()
-                if (packet.type != SourceRconPacketType.SERVERDATA_AUTH_RESPONSE) {
-                    continue
-                }
-
-                if (packet.id == -1) {
-                    authenticated = false
-                    throw ArkRconAuthenticationException("RCON authentication failed")
-                }
-
-                if (packet.id != authRequestId) {
-                    throw ArkRconProtocolException(
-                        "Unexpected auth response id ${packet.id}, expected $authRequestId"
+                    client.tcpNoDelay = true
+                    client.soTimeout = readTimeoutMillis
+                    client.connect(InetSocketAddress(config.host, config.port), connectTimeoutMillis)
+                } catch (error: Exception) {
+                    client.close()
+                    throw ArkRconConnectionException(
+                        "Failed to connect to RCON at ${config.host}:${config.port}",
+                        error,
                     )
                 }
 
-                authenticated = true
-                return@withLock
+                socket = client
+                input = client.getInputStream()
+                output = client.getOutputStream()
+                authenticated = false
             }
         }
-    }
 
-    suspend fun execute(command: String): ArkRconCommandResponse = withContext(Dispatchers.IO) {
-        require(command.isNotBlank()) { "RCON command must not be blank" }
+    suspend fun authenticate(password: String = config.password) =
+        withContext(Dispatchers.IO) {
+            require(password.isNotEmpty()) { "RCON password must not be empty" }
 
-        var response: ArkRconCommandResponse? = null
+            mutex.withLock {
+                ensureConnected()
 
-        mutex.withLock {
-            ensureConnected()
-            ensureAuthenticated()
-
-            val commandRequestId = nextRequestId()
-            writePacket(
-                SourceRconPacket(
-                    id = commandRequestId,
-                    type = SourceRconPacketType.SERVERDATA_EXECCOMMAND,
-                    body = command.requireAscii("RCON command")
+                val authRequestId = nextRequestId()
+                writePacket(
+                    SourceRconPacket(
+                        id = authRequestId,
+                        type = SourceRconPacketType.SERVERDATA_AUTH,
+                        body = password.requireAscii("RCON password"),
+                    ),
                 )
-            )
 
-            while (true) {
-                val packet = readPacket()
-                when {
-                    packet.type == SourceRconPacketType.SERVERDATA_RESPONSE_VALUE && packet.id == commandRequestId -> {
-                        response = ArkRconCommandResponse(
-                            requestId = commandRequestId,
-                            output = packet.bodyAsAscii(),
-                            packetsReceived = 1
-                        )
-                        return@withLock
+                while (true) {
+                    val packet = readPacket()
+                    if (packet.type != SourceRconPacketType.SERVERDATA_AUTH_RESPONSE) {
+                        continue
                     }
 
-                    packet.type == SourceRconPacketType.SERVERDATA_AUTH_RESPONSE && packet.id == -1 -> {
+                    if (packet.id == -1) {
                         authenticated = false
-                        throw ArkRconAuthenticationException(
-                            "RCON authentication expired. Reconnect and authenticate again."
+                        throw ArkRconAuthenticationException("RCON authentication failed")
+                    }
+
+                    if (packet.id != authRequestId) {
+                        throw ArkRconProtocolException(
+                            "Unexpected auth response id ${packet.id}, expected $authRequestId",
                         )
                     }
 
-                    else -> Unit
+                    authenticated = true
+                    return@withLock
                 }
             }
         }
 
-        response ?: throw ArkRconProtocolException("RCON response stream ended unexpectedly")
-    }
+    suspend fun execute(command: String): ArkRconCommandResponse =
+        withContext(Dispatchers.IO) {
+            require(command.isNotBlank()) { "RCON command must not be blank" }
+
+            var response: ArkRconCommandResponse? = null
+
+            mutex.withLock {
+                ensureConnected()
+                ensureAuthenticated()
+
+                val commandRequestId = nextRequestId()
+                writePacket(
+                    SourceRconPacket(
+                        id = commandRequestId,
+                        type = SourceRconPacketType.SERVERDATA_EXECCOMMAND,
+                        body = command.requireAscii("RCON command"),
+                    ),
+                )
+
+                while (true) {
+                    val packet = readPacket()
+                    when {
+                        packet.type == SourceRconPacketType.SERVERDATA_RESPONSE_VALUE &&
+                            packet.id == commandRequestId -> {
+                            response =
+                                ArkRconCommandResponse(
+                                    requestId = commandRequestId,
+                                    output = packet.bodyAsAscii(),
+                                    packetsReceived = 1,
+                                )
+                            return@withLock
+                        }
+
+                        packet.type == SourceRconPacketType.SERVERDATA_AUTH_RESPONSE && packet.id == -1 -> {
+                            authenticated = false
+                            throw ArkRconAuthenticationException(
+                                "RCON authentication expired. Reconnect and authenticate again.",
+                            )
+                        }
+
+                        else -> Unit
+                    }
+                }
+            }
+
+            response ?: throw ArkRconProtocolException("RCON response stream ended unexpectedly")
+        }
 
     override fun close() {
         authenticated = false
         output = null
         input = null
-        socket?.runCatching { close() }
+        try {
+            socket?.close()
+        } catch (_: Exception) {
+            // Best-effort close on disconnect.
+        }
         socket = null
     }
 
+    private fun hasActiveConnection(): Boolean =
+        socket?.let { it.isConnected && !it.isClosed } == true && input != null && output != null
+
     private fun ensureConnected() {
-        if (socket?.isConnected != true || socket?.isClosed == true || input == null || output == null) {
+        if (!hasActiveConnection()) {
             throw ArkRconConnectionException("RCON client is not connected")
         }
     }
@@ -226,7 +254,10 @@ private fun String.requireAscii(fieldName: String): ByteArray {
     return toByteArray(Charsets.US_ASCII)
 }
 
-suspend fun <T> withArkRcon(config: ArkRconConfig, block: suspend ArkRconClient.() -> T): T {
+suspend fun <T> withArkRcon(
+    config: ArkRconConfig,
+    block: suspend ArkRconClient.() -> T,
+): T {
     val client = ArkRconClient(config)
     return client.use {
         it.connectAndAuthenticate()

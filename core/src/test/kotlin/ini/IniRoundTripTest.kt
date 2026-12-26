@@ -21,7 +21,6 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class IniRoundTripTest {
-
     @Test
     fun `default GameUserSettings round-trips through the INI serializer`() {
         val original = GameUserSettings()
@@ -43,9 +42,10 @@ class IniRoundTripTest {
 
     @Test
     fun `ActiveMods is written to ServerSettings and parsed back`() {
-        val settings = GameUserSettings().copy(
-            serverSettings = ServerSettings(activeMods = listOf(111, 222))
-        )
+        val settings =
+            GameUserSettings().copy(
+                serverSettings = ServerSettings(activeMods = listOf(111, 222)),
+            )
 
         val text = IniSerializer.serialize(settings)
 
@@ -56,9 +56,10 @@ class IniRoundTripTest {
 
     @Test
     fun `ActiveMapMod is written and parsed back`() {
-        val settings = GameUserSettings().copy(
-            serverSettings = ServerSettings(activeMapMod = 12345)
-        )
+        val settings =
+            GameUserSettings().copy(
+                serverSettings = ServerSettings(activeMapMod = 12345),
+            )
 
         val text = IniSerializer.serialize(settings)
 
@@ -68,12 +69,13 @@ class IniRoundTripTest {
 
     @Test
     fun `unknown ServerSettings keys are preserved`() {
-        val input = """
+        val input =
+            """
             [ServerSettings]
             ActiveMods=111,222
             SomeFutureModKey=keep-me
             AnotherKey=123
-        """.trimIndent()
+            """.trimIndent()
 
         val parsed = IniSerializer.deserialize<GameUserSettings>(input)
         val text = IniSerializer.serialize(parsed)
@@ -85,11 +87,12 @@ class IniRoundTripTest {
 
     @Test
     fun `unknown ShooterGameMode keys are preserved`() {
-        val input = """
+        val input =
+            """
             [/Script/ShooterGame.ShooterGameMode]
             SomeFutureGameKey=keep-me
             MaxNumberOfPlayersInTribe=0
-        """.trimIndent()
+            """.trimIndent()
 
         val parsed = IniSerializer.deserialize<Game>(input)
         val text = IniSerializer.serialize(parsed)
@@ -116,26 +119,28 @@ class IniRoundTripTest {
 
     @Test
     fun `existing GameUserSettings values round-trip`() {
-        val settings = GameUserSettings().copy(
-            sessionSettings = SessionSettings("Roundtrip Server"),
-            messageOfTheDay = MessageOfTheDay(duration = 42, message = "hello"),
-            serverSettings = ServerSettings(
-                autoSavePeriodMinutes = 5,
-                activeMods = listOf(111, 222),
-                difficultyOffset = 2.5f,
-                kickIdlePlayersPeriod = 1200,
-                rconServerGameLogBuffer = 300,
-                maxTributeDinos = 30,
-                maxTributeItems = 60,
-                tamingSpeedMultiplier = 2.0f,
-                xpMultiplier = 3.0f,
-                serverPVE = true,
-                allowCaveBuildingPvP = false,
-                tribeNameChangeCooldown = 60,
-                maxTamedDinos = 1234,
-                dayCycleSpeedScale = 2.0f,
+        val settings =
+            GameUserSettings().copy(
+                sessionSettings = SessionSettings("Roundtrip Server"),
+                messageOfTheDay = MessageOfTheDay(duration = 42, message = "hello"),
+                serverSettings =
+                    ServerSettings(
+                        autoSavePeriodMinutes = 5,
+                        activeMods = listOf(111, 222),
+                        difficultyOffset = 2.5f,
+                        kickIdlePlayersPeriod = 1200,
+                        rconServerGameLogBuffer = 300,
+                        maxTributeDinos = 30,
+                        maxTributeItems = 60,
+                        tamingSpeedMultiplier = 2.0f,
+                        xpMultiplier = 3.0f,
+                        serverPVE = true,
+                        allowCaveBuildingPvP = false,
+                        tribeNameChangeCooldown = 60,
+                        maxTamedDinos = 1234,
+                        dayCycleSpeedScale = 2.0f,
+                    ),
             )
-        )
 
         val parsed = IniSerializer.deserialize<GameUserSettings>(IniSerializer.serialize(settings))
 
@@ -146,16 +151,17 @@ class IniRoundTripTest {
 
     @Test
     fun `existing ShooterGameMode values round-trip`() {
-        val mode = ShooterGameMode(
-            genericXPMultiplier = 2.0f,
-            disableFriendlyFire = true,
-            useSingleplayerSettings = true,
-            tribeSlotReuseCooldown = 3600,
-            maxNumberOfPlayersInTribe = 4,
-            pveAllowTribeWar = false,
-            customRecipeEffectivenessMultiplier = 3.0f,
-            dinoHarvestingDamageMultiplier = 1.5f,
-        )
+        val mode =
+            ShooterGameMode(
+                genericXPMultiplier = 2.0f,
+                disableFriendlyFire = true,
+                useSingleplayerSettings = true,
+                tribeSlotReuseCooldown = 3600,
+                maxNumberOfPlayersInTribe = 4,
+                pveAllowTribeWar = false,
+                customRecipeEffectivenessMultiplier = 3.0f,
+                dinoHarvestingDamageMultiplier = 1.5f,
+            )
 
         val parsed = IniSerializer.deserialize<Game>(IniSerializer.serialize(Game(shooterGameMode = mode)))
 
@@ -191,10 +197,11 @@ class IniRoundTripTest {
 
     @Test
     fun `single ActiveMods value is recovered from raw text`() {
-        val raw = """
+        val raw =
+            """
             [ServerSettings]
             ActiveMods=111
-        """.trimIndent()
+            """.trimIndent()
 
         val parsed = IniSerializer.deserialize<GameUserSettings>(raw)
 
@@ -203,26 +210,28 @@ class IniRoundTripTest {
 
     @Test
     fun `chat and HUD fields round-trip`() {
-        val settings = GameUserSettings().copy(
-            serverSettings = ServerSettings(
-                adminLogging = true,
-                globalVoiceChat = true,
-                proximityChat = true,
-                serverCrosshair = false,
-                showMapPlayerLocation = false,
-                allowThirdPersonPlayer = false,
-                allowHitMarkers = false,
-                allowHideDamageSourceFromLogs = false,
-                showFloatingDamageText = true,
-                serverForceNoHud = true,
-                disablePvEGamma = true,
-                enablePvPGamma = true,
-                preventSpawnAnimations = true,
-                dontAlwaysNotifyPlayerJoined = true,
-                badWordListUrl = "https://example.com/bad.txt",
-                badWordWhiteListUrl = "https://example.com/good.txt",
+        val settings =
+            GameUserSettings().copy(
+                serverSettings =
+                    ServerSettings(
+                        adminLogging = true,
+                        globalVoiceChat = true,
+                        proximityChat = true,
+                        serverCrosshair = false,
+                        showMapPlayerLocation = false,
+                        allowThirdPersonPlayer = false,
+                        allowHitMarkers = false,
+                        allowHideDamageSourceFromLogs = false,
+                        showFloatingDamageText = true,
+                        serverForceNoHud = true,
+                        disablePvEGamma = true,
+                        enablePvPGamma = true,
+                        preventSpawnAnimations = true,
+                        dontAlwaysNotifyPlayerJoined = true,
+                        badWordListUrl = "https://example.com/bad.txt",
+                        badWordWhiteListUrl = "https://example.com/good.txt",
+                    ),
             )
-        )
 
         val parsed = IniSerializer.deserialize<GameUserSettings>(IniSerializer.serialize(settings))
 
@@ -250,45 +259,48 @@ class IniRoundTripTest {
 
     @Test
     fun `structures and items fields round-trip`() {
-        val settings = GameUserSettings().copy(
-            serverSettings = ServerSettings(
-                structureResistanceMultiplier = 2.0f,
-                structurePreventResourceRadiusMultiplier = 0.5f,
-                theMaxStructuresInRange = 5000,
-                ignoreLimitMaxStructuresInRangeTypeFlag = true,
-                perPlatformMaxStructuresMultiplier = 3.0f,
-                platformSaddleBuildAreaBoundsMultiplier = 2.0f,
-                overrideStructurePlatformPrevention = true,
-                alwaysAllowStructurePickup = true,
-                structurePickupTimeAfterPlacement = 10.0f,
-                structurePickupHoldDuration = 1.0f,
-                disableStructureDecayPvE = true,
-                pvEStructureDecayPeriodMultiplier = 2.0f,
-                pvPStructureDecay = true,
-                autoDestroyOldStructuresMultiplier = 1.0f,
-                itemStackSizeMultiplier = 5.0f,
-                clampItemStats = true,
-                maxPlatformSaddleStructureLimit = 100,
+        val settings =
+            GameUserSettings().copy(
+                serverSettings =
+                    ServerSettings(
+                        structureResistanceMultiplier = 2.0f,
+                        structurePreventResourceRadiusMultiplier = 0.5f,
+                        theMaxStructuresInRange = 5000,
+                        ignoreLimitMaxStructuresInRangeTypeFlag = true,
+                        perPlatformMaxStructuresMultiplier = 3.0f,
+                        platformSaddleBuildAreaBoundsMultiplier = 2.0f,
+                        overrideStructurePlatformPrevention = true,
+                        alwaysAllowStructurePickup = true,
+                        structurePickupTimeAfterPlacement = 10.0f,
+                        structurePickupHoldDuration = 1.0f,
+                        disableStructureDecayPvE = true,
+                        pvEStructureDecayPeriodMultiplier = 2.0f,
+                        pvPStructureDecay = true,
+                        autoDestroyOldStructuresMultiplier = 1.0f,
+                        itemStackSizeMultiplier = 5.0f,
+                        clampItemStats = true,
+                        maxPlatformSaddleStructureLimit = 100,
+                    ),
             )
-        )
 
         val parsed = IniSerializer.deserialize<GameUserSettings>(IniSerializer.serialize(settings))
 
         assertEquals(settings.serverSettings, parsed.serverSettings)
 
-        val mode = ShooterGameMode(
-            disableWirelessCrafting = true,
-            disableWirelessCraftingForDinos = true,
-            disableWirelessCraftingForPlayers = true,
-            disableWirelessCraftingForStructures = true,
-            wirelessCraftingRangeOverride = 5000,
-            limitGeneratorsNum = 5,
-            limitGeneratorsRange = 20000,
-            hardLimitTurretsInRange = true,
-            limitTurretsInRange = false,
-            limitTurretsNum = 50,
-            limitTurretsRange = 8000.0f,
-        )
+        val mode =
+            ShooterGameMode(
+                disableWirelessCrafting = true,
+                disableWirelessCraftingForDinos = true,
+                disableWirelessCraftingForPlayers = true,
+                disableWirelessCraftingForStructures = true,
+                wirelessCraftingRangeOverride = 5000,
+                limitGeneratorsNum = 5,
+                limitGeneratorsRange = 20000,
+                hardLimitTurretsInRange = true,
+                limitTurretsInRange = false,
+                limitTurretsNum = 50,
+                limitTurretsRange = 8000.0f,
+            )
 
         val parsedGame = IniSerializer.deserialize<Game>(IniSerializer.serialize(Game(shooterGameMode = mode)))
 
@@ -308,16 +320,18 @@ class IniRoundTripTest {
 
     @Test
     fun `admin and security fields round-trip`() {
-        val settings = GameUserSettings().copy(
-            serverSettings = ServerSettings(
-                adminListUrl = "https://example.com/admins.txt",
-                cosmeticWhitelistOverride = "https://example.com/cosmetics.txt",
-                useCharacterTracker = true,
-                updateAllowedCheatersInterval = 120.0f,
-                serverEnableMeshChecking = true,
-                enableMeshBitingProtection = false,
+        val settings =
+            GameUserSettings().copy(
+                serverSettings =
+                    ServerSettings(
+                        adminListUrl = "https://example.com/admins.txt",
+                        cosmeticWhitelistOverride = "https://example.com/cosmetics.txt",
+                        useCharacterTracker = true,
+                        updateAllowedCheatersInterval = 120.0f,
+                        serverEnableMeshChecking = true,
+                        enableMeshBitingProtection = false,
+                    ),
             )
-        )
 
         val parsed = IniSerializer.deserialize<GameUserSettings>(IniSerializer.serialize(settings))
 
@@ -328,39 +342,42 @@ class IniRoundTripTest {
 
     @Test
     fun `dino breeding and tame limits round-trip`() {
-        val settings = GameUserSettings().copy(
-            serverSettings = ServerSettings(
-                dinoCharacterFoodDrainMultiplier = 0.5f,
-                forceGachaUnhappyInCaves = false,
-                disableImprintDinoBuff = true,
-                allowAnyoneBabyImprintCuddle = true,
-                allowCryoFridgeOnSaddle = true,
-                disableCryopodEnemyCheck = true,
-                disableCryopodFridgeRequirement = true,
-                destroyTamesOverTheSoftTameLimit = true,
-                maxTamedDinosSoftTameLimit = 100,
-                maxTamedDinosSoftTameLimitCountdownForDeletionDuration = 3600,
+        val settings =
+            GameUserSettings().copy(
+                serverSettings =
+                    ServerSettings(
+                        dinoCharacterFoodDrainMultiplier = 0.5f,
+                        forceGachaUnhappyInCaves = false,
+                        disableImprintDinoBuff = true,
+                        allowAnyoneBabyImprintCuddle = true,
+                        allowCryoFridgeOnSaddle = true,
+                        disableCryopodEnemyCheck = true,
+                        disableCryopodFridgeRequirement = true,
+                        destroyTamesOverTheSoftTameLimit = true,
+                        maxTamedDinosSoftTameLimit = 100,
+                        maxTamedDinosSoftTameLimitCountdownForDeletionDuration = 3600,
+                    ),
             )
-        )
 
         val parsed = IniSerializer.deserialize<GameUserSettings>(IniSerializer.serialize(settings))
 
         assertEquals(settings.serverSettings, parsed.serverSettings)
 
-        val mode = ShooterGameMode(
-            matingIntervalMultiplier = 2.0f,
-            matingSpeedMultiplier = 2.0f,
-            eggHatchSpeedMultiplier = 2.0f,
-            babyMatureSpeedMultiplier = 2.0f,
-            babyFoodConsumptionSpeedMultiplier = 2.0f,
-            babyImprintAmountMultiplier = 2.0f,
-            babyImprintingStatScaleMultiplier = 2.0f,
-            babyCuddleIntervalMultiplier = 2.0f,
-            babyCuddleGracePeriodMultiplier = 2.0f,
-            babyCuddleLoseImprintQualitySpeedMultiplier = 2.0f,
-            destroyTamesOverLevelClamp = 10,
-            useDinoLevelUpAnimations = false,
-        )
+        val mode =
+            ShooterGameMode(
+                matingIntervalMultiplier = 2.0f,
+                matingSpeedMultiplier = 2.0f,
+                eggHatchSpeedMultiplier = 2.0f,
+                babyMatureSpeedMultiplier = 2.0f,
+                babyFoodConsumptionSpeedMultiplier = 2.0f,
+                babyImprintAmountMultiplier = 2.0f,
+                babyImprintingStatScaleMultiplier = 2.0f,
+                babyCuddleIntervalMultiplier = 2.0f,
+                babyCuddleGracePeriodMultiplier = 2.0f,
+                babyCuddleLoseImprintQualitySpeedMultiplier = 2.0f,
+                destroyTamesOverLevelClamp = 10,
+                useDinoLevelUpAnimations = false,
+            )
 
         val parsedGame = IniSerializer.deserialize<Game>(IniSerializer.serialize(Game(shooterGameMode = mode)))
 
@@ -371,55 +388,61 @@ class IniRoundTripTest {
 
     @Test
     fun `rules extras round-trip`() {
-        val settings = GameUserSettings().copy(
-            serverSettings = ServerSettings(
-                preventOfflinePvP = true,
-                preventOfflinePvPInterval = 900.0f,
-                preventMateBoost = true,
-                allowMultipleAttachedC4 = true,
-                forceAllStructureLocking = true,
-                pveAllowStructuresAtSupplyDrops = true,
-                pvpDinoDecay = true,
-                pveDinoDecayPeriodMultiplier = 2.0f,
-                disableDinoDecayPvE = true,
-                allowFlyingStaminaRecovery = true,
-                ignorePvpMountedWeaponryRestrictions = true,
+        val settings =
+            GameUserSettings().copy(
+                serverSettings =
+                    ServerSettings(
+                        preventOfflinePvP = true,
+                        preventOfflinePvPInterval = 900.0f,
+                        preventMateBoost = true,
+                        allowMultipleAttachedC4 = true,
+                        forceAllStructureLocking = true,
+                        pveAllowStructuresAtSupplyDrops = true,
+                        pvpDinoDecay = true,
+                        pveDinoDecayPeriodMultiplier = 2.0f,
+                        disableDinoDecayPvE = true,
+                        allowFlyingStaminaRecovery = true,
+                        ignorePvpMountedWeaponryRestrictions = true,
+                    ),
             )
-        )
 
         val parsed = IniSerializer.deserialize<GameUserSettings>(IniSerializer.serialize(settings))
         assertEquals(settings.serverSettings, parsed.serverSettings)
 
-        val mode = ShooterGameMode(
-            allowUnlimitedRespecs = true,
-            allowSpeedLeveling = true,
-            allowFlyerSpeedLeveling = true,
-            ignoreStructuresPreventionVolumes = true,
-            disableStructurePlacementCollision = true,
-        )
+        val mode =
+            ShooterGameMode(
+                allowUnlimitedRespecs = true,
+                allowSpeedLeveling = true,
+                allowFlyerSpeedLeveling = true,
+                ignoreStructuresPreventionVolumes = true,
+                disableStructurePlacementCollision = true,
+            )
         val parsedGame = IniSerializer.deserialize<Game>(IniSerializer.serialize(Game(shooterGameMode = mode)))
         assertEquals(mode, parsedGame.shooterGameMode)
     }
 
     @Test
     fun `environment and player extras round-trip`() {
-        val settings = GameUserSettings().copy(
-            serverSettings = ServerSettings(
-                overrideOfficialDifficulty = 5.0f,
-                oxygenSwimSpeedStatMultiplier = 2.0f,
-                implantSuicideCd = 3600.0f,
+        val settings =
+            GameUserSettings().copy(
+                serverSettings =
+                    ServerSettings(
+                        overrideOfficialDifficulty = 5.0f,
+                        oxygenSwimSpeedStatMultiplier = 2.0f,
+                        implantSuicideCd = 3600.0f,
+                    ),
             )
-        )
 
         val parsed = IniSerializer.deserialize<GameUserSettings>(IniSerializer.serialize(settings))
         assertEquals(settings.serverSettings, parsed.serverSettings)
 
-        val mode = ShooterGameMode(
-            fishingLootQualityMultiplier = 2.0f,
-            supplyCrateLootQualityMultiplier = 2.0f,
-            fuelConsumptionIntervalMultiplier = 2.0f,
-            globalPoweredBatteryDurabilityDecreasePerSecond = 1.0f,
-        )
+        val mode =
+            ShooterGameMode(
+                fishingLootQualityMultiplier = 2.0f,
+                supplyCrateLootQualityMultiplier = 2.0f,
+                fuelConsumptionIntervalMultiplier = 2.0f,
+                globalPoweredBatteryDurabilityDecreasePerSecond = 1.0f,
+            )
         val parsedGame = IniSerializer.deserialize<Game>(IniSerializer.serialize(Game(shooterGameMode = mode)))
         assertEquals(mode, parsedGame.shooterGameMode)
         assertEquals(28800.0f, ServerSettings().implantSuicideCd)
@@ -427,37 +450,45 @@ class IniRoundTripTest {
 
     @Test
     fun `legacy table config round-trips`() {
-        val mode = ShooterGameMode(
-            dinoSpawnWeightMultipliers = listOf(
-                DinoSpawnWeight("Rex", 0.5f, false, 2.0f)
-            ),
-            npcReplacements = listOf(
-                NpcReplacement("Rex_Character_BP_C", "MegaRex_Character_BP_C"),
-                NpcReplacement("Dodo_Character_BP_C", ""),
-            ),
-            preventBreedingForClassNames = listOf("Rex_Character_BP_C"),
-            preventDinoTameClassNames = listOf("Giganotosaurus_Character_BP_C"),
-            overrideNamedEngramEntries = listOf(
-                EngramOverride("EngramEntry_StoneHatchet_C", false, 5, 1, false)
-            ),
-            overrideEngramEntries = listOf(
-                EngramIndexOverride(18, true, 3, 2, true)
-            ),
-            engramEntryAutoUnlocks = listOf(
-                EngramAutoUnlock("EngramEntry_StoneHatchet_C", 1)
-            ),
-            itemStatClamps = mapOf(0 to 1, 1 to 2),
-            mutagenLevelBoost = mapOf(0 to 1, 1 to 2),
-            mutagenLevelBoostBred = mapOf(2 to 3),
-            cheatTeleportLocations = listOf(
-                TeleportEntry("Base", TeleportLocation(1.0f, 2.0f, 3.0f))
-            ),
-            configOverrideItemMaxQuantity = listOf(
-                StackOverride("PrimalItemResource_Thatch_C", StackQuantity(100, true))
-            ),
-            overridePlayerLevelEngramPoints = listOf(0, 10, 15),
-            excludeItemIndices = listOf(0, 150),
-        )
+        val mode =
+            ShooterGameMode(
+                dinoSpawnWeightMultipliers =
+                    listOf(
+                        DinoSpawnWeight("Rex", 0.5f, false, 2.0f),
+                    ),
+                npcReplacements =
+                    listOf(
+                        NpcReplacement("Rex_Character_BP_C", "MegaRex_Character_BP_C"),
+                        NpcReplacement("Dodo_Character_BP_C", ""),
+                    ),
+                preventBreedingForClassNames = listOf("Rex_Character_BP_C"),
+                preventDinoTameClassNames = listOf("Giganotosaurus_Character_BP_C"),
+                overrideNamedEngramEntries =
+                    listOf(
+                        EngramOverride("EngramEntry_StoneHatchet_C", false, 5, 1, false),
+                    ),
+                overrideEngramEntries =
+                    listOf(
+                        EngramIndexOverride(18, true, 3, 2, true),
+                    ),
+                engramEntryAutoUnlocks =
+                    listOf(
+                        EngramAutoUnlock("EngramEntry_StoneHatchet_C", 1),
+                    ),
+                itemStatClamps = mapOf(0 to 1, 1 to 2),
+                mutagenLevelBoost = mapOf(0 to 1, 1 to 2),
+                mutagenLevelBoostBred = mapOf(2 to 3),
+                cheatTeleportLocations =
+                    listOf(
+                        TeleportEntry("Base", TeleportLocation(1.0f, 2.0f, 3.0f)),
+                    ),
+                configOverrideItemMaxQuantity =
+                    listOf(
+                        StackOverride("PrimalItemResource_Thatch_C", StackQuantity(100, true)),
+                    ),
+                overridePlayerLevelEngramPoints = listOf(0, 10, 15),
+                excludeItemIndices = listOf(0, 150),
+            )
 
         val text = IniSerializer.serialize(Game(shooterGameMode = mode))
 
@@ -466,7 +497,11 @@ class IniRoundTripTest {
         assertTrue(text.contains("PreventBreedingForClassNames=\"Rex_Character_BP_C\""))
         assertTrue(text.contains("PreventDinoTameClassNames=\"Giganotosaurus_Character_BP_C\""))
         assertTrue(text.contains("OverrideNamedEngramEntries=(EngramClassName=\"EngramEntry_StoneHatchet_C\""))
-        assertTrue(text.contains("OverrideEngramEntries=(EngramIndex=18,EngramHidden=True,EngramPointsCost=3,EngramLevelRequirement=2,RemoveEngramPreReq=True)"))
+        assertTrue(
+            text.contains(
+                "OverrideEngramEntries=(EngramIndex=18,EngramHidden=True,EngramPointsCost=3,EngramLevelRequirement=2,RemoveEngramPreReq=True)",
+            ),
+        )
         assertTrue(text.contains("EngramEntryAutoUnlocks=(EngramClassName=\"EngramEntry_StoneHatchet_C\""))
         assertTrue(text.contains("ItemStatClamps[0]=1"))
         assertTrue(text.contains("ItemStatClamps[1]=2"))
@@ -474,7 +509,11 @@ class IniRoundTripTest {
         assertTrue(text.contains("MutagenLevelBoost_Bred[2]=3"))
         assertTrue(text.contains("CheatTeleportLocations=(TeleportName=\"Base\",TeleportLocation=(X=1.0,Y=2.0,Z=3.0))"))
         assertTrue(text.contains("TeleportLocation=(X=1.0,Y=2.0,Z=3.0)"))
-        assertTrue(text.contains("ConfigOverrideItemMaxQuantity=(ItemClassString=\"PrimalItemResource_Thatch_C\",Quantity=(MaxItemQuantity=100,bIgnoreMultiplier=True))"))
+        assertTrue(
+            text.contains(
+                "ConfigOverrideItemMaxQuantity=(ItemClassString=\"PrimalItemResource_Thatch_C\",Quantity=(MaxItemQuantity=100,bIgnoreMultiplier=True))",
+            ),
+        )
         assertTrue(text.contains("OverridePlayerLevelEngramPoints=0"))
         assertTrue(text.contains("OverridePlayerLevelEngramPoints=10"))
         assertTrue(text.contains("OverridePlayerLevelEngramPoints=15"))
@@ -487,25 +526,32 @@ class IniRoundTripTest {
 
     @Test
     fun `class multiplier tables round-trip`() {
-        val mode = ShooterGameMode(
-            dinoClassDamageMultipliers = listOf(
-                ClassMultiplier("MegaRex_Character_BP_C", 0.1f),
-                ClassMultiplier("Rex_Character_BP_C", 10.0f),
-            ),
-            dinoClassResistanceMultipliers = listOf(ClassMultiplier("Rex_Character_BP_C", 2.0f)),
-            tamedDinoClassDamageMultipliers = listOf(ClassMultiplier("Rex_Character_BP_C", 3.0f)),
-            tamedDinoClassResistanceMultipliers = listOf(ClassMultiplier("Rex_Character_BP_C", 4.0f)),
-            tamedDinoClassSpeedMultipliers = listOf(ClassMultiplier("Rex_Character_BP_C", 1.5f)),
-            tamedDinoClassStaminaMultipliers = listOf(ClassMultiplier("Rex_Character_BP_C", 2.5f)),
-            harvestResourceItemAmountClassMultipliers = listOf(
-                ClassMultiplier("PrimalItemResource_Thatch_C", 2.0f)
-            ),
-        )
+        val mode =
+            ShooterGameMode(
+                dinoClassDamageMultipliers =
+                    listOf(
+                        ClassMultiplier("MegaRex_Character_BP_C", 0.1f),
+                        ClassMultiplier("Rex_Character_BP_C", 10.0f),
+                    ),
+                dinoClassResistanceMultipliers = listOf(ClassMultiplier("Rex_Character_BP_C", 2.0f)),
+                tamedDinoClassDamageMultipliers = listOf(ClassMultiplier("Rex_Character_BP_C", 3.0f)),
+                tamedDinoClassResistanceMultipliers = listOf(ClassMultiplier("Rex_Character_BP_C", 4.0f)),
+                tamedDinoClassSpeedMultipliers = listOf(ClassMultiplier("Rex_Character_BP_C", 1.5f)),
+                tamedDinoClassStaminaMultipliers = listOf(ClassMultiplier("Rex_Character_BP_C", 2.5f)),
+                harvestResourceItemAmountClassMultipliers =
+                    listOf(
+                        ClassMultiplier("PrimalItemResource_Thatch_C", 2.0f),
+                    ),
+            )
 
         val text = IniSerializer.serialize(Game(shooterGameMode = mode))
 
         assertTrue(text.contains("DinoClassDamageMultipliers=(ClassName=\"MegaRex_Character_BP_C\",Multiplier=0.1)"))
-        assertTrue(text.contains("HarvestResourceItemAmountClassMultipliers=(ClassName=\"PrimalItemResource_Thatch_C\",Multiplier=2.0)"))
+        assertTrue(
+            text.contains(
+                "HarvestResourceItemAmountClassMultipliers=(ClassName=\"PrimalItemResource_Thatch_C\",Multiplier=2.0)",
+            ),
+        )
 
         val parsed = IniSerializer.deserialize<Game>(text)
         assertEquals(mode, parsed.shooterGameMode)
@@ -522,9 +568,10 @@ class IniRoundTripTest {
 
     @Test
     fun `MultiHome round-trips in SessionSettings`() {
-        val settings = GameUserSettings().copy(
-            sessionSettings = SessionSettings("MultiHome Server", "192.168.1.20")
-        )
+        val settings =
+            GameUserSettings().copy(
+                sessionSettings = SessionSettings("MultiHome Server", "192.168.1.20"),
+            )
 
         val parsed = IniSerializer.deserialize<GameUserSettings>(IniSerializer.serialize(settings))
 
@@ -534,12 +581,13 @@ class IniRoundTripTest {
     @Test
     fun `old Settings JSON decodes with new fields defaulted`() {
         // A minimal row from a previous release: no activeMods, difficultyOffset, etc.
-        val oldJson = """
+        val oldJson =
+            """
             {
               "administration": { "map": "TheIsland_WP" },
               "options": {}
             }
-        """.trimIndent()
+            """.trimIndent()
         val json = Json { ignoreUnknownKeys = true }
 
         val parsed = json.decodeFromString<Settings>(oldJson)

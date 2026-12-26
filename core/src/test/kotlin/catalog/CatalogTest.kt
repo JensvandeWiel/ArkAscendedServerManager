@@ -6,7 +6,6 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class CatalogTest {
-
     @Test
     fun `creature catalog contains verified ASA class names`() {
         val rex = ArkCatalogs.creatures.firstOrNull { it.className == "Rex_Character_BP_C" }
@@ -18,9 +17,10 @@ class CatalogTest {
 
     @Test
     fun `engram catalog contains the stone hatchet`() {
-        val hatchet = ArkCatalogs.engrams.firstOrNull {
-            it.className == "EngramEntry_StoneHatchet_C"
-        }
+        val hatchet =
+            ArkCatalogs.engrams.firstOrNull {
+                it.className == "EngramEntry_StoneHatchet_C"
+            }
 
         assertTrue(hatchet != null, "EngramEntry_StoneHatchet_C should be in the engram catalog")
         assertTrue(hatchet.isAsaVerified)
@@ -28,9 +28,10 @@ class CatalogTest {
 
     @Test
     fun `resource catalog contains thatch`() {
-        val thatch = ArkCatalogs.resources.firstOrNull {
-            it.className == "PrimalItemResource_Thatch_C"
-        }
+        val thatch =
+            ArkCatalogs.resources.firstOrNull {
+                it.className == "PrimalItemResource_Thatch_C"
+            }
 
         assertTrue(thatch != null, "PrimalItemResource_Thatch_C should be in the resource catalog")
     }
@@ -49,13 +50,14 @@ class CatalogTest {
 
     @Test
     fun `entry matching is token-based and case-insensitive`() {
-        val entry = CatalogEntry(
-            name = "Metal Hatchet",
-            className = "PrimalItem_WeaponMetalHatchet_C",
-            category = "Tools",
-            nameTag = "Hatchet",
-            aliases = listOf("Axe"),
-        )
+        val entry =
+            CatalogEntry(
+                name = "Metal Hatchet",
+                className = "PrimalItem_WeaponMetalHatchet_C",
+                category = "Tools",
+                nameTag = "Hatchet",
+                aliases = listOf("Axe"),
+            )
 
         assertTrue(entry.matches(""))
         assertTrue(entry.matches("metal HATCHET"))

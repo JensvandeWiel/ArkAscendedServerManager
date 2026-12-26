@@ -2,66 +2,81 @@
 
 package eu.wynq.arkascendedservermanager.ui.features.clusters
 
-import arkascendedservermanager.ui.generated.resources.*
+import arkascendedservermanager.ui.generated.resources.Res
+import arkascendedservermanager.ui.generated.resources.clusters_error_create_failed
+import arkascendedservermanager.ui.generated.resources.clusters_error_delete_failed
+import arkascendedservermanager.ui.generated.resources.clusters_error_delete_has_servers
+import arkascendedservermanager.ui.generated.resources.error_unknown
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
 import com.arkivanov.decompose.value.update
-import db.models.Cluster
+import eu.wynq.arkascendedservermanager.appcore.ClustersService
+import eu.wynq.arkascendedservermanager.core.db.models.Cluster
 import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerManager
 import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerType
-import eu.wynq.arkascendedservermanager.ui.stores.ClustersStore
-import features.clusters.ClustersModel
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import kotlin.uuid.ExperimentalUuidApi
 
-class ClustersComponent(componentContext: ComponentContext) : ComponentContext by componentContext, KoinComponent {
-    val clustersStore: ClustersStore by inject()
+class ClustersComponent(
+    componentContext: ComponentContext,
+) : ComponentContext by componentContext,
+    KoinComponent {
+    val clustersService: ClustersService by inject()
+    private val appScope: CoroutineScope by inject()
     private val _model: MutableValue<ClustersModel> = MutableValue(ClustersModel())
     val model: Value<ClustersModel> get() = _model
 
-
-    val clusters = clustersStore.clusters
+    val clusters = clustersService.clusters
 
     init {
-        clustersStore.loadClusters()
+        clustersService.loadClusters()
     }
 
-    fun updateCluster(cluster: Cluster): Unit = clustersStore.updateCluster(cluster)
+    fun updateCluster(cluster: Cluster) {
+        clustersService.updateCluster(cluster)
+    }
 
     fun createCluster() {
-        val res = clustersStore.createCluster()
+        val res = clustersService.createCluster()
         if (res.isFailure) {
-            runBlocking {
-                val error = res.exceptionOrNull()?.message ?: res.exceptionOrNull()?.javaClass?.simpleName ?: getString(
-                    Res.string.error_unknown
-                )
+            appScope.launch {
+                val error =
+                    res.exceptionOrNull()?.message
+                        ?: res.exceptionOrNull()?.javaClass?.simpleName
+                        ?: getString(Res.string.error_unknown)
                 ToastBannerManager.show(
                     ToastBannerType.ERROR,
-                    getString(Res.string.clusters_error_create_failed, error)
+                    getString(Res.string.clusters_error_create_failed, error),
                 )
             }
         }
     }
 
     private fun deleteCluster(cluster: Cluster) {
-        val res = clustersStore.deleteCluster(cluster)
+        val res = clustersService.deleteCluster(cluster)
         if (res.isFailure) {
-            runBlocking {
-                if (res.exceptionOrNull() is IllegalStateException && res.exceptionOrNull()?.message == "Cannot delete cluster with associated servers") {
+            appScope.launch {
+                val cause = res.exceptionOrNull()
+                if (cause is IllegalStateException &&
+                    cause.message == "Cannot delete cluster with associated servers"
+                ) {
                     ToastBannerManager.show(
                         ToastBannerType.ERROR,
-                        getString(Res.string.clusters_error_delete_has_servers)
+                        getString(Res.string.clusters_error_delete_has_servers),
                     )
                 } else {
-                    val error = res.exceptionOrNull()?.message ?: res.exceptionOrNull()?.javaClass?.simpleName
-                    ?: getString(Res.string.error_unknown)
+                    val error =
+                        cause?.message
+                            ?: cause?.javaClass?.simpleName
+                            ?: getString(Res.string.error_unknown)
                     ToastBannerManager.show(
                         ToastBannerType.ERROR,
-                        getString(Res.string.clusters_error_delete_failed, error)
+                        getString(Res.string.clusters_error_delete_failed, error),
                     )
                 }
             }
@@ -69,27 +84,16 @@ class ClustersComponent(componentContext: ComponentContext) : ComponentContext b
     }
 
     fun onDeleteClusterClicked(cluster: Cluster) {
-        _model.update {
-            it.copy(
-                isDeleteClusterDialogOpen = cluster,
-            )
-        }
+        _model.update { it.copy(isDeleteClusterDialogOpen = cluster) }
     }
 
     fun onDeletionDialogConfirmed() {
-        deleteCluster(model.value.isDeleteClusterDialogOpen!!)
-        _model.update {
-            it.copy(
-                isDeleteClusterDialogOpen = null,
-            )
-        }
+        val target = model.value.isDeleteClusterDialogOpen ?: return
+        deleteCluster(target)
+        _model.update { it.copy(isDeleteClusterDialogOpen = null) }
     }
 
     fun onDeletionDialogDismissed() {
-        _model.update {
-            it.copy(
-                isDeleteClusterDialogOpen = null,
-            )
-        }
+        _model.update { it.copy(isDeleteClusterDialogOpen = null) }
     }
 }

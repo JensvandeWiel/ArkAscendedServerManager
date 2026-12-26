@@ -1,0 +1,89 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>ComplexCondition:RuntimeDiscovery.kt:RuntimeDiscovery$value.any { it == ',' || it == '"' || it == '\r' || it == '\n' }</ID>
+    <ID>ComplexCondition:VerificationMatrix.kt:VerificationMatrix$value.any { it == ',' || it == '"' || it == '\r' || it == '\n' }</ID>
+    <ID>CyclomaticComplexMethod:ExtractPhase3Evidence.kt:fun main</ID>
+    <ID>CyclomaticComplexMethod:LaunchArgumentVerifier.kt:LaunchArgumentVerifier$private fun makeCheck: ProbeSnapshotVerifier.Check</ID>
+    <ID>CyclomaticComplexMethod:LaunchArgumentVerifier.kt:LaunchArgumentVerifier$private fun verifyInstance</ID>
+    <ID>CyclomaticComplexMethod:Phase3Backlog.kt:Phase3Backlog$fun priorityFor: String</ID>
+    <ID>CyclomaticComplexMethod:Phase3Evidence.kt:Phase3Evidence$fun build: List&lt;Row&gt;</ID>
+    <ID>CyclomaticComplexMethod:Phase3Evidence.kt:Phase3Evidence$fun renderMarkdown: String</ID>
+    <ID>CyclomaticComplexMethod:ProbeClientMain.kt:fun main</ID>
+    <ID>CyclomaticComplexMethod:ProbeVerifyMain.kt:fun main</ID>
+    <ID>CyclomaticComplexMethod:RunPhase3V3ProbesMain.kt:fun main</ID>
+    <ID>CyclomaticComplexMethod:SettingsProbeClient.kt:ProbeSnapshotVerifier$fun verify: List&lt;Check&gt;</ID>
+    <ID>CyclomaticComplexMethod:V3ProbeRunner.kt:Phase3V3Runner$private suspend fun runCase: V3ProbeResult</ID>
+    <ID>CyclomaticComplexMethod:V3ProbeRunner.kt:V3ProbeEvaluator$fun evaluate: V3ProbeResult</ID>
+    <ID>CyclomaticComplexMethod:VerificationMatrix.kt:VerificationMatrix$internal fun parseCsv: List&lt;List&lt;String&gt;&gt;</ID>
+    <ID>CyclomaticComplexMethod:VerificationMatrix.kt:VerificationMatrix$private fun collectModelEntries: List&lt;ModelEntry&gt;</ID>
+    <ID>LongMethod:ExtractPhase3Evidence.kt:fun main</ID>
+    <ID>LongMethod:LaunchArgumentVerifier.kt:LaunchArgumentVerifier$private fun verifyInstance</ID>
+    <ID>LongMethod:Phase3Backlog.kt:Phase3Backlog$fun renderMarkdown: String</ID>
+    <ID>LongMethod:Phase3Evidence.kt:Phase3Evidence$fun build: List&lt;Row&gt;</ID>
+    <ID>LongMethod:Phase3Evidence.kt:Phase3Evidence$fun renderMarkdown: String</ID>
+    <ID>LongMethod:RunPhase3V3ProbesMain.kt:fun main</ID>
+    <ID>LongMethod:RuntimeDiscovery.kt:RuntimeDiscovery$fun analyze: DiscoveryReport</ID>
+    <ID>LongMethod:RuntimeDiscovery.kt:RuntimeDiscovery$fun renderDiscoveryMarkdown: String</ID>
+    <ID>LongMethod:RuntimeDiscoveryTest.kt:RuntimeDiscoveryTest$@Test fun `parse reflection dump event and discover new and missing options`</ID>
+    <ID>LongMethod:RuntimeDiscoveryTest.kt:RuntimeDiscoveryTest$@Test fun `prefers a modelled option over a wiki alias with a b prefix`</ID>
+    <ID>LongMethod:SettingsProbeClient.kt:ProbeSnapshotVerifier$fun verify: List&lt;Check&gt;</ID>
+    <ID>LongMethod:V3ProbeRunner.kt:Phase3V3Runner$private suspend fun runCase: V3ProbeResult</ID>
+    <ID>LongMethod:V3ProbeRunner.kt:V3ProbeReport$fun render: String</ID>
+    <ID>LongMethod:V3ProbeRunnerTest.kt:V3ProbeRunnerTest$@Test fun `parses committed manifest and renders deterministic sanitized report`</ID>
+    <ID>LongMethod:VerificationMatrix.kt:VerificationMatrix$internal fun parseCsv: List&lt;List&lt;String&gt;&gt;</ID>
+    <ID>LongMethod:VerificationMatrix.kt:VerificationMatrix$private fun collectModelEntries: List&lt;ModelEntry&gt;</ID>
+    <ID>LoopWithTooManyJumpStatements:Phase3Triage.kt:Phase3Triage$for</ID>
+    <ID>LoopWithTooManyJumpStatements:SettingsProbeClient.kt:ProbeSnapshotVerifier$for</ID>
+    <ID>LoopWithTooManyJumpStatements:VerificationMatrix.kt:VerificationMatrix$for</ID>
+    <ID>MagicNumber:LaunchArgumentVerifier.kt:LaunchArgumentVerifier$1e-4</ID>
+    <ID>MagicNumber:Phase3Evidence.kt:Phase3Evidence$180</ID>
+    <ID>MagicNumber:Phase3Evidence.kt:Phase3Evidence$220</ID>
+    <ID>MagicNumber:Phase3Evidence.kt:Phase3Evidence$400</ID>
+    <ID>MagicNumber:Phase3Triage.kt:Phase3Triage$160</ID>
+    <ID>MagicNumber:Phase3Triage.kt:Phase3Triage$260</ID>
+    <ID>MagicNumber:Phase3Triage.kt:Phase3Triage$3</ID>
+    <ID>MagicNumber:RuntimeDiscovery.kt:RuntimeDiscovery$120</ID>
+    <ID>MagicNumber:RuntimeDiscovery.kt:RuntimeDiscovery$80</ID>
+    <ID>MaxLineLength:Phase3Closures.kt:Phase3Closures$"Generated from verification matrix; these options are URLs/endpoints/webhooks. Verify request/fetch behavior against a local mock HTTP service (no external network needed) and never claim gameplay V3."</ID>
+    <ID>MaxLineLength:Phase3Closures.kt:Phase3Closures$"Generated from verification matrix; these options are loaded server-side but their V3 effect is client-side (HUD, visual, audio, MOTD, camera). They are **not server-verifiable**; check them with a real ASA client before claiming client-side behavior."</ID>
+    <ID>MaxLineLength:Phase3Closures.kt:Phase3Closures$"| `${row.name}` (`#$key`) | ${row.location} | [ ] Connect real client; toggle option; confirm expected client-side effect |"</ID>
+    <ID>MaxLineLength:Phase3Closures.kt:Phase3Closures$"| `${row.name}` (`#$key`) | ${row.location} | [ ] Point option at local mock HTTP endpoint; start server; confirm request path/headers/response handling/log outcome |"</ID>
+    <ID>MaxLineLength:Phase3Evidence.kt:Phase3Evidence$"Evidence source: ARK `${hooks.arkVersion}`, AsaApi `${hooks.asaApiVersion}`, collected `${hooks.collectedAt}`."</ID>
+    <ID>MaxLineLength:Phase3Evidence.kt:Phase3Evidence$"V3 is never inferred from a hook event alone: only executed controlled mutation/probe cases marked `pass` with restored fields count as `verified-effective`."</ID>
+    <ID>MaxLineLength:Phase3Evidence.kt:Phase3Evidence$"V3 probe results (`ark-102.5-v3-probes.json`), closures (`phase3-closures.json`) and documented findings."</ID>
+    <ID>MaxLineLength:Phase3Triage.kt:Phase3Triage$"These unknown/contentious options already appear as loaded runtime fields on the tested ASA build; next is consumption/behavior evidence (V2/V3)."</ID>
+    <ID>MaxLineLength:RuntimeDiscovery.kt:RuntimeDiscovery$"(e.g. `UPrimalGameSettingsData`), map to a differently named field, be CLI/session-only, or have been removed/renamed in this ASA build."</ID>
+    <ID>MaxLineLength:RuntimeDiscovery.kt:RuntimeDiscovery$"- Modelled options matched to a runtime property: **${report.matchedModelledCount} / ${report.modelledCount}**"</ID>
+    <ID>MaxLineLength:RuntimeDiscovery.kt:RuntimeDiscovery$"- Modelled server-effective options without a direct runtime property: **${report.missingModelled.size}**"</ID>
+    <ID>MaxLineLength:RuntimeDiscovery.kt:RuntimeDiscovery$"- `docs/settings-runtime-discovery.csv` - every reflected property with status, matched option and usecase hint."</ID>
+    <ID>MaxLineLength:RuntimeDiscovery.kt:RuntimeDiscovery$"This includes engine/internal state, so treat it as a review list for new configurable-looking names rather than a list of settings."</ID>
+    <ID>MaxLineLength:RuntimeDiscovery.kt:RuntimeDiscovery$"This is a review aid for finding new, removed and unmodeled options; it does not claim gameplay verification."</ID>
+    <ID>MaxLineLength:RuntimeDiscovery.kt:RuntimeDiscovery$"| `${missing.option}` | `${missing.category}` | ${missing.inAsa} | ${missing.location} | ${missing.reason} |"</ID>
+    <ID>MaxLineLength:SettingsProbeClientTest.kt:SettingsProbeClientTest$"""{"event":"reflection_dump","objects":{"game_mode":{"class":"TestGameMode_C","properties":[{"name":"BabyMatureSpeedMultiplier","type":"FloatProperty","offset":1,"array_dim":1,"value":1.0}]}}}"""</ID>
+    <ID>MaxLineLength:SettingsProbeClientTest.kt:SettingsProbeClientTest$"""{"ok":true,"schema_version":2,"snapshot_event":"reflection_dump","snapshot_file":"$escaped"}"""</ID>
+    <ID>MaxLineLength:VerificationMatrix.kt:VerificationMatrix$"- **client-only** - server loads it for clients (HUD, camera, gamma, MOTD); V3 needs a real client and is tracked as manual."</ID>
+    <ID>MaxLineLength:VerificationMatrix.kt:VerificationMatrix$"- **external-service** - consumed against an HTTP endpoint or remote list; verify loaded value plus a local mock service."</ID>
+    <ID>MaxLineLength:VerificationMatrix.kt:VerificationMatrix$"- **launch-only** - emitted as a launch argument; verify the process command line, engine-parsed options and representative behavior."</ID>
+    <ID>MaxLineLength:VerificationMatrix.kt:VerificationMatrix$"- **server-effective** - loaded by the server and observable through server/game state; target V1, V2 and V3."</ID>
+    <ID>MaxLineLength:VerificationMatrix.kt:VerificationMatrix$"- `docs/settings-verification-matrix.csv` - full per-option matrix (category, target levels, status, notes)."</ID>
+    <ID>ReturnCount:Phase3Backlog.kt:Phase3Backlog$fun familyFor: String</ID>
+    <ID>ReturnCount:Phase3Triage.kt:Phase3Triage$fun readDiscoveryEvidence: Map&lt;String, List&lt;RuntimeEvidence&gt;&gt;</ID>
+    <ID>ReturnCount:RuntimeDiscovery.kt:RuntimeDiscovery$fun readWikiOptionRows: List&lt;WikiOptionRow&gt;</ID>
+    <ID>ReturnCount:SettingsProbeClient.kt:ProbeSnapshotVerifier$private fun resolve: JsonElement?</ID>
+    <ID>ReturnCount:SettingsProbeClient.kt:ProbeSnapshotVerifier$private fun valuesEqual: Boolean</ID>
+    <ID>ReturnCount:VerificationMatrix.kt:VerificationMatrix$internal fun readWikiRows: List&lt;WikiRow&gt;</ID>
+    <ID>ReturnCount:VerificationMatrix.kt:VerificationMatrix$private fun classify: Pair&lt;String, String&gt;</ID>
+    <ID>StringShouldBeRawString:LaunchArgumentVerifierTest.kt:LaunchArgumentVerifierTest$"C:\\Ark\\ShooterGame\\Binaries\\Win64\\AsaApiLoader.exe $redacted"</ID>
+    <ID>StringShouldBeRawString:RuntimeDiscovery.kt:ReflectionDumpParser$"\"event\":\"reflection_dump\""</ID>
+    <ID>StringShouldBeRawString:SettingsProbeRunnerTest.kt:SettingsProbeRunnerTest$"C:\\Ark\\ShooterGame\\Binaries\\Win64\\AsaApiLoader.exe " + arguments.joinToString(" ").replace("ServerAdminPassword=secret-value", "ServerAdminPassword=***")</ID>
+    <ID>StringShouldBeRawString:SettingsProbeRunnerTest.kt:SettingsProbeRunnerTest$"start \"Test\" \"C:\\Ark\\ShooterGame\\Binaries\\Win64\\Overseer.exe\" " + arguments.joinToString(" ")</ID>
+    <ID>StringShouldBeRawString:V3ProbeRunner.kt:Phase3V3Runner$"\\{\\{class:([^}]+)\\}\\}"</ID>
+    <ID>StringShouldBeRawString:V3ProbeRunner.kt:Phase3V3Runner$"\\{\\{field:([^|}]+)\\|([^}]+)\\}\\}"</ID>
+    <ID>StringShouldBeRawString:VerificationMatrixTest.kt:VerificationMatrixTest$"a,b\r\n\"x,y\",\"line1\nline2\"\r\n"</ID>
+    <ID>ThrowsCount:SettingsProbeClient.kt:SettingsProbeClient$private suspend fun eventFromCommand: JsonObject</ID>
+    <ID>TooGenericExceptionCaught:V3ProbeRunner.kt:Phase3V3Runner$failure: Throwable</ID>
+    <ID>TooManyFunctions:VerificationMatrix.kt:VerificationMatrix</ID>
+  </CurrentIssues>
+</SmellBaseline>

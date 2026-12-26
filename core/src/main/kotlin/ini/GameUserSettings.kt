@@ -1,21 +1,19 @@
 package eu.wynq.arkascendedservermanager.core.ini
 
+import ArrayType
 import IniFile
 import annotations.IniArray
-import annotations.IniBoolean
 import annotations.IniProperty
 import annotations.IniSection
 import annotations.IniSerializable
-import annotations.OmitIfNull
 import annotations.IniString
+import annotations.OmitIfNull
 import annotations.WithIgnored
-import ArrayType
 import eu.wynq.arkascendedservermanager.core.server.DefaultInt
 import eu.wynq.arkascendedservermanager.core.server.DefaultString
+import eu.wynq.arkascendedservermanager.core.support.Unsure
 import eu.wynq.arkascendedservermanager.core.support.isValidUrl
-import io.ktor.http.Url
 import kotlinx.serialization.Serializable
-import support.Unsure
 
 @IniSection("SessionSettings")
 @Serializable
@@ -26,9 +24,11 @@ data class SessionSettings(
     @Unsure
     @OmitIfNull
     val multiHome: String? = null,
-    ) {
+) {
     fun validate() = validateSessionName() && validateMultiHome()
+
     fun validateSessionName() = sessionName.isNotBlank()
+
     fun validateMultiHome() = multiHome == null || multiHome.isNotBlank()
 }
 
@@ -38,7 +38,7 @@ data class MessageOfTheDay(
     @IniProperty("Duration")
     val duration: Int = 20,
     @IniProperty("Message")
-    val message: String = ""
+    val message: String = "",
 ) {
     fun validate() = duration >= 0 // Message is optional
 }
@@ -48,18 +48,14 @@ data class MessageOfTheDay(
 data class ServerSettings(
     @IniProperty("AutoSavePeriodMinutes")
     val autoSavePeriodMinutes: Int = 15,
-
     @IniProperty("ActiveMods")
     @IniArray(arrayType = ArrayType.CommaSeparatedArray)
     val activeMods: List<Int> = emptyList(),
-
     @IniProperty("ActiveMapMod")
     @OmitIfNull
     val activeMapMod: Int? = null,
-
     @IniProperty("DifficultyOffset")
     val difficultyOffset: Float = 1.0f,
-
     @IniProperty("KickIdlePlayersPeriod")
     val kickIdlePlayersPeriod: Int = 3600,
     @IniProperty("RCONServerGameLogBuffer")
@@ -347,40 +343,111 @@ data class ServerSettings(
     val tamedDinoResistanceMultiplier: Float = 1.0f,
 ) {
     fun validateAutoSavePeriodMinutes() = autoSavePeriodMinutes >= 0
+
     fun validateActiveMods() = activeMods.all { it > 0 }
+
     fun validateActiveMapMod() = activeMapMod == null || activeMapMod > 0
+
     fun validateDifficultyOffset() = difficultyOffset >= 0.0f
-    fun validateStructureMultipliers() = structureResistanceMultiplier >= 0 && structurePreventResourceRadiusMultiplier >= 0 && perPlatformMaxStructuresMultiplier >= 0 && platformSaddleBuildAreaBoundsMultiplier >= 0
+
+    fun validateStructureMultipliers() =
+        structureResistanceMultiplier >= 0 &&
+            structurePreventResourceRadiusMultiplier >= 0 &&
+            perPlatformMaxStructuresMultiplier >= 0 &&
+            platformSaddleBuildAreaBoundsMultiplier >= 0
+
     fun validateStructureLimits() = theMaxStructuresInRange >= 0 && maxPlatformSaddleStructureLimit >= 0
+
     fun validateStructurePickup() = structurePickupTimeAfterPlacement >= 0 && structurePickupHoldDuration >= 0
+
     fun validateStructureDecay() = pvEStructureDecayPeriodMultiplier >= 0 && autoDestroyOldStructuresMultiplier >= 0
+
     fun validateItemStack() = itemStackSizeMultiplier >= 0
+
     fun validateDinoFoodDrain() = dinoCharacterFoodDrainMultiplier >= 0
-    fun validateSoftTameLimits() = maxTamedDinosSoftTameLimit >= 0 && maxTamedDinosSoftTameLimitCountdownForDeletionDuration >= 0
+
+    fun validateSoftTameLimits() =
+        maxTamedDinosSoftTameLimit >= 0 && maxTamedDinosSoftTameLimitCountdownForDeletionDuration >= 0
+
     fun validatePreventOfflinePvPInterval() = preventOfflinePvPInterval >= 0
+
     fun validatePveDinoDecayPeriodMultiplier() = pveDinoDecayPeriodMultiplier >= 0
+
     fun validateOverrideOfficialDifficulty() = overrideOfficialDifficulty >= 0
+
     fun validateOxygenSwimSpeed() = oxygenSwimSpeedStatMultiplier >= 0
+
     fun validateImplantSuicideCd() = implantSuicideCd >= 0
+
     fun validateKickIdlePlayersPeriod() = kickIdlePlayersPeriod >= 0
+
     fun validateMinimumDinoReuploadInterval() = minimumDinoReuploadInterval == null || minimumDinoReuploadInterval >= 0
-    fun validateTributeExpirations() = listOf(
-        tributeCharacterExpirationSeconds,
-        tributeDinoExpirationSeconds,
-        tributeItemExpirationSeconds,
-    ).all { it == null || it >= 0 }
+
+    fun validateTributeExpirations() =
+        listOf(
+            tributeCharacterExpirationSeconds,
+            tributeDinoExpirationSeconds,
+            tributeItemExpirationSeconds,
+        ).all { it == null || it >= 0 }
+
     fun validateRconServerGameLogBuffer() = rconServerGameLogBuffer >= 0
+
     fun validateMaxTributeDinos() = maxTributeDinos >= 20 && maxTributeDinos <= 100
+
     fun validateMaxTributeItems() = maxTributeItems >= 50 && maxTributeItems <= 100
+
     fun validateBanListUrl() = banListUrl == null || (banListUrl.isNotBlank() && banListUrl.isValidUrl())
-    fun validateBadWordListUrl() = badWordListUrl == null || (badWordListUrl.isNotBlank() && badWordListUrl.isValidUrl())
-    fun validateBadWordWhiteListUrl() = badWordWhiteListUrl == null || (badWordWhiteListUrl.isNotBlank() && badWordWhiteListUrl.isValidUrl())
+
+    fun validateBadWordListUrl() =
+        badWordListUrl == null || (badWordListUrl.isNotBlank() && badWordListUrl.isValidUrl())
+
+    fun validateBadWordWhiteListUrl() =
+        badWordWhiteListUrl == null || (badWordWhiteListUrl.isNotBlank() && badWordWhiteListUrl.isValidUrl())
+
     fun validateAdminListUrl() = adminListUrl == null || (adminListUrl.isNotBlank() && adminListUrl.isValidUrl())
-    fun validateCosmeticWhitelistOverride() = cosmeticWhitelistOverride == null || (cosmeticWhitelistOverride.isNotBlank() && cosmeticWhitelistOverride.isValidUrl())
+
+    fun validateCosmeticWhitelistOverride() =
+        cosmeticWhitelistOverride == null ||
+            (cosmeticWhitelistOverride.isNotBlank() && cosmeticWhitelistOverride.isValidUrl())
+
     fun validateUpdateAllowedCheatersInterval() = updateAllowedCheatersInterval >= 0
-    fun validateCustomDynamicConfigUrl() = customDynamicConfigUrl == null || (customDynamicConfigUrl.isNotBlank() && customDynamicConfigUrl.isValidUrl())
+
+    fun validateCustomDynamicConfigUrl() =
+        customDynamicConfigUrl == null || (customDynamicConfigUrl.isNotBlank() && customDynamicConfigUrl.isValidUrl())
+
     fun validateTribeNameChangeCooldown() = tribeNameChangeCooldown >= 0
-    fun validate() = validateAutoSavePeriodMinutes() && validateActiveMods() && validateActiveMapMod() && validateDifficultyOffset() && validateStructureMultipliers() && validateStructureLimits() && validateStructurePickup() && validateStructureDecay() && validateItemStack() && validateDinoFoodDrain() && validateSoftTameLimits() && validatePreventOfflinePvPInterval() && validatePveDinoDecayPeriodMultiplier() && validateOverrideOfficialDifficulty() && validateOxygenSwimSpeed() && validateImplantSuicideCd() && validateKickIdlePlayersPeriod() && validateRconServerGameLogBuffer() && validateMaxTributeDinos() && validateMaxTributeItems() && validateBanListUrl() && validateBadWordListUrl() && validateBadWordWhiteListUrl() && validateAdminListUrl() && validateCosmeticWhitelistOverride() && validateUpdateAllowedCheatersInterval() && validateCustomDynamicConfigUrl() && validateTribeNameChangeCooldown() && validateMinimumDinoReuploadInterval() && validateTributeExpirations()
+
+    fun validate() =
+        validateAutoSavePeriodMinutes() &&
+            validateActiveMods() &&
+            validateActiveMapMod() &&
+            validateDifficultyOffset() &&
+            validateStructureMultipliers() &&
+            validateStructureLimits() &&
+            validateStructurePickup() &&
+            validateStructureDecay() &&
+            validateItemStack() &&
+            validateDinoFoodDrain() &&
+            validateSoftTameLimits() &&
+            validatePreventOfflinePvPInterval() &&
+            validatePveDinoDecayPeriodMultiplier() &&
+            validateOverrideOfficialDifficulty() &&
+            validateOxygenSwimSpeed() &&
+            validateImplantSuicideCd() &&
+            validateKickIdlePlayersPeriod() &&
+            validateRconServerGameLogBuffer() &&
+            validateMaxTributeDinos() &&
+            validateMaxTributeItems() &&
+            validateBanListUrl() &&
+            validateBadWordListUrl() &&
+            validateBadWordWhiteListUrl() &&
+            validateAdminListUrl() &&
+            validateCosmeticWhitelistOverride() &&
+            validateUpdateAllowedCheatersInterval() &&
+            validateCustomDynamicConfigUrl() &&
+            validateTribeNameChangeCooldown() &&
+            validateMinimumDinoReuploadInterval() &&
+            validateTributeExpirations()
 }
 
 @IniSerializable
@@ -393,12 +460,12 @@ data class GameUserSettings(
     val messageOfTheDay: MessageOfTheDay = MessageOfTheDay(),
     @IniSection
     val serverSettings: ServerSettings = ServerSettings(),
-
-    ) : WithIgnored {
+) : WithIgnored {
     companion object {
-        fun createForNewServer(name: String) = GameUserSettings(
-            sessionSettings = SessionSettings("$name Server hosted by JensvandeWiel/ArkAscendedServerManager"),
-        )
+        fun createForNewServer(name: String) =
+            GameUserSettings(
+                sessionSettings = SessionSettings("$name Server hosted by JensvandeWiel/ArkAscendedServerManager"),
+            )
     }
 
     fun validate() = sessionSettings.validate() && messageOfTheDay.validate() && serverSettings.validate()
@@ -416,4 +483,3 @@ data class GameUserSettings(
         }
     }
 }
-

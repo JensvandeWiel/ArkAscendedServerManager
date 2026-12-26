@@ -5,7 +5,17 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import arkascendedservermanager.ui.generated.resources.*
+import arkascendedservermanager.ui.generated.resources.Res
+import arkascendedservermanager.ui.generated.resources.server_details_enable_tribute_downloads_hint
+import arkascendedservermanager.ui.generated.resources.server_details_enable_tribute_downloads_label
+import arkascendedservermanager.ui.generated.resources.server_details_foreign_dino_downloads_hint
+import arkascendedservermanager.ui.generated.resources.server_details_foreign_dino_downloads_label
+import arkascendedservermanager.ui.generated.resources.server_details_no_dinosaur_downloads_hint
+import arkascendedservermanager.ui.generated.resources.server_details_no_dinosaur_downloads_label
+import arkascendedservermanager.ui.generated.resources.server_details_no_item_downloads_hint
+import arkascendedservermanager.ui.generated.resources.server_details_no_item_downloads_label
+import arkascendedservermanager.ui.generated.resources.server_details_no_survivor_downloads_hint
+import arkascendedservermanager.ui.generated.resources.server_details_no_survivor_downloads_label
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import eu.wynq.arkascendedservermanager.ui.components.CheckboxSectionHeader
 import eu.wynq.arkascendedservermanager.ui.components.FormCheckboxField
@@ -47,7 +57,7 @@ fun TributeDownloadSection(component: ServerComponent) {
                 },
                 label = noSurvivorDownloadsLabel,
                 hint = noSurvivorDownloadsHint,
-                enabled = !gameUserSettings.serverSettings.noTributeDownloads
+                enabled = !gameUserSettings.serverSettings.noTributeDownloads,
             )
             FormCheckboxField(
                 gameUserSettings.serverSettings.preventDownloadItems,
@@ -58,7 +68,7 @@ fun TributeDownloadSection(component: ServerComponent) {
                 },
                 label = noItemDownloadsLabel,
                 hint = noItemDownloadsHint,
-                enabled = !gameUserSettings.serverSettings.noTributeDownloads
+                enabled = !gameUserSettings.serverSettings.noTributeDownloads,
             )
             FormCheckboxField(
                 gameUserSettings.serverSettings.preventDownloadDinos,
@@ -69,7 +79,7 @@ fun TributeDownloadSection(component: ServerComponent) {
                 },
                 label = noDinosaurDownloadsLabel,
                 hint = noDinosaurDownloadsHint,
-                enabled = !gameUserSettings.serverSettings.noTributeDownloads
+                enabled = !gameUserSettings.serverSettings.noTributeDownloads,
             )
         }
         FormCheckboxField(
@@ -81,7 +91,7 @@ fun TributeDownloadSection(component: ServerComponent) {
             },
             label = foreignDinoDownloadsLabel,
             hint = foreignDinoDownloadsHint,
-            enabled = !gameUserSettings.serverSettings.noTributeDownloads
+            enabled = !gameUserSettings.serverSettings.noTributeDownloads,
         )
     }
 }

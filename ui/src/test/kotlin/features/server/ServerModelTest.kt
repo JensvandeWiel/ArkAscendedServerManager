@@ -12,17 +12,21 @@ import kotlin.uuid.Uuid
 
 @OptIn(ExperimentalUuidApi::class)
 class ServerModelTest {
+    private val absolutePath =
+        java.nio.file.Path
+            .of("")
+            .toAbsolutePath()
+            .toString()
 
-    private val absolutePath = java.nio.file.Path.of("").toAbsolutePath().toString()
-
-    private fun server() = Server(
-        id = Uuid.parse("123e4567-e89b-12d3-a456-426614174000"),
-        profileName = "UI Test Server",
-        installationLocation = absolutePath,
-        settings = Settings(),
-        gameUserSettings = GameUserSettings(),
-        game = Game(),
-    )
+    private fun server() =
+        Server(
+            id = Uuid.parse("123e4567-e89b-12d3-a456-426614174000"),
+            profileName = "UI Test Server",
+            installationLocation = absolutePath,
+            settings = Settings(),
+            gameUserSettings = GameUserSettings(),
+            game = Game(),
+        )
 
     @Test
     fun `empty model is neither valid nor savable`() {
@@ -49,18 +53,20 @@ class ServerModelTest {
     @Test
     fun `invalid edits cannot be saved`() {
         val original = server()
-        val blankName = ServerModel(
-            server = original.copy(profileName = " "),
-            initialServer = original,
-        )
+        val blankName =
+            ServerModel(
+                server = original.copy(profileName = " "),
+                initialServer = original,
+            )
         assertTrue(blankName.isDirty())
         assertFalse(blankName.isValid())
         assertFalse(blankName.canSave())
 
-        val relativeLocation = ServerModel(
-            server = original.copy(installationLocation = "relative\\ark"),
-            initialServer = original,
-        )
+        val relativeLocation =
+            ServerModel(
+                server = original.copy(installationLocation = "relative\\ark"),
+                initialServer = original,
+            )
         assertTrue(relativeLocation.isDirty())
         assertFalse(relativeLocation.isValid())
         assertFalse(relativeLocation.canSave())

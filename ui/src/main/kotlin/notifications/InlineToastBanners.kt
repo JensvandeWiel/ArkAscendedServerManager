@@ -24,8 +24,8 @@ import org.jetbrains.jewel.ui.component.InlineErrorBanner
 import org.jetbrains.jewel.ui.component.InlineInformationBanner
 import org.jetbrains.jewel.ui.component.InlineSuccessBanner
 import org.jetbrains.jewel.ui.component.InlineWarningBanner
-import org.jetbrains.jewel.ui.icons.AllIconsKeys
 import org.jetbrains.jewel.ui.icon.IconKey
+import org.jetbrains.jewel.ui.icons.AllIconsKeys
 import org.jetbrains.jewel.ui.theme.inlineBannerStyle
 
 enum class ToastBannerType {
@@ -82,19 +82,20 @@ object ToastBannerManager {
         linkActions: List<ToastLinkAction> = emptyList(),
         iconActions: List<ToastIconAction> = emptyList(),
         timeoutMillis: Long? = 3_000L,
-    ): Long = show(
-        ToastBanner(
-            id = 0L,
-            type = type,
-            text = text,
-            title = title,
-            showIcon = showIcon,
-            iconKey = iconKey,
-            linkActions = linkActions,
-            iconActions = iconActions,
-            timeoutMillis = timeoutMillis,
+    ): Long =
+        show(
+            ToastBanner(
+                id = 0L,
+                type = type,
+                text = text,
+                title = title,
+                showIcon = showIcon,
+                iconKey = iconKey,
+                linkActions = linkActions,
+                iconActions = iconActions,
+                timeoutMillis = timeoutMillis,
+            ),
         )
-    )
 
     fun dismiss(id: Long) {
         _toasts.value = _toasts.value.filterNot { it.id == id }
@@ -147,294 +148,335 @@ private fun ToastInlineBanner(
     onDismiss: () -> Unit,
 ) {
     val closeDescription = stringResource(Res.string.toast_action_close_content_description)
-    val defaultIconActions = listOf(
-        ToastIconAction(
-            iconKey = AllIconsKeys.General.Close,
-            contentDescription = closeDescription,
-            dismissOnClick = true,
+    val defaultIconActions =
+        listOf(
+            ToastIconAction(
+                iconKey = AllIconsKeys.General.Close,
+                contentDescription = closeDescription,
+                dismissOnClick = true,
+            ),
         )
-    )
     val iconActions = toast.iconActions + defaultIconActions
 
     when (toast.type) {
-        ToastBannerType.INFO -> when {
-            !toast.showIcon -> InlineInformationBanner(
-                style = JewelTheme.inlineBannerStyle.information,
-                title = toast.title,
-                text = toast.text,
-                icon = null,
-                linkActions = {
-                    toast.linkActions.forEach { action ->
-                        action(action.label) {
-                            action.onClick()
-                            if (action.dismissOnClick) onDismiss()
-                        }
-                    }
-                },
-                iconActions = {
-                    iconActions.forEach { action ->
-                        iconAction(action.iconKey, action.contentDescription, action.tooltip) {
-                            action.onClick()
-                            if (action.dismissOnClick) onDismiss()
-                        }
-                    }
-                },
-            )
+        ToastBannerType.INFO ->
+            when {
+                !toast.showIcon ->
+                    InlineInformationBanner(
+                        style = JewelTheme.inlineBannerStyle.information,
+                        title = toast.title,
+                        text = toast.text,
+                        icon = null,
+                        linkActions = {
+                            toast.linkActions.forEach { action ->
+                                action(action.label) {
+                                    action.onClick()
+                                    if (action.dismissOnClick) onDismiss()
+                                }
+                            }
+                        },
+                        iconActions = {
+                            iconActions.forEach { action ->
+                                iconAction(action.iconKey, action.contentDescription, action.tooltip) {
+                                    action.onClick()
+                                    if (action.dismissOnClick) onDismiss()
+                                }
+                            }
+                        },
+                    )
 
-            toast.iconKey != null -> InlineInformationBanner(
-                style = JewelTheme.inlineBannerStyle.information,
-                title = toast.title,
-                text = toast.text,
-                icon = { Icon(toast.iconKey, contentDescription = null, modifier = Modifier.padding(end = 4.dp)) },
-                linkActions = {
-                    toast.linkActions.forEach { action ->
-                        action(action.label) {
-                            action.onClick()
-                            if (action.dismissOnClick) onDismiss()
-                        }
-                    }
-                },
-                iconActions = {
-                    iconActions.forEach { action ->
-                        iconAction(action.iconKey, action.contentDescription, action.tooltip) {
-                            action.onClick()
-                            if (action.dismissOnClick) onDismiss()
-                        }
-                    }
-                },
-            )
+                toast.iconKey != null ->
+                    InlineInformationBanner(
+                        style = JewelTheme.inlineBannerStyle.information,
+                        title = toast.title,
+                        text = toast.text,
+                        icon = {
+                            Icon(
+                                toast.iconKey,
+                                contentDescription = null,
+                                modifier = Modifier.padding(end = 4.dp),
+                            )
+                        },
+                        linkActions = {
+                            toast.linkActions.forEach { action ->
+                                action(action.label) {
+                                    action.onClick()
+                                    if (action.dismissOnClick) onDismiss()
+                                }
+                            }
+                        },
+                        iconActions = {
+                            iconActions.forEach { action ->
+                                iconAction(action.iconKey, action.contentDescription, action.tooltip) {
+                                    action.onClick()
+                                    if (action.dismissOnClick) onDismiss()
+                                }
+                            }
+                        },
+                    )
 
-            else -> InlineInformationBanner(
-                style = JewelTheme.inlineBannerStyle.information,
-                title = toast.title,
-                text = toast.text,
-                linkActions = {
-                    toast.linkActions.forEach { action ->
-                        action(action.label) {
-                            action.onClick()
-                            if (action.dismissOnClick) onDismiss()
-                        }
-                    }
-                },
-                iconActions = {
-                    iconActions.forEach { action ->
-                        iconAction(action.iconKey, action.contentDescription, action.tooltip) {
-                            action.onClick()
-                            if (action.dismissOnClick) onDismiss()
-                        }
-                    }
-                },
-            )
-        }
+                else ->
+                    InlineInformationBanner(
+                        style = JewelTheme.inlineBannerStyle.information,
+                        title = toast.title,
+                        text = toast.text,
+                        linkActions = {
+                            toast.linkActions.forEach { action ->
+                                action(action.label) {
+                                    action.onClick()
+                                    if (action.dismissOnClick) onDismiss()
+                                }
+                            }
+                        },
+                        iconActions = {
+                            iconActions.forEach { action ->
+                                iconAction(action.iconKey, action.contentDescription, action.tooltip) {
+                                    action.onClick()
+                                    if (action.dismissOnClick) onDismiss()
+                                }
+                            }
+                        },
+                    )
+            }
 
-        ToastBannerType.SUCCESS -> when {
-            !toast.showIcon -> InlineSuccessBanner(
-                style = JewelTheme.inlineBannerStyle.success,
-                title = toast.title,
-                text = toast.text,
-                icon = null,
-                linkActions = {
-                    toast.linkActions.forEach { action ->
-                        action(action.label) {
-                            action.onClick()
-                            if (action.dismissOnClick) onDismiss()
-                        }
-                    }
-                },
-                iconActions = {
-                    iconActions.forEach { action ->
-                        iconAction(action.iconKey, action.contentDescription, action.tooltip) {
-                            action.onClick()
-                            if (action.dismissOnClick) onDismiss()
-                        }
-                    }
-                },
-            )
+        ToastBannerType.SUCCESS ->
+            when {
+                !toast.showIcon ->
+                    InlineSuccessBanner(
+                        style = JewelTheme.inlineBannerStyle.success,
+                        title = toast.title,
+                        text = toast.text,
+                        icon = null,
+                        linkActions = {
+                            toast.linkActions.forEach { action ->
+                                action(action.label) {
+                                    action.onClick()
+                                    if (action.dismissOnClick) onDismiss()
+                                }
+                            }
+                        },
+                        iconActions = {
+                            iconActions.forEach { action ->
+                                iconAction(action.iconKey, action.contentDescription, action.tooltip) {
+                                    action.onClick()
+                                    if (action.dismissOnClick) onDismiss()
+                                }
+                            }
+                        },
+                    )
 
-            toast.iconKey != null -> InlineSuccessBanner(
-                style = JewelTheme.inlineBannerStyle.success,
-                title = toast.title,
-                text = toast.text,
-                icon = { Icon(toast.iconKey, contentDescription = null, modifier = Modifier.padding(end = 4.dp)) },
-                linkActions = {
-                    toast.linkActions.forEach { action ->
-                        action(action.label) {
-                            action.onClick()
-                            if (action.dismissOnClick) onDismiss()
-                        }
-                    }
-                },
-                iconActions = {
-                    iconActions.forEach { action ->
-                        iconAction(action.iconKey, action.contentDescription, action.tooltip) {
-                            action.onClick()
-                            if (action.dismissOnClick) onDismiss()
-                        }
-                    }
-                },
-            )
+                toast.iconKey != null ->
+                    InlineSuccessBanner(
+                        style = JewelTheme.inlineBannerStyle.success,
+                        title = toast.title,
+                        text = toast.text,
+                        icon = {
+                            Icon(
+                                toast.iconKey,
+                                contentDescription = null,
+                                modifier = Modifier.padding(end = 4.dp),
+                            )
+                        },
+                        linkActions = {
+                            toast.linkActions.forEach { action ->
+                                action(action.label) {
+                                    action.onClick()
+                                    if (action.dismissOnClick) onDismiss()
+                                }
+                            }
+                        },
+                        iconActions = {
+                            iconActions.forEach { action ->
+                                iconAction(action.iconKey, action.contentDescription, action.tooltip) {
+                                    action.onClick()
+                                    if (action.dismissOnClick) onDismiss()
+                                }
+                            }
+                        },
+                    )
 
-            else -> InlineSuccessBanner(
-                style = JewelTheme.inlineBannerStyle.success,
-                title = toast.title,
-                text = toast.text,
-                linkActions = {
-                    toast.linkActions.forEach { action ->
-                        action(action.label) {
-                            action.onClick()
-                            if (action.dismissOnClick) onDismiss()
-                        }
-                    }
-                },
-                iconActions = {
-                    iconActions.forEach { action ->
-                        iconAction(action.iconKey, action.contentDescription, action.tooltip) {
-                            action.onClick()
-                            if (action.dismissOnClick) onDismiss()
-                        }
-                    }
-                },
-            )
-        }
+                else ->
+                    InlineSuccessBanner(
+                        style = JewelTheme.inlineBannerStyle.success,
+                        title = toast.title,
+                        text = toast.text,
+                        linkActions = {
+                            toast.linkActions.forEach { action ->
+                                action(action.label) {
+                                    action.onClick()
+                                    if (action.dismissOnClick) onDismiss()
+                                }
+                            }
+                        },
+                        iconActions = {
+                            iconActions.forEach { action ->
+                                iconAction(action.iconKey, action.contentDescription, action.tooltip) {
+                                    action.onClick()
+                                    if (action.dismissOnClick) onDismiss()
+                                }
+                            }
+                        },
+                    )
+            }
 
-        ToastBannerType.WARNING -> when {
-            !toast.showIcon -> InlineWarningBanner(
-                style = JewelTheme.inlineBannerStyle.warning,
-                title = toast.title,
-                text = toast.text,
-                icon = null,
-                linkActions = {
-                    toast.linkActions.forEach { action ->
-                        action(action.label) {
-                            action.onClick()
-                            if (action.dismissOnClick) onDismiss()
-                        }
-                    }
-                },
-                iconActions = {
-                    iconActions.forEach { action ->
-                        iconAction(action.iconKey, action.contentDescription, action.tooltip) {
-                            action.onClick()
-                            if (action.dismissOnClick) onDismiss()
-                        }
-                    }
-                },
-            )
+        ToastBannerType.WARNING ->
+            when {
+                !toast.showIcon ->
+                    InlineWarningBanner(
+                        style = JewelTheme.inlineBannerStyle.warning,
+                        title = toast.title,
+                        text = toast.text,
+                        icon = null,
+                        linkActions = {
+                            toast.linkActions.forEach { action ->
+                                action(action.label) {
+                                    action.onClick()
+                                    if (action.dismissOnClick) onDismiss()
+                                }
+                            }
+                        },
+                        iconActions = {
+                            iconActions.forEach { action ->
+                                iconAction(action.iconKey, action.contentDescription, action.tooltip) {
+                                    action.onClick()
+                                    if (action.dismissOnClick) onDismiss()
+                                }
+                            }
+                        },
+                    )
 
-            toast.iconKey != null -> InlineWarningBanner(
-                style = JewelTheme.inlineBannerStyle.warning,
-                title = toast.title,
-                text = toast.text,
-                icon = { Icon(toast.iconKey, contentDescription = null, modifier = Modifier.padding(end = 4.dp)) },
-                linkActions = {
-                    toast.linkActions.forEach { action ->
-                        action(action.label) {
-                            action.onClick()
-                            if (action.dismissOnClick) onDismiss()
-                        }
-                    }
-                },
-                iconActions = {
-                    iconActions.forEach { action ->
-                        iconAction(action.iconKey, action.contentDescription, action.tooltip) {
-                            action.onClick()
-                            if (action.dismissOnClick) onDismiss()
-                        }
-                    }
-                },
-            )
+                toast.iconKey != null ->
+                    InlineWarningBanner(
+                        style = JewelTheme.inlineBannerStyle.warning,
+                        title = toast.title,
+                        text = toast.text,
+                        icon = {
+                            Icon(
+                                toast.iconKey,
+                                contentDescription = null,
+                                modifier = Modifier.padding(end = 4.dp),
+                            )
+                        },
+                        linkActions = {
+                            toast.linkActions.forEach { action ->
+                                action(action.label) {
+                                    action.onClick()
+                                    if (action.dismissOnClick) onDismiss()
+                                }
+                            }
+                        },
+                        iconActions = {
+                            iconActions.forEach { action ->
+                                iconAction(action.iconKey, action.contentDescription, action.tooltip) {
+                                    action.onClick()
+                                    if (action.dismissOnClick) onDismiss()
+                                }
+                            }
+                        },
+                    )
 
-            else -> InlineWarningBanner(
-                style = JewelTheme.inlineBannerStyle.warning,
-                title = toast.title,
-                text = toast.text,
-                linkActions = {
-                    toast.linkActions.forEach { action ->
-                        action(action.label) {
-                            action.onClick()
-                            if (action.dismissOnClick) onDismiss()
-                        }
-                    }
-                },
-                iconActions = {
-                    iconActions.forEach { action ->
-                        iconAction(action.iconKey, action.contentDescription, action.tooltip) {
-                            action.onClick()
-                            if (action.dismissOnClick) onDismiss()
-                        }
-                    }
-                },
-            )
-        }
+                else ->
+                    InlineWarningBanner(
+                        style = JewelTheme.inlineBannerStyle.warning,
+                        title = toast.title,
+                        text = toast.text,
+                        linkActions = {
+                            toast.linkActions.forEach { action ->
+                                action(action.label) {
+                                    action.onClick()
+                                    if (action.dismissOnClick) onDismiss()
+                                }
+                            }
+                        },
+                        iconActions = {
+                            iconActions.forEach { action ->
+                                iconAction(action.iconKey, action.contentDescription, action.tooltip) {
+                                    action.onClick()
+                                    if (action.dismissOnClick) onDismiss()
+                                }
+                            }
+                        },
+                    )
+            }
 
-        ToastBannerType.ERROR -> when {
-            !toast.showIcon -> InlineErrorBanner(
-                style = JewelTheme.inlineBannerStyle.error,
-                title = toast.title,
-                text = toast.text,
-                icon = null,
-                linkActions = {
-                    toast.linkActions.forEach { action ->
-                        action(action.label) {
-                            action.onClick()
-                            if (action.dismissOnClick) onDismiss()
-                        }
-                    }
-                },
-                iconActions = {
-                    iconActions.forEach { action ->
-                        iconAction(action.iconKey, action.contentDescription, action.tooltip) {
-                            action.onClick()
-                            if (action.dismissOnClick) onDismiss()
-                        }
-                    }
-                },
-            )
+        ToastBannerType.ERROR ->
+            when {
+                !toast.showIcon ->
+                    InlineErrorBanner(
+                        style = JewelTheme.inlineBannerStyle.error,
+                        title = toast.title,
+                        text = toast.text,
+                        icon = null,
+                        linkActions = {
+                            toast.linkActions.forEach { action ->
+                                action(action.label) {
+                                    action.onClick()
+                                    if (action.dismissOnClick) onDismiss()
+                                }
+                            }
+                        },
+                        iconActions = {
+                            iconActions.forEach { action ->
+                                iconAction(action.iconKey, action.contentDescription, action.tooltip) {
+                                    action.onClick()
+                                    if (action.dismissOnClick) onDismiss()
+                                }
+                            }
+                        },
+                    )
 
-            toast.iconKey != null -> InlineErrorBanner(
-                style = JewelTheme.inlineBannerStyle.error,
-                title = toast.title,
-                text = toast.text,
-                icon = { Icon(toast.iconKey, contentDescription = null, modifier = Modifier.padding(end = 4.dp)) },
-                linkActions = {
-                    toast.linkActions.forEach { action ->
-                        action(action.label) {
-                            action.onClick()
-                            if (action.dismissOnClick) onDismiss()
-                        }
-                    }
-                },
-                iconActions = {
-                    iconActions.forEach { action ->
-                        iconAction(action.iconKey, action.contentDescription, action.tooltip) {
-                            action.onClick()
-                            if (action.dismissOnClick) onDismiss()
-                        }
-                    }
-                },
-            )
+                toast.iconKey != null ->
+                    InlineErrorBanner(
+                        style = JewelTheme.inlineBannerStyle.error,
+                        title = toast.title,
+                        text = toast.text,
+                        icon = {
+                            Icon(
+                                toast.iconKey,
+                                contentDescription = null,
+                                modifier = Modifier.padding(end = 4.dp),
+                            )
+                        },
+                        linkActions = {
+                            toast.linkActions.forEach { action ->
+                                action(action.label) {
+                                    action.onClick()
+                                    if (action.dismissOnClick) onDismiss()
+                                }
+                            }
+                        },
+                        iconActions = {
+                            iconActions.forEach { action ->
+                                iconAction(action.iconKey, action.contentDescription, action.tooltip) {
+                                    action.onClick()
+                                    if (action.dismissOnClick) onDismiss()
+                                }
+                            }
+                        },
+                    )
 
-            else -> InlineErrorBanner(
-                style = JewelTheme.inlineBannerStyle.error,
-                title = toast.title,
-                text = toast.text,
-                linkActions = {
-                    toast.linkActions.forEach { action ->
-                        action(action.label) {
-                            action.onClick()
-                            if (action.dismissOnClick) onDismiss()
-                        }
-                    }
-                },
-                iconActions = {
-                    iconActions.forEach { action ->
-                        iconAction(action.iconKey, action.contentDescription, action.tooltip) {
-                            action.onClick()
-                            if (action.dismissOnClick) onDismiss()
-                        }
-                    }
-                },
-            )
-        }
+                else ->
+                    InlineErrorBanner(
+                        style = JewelTheme.inlineBannerStyle.error,
+                        title = toast.title,
+                        text = toast.text,
+                        linkActions = {
+                            toast.linkActions.forEach { action ->
+                                action(action.label) {
+                                    action.onClick()
+                                    if (action.dismissOnClick) onDismiss()
+                                }
+                            }
+                        },
+                        iconActions = {
+                            iconActions.forEach { action ->
+                                iconAction(action.iconKey, action.contentDescription, action.tooltip) {
+                                    action.onClick()
+                                    if (action.dismissOnClick) onDismiss()
+                                }
+                            }
+                        },
+                    )
+            }
     }
 }

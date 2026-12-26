@@ -5,7 +5,6 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class UpdateChannelTest {
-
     @Test
     fun `stable final release wins over the latest rc`() {
         assertTrue(shouldPreferStable("0.18.0", "0.18.0-rc2"))

@@ -6,7 +6,6 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class HelpersTest {
-
     @Test
     fun `opening a missing folder fails with a result instead of throwing`() {
         val result = openFolderInExplorer("Z:\\definitely-missing-aasm-folder")

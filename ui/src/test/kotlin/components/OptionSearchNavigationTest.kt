@@ -5,7 +5,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNull
 
 class OptionSearchNavigationTest {
-
     @Test
     fun `select stores target and increments token while clear resets target`() {
         val navigation = OptionSearchNavigation()

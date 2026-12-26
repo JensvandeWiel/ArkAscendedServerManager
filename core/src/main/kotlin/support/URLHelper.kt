@@ -15,7 +15,7 @@ fun String.isValidUrl(): Boolean {
     }
     return try {
         Url(trimmed).host.isNotBlank()
-    } catch (e: URLParserException) {
+    } catch (_: URLParserException) {
         false
     }
 }

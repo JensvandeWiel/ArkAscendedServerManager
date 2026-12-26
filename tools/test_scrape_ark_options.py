@@ -129,15 +129,23 @@ class ParseTests(unittest.TestCase):
             "Configuration Files > GameUserSettings.ini > [ServerSettings]",
         )
         # Game.ini grouping headings are collapsed, bracketed subsections are kept.
-        self.assertEqual(self.by_name["DinoSpawnWeightMultipliers"]["Location"], "Configuration Files > Game.ini")
-        self.assertEqual(self.by_name["ModIDS"]["Location"], "Configuration Files > Game.ini > [ModInstaller]")
+        self.assertEqual(
+            self.by_name["DinoSpawnWeightMultipliers"]["Location"], "Configuration Files > Game.ini"
+        )
+        self.assertEqual(
+            self.by_name["ModIDS"]["Location"], "Configuration Files > Game.ini > [ModInstaller]"
+        )
         self.assertEqual(self.by_name["XPMultiplier"]["Location"], "DynamicConfig")
 
     def test_multiline_values_keep_indentation(self):
         info = self.by_name["MultiLine"]["info"]
         self.assertIn("first line", info)
         self.assertIn("\r\n  second line with indentation", info)
-        self.assertTrue(self.by_name["MultiLine"]["version"].endswith("[[ARK: Survival Ascended/Patch/77.0|70.0]]"))
+        self.assertTrue(
+            self.by_name["MultiLine"]["version"].endswith(
+                "[[ARK: Survival Ascended/Patch/77.0|70.0]]"
+            )
+        )
 
     def test_inline_close_does_not_swallow_next_template(self):
         self.assertEqual(self.by_name["InlineClose"]["info"], "ends inline")

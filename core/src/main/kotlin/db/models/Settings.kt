@@ -10,18 +10,26 @@ object SettingsTable : IntIdTable("settings") {
     val steamcmd_path = varchar("steamcmd_path", 255).default("C:\\\\steamcmd")
 }
 
-class SettingsEntity(id: EntityID<Int>) : IntEntity(id) {
+// Property names mirror SQL column names in Flyway migrations.
+@Suppress("ktlint:standard:property-naming")
+class SettingsEntity(
+    id: EntityID<Int>,
+) : IntEntity(id) {
     companion object : IntEntityClass<SettingsEntity>(SettingsTable)
+
     var data_path by SettingsTable.data_path
     var steamcmd_path by SettingsTable.steamcmd_path
 }
 
-data class Settings(val dataPath: String = "C:\\aasm", val steamcmdPath: String = "C:\\steamcmd") {
+data class Settings(
+    val dataPath: String = "C:\\aasm",
+    val steamcmdPath: String = "C:\\steamcmd",
+) {
     companion object {
-        fun fromEntity(entity: SettingsEntity) = Settings(
-            dataPath = entity.data_path,
-            steamcmdPath = entity.steamcmd_path
-        )
+        fun fromEntity(entity: SettingsEntity) =
+            Settings(
+                dataPath = entity.data_path,
+                steamcmdPath = entity.steamcmd_path,
+            )
     }
-
 }

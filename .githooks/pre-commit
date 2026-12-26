@@ -1,0 +1,40 @@
+#!/usr/bin/env sh
+set -eu
+
+# 1. Verify protected guardrail files are intact.
+if command -v python >/dev/null 2>&1; then
+    PYTHON=python
+elif command -v python3 >/dev/null 2>&1; then
+    PYTHON=python3
+else
+    echo "pre-commit: python not found; cannot verify guard files." >&2
+    exit 1
+fi
+
+"$PYTHON" tools/verify-guard-files.py
+
+# 2. Check Rust formatting when Rust files are staged.
+STAGED_RS=$(git diff --cached --name-only --diff-filter=ACMR -- '*.rs' || true)
+if [ -n "$STAGED_RS" ]; then
+    if command -v cargo >/dev/null 2>&1; then
+        cargo fmt --manifest-path core-native/Cargo.toml -- --check
+        cargo fmt --manifest-path overseer/Cargo.toml -- --check
+    else
+        echo "pre-commit: cargo not found; skipping rustfmt check." >&2
+    fi
+fi
+
+# 3. Run ruff on staged Python files if ruff is installed.
+STAGED_PY=$(git diff --cached --name-only --diff-filter=ACMR -- 'tools/*.py' || true)
+if [ -n "$STAGED_PY" ] && command -v ruff >/dev/null 2>&1; then
+    # shellcheck disable=SC2086
+    ruff check $STAGED_PY
+    # shellcheck disable=SC2086
+    ruff format --check $STAGED_PY
+fi
+
+# 4. Run ktlint check when Kotlin files are staged.
+STAGED_KT=$(git diff --cached --name-only --diff-filter=ACMR -- '*.kt' '*.kts' || true)
+if [ -n "$STAGED_KT" ]; then
+    ./gradlew ktlintCheck --console=plain
+fi

@@ -5,11 +5,14 @@ import kotlin.reflect.full.findAnnotation
 import kotlin.reflect.jvm.javaField
 
 @Target(AnnotationTarget.FIELD, AnnotationTarget.PROPERTY)
-annotation class DefaultString(val value: String = "")
+annotation class DefaultString(
+    val value: String = "",
+)
 
 @Target(AnnotationTarget.FIELD, AnnotationTarget.PROPERTY)
-annotation class DefaultInt(val value: Int = 0)
-
+annotation class DefaultInt(
+    val value: Int = 0,
+)
 
 val KProperty<*>.defaultValue: Any?
     get() {
@@ -20,9 +23,11 @@ val KProperty<*>.defaultValue: Any?
     }
 
 val KProperty<*>.defaultValueString: String?
-    get() = this.findAnnotation<DefaultString>()?.value
-        ?: this.javaField?.getAnnotation(DefaultString::class.java)?.value
+    get() =
+        this.findAnnotation<DefaultString>()?.value
+            ?: this.javaField?.getAnnotation(DefaultString::class.java)?.value
 
 val KProperty<*>.defaultValueInt: Int?
-    get() = this.findAnnotation<DefaultInt>()?.value
-        ?: this.javaField?.getAnnotation(DefaultInt::class.java)?.value
+    get() =
+        this.findAnnotation<DefaultInt>()?.value
+            ?: this.javaField?.getAnnotation(DefaultInt::class.java)?.value

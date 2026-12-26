@@ -15,3 +15,16 @@ anyhow = "1.0.102"
 
 [build-dependencies]
 winres = "0.1"
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+undocumented_unsafe_blocks = "deny"
+dbg_macro = "deny"
+todo = "warn"

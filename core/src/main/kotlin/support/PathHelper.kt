@@ -1,13 +1,17 @@
 package eu.wynq.arkascendedservermanager.core.support
 
+import java.nio.file.Path
+
 object PathHelper {
-    const val ROOT_PATH = "/.aasm"
-    const val LOG_PATH = "$ROOT_PATH/app.log"
-    const val DB_PATH = "$ROOT_PATH/app.db"
+    const val ROOT_DIR_NAME = ".aasm"
+    const val LOG_FILE_NAME = "app.log"
+    const val DB_FILE_NAME = "app.db"
 
-    fun getAppPath() = System.getProperty("user.home") + ROOT_PATH
+    private fun homeDir(): Path = Path.of(System.getProperty("user.home"))
 
-    fun getLogFilePath() = System.getProperty("user.home") + LOG_PATH
-    fun getDbFilePath() = System.getProperty("user.home") + DB_PATH
+    fun getAppPath(): String = homeDir().resolve(ROOT_DIR_NAME).toString()
 
+    fun getLogFilePath(): String = homeDir().resolve(ROOT_DIR_NAME).resolve(LOG_FILE_NAME).toString()
+
+    fun getDbFilePath(): String = homeDir().resolve(ROOT_DIR_NAME).resolve(DB_FILE_NAME).toString()
 }

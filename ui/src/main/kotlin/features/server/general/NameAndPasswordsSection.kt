@@ -1,7 +1,14 @@
 package eu.wynq.arkascendedservermanager.ui.features.server.general
 
 import androidx.compose.runtime.Composable
-import arkascendedservermanager.ui.generated.resources.*
+import arkascendedservermanager.ui.generated.resources.Res
+import arkascendedservermanager.ui.generated.resources.server_details_admin_password_hint
+import arkascendedservermanager.ui.generated.resources.server_details_admin_password_label
+import arkascendedservermanager.ui.generated.resources.server_details_group_name_and_passwords
+import arkascendedservermanager.ui.generated.resources.server_details_server_name_hint
+import arkascendedservermanager.ui.generated.resources.server_details_server_name_label
+import arkascendedservermanager.ui.generated.resources.server_details_server_password_hint
+import arkascendedservermanager.ui.generated.resources.server_details_server_password_label
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import eu.wynq.arkascendedservermanager.ui.components.FormTextField
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerComponent

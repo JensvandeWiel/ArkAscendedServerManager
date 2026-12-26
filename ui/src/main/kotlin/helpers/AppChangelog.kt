@@ -25,9 +25,11 @@ object AppChangelog {
             return "No changelog entries found for v$normalizedVersion."
         }
 
-        val endIndex = lines.subList(startIndex + 1, lines.size)
-            .indexOfFirst { it.trim().startsWith("## ") }
-            .let { if (it == -1) lines.size else startIndex + 1 + it }
+        val endIndex =
+            lines
+                .subList(startIndex + 1, lines.size)
+                .indexOfFirst { it.trim().startsWith("## ") }
+                .let { if (it == -1) lines.size else startIndex + 1 + it }
 
         return lines
             .subList(startIndex + 1, endIndex)
@@ -37,5 +39,3 @@ object AppChangelog {
             .trim()
     }
 }
-
-

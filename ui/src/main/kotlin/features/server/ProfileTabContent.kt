@@ -16,19 +16,9 @@ import arkascendedservermanager.ui.generated.resources.server_details_profile_na
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import eu.wynq.arkascendedservermanager.ui.components.FormCheckboxField
 import eu.wynq.arkascendedservermanager.ui.components.FormTextField
-import eu.wynq.arkascendedservermanager.ui.features.server.general.ClusterSection
-import eu.wynq.arkascendedservermanager.ui.features.server.general.ClusterTributeSection
-import eu.wynq.arkascendedservermanager.ui.features.server.general.MapAndModsSection
-import eu.wynq.arkascendedservermanager.ui.features.server.general.MotdSection
-import eu.wynq.arkascendedservermanager.ui.features.server.general.NameAndPasswordsSection
-import eu.wynq.arkascendedservermanager.ui.features.server.general.PortsSection
-import eu.wynq.arkascendedservermanager.ui.features.server.general.SavesSection
-import eu.wynq.arkascendedservermanager.ui.features.server.general.ServerOptionsSection
-import eu.wynq.arkascendedservermanager.ui.features.server.general.TributeDownloadSection
-import eu.wynq.arkascendedservermanager.ui.features.server.general.TributeUploadSection
+import eu.wynq.arkascendedservermanager.ui.components.optionScrollState
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.jewel.ui.component.GroupHeader
-import eu.wynq.arkascendedservermanager.ui.components.optionScrollState
 import org.jetbrains.jewel.ui.component.VerticallyScrollableContainer
 import org.jetbrains.jewel.ui.component.scrollbarContentSafePadding
 import kotlin.uuid.ExperimentalUuidApi
@@ -47,7 +37,7 @@ fun ProfileTabContent(component: ServerComponent) {
     VerticallyScrollableContainer(scrollState = optionScrollState()) {
         Column(
             modifier = Modifier.padding(end = scrollbarContentSafePadding()),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
+            verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             model.server?.run {
                 GroupHeader(profileGroupLabel)
@@ -86,5 +76,3 @@ fun ProfileTabContent(component: ServerComponent) {
         }
     }
 }
-
-

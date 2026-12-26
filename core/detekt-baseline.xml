@@ -1,0 +1,154 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>CyclomaticComplexMethod:FileWatcher.kt:fun watchFileContent: Flow&lt;String&gt;</ID>
+    <ID>CyclomaticComplexMethod:GameUserSettings.kt:ServerSettings$fun validate</ID>
+    <ID>CyclomaticComplexMethod:ServersRepository.kt:ServersRepository$fun importServer: Result&lt;Server&gt;</ID>
+    <ID>CyclomaticComplexMethod:Settings.kt:Administration$fun validate</ID>
+    <ID>CyclomaticComplexMethod:Settings.kt:private fun buildStartupArguments: List&lt;String&gt;</ID>
+    <ID>CyclomaticComplexMethod:Settings.kt:private fun parseArgOptionValue: Any?</ID>
+    <ID>FunctionOnlyReturningConstant:Settings.kt:Options$fun validate</ID>
+    <ID>InvalidPackageDeclaration:AcfParserTest.kt:package eu.wynq.arkascendedservermanager.core.support</ID>
+    <ID>InvalidPackageDeclaration:AppHttpClient.kt:package eu.wynq.arkascendedservermanager.core.support</ID>
+    <ID>InvalidPackageDeclaration:ArkRconClient.kt:package eu.wynq.arkascendedservermanager.core.rcon</ID>
+    <ID>InvalidPackageDeclaration:ArkRconClientIntegrationTest.kt:package eu.wynq.arkascendedservermanager.core.rcon</ID>
+    <ID>InvalidPackageDeclaration:AsaApiInstallManager.kt:package eu.wynq.arkascendedservermanager.core.managers</ID>
+    <ID>InvalidPackageDeclaration:AsaApiInstallManagerZipTest.kt:package eu.wynq.arkascendedservermanager.core.managers</ID>
+    <ID>InvalidPackageDeclaration:AsaApiVersionTest.kt:package eu.wynq.arkascendedservermanager.core.managers</ID>
+    <ID>InvalidPackageDeclaration:CatalogEntry.kt:package eu.wynq.arkascendedservermanager.core.catalog</ID>
+    <ID>InvalidPackageDeclaration:CatalogTest.kt:package eu.wynq.arkascendedservermanager.core.catalog</ID>
+    <ID>InvalidPackageDeclaration:ClassMultiplier.kt:package eu.wynq.arkascendedservermanager.core.ini.tables</ID>
+    <ID>InvalidPackageDeclaration:Cluster.kt:package eu.wynq.arkascendedservermanager.core.db.models</ID>
+    <ID>InvalidPackageDeclaration:ClustersRepository.kt:package eu.wynq.arkascendedservermanager.core.db.repositories</ID>
+    <ID>InvalidPackageDeclaration:ConfigCodec.kt:package eu.wynq.arkascendedservermanager.core.support</ID>
+    <ID>InvalidPackageDeclaration:Constants.kt:package eu.wynq.arkascendedservermanager.core.support</ID>
+    <ID>InvalidPackageDeclaration:DatabaseHelper.kt:package eu.wynq.arkascendedservermanager.core.db</ID>
+    <ID>InvalidPackageDeclaration:DatabaseRepositoriesTest.kt:package eu.wynq.arkascendedservermanager.core.db</ID>
+    <ID>InvalidPackageDeclaration:Default.kt:package eu.wynq.arkascendedservermanager.core.server</ID>
+    <ID>InvalidPackageDeclaration:DinoSpawnWeight.kt:package eu.wynq.arkascendedservermanager.core.ini.tables</ID>
+    <ID>InvalidPackageDeclaration:DiscordWebhook.kt:package eu.wynq.arkascendedservermanager.core.support</ID>
+    <ID>InvalidPackageDeclaration:EngramAutoUnlock.kt:package eu.wynq.arkascendedservermanager.core.ini.tables</ID>
+    <ID>InvalidPackageDeclaration:EngramOverride.kt:package eu.wynq.arkascendedservermanager.core.ini.tables</ID>
+    <ID>InvalidPackageDeclaration:FileWatcher.kt:package eu.wynq.arkascendedservermanager.core.support</ID>
+    <ID>InvalidPackageDeclaration:FileWatcherTest.kt:package eu.wynq.arkascendedservermanager.core.support</ID>
+    <ID>InvalidPackageDeclaration:Game.kt:package eu.wynq.arkascendedservermanager.core.ini</ID>
+    <ID>InvalidPackageDeclaration:GameUserSettings.kt:package eu.wynq.arkascendedservermanager.core.ini</ID>
+    <ID>InvalidPackageDeclaration:GetExeVersion.kt:package eu.wynq.arkascendedservermanager.core.support</ID>
+    <ID>InvalidPackageDeclaration:Github.kt:package eu.wynq.arkascendedservermanager.core.support</ID>
+    <ID>InvalidPackageDeclaration:IniRoundTripTest.kt:package eu.wynq.arkascendedservermanager.core.ini</ID>
+    <ID>InvalidPackageDeclaration:InstallManager.kt:package eu.wynq.arkascendedservermanager.core.managers</ID>
+    <ID>InvalidPackageDeclaration:InstallManagerChecksumTest.kt:package eu.wynq.arkascendedservermanager.core.managers</ID>
+    <ID>InvalidPackageDeclaration:LoggerConfigurator.kt:package eu.wynq.arkascendedservermanager.core.support</ID>
+    <ID>InvalidPackageDeclaration:NpcReplacement.kt:package eu.wynq.arkascendedservermanager.core.ini.tables</ID>
+    <ID>InvalidPackageDeclaration:PathHelper.kt:package eu.wynq.arkascendedservermanager.core.support</ID>
+    <ID>InvalidPackageDeclaration:PathValidation.kt:package eu.wynq.arkascendedservermanager.core.support</ID>
+    <ID>InvalidPackageDeclaration:PathValidationTest.kt:package eu.wynq.arkascendedservermanager.core.support</ID>
+    <ID>InvalidPackageDeclaration:PowerManager.kt:package eu.wynq.arkascendedservermanager.core.managers</ID>
+    <ID>InvalidPackageDeclaration:PowerManagerTest.kt:package eu.wynq.arkascendedservermanager.core.managers</ID>
+    <ID>InvalidPackageDeclaration:RconPacket.kt:package eu.wynq.arkascendedservermanager.core.rcon.protocol</ID>
+    <ID>InvalidPackageDeclaration:Server.kt:package eu.wynq.arkascendedservermanager.core.db.models</ID>
+    <ID>InvalidPackageDeclaration:ServerIoTest.kt:package eu.wynq.arkascendedservermanager.core.server</ID>
+    <ID>InvalidPackageDeclaration:ServersRepository.kt:package eu.wynq.arkascendedservermanager.core.db.repositories</ID>
+    <ID>InvalidPackageDeclaration:Settings.kt:package eu.wynq.arkascendedservermanager.core.db.models</ID>
+    <ID>InvalidPackageDeclaration:Settings.kt:package eu.wynq.arkascendedservermanager.core.server</ID>
+    <ID>InvalidPackageDeclaration:SettingsRepository.kt:package eu.wynq.arkascendedservermanager.core.db.repositories</ID>
+    <ID>InvalidPackageDeclaration:SettingsStartupScriptTest.kt:package eu.wynq.arkascendedservermanager.core.server</ID>
+    <ID>InvalidPackageDeclaration:SourceRconPacketTest.kt:package eu.wynq.arkascendedservermanager.core.rcon.protocol</ID>
+    <ID>InvalidPackageDeclaration:StackOverride.kt:package eu.wynq.arkascendedservermanager.core.ini.tables</ID>
+    <ID>InvalidPackageDeclaration:SteamACF.kt:package eu.wynq.arkascendedservermanager.core.support</ID>
+    <ID>InvalidPackageDeclaration:SteamCMDHelper.kt:package eu.wynq.arkascendedservermanager.core.support</ID>
+    <ID>InvalidPackageDeclaration:SteamCMDNet.kt:package eu.wynq.arkascendedservermanager.core.support</ID>
+    <ID>InvalidPackageDeclaration:TableRoundTripTest.kt:package eu.wynq.arkascendedservermanager.core.ini</ID>
+    <ID>InvalidPackageDeclaration:TeleportEntry.kt:package eu.wynq.arkascendedservermanager.core.ini.tables</ID>
+    <ID>InvalidPackageDeclaration:URLHelper.kt:package eu.wynq.arkascendedservermanager.core.support</ID>
+    <ID>InvalidPackageDeclaration:Unsure.kt:package eu.wynq.arkascendedservermanager.core.support</ID>
+    <ID>InvalidPackageDeclaration:VersionTest.kt:package eu.wynq.arkascendedservermanager.core.managers</ID>
+    <ID>InvalidPackageDeclaration:VersionUtils.kt:package eu.wynq.arkascendedservermanager.core.support</ID>
+    <ID>InvalidPackageDeclaration:WebhookManager.kt:package eu.wynq.arkascendedservermanager.core.managers</ID>
+    <ID>LongMethod:IniRoundTripTest.kt:IniRoundTripTest$@Test fun `legacy table config round-trips`</ID>
+    <ID>LongMethod:PowerManagerTest.kt:PowerManagerTest$@Test fun `asa api server requires matching api and overseer versions`</ID>
+    <ID>LongMethod:ServersRepository.kt:ServersRepository$fun importServer: Result&lt;Server&gt;</ID>
+    <ID>LongMethod:SettingsStartupScriptTest.kt:SettingsStartupScriptTest$@Test fun `emits advanced launch arguments`</ID>
+    <ID>MagicNumber:ArkRconClient.kt:0x7F</ID>
+    <ID>MagicNumber:AsaApiInstallManager.kt:AsaApiInstallManager$200</ID>
+    <ID>MagicNumber:AsaApiInstallManager.kt:AsaApiInstallManager$299</ID>
+    <ID>MagicNumber:Cluster.kt:Cluster$255</ID>
+    <ID>MagicNumber:Game.kt:ShooterGameMode$11</ID>
+    <ID>MagicNumber:Game.kt:ShooterGameMode$7</ID>
+    <ID>MagicNumber:Game.kt:ShooterGameMode.Companion$0.14f</ID>
+    <ID>MagicNumber:Game.kt:ShooterGameMode.Companion$0.17f</ID>
+    <ID>MagicNumber:Game.kt:ShooterGameMode.Companion$0.2f</ID>
+    <ID>MagicNumber:Game.kt:ShooterGameMode.Companion$0.44f</ID>
+    <ID>MagicNumber:Game.kt:ShooterGameMode.Companion$10</ID>
+    <ID>MagicNumber:Game.kt:ShooterGameMode.Companion$11</ID>
+    <ID>MagicNumber:Game.kt:ShooterGameMode.Companion$3</ID>
+    <ID>MagicNumber:Game.kt:ShooterGameMode.Companion$4</ID>
+    <ID>MagicNumber:Game.kt:ShooterGameMode.Companion$5</ID>
+    <ID>MagicNumber:Game.kt:ShooterGameMode.Companion$6</ID>
+    <ID>MagicNumber:Game.kt:ShooterGameMode.Companion$7</ID>
+    <ID>MagicNumber:Game.kt:ShooterGameMode.Companion$8</ID>
+    <ID>MagicNumber:Game.kt:ShooterGameMode.Companion$9</ID>
+    <ID>MagicNumber:GameUserSettings.kt:ServerSettings$100</ID>
+    <ID>MagicNumber:GameUserSettings.kt:ServerSettings$20</ID>
+    <ID>MagicNumber:GameUserSettings.kt:ServerSettings$50</ID>
+    <ID>MagicNumber:GameUserSettings.kt:ServerSettings$86400</ID>
+    <ID>MagicNumber:GetExeVersion.kt:16</ID>
+    <ID>MagicNumber:Settings.kt:4</ID>
+    <ID>MagicNumber:Settings.kt:Administration$65535</ID>
+    <ID>MagicNumber:WebhookManager.kt:WebhookManager$0x4CAF50</ID>
+    <ID>MagicNumber:WebhookManager.kt:WebhookManager$0x607D8B</ID>
+    <ID>MagicNumber:WebhookManager.kt:WebhookManager$0x888888</ID>
+    <ID>MagicNumber:WebhookManager.kt:WebhookManager$0xF44336</ID>
+    <ID>MagicNumber:WebhookManager.kt:WebhookManager$0xFFC107</ID>
+    <ID>MagicNumber:WebhookManager.kt:WebhookManager$0xFFEB3B</ID>
+    <ID>MatchingDeclarationName:PathValidation.kt:ValidationResult</ID>
+    <ID>MatchingDeclarationName:SteamACF.kt:AcfParser</ID>
+    <ID>MaxLineLength:DinoSpawnWeight.kt:DinoSpawnWeight$*</ID>
+    <ID>MaxLineLength:EngramOverride.kt:EngramIndexOverride$*</ID>
+    <ID>MaxLineLength:EngramOverride.kt:EngramOverride$*</ID>
+    <ID>MaxLineLength:IniRoundTripTest.kt:IniRoundTripTest$"ConfigOverrideItemMaxQuantity=(ItemClassString=\"PrimalItemResource_Thatch_C\",Quantity=(MaxItemQuantity=100,bIgnoreMultiplier=True))"</ID>
+    <ID>MaxLineLength:IniRoundTripTest.kt:IniRoundTripTest$"OverrideEngramEntries=(EngramIndex=18,EngramHidden=True,EngramPointsCost=3,EngramLevelRequirement=2,RemoveEngramPreReq=True)"</ID>
+    <ID>MaxLineLength:StackOverride.kt:StackOverride$*</ID>
+    <ID>ReturnCount:GetExeVersion.kt:fun getExeVersion: io.github.z4kn4fein.semver.Version?</ID>
+    <ID>ReturnCount:InstallManager.kt:InstallManager$fun getServerVersion: String?</ID>
+    <ID>ReturnCount:PathValidation.kt:fun validatePath: ValidationResult</ID>
+    <ID>ReturnCount:PowerManager.kt:PowerManager$fun canStartServer: Boolean</ID>
+    <ID>ReturnCount:Settings.kt:private fun parseArgOptionValue: Any?</ID>
+    <ID>ReturnCount:URLHelper.kt:fun String.isValidUrl: Boolean</ID>
+    <ID>ReturnCount:WebhookManager.kt:WebhookManager$private suspend fun sendWebhook: Result&lt;Unit&gt;</ID>
+    <ID>ReturnCount:WebhookManager.kt:WebhookManager$suspend fun sendPowerStateChange: Result&lt;Unit&gt;</ID>
+    <ID>StringShouldBeRawString:AcfParserTest.kt:AcfParserTest$"quote \"inside\" and \\ path"</ID>
+    <ID>StringShouldBeRawString:Constants.kt:Constants$"ShooterGame\\Saved\\Config\\WindowsServer"</ID>
+    <ID>StringShouldBeRawString:DatabaseRepositoriesTest.kt:DatabaseRepositoriesTest$"start \"Test\" \"C:\\Ark\\Overseer.exe\" TheIsland_WP?Port=7777 -log"</ID>
+    <ID>StringShouldBeRawString:IniRoundTripTest.kt:IniRoundTripTest$"NPCReplacements=(FromClassName=\"Dodo_Character_BP_C\",ToClassName=\"\")"</ID>
+    <ID>StringShouldBeRawString:InstallManager.kt:InstallManager$"force_install_dir \\\"${server.installationLocation.replace("\\", "/")}\\\""</ID>
+    <ID>StringShouldBeRawString:SettingsStartupScriptTest.kt:SettingsStartupScriptTest$"start C:\\\\Ark\\\\Server.exe Fjordur?ServerAdminPassword=Admin123!" + "?Port=abc?QueryPort=27015?RCONEnabled=maybe?ServerPassword=?RCONPort=oops" + " -mods=111,foo,,222 -WinLiveMaxPlayers=notanumber -EnableIdlePlayerKick=oops" + " -OldConsole -NoGameAnalytics"</ID>
+    <ID>StringShouldBeRawString:SettingsStartupScriptTest.kt:SettingsStartupScriptTest$"start C:\\\\Ark\\\\Server.exe Fjordur?ServerAdminPassword=Admin123!" + "?QueryPort=27015?Port=7780?RCONEnabled=False?ServerPassword=secret" + " -mods=111,222 -WinLiveMaxPlayers=80 -EnableIdlePlayerKick -OldConsole -NoGameAnalytics"</ID>
+    <ID>StringShouldBeRawString:SettingsStartupScriptTest.kt:SettingsStartupScriptTest$"start C:\\\\Ark\\\\Server.exe TheIsland_WP?ServerAdminPassword=Admin123!" + " -mods=111,222 -OldConsole -NoGameAnalytics"</ID>
+    <ID>StringShouldBeRawString:SettingsStartupScriptTest.kt:SettingsStartupScriptTest$"start C:\\\\Ark\\\\Server.exe TheIsland_WP?ServerAdminPassword=Admin123!" + "?Port=7780?QueryPort=27015?RCONEnabled= -OldConsole -NoGameAnalytics"</ID>
+    <ID>StringShouldBeRawString:SettingsStartupScriptTest.kt:SettingsStartupScriptTest$"start C:\\\\Ark\\\\Server.exe TheIsland_WP?ServerAdminPassword=Admin123!" + "?Port=7780?QueryPort=27015?RCONEnabled=maybe -OldConsole -NoGameAnalytics"</ID>
+    <ID>StringShouldBeRawString:SettingsStartupScriptTest.kt:SettingsStartupScriptTest$"start C:\\\\Ark\\\\Server.exe TheIsland_WP?ServerAdminPassword=Admin123!" + "?Port=7780?QueryPort=27015?RCONPort=27016 -OldConsole -NoGameAnalytics"</ID>
+    <ID>StringShouldBeRawString:SettingsStartupScriptTest.kt:SettingsStartupScriptTest$"start C:\\\\Ark\\\\Server.exe TheIsland_WP?ServerAdminPassword=Admin123!" + "?Port=7780?QueryPort=27015?ServerPassword= -mods= -WinLiveMaxPlayers=70 -OldConsole -NoGameAnalytics"</ID>
+    <ID>StringShouldBeRawString:SettingsStartupScriptTest.kt:SettingsStartupScriptTest$"start C:\\\\Ark\\\\Server.exe TheIsland_WP?ServerAdminPassword=Admin123!" + "?QueryPort=27015?Port=7780 -WinLiveMaxPlayers=70"</ID>
+    <ID>ThrowsCount:ArkRconClient.kt:ArkRconClient$private fun readPacket: SourceRconPacket</ID>
+    <ID>ThrowsCount:AsaApiInstallManager.kt:AsaApiInstallManager$internal fun extractZipSafely</ID>
+    <ID>TooGenericExceptionCaught:ArkRconClient.kt:ArkRconClient$error: Exception</ID>
+    <ID>TooGenericExceptionCaught:InstallManager.kt:InstallManager$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:PowerManager.kt:PowerManager$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ServersRepository.kt:ServersRepository$e: Exception</ID>
+    <ID>TooManyFunctions:AsaApiInstallManager.kt:AsaApiInstallManager</ID>
+    <ID>TooManyFunctions:Game.kt:ShooterGameMode</ID>
+    <ID>TooManyFunctions:GameUserSettings.kt:ServerSettings</ID>
+    <ID>TooManyFunctions:InstallManager.kt:InstallManager</ID>
+    <ID>TooManyFunctions:PowerManager.kt:PowerManager</ID>
+    <ID>TooManyFunctions:Settings.kt:Administration</ID>
+    <ID>TooManyFunctions:Settings.kt:eu.wynq.arkascendedservermanager.core.server.Settings.kt</ID>
+    <ID>VariableNaming:Server.kt:ServerEntity$var asa_api by ServersTable.asa_api</ID>
+    <ID>VariableNaming:Server.kt:ServerEntity$var game_user_settings by ServersTable.game_user_settings</ID>
+    <ID>VariableNaming:Server.kt:ServerEntity$var installation_location by ServersTable.installation_location</ID>
+    <ID>VariableNaming:Server.kt:ServerEntity$var profile_name by ServersTable.profile_name</ID>
+    <ID>VariableNaming:Settings.kt:SettingsEntity$var data_path by SettingsTable.data_path</ID>
+    <ID>VariableNaming:Settings.kt:SettingsEntity$var steamcmd_path by SettingsTable.steamcmd_path</ID>
+  </CurrentIssues>
+</SmellBaseline>
