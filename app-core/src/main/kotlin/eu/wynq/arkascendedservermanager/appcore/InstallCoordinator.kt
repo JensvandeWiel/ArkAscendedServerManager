@@ -4,6 +4,7 @@ package eu.wynq.arkascendedservermanager.appcore
 
 import eu.wynq.arkascendedservermanager.appapi.DomainEvent
 import eu.wynq.arkascendedservermanager.appapi.InstallProgressSnapshot
+import eu.wynq.arkascendedservermanager.appapi.SettingsApi
 import eu.wynq.arkascendedservermanager.core.db.models.Server
 import io.github.oshai.kotlinlogging.KotlinLogging
 import kotlinx.coroutines.CancellationException
@@ -26,7 +27,7 @@ interface InstallCoordinator {
 }
 
 class InstallCoordinatorImpl(
-    private val settingsService: SettingsService,
+    private val settingsService: SettingsApi,
     private val appScope: CoroutineScope,
     private val appVersionProvider: () -> String,
     private val backend: InstallBackend = RealInstallBackend(),

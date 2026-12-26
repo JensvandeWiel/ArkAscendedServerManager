@@ -31,7 +31,7 @@ import arkascendedservermanager.ui.generated.resources.clusters_name_label
 import arkascendedservermanager.ui.generated.resources.clusters_remove_cluster
 import arkascendedservermanager.ui.generated.resources.clusters_title
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
-import eu.wynq.arkascendedservermanager.core.db.models.Cluster
+import eu.wynq.arkascendedservermanager.appapi.ClusterSummaryDto
 import eu.wynq.arkascendedservermanager.ui.components.ConfirmationDialog
 import eu.wynq.arkascendedservermanager.ui.components.FormTextField
 import org.jetbrains.compose.resources.stringResource
@@ -94,7 +94,7 @@ fun ClustersScreen(component: ClustersComponent) {
             items(clusters.size) { index ->
                 ClusterCard(
                     cluster = clusters.values.elementAt(index),
-                    onClusterUpdate = component::updateCluster,
+                    onClusterRename = component::renameCluster,
                     onClusterDeleteClicked = component::onDeleteClusterClicked,
                 )
             }
@@ -105,9 +105,9 @@ fun ClustersScreen(component: ClustersComponent) {
 @OptIn(ExperimentalJewelApi::class)
 @Composable
 fun ClusterCard(
-    cluster: Cluster,
-    onClusterUpdate: (Cluster) -> Unit,
-    onClusterDeleteClicked: (Cluster) -> Unit,
+    cluster: ClusterSummaryDto,
+    onClusterRename: (String, String) -> Unit,
+    onClusterDeleteClicked: (ClusterSummaryDto) -> Unit,
 ) {
     Column(
         Modifier
@@ -122,7 +122,7 @@ fun ClusterCard(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column {
                     Text(cluster.name, style = JewelTheme.typography.h3TextStyle)
-                    InfoText(cluster.id.toString())
+                    InfoText(cluster.id)
                 }
                 Spacer(Modifier.weight(1f))
                 IconActionButton(
@@ -137,14 +137,14 @@ fun ClusterCard(
                             Alignment.CenterStart,
                             offset = DpOffset((-6).dp, 0.dp),
                         ),
-                    enabled = cluster.servers.isEmpty(),
+                    enabled = cluster.serverIds.isEmpty(),
                 )
             }
         }
         Spacer(Modifier.weight(1f))
         FormTextField(
             value = cluster.name,
-            onValueChange = { onClusterUpdate(cluster.copy(name = it)) },
+            onValueChange = { onClusterRename(cluster.id, it) },
             label = stringResource(Res.string.clusters_name_label),
             hint = stringResource(Res.string.clusters_name_hint),
         )

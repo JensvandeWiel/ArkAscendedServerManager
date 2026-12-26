@@ -36,7 +36,7 @@ fun ClusterSection(component: ServerComponent) {
     model.server?.run {
         GroupHeader(clustersConfigurationGroup)
         FormSelectField(
-            value = cluster,
+            value = clusters[cluster?.id?.toString()],
             onValueChange = component::updateServerCluster,
             options = clusters.values.toList(),
             optionLabel = { clusterOption -> clusterOption?.name ?: clustersNoneLabel },

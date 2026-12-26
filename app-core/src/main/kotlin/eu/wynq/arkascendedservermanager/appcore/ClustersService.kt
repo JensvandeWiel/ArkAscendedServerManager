@@ -2,6 +2,8 @@
 
 package eu.wynq.arkascendedservermanager.appcore
 
+import eu.wynq.arkascendedservermanager.appapi.ClusterSummaryDto
+import eu.wynq.arkascendedservermanager.appapi.ClustersApi
 import eu.wynq.arkascendedservermanager.appapi.DomainEvent
 import eu.wynq.arkascendedservermanager.core.db.models.Cluster
 import io.github.oshai.kotlinlogging.KotlinLogging
@@ -9,23 +11,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlin.uuid.ExperimentalUuidApi
-import kotlin.uuid.Uuid
 
-interface ClustersService {
-    val clusters: StateFlow<Map<Uuid, Cluster>>
-    val error: StateFlow<String?>
-
-    fun loadClusters()
-
-    fun reloadClusters()
-
-    fun createCluster(): Result<Cluster>
-
-    fun getCluster(clusterId: Uuid): Result<Cluster>
-
-    fun deleteCluster(cluster: Cluster): Result<Unit>
-
-    fun updateCluster(cluster: Cluster): Result<Unit>
+interface ClustersService : ClustersApi {
+    /** Domain lookup for callers that still edit core [Cluster] references. */
+    fun findCluster(clusterId: String): Cluster?
 }
 
 class ClustersServiceImpl(
@@ -34,8 +23,9 @@ class ClustersServiceImpl(
     loadOnInit: Boolean = true,
 ) : ClustersService {
     private val logger = KotlinLogging.logger {}
-    private val _clusters = MutableStateFlow<Map<Uuid, Cluster>>(emptyMap())
-    override val clusters: StateFlow<Map<Uuid, Cluster>> = _clusters.asStateFlow()
+    private var domain: Map<String, Cluster> = emptyMap()
+    private val _clusters = MutableStateFlow<Map<String, ClusterSummaryDto>>(emptyMap())
+    override val clusters: StateFlow<Map<String, ClusterSummaryDto>> = _clusters.asStateFlow()
     private val _error = MutableStateFlow<String?>(null)
     override val error: StateFlow<String?> = _error.asStateFlow()
 
@@ -49,61 +39,60 @@ class ClustersServiceImpl(
         repository
             .getClusters()
             .onSuccess { list ->
-                _clusters.value = list.associateBy { it.id }
-                _error.value = null
+                publish(list.associateBy { it.id.toString() })
                 logger.debug {
                     "Loaded ${list.size} clusters: ${list.joinToString { "${it.name}(${it.servers.size})" }}"
                 }
-            }.onFailure { cause ->
-                logger.error(cause) { "Failed to load clusters" }
-                _error.value = cause.message
-                eventBus.emit(DomainEvent.ClusterOperationFailed("load", null, cause.message))
-            }
+            }.onFailure { cause -> fail("load", null, cause) }
     }
 
-    override fun reloadClusters() {
-        loadClusters()
-    }
-
-    override fun createCluster(): Result<Cluster> =
+    override fun createCluster(): Result<ClusterSummaryDto> =
         repository
             .createCluster()
-            .onSuccess { cluster ->
-                _clusters.value = _clusters.value + (cluster.id to cluster)
-                _error.value = null
-            }.onFailure { cause ->
-                logger.error(cause) { "Failed to create cluster" }
-                _error.value = cause.message
-                eventBus.emit(DomainEvent.ClusterOperationFailed("create", null, cause.message))
-            }
+            .onSuccess { publish(domain + (it.id.toString() to it)) }
+            .onFailure { fail("create", null, it) }
+            .map { it.toSummaryDto() }
 
-    override fun getCluster(clusterId: Uuid): Result<Cluster> {
-        clusters.value[clusterId]?.let { return Result.success(it) }
-        logger.warn { "Cluster not found: $clusterId" }
-        return Result.failure(NoSuchElementException("Cluster not found: $clusterId"))
+    override fun findCluster(clusterId: String): Cluster? = domain[clusterId]
+
+    override fun renameCluster(
+        clusterId: String,
+        name: String,
+    ): Result<Unit> =
+        withCluster(clusterId, "update") { cluster ->
+            val renamed = cluster.copy(name = name)
+            repository.saveCluster(renamed).onSuccess { publish(domain + (clusterId to renamed)) }
+        }
+
+    override fun deleteCluster(clusterId: String): Result<Unit> =
+        withCluster(clusterId, "delete") { cluster ->
+            repository.deleteCluster(cluster).onSuccess { publish(domain - clusterId) }
+        }
+
+    private fun withCluster(
+        clusterId: String,
+        operation: String,
+        action: (Cluster) -> Result<Unit>,
+    ): Result<Unit> {
+        val result =
+            findCluster(clusterId)?.let(action)
+                ?: Result.failure(NoSuchElementException("Cluster not found: $clusterId"))
+        return result.onFailure { fail(operation, clusterId, it) }
     }
 
-    override fun deleteCluster(cluster: Cluster): Result<Unit> =
-        repository
-            .deleteCluster(cluster)
-            .onSuccess {
-                _clusters.value = _clusters.value - cluster.id
-                _error.value = null
-            }.onFailure { cause ->
-                logger.error(cause) { "Failed to delete cluster ${cluster.name} (${cluster.id})" }
-                _error.value = cause.message
-                eventBus.emit(DomainEvent.ClusterOperationFailed("delete", cluster.id.toString(), cause.message))
-            }
+    private fun publish(updated: Map<String, Cluster>) {
+        domain = updated
+        _clusters.value = updated.mapValues { it.value.toSummaryDto() }
+        _error.value = null
+    }
 
-    override fun updateCluster(cluster: Cluster): Result<Unit> =
-        repository
-            .saveCluster(cluster)
-            .onSuccess {
-                _clusters.value = _clusters.value + (cluster.id to cluster)
-                _error.value = null
-            }.onFailure { cause ->
-                logger.error(cause) { "Failed to save cluster ${cluster.name} (${cluster.id})" }
-                _error.value = cause.message
-                eventBus.emit(DomainEvent.ClusterOperationFailed("update", cluster.id.toString(), cause.message))
-            }
+    private fun fail(
+        operation: String,
+        clusterId: String?,
+        cause: Throwable,
+    ) {
+        logger.error(cause) { "Failed to $operation cluster ${clusterId.orEmpty()}" }
+        _error.value = cause.message
+        eventBus.emit(DomainEvent.ClusterOperationFailed(operation, clusterId, cause.message))
+    }
 }

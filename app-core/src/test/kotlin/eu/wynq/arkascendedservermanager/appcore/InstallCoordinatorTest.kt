@@ -4,6 +4,8 @@ package eu.wynq.arkascendedservermanager.appcore
 
 import eu.wynq.arkascendedservermanager.appapi.DomainEvent
 import eu.wynq.arkascendedservermanager.appapi.InstallProgressSnapshot
+import eu.wynq.arkascendedservermanager.appapi.SettingsApi
+import eu.wynq.arkascendedservermanager.appapi.SettingsDto
 import eu.wynq.arkascendedservermanager.core.db.models.Server
 import eu.wynq.arkascendedservermanager.core.ini.Game
 import eu.wynq.arkascendedservermanager.core.ini.GameUserSettings
@@ -28,7 +30,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
-import eu.wynq.arkascendedservermanager.core.db.models.Settings as DbSettings
 
 class InstallCoordinatorTest {
     private fun server() =
@@ -42,14 +43,14 @@ class InstallCoordinatorTest {
         )
 
     private class FakeSettingsService(
-        initial: DbSettings?,
-    ) : SettingsService {
-        override val settings: MutableStateFlow<DbSettings?> = MutableStateFlow(initial)
+        initial: SettingsDto?,
+    ) : SettingsApi {
+        override val settings: MutableStateFlow<SettingsDto?> = MutableStateFlow(initial)
         override val error: StateFlow<String?> = MutableStateFlow(null)
 
         override fun loadSettings() = Unit
 
-        override fun updateSettings(settings: DbSettings): Result<Unit> =
+        override fun updateSettings(settings: SettingsDto): Result<Unit> =
             Result.success(Unit).also {
                 this.settings.value = settings
             }
@@ -82,7 +83,7 @@ class InstallCoordinatorTest {
         runBlocking {
             val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
             try {
-                val settings = FakeSettingsService(DbSettings(steamcmdPath = ""))
+                val settings = FakeSettingsService(SettingsDto("C:\\aasm", ""))
                 val backend = FakeInstallBackend(valid = false)
                 val bus = DomainEventBus()
                 val coordinator = InstallCoordinatorImpl(settings, scope, { "1.0.0" }, backend, bus)
@@ -111,7 +112,7 @@ class InstallCoordinatorTest {
         runBlocking {
             val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
             try {
-                val settings = FakeSettingsService(DbSettings(steamcmdPath = "C:\\steamcmd"))
+                val settings = FakeSettingsService(SettingsDto("C:\\aasm", "C:\\steamcmd"))
                 val backend =
                     FakeInstallBackend(
                         valid = true,
@@ -144,7 +145,7 @@ class InstallCoordinatorTest {
         runBlocking {
             val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
             try {
-                val settings = FakeSettingsService(DbSettings(steamcmdPath = "C:\\steamcmd"))
+                val settings = FakeSettingsService(SettingsDto("C:\\aasm", "C:\\steamcmd"))
                 val backend = FakeInstallBackend(emissions = List(1_000) { InstallProgressSnapshot.InstallingApi })
                 val coordinator = InstallCoordinatorImpl(settings, scope, { "1.0.0" }, backend, DomainEventBus())
                 val srv = server()
@@ -169,7 +170,7 @@ class InstallCoordinatorTest {
         runBlocking {
             val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
             try {
-                val settings = FakeSettingsService(DbSettings(steamcmdPath = "C:\\steamcmd"))
+                val settings = FakeSettingsService(SettingsDto("C:\\aasm", "C:\\steamcmd"))
                 val backend =
                     FakeInstallBackend(
                         valid = true,

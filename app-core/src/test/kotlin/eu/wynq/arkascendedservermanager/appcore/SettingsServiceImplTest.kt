@@ -1,6 +1,7 @@
 package eu.wynq.arkascendedservermanager.appcore
 
 import eu.wynq.arkascendedservermanager.appapi.DomainEvent
+import eu.wynq.arkascendedservermanager.appapi.SettingsDto
 import eu.wynq.arkascendedservermanager.core.db.models.Settings
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -10,7 +11,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
-class SettingsServiceTest {
+class SettingsServiceImplTest {
     private class FakeSettingsRepo(
         var stored: Settings,
     ) : SettingsRepositoryPort {
@@ -36,11 +37,11 @@ class SettingsServiceTest {
             kotlinx.coroutines.yield()
 
             repo.failSave = IllegalStateException("read-only db")
-            val result = service.updateSettings(Settings(dataPath = "D:\\new", steamcmdPath = "D:\\steam"))
+            val result = service.updateSettings(SettingsDto("D:\\new", "D:\\steam"))
             job.join()
 
             assertTrue(result.isFailure)
-            assertEquals(initial, service.settings.value)
+            assertEquals(initial.toDto(), service.settings.value)
             assertEquals("read-only db", service.error.value)
             assertEquals(DomainEvent.SettingsSaveFailed("read-only db"), emitted)
         }
@@ -51,10 +52,10 @@ class SettingsServiceTest {
         val repo = FakeSettingsRepo(initial)
         val service = SettingsServiceImpl(repo, DomainEventBus())
 
-        val updated = Settings(dataPath = "D:\\data", steamcmdPath = "D:\\steamcmd")
+        val updated = SettingsDto("D:\\data", "D:\\steamcmd")
         assertTrue(service.updateSettings(updated).isSuccess)
         assertEquals(updated, service.settings.value)
-        assertEquals(updated, repo.stored)
+        assertEquals(updated.toDomain(), repo.stored)
         assertNull(service.error.value)
     }
 }

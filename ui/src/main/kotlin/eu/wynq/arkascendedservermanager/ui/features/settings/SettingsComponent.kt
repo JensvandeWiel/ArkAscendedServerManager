@@ -7,8 +7,8 @@ import arkascendedservermanager.ui.generated.resources.settings_update_channel_c
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
-import eu.wynq.arkascendedservermanager.appcore.SettingsService
-import eu.wynq.arkascendedservermanager.core.db.models.Settings
+import eu.wynq.arkascendedservermanager.appapi.SettingsApi
+import eu.wynq.arkascendedservermanager.appapi.SettingsDto
 import eu.wynq.arkascendedservermanager.ui.helpers.UpdateChannel
 import eu.wynq.arkascendedservermanager.ui.helpers.UpdateChannelStore
 import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerManager
@@ -23,7 +23,7 @@ class SettingsComponent(
     componentContext: ComponentContext,
 ) : ComponentContext by componentContext,
     KoinComponent {
-    val settingsService: SettingsService by inject()
+    val settingsService: SettingsApi by inject()
     private val appScope: CoroutineScope by inject()
     private val _model: MutableValue<SettingsModel>
     val model: Value<SettingsModel> get() = _model
@@ -74,7 +74,7 @@ class SettingsComponent(
 
         val saveResult =
             settingsService.updateSettings(
-                Settings(
+                SettingsDto(
                     dataPath = currentModel.dataPath,
                     steamcmdPath = currentModel.steamCmdPath,
                 ),
