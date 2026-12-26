@@ -4,6 +4,7 @@ package eu.wynq.arkascendedservermanager.appcore
 
 import eu.wynq.arkascendedservermanager.appapi.GameInstallPhase
 import eu.wynq.arkascendedservermanager.appapi.InstallProgressSnapshot
+import eu.wynq.arkascendedservermanager.appapi.PowerState
 import eu.wynq.arkascendedservermanager.core.db.models.Cluster
 import eu.wynq.arkascendedservermanager.core.db.models.Server
 import eu.wynq.arkascendedservermanager.core.db.models.Settings
@@ -19,7 +20,6 @@ import eu.wynq.arkascendedservermanager.core.managers.InstallStatus
 import eu.wynq.arkascendedservermanager.core.managers.InstallingAPI
 import eu.wynq.arkascendedservermanager.core.managers.InstallingGame
 import eu.wynq.arkascendedservermanager.core.managers.PowerManager
-import eu.wynq.arkascendedservermanager.core.managers.PowerState
 import eu.wynq.arkascendedservermanager.core.managers.Preparing
 import eu.wynq.arkascendedservermanager.core.support.Constants
 import eu.wynq.arkascendedservermanager.core.support.watchFileContent

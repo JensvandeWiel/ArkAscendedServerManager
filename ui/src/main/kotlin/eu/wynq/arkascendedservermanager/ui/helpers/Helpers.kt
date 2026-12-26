@@ -8,7 +8,7 @@ import arkascendedservermanager.ui.generated.resources.server_details_power_stat
 import arkascendedservermanager.ui.generated.resources.server_details_power_state_stopped
 import arkascendedservermanager.ui.generated.resources.server_details_power_state_stopping
 import arkascendedservermanager.ui.generated.resources.server_details_power_state_unknown
-import eu.wynq.arkascendedservermanager.core.managers.PowerState
+import eu.wynq.arkascendedservermanager.appapi.PowerState
 import org.jetbrains.compose.resources.stringResource
 import java.awt.Desktop
 import java.io.File

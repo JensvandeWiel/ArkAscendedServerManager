@@ -82,5 +82,6 @@ dependencies {
     implementation(libs.jna.platform.jpms)
     testImplementation(libs.kotlin.test)
     api(libs.inisaur)
+    api(project(":app-api"))
     add("overseerRuntime", project(":overseer"))
 }

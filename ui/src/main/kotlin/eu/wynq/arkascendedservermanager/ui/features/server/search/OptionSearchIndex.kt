@@ -1,9 +1,9 @@
 package eu.wynq.arkascendedservermanager.ui.features.server.search
 
 import eu.wynq.arkascendedservermanager.appapi.OptionWidgetDto
+import eu.wynq.arkascendedservermanager.appapi.PowerState
 import eu.wynq.arkascendedservermanager.appapi.TabRendererDto
 import eu.wynq.arkascendedservermanager.appcore.ResourceServerConfigUiService
-import eu.wynq.arkascendedservermanager.core.managers.PowerState
 import eu.wynq.arkascendedservermanager.ui.components.searchKey
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerDetailsTab
 import eu.wynq.arkascendedservermanager.ui.features.server.powerEventStates

@@ -75,8 +75,8 @@ import arkascendedservermanager.ui.generated.resources.server_details_version_va
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import eu.wynq.arkascendedservermanager.appapi.GameInstallPhase
 import eu.wynq.arkascendedservermanager.appapi.InstallProgressSnapshot
-import eu.wynq.arkascendedservermanager.core.managers.PowerState
-import eu.wynq.arkascendedservermanager.core.managers.UpdateStatus
+import eu.wynq.arkascendedservermanager.appapi.PowerState
+import eu.wynq.arkascendedservermanager.appapi.UpdateStatus
 import eu.wynq.arkascendedservermanager.ui.helpers.PowerStatePresentation
 import eu.wynq.arkascendedservermanager.ui.helpers.getPowerStateLabel
 import org.jetbrains.compose.resources.stringResource

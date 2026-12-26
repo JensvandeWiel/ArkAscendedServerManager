@@ -16,9 +16,9 @@ import androidx.compose.ui.unit.dp
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import eu.wynq.arkascendedservermanager.appapi.OptionUiFieldDto
 import eu.wynq.arkascendedservermanager.appapi.OptionWidgetDto
+import eu.wynq.arkascendedservermanager.appapi.PowerState
 import eu.wynq.arkascendedservermanager.appapi.ServerTabSchemaDto
 import eu.wynq.arkascendedservermanager.core.db.models.Server
-import eu.wynq.arkascendedservermanager.core.managers.PowerState
 import eu.wynq.arkascendedservermanager.core.server.ServerOptionAccess
 import eu.wynq.arkascendedservermanager.core.server.readPowerEvents
 import eu.wynq.arkascendedservermanager.core.server.readStatMap

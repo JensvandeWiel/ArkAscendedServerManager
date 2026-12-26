@@ -2,14 +2,12 @@
 
 package eu.wynq.arkascendedservermanager.appcore
 
-import eu.wynq.arkascendedservermanager.appapi.PowerStateDto
 import eu.wynq.arkascendedservermanager.appapi.SettingsDto
 import eu.wynq.arkascendedservermanager.core.db.models.Cluster
 import eu.wynq.arkascendedservermanager.core.db.models.Server
 import eu.wynq.arkascendedservermanager.core.db.models.Settings
 import eu.wynq.arkascendedservermanager.core.ini.Game
 import eu.wynq.arkascendedservermanager.core.ini.GameUserSettings
-import eu.wynq.arkascendedservermanager.core.managers.PowerState
 import kotlinx.serialization.json.Json
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -46,11 +44,6 @@ class OptionSchemaServiceTest {
 
     @Test
     fun `app-api DTO mappers round-trip domain values`() {
-        PowerState.entries.forEach { state ->
-            assertEquals(state, state.toDto().toDomain())
-        }
-        assertEquals(PowerStateDto.RUNNING, PowerState.Running.toDto())
-
         val settings = Settings(dataPath = "D:\\aasm", steamcmdPath = "D:\\steamcmd")
         assertEquals(SettingsDto("D:\\aasm", "D:\\steamcmd"), settings.toDto())
         assertEquals(settings, settings.toDto().toDomain())

@@ -37,7 +37,6 @@
     <ID>MagicNumber:GetExeVersion.kt:16</ID>
     <ID>MagicNumber:Settings.kt:4</ID>
     <ID>MagicNumber:Settings.kt:Administration$65535</ID>
-    <ID>MatchingDeclarationName:PathValidation.kt:ValidationResult</ID>
     <ID>MatchingDeclarationName:SteamACF.kt:AcfParser</ID>
     <ID>MaxLineLength:DinoSpawnWeight.kt:DinoSpawnWeight$*</ID>
     <ID>MaxLineLength:EngramOverride.kt:EngramIndexOverride$*</ID>
@@ -47,7 +46,6 @@
     <ID>MaxLineLength:StackOverride.kt:StackOverride$*</ID>
     <ID>ReturnCount:GetExeVersion.kt:fun getExeVersion: io.github.z4kn4fein.semver.Version?</ID>
     <ID>ReturnCount:InstallManager.kt:InstallManager$fun getServerVersion: String?</ID>
-    <ID>ReturnCount:PathValidation.kt:fun validatePath: ValidationResult</ID>
     <ID>ReturnCount:PowerManager.kt:PowerManager$fun canStartServer: Boolean</ID>
     <ID>ReturnCount:URLHelper.kt:fun String.isValidUrl: Boolean</ID>
     <ID>StringShouldBeRawString:AcfParserTest.kt:AcfParserTest$"quote \"inside\" and \\ path"</ID>
