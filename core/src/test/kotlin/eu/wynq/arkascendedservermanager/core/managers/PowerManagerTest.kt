@@ -1,5 +1,6 @@
 package eu.wynq.arkascendedservermanager.core.managers
 
+import eu.wynq.arkascendedservermanager.appapi.PowerState
 import eu.wynq.arkascendedservermanager.core.db.models.Server
 import eu.wynq.arkascendedservermanager.core.ini.Game
 import eu.wynq.arkascendedservermanager.core.ini.GameUserSettings

@@ -4,10 +4,10 @@ package eu.wynq.arkascendedservermanager.appcore
 
 import eu.wynq.arkascendedservermanager.appapi.DomainEvent
 import eu.wynq.arkascendedservermanager.appapi.PowerOperation
+import eu.wynq.arkascendedservermanager.appapi.PowerState
 import eu.wynq.arkascendedservermanager.core.db.models.Server
 import eu.wynq.arkascendedservermanager.core.ini.Game
 import eu.wynq.arkascendedservermanager.core.ini.GameUserSettings
-import eu.wynq.arkascendedservermanager.core.managers.PowerState
 import eu.wynq.arkascendedservermanager.core.server.Administration
 import eu.wynq.arkascendedservermanager.core.server.Settings
 import kotlinx.coroutines.CompletableDeferred

@@ -1,6 +1,6 @@
 package eu.wynq.arkascendedservermanager.ui.features.settings
 
-import eu.wynq.arkascendedservermanager.core.support.isValidPath
+import eu.wynq.arkascendedservermanager.appapi.isValidPath
 import eu.wynq.arkascendedservermanager.ui.helpers.UpdateChannel
 
 data class SettingsModel(

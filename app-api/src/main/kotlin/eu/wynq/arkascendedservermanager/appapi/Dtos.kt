@@ -6,16 +6,6 @@ import kotlinx.serialization.Serializable
  * Transport-agnostic, serializable DTOs for desktop UI, CLI, and future WebUI/daemon clients.
  */
 @Serializable
-enum class PowerStateDto {
-    RUNNING,
-    STARTING,
-    STOPPED,
-    UNKNOWN,
-    STOPPING,
-    CRASHED,
-}
-
-@Serializable
 data class ServerSummaryDto(
     val id: String,
     val profileName: String,

@@ -61,10 +61,10 @@ import arkascendedservermanager.ui.generated.resources.server_import_installatio
 import arkascendedservermanager.ui.generated.resources.server_import_invalid_installation_path
 import arkascendedservermanager.ui.generated.resources.server_import_select_root_folder
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
+import eu.wynq.arkascendedservermanager.appapi.PowerState
 import eu.wynq.arkascendedservermanager.core.db.models.Server
 import eu.wynq.arkascendedservermanager.core.ini.Game
 import eu.wynq.arkascendedservermanager.core.ini.GameUserSettings
-import eu.wynq.arkascendedservermanager.core.managers.PowerState
 import eu.wynq.arkascendedservermanager.core.server.Settings
 import eu.wynq.arkascendedservermanager.ui.components.FormPathField
 import eu.wynq.arkascendedservermanager.ui.helpers.PreviewWrapper

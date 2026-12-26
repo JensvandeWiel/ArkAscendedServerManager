@@ -1,5 +1,6 @@
 package eu.wynq.arkascendedservermanager.core.managers
 
+import eu.wynq.arkascendedservermanager.appapi.PowerState
 import eu.wynq.arkascendedservermanager.core.db.models.Server
 import eu.wynq.arkascendedservermanager.core.rcon.ArkRconClient
 import eu.wynq.arkascendedservermanager.core.rcon.ArkRconConfig
@@ -23,21 +24,6 @@ import java.nio.file.attribute.BasicFileAttributes
 import java.util.concurrent.TimeUnit
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
-
-enum class PowerState {
-    Running,
-    Starting,
-    Stopped,
-    Unknown,
-    Stopping,
-    Crashed,
-}
-
-enum class UpdateStatus {
-    Unknown,
-    Available,
-    UpToDate,
-}
 
 @OptIn(kotlin.uuid.ExperimentalUuidApi::class)
 object PowerManager {

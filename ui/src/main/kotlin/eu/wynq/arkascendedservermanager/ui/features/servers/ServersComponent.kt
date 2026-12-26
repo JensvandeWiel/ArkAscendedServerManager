@@ -7,12 +7,12 @@ import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
 import com.arkivanov.decompose.value.update
 import eu.wynq.arkascendedservermanager.appapi.InstallProgressSnapshot
+import eu.wynq.arkascendedservermanager.appapi.PowerState
 import eu.wynq.arkascendedservermanager.appcore.InstallCoordinator
 import eu.wynq.arkascendedservermanager.appcore.PowerCoordinator
 import eu.wynq.arkascendedservermanager.appcore.ServerInfoService
 import eu.wynq.arkascendedservermanager.appcore.ServersService
 import eu.wynq.arkascendedservermanager.core.db.models.Server
-import eu.wynq.arkascendedservermanager.core.managers.PowerState
 import eu.wynq.arkascendedservermanager.ui.helpers.AppBuildInfo
 import io.github.oshai.kotlinlogging.KotlinLogging
 import kotlinx.coroutines.flow.StateFlow

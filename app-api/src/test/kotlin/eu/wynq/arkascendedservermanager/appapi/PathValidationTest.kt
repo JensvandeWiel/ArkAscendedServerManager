@@ -1,4 +1,4 @@
-package eu.wynq.arkascendedservermanager.core.support
+package eu.wynq.arkascendedservermanager.appapi
 
 import kotlin.test.Test
 import kotlin.test.assertEquals

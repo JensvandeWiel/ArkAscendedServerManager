@@ -3,34 +3,12 @@
 package eu.wynq.arkascendedservermanager.appcore
 
 import eu.wynq.arkascendedservermanager.appapi.ClusterSummaryDto
-import eu.wynq.arkascendedservermanager.appapi.PowerStateDto
 import eu.wynq.arkascendedservermanager.appapi.ServerSummaryDto
 import eu.wynq.arkascendedservermanager.appapi.SettingsDto
 import eu.wynq.arkascendedservermanager.core.db.models.Cluster
 import eu.wynq.arkascendedservermanager.core.db.models.Server
 import eu.wynq.arkascendedservermanager.core.db.models.Settings
-import eu.wynq.arkascendedservermanager.core.managers.PowerState
 import kotlin.uuid.ExperimentalUuidApi
-
-fun PowerState.toDto(): PowerStateDto =
-    when (this) {
-        PowerState.Running -> PowerStateDto.RUNNING
-        PowerState.Starting -> PowerStateDto.STARTING
-        PowerState.Stopped -> PowerStateDto.STOPPED
-        PowerState.Unknown -> PowerStateDto.UNKNOWN
-        PowerState.Stopping -> PowerStateDto.STOPPING
-        PowerState.Crashed -> PowerStateDto.CRASHED
-    }
-
-fun PowerStateDto.toDomain(): PowerState =
-    when (this) {
-        PowerStateDto.RUNNING -> PowerState.Running
-        PowerStateDto.STARTING -> PowerState.Starting
-        PowerStateDto.STOPPED -> PowerState.Stopped
-        PowerStateDto.UNKNOWN -> PowerState.Unknown
-        PowerStateDto.STOPPING -> PowerState.Stopping
-        PowerStateDto.CRASHED -> PowerState.Crashed
-    }
 
 fun Server.toSummaryDto(): ServerSummaryDto =
     ServerSummaryDto(

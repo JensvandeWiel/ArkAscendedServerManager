@@ -1,6 +1,6 @@
 package eu.wynq.arkascendedservermanager.core.server
 
-import eu.wynq.arkascendedservermanager.core.managers.PowerState
+import eu.wynq.arkascendedservermanager.appapi.PowerState
 import eu.wynq.arkascendedservermanager.core.support.Unsure
 import eu.wynq.arkascendedservermanager.core.support.isValidUrl
 import kotlinx.serialization.Serializable

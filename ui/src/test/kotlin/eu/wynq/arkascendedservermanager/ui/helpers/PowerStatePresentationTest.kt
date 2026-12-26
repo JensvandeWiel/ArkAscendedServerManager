@@ -1,7 +1,7 @@
 package eu.wynq.arkascendedservermanager.ui.helpers
 
-import eu.wynq.arkascendedservermanager.core.managers.PowerState
-import eu.wynq.arkascendedservermanager.core.managers.UpdateStatus
+import eu.wynq.arkascendedservermanager.appapi.PowerState
+import eu.wynq.arkascendedservermanager.appapi.UpdateStatus
 import kotlin.test.Test
 import kotlin.test.assertEquals
 

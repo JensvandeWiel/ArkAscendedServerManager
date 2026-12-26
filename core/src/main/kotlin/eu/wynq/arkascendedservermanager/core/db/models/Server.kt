@@ -2,6 +2,7 @@
 
 package eu.wynq.arkascendedservermanager.core.db.models
 
+import eu.wynq.arkascendedservermanager.appapi.isValidPath
 import eu.wynq.arkascendedservermanager.core.db.models.Cluster
 import eu.wynq.arkascendedservermanager.core.db.models.ClusterEntity
 import eu.wynq.arkascendedservermanager.core.db.models.ClustersTable
@@ -9,7 +10,6 @@ import eu.wynq.arkascendedservermanager.core.ini.Game
 import eu.wynq.arkascendedservermanager.core.ini.GameUserSettings
 import eu.wynq.arkascendedservermanager.core.server.Settings
 import eu.wynq.arkascendedservermanager.core.support.Constants
-import eu.wynq.arkascendedservermanager.core.support.isValidPath
 import io.ktor.http.quote
 import kotlinx.serialization.json.Json
 import org.jetbrains.exposed.v1.core.dao.id.EntityID

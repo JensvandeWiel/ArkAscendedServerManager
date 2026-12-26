@@ -10,6 +10,8 @@ import com.arkivanov.decompose.value.Value
 import com.arkivanov.decompose.value.update
 import com.arkivanov.essenty.lifecycle.doOnDestroy
 import eu.wynq.arkascendedservermanager.appapi.InstallProgressSnapshot
+import eu.wynq.arkascendedservermanager.appapi.PowerState
+import eu.wynq.arkascendedservermanager.appapi.UpdateStatus
 import eu.wynq.arkascendedservermanager.appcore.ClustersService
 import eu.wynq.arkascendedservermanager.appcore.InstallCoordinator
 import eu.wynq.arkascendedservermanager.appcore.LogTailPort
@@ -21,8 +23,6 @@ import eu.wynq.arkascendedservermanager.core.db.models.Cluster
 import eu.wynq.arkascendedservermanager.core.db.models.Server
 import eu.wynq.arkascendedservermanager.core.ini.Game
 import eu.wynq.arkascendedservermanager.core.ini.GameUserSettings
-import eu.wynq.arkascendedservermanager.core.managers.PowerState
-import eu.wynq.arkascendedservermanager.core.managers.UpdateStatus
 import eu.wynq.arkascendedservermanager.core.server.Administration
 import eu.wynq.arkascendedservermanager.core.server.Options
 import eu.wynq.arkascendedservermanager.core.server.Settings

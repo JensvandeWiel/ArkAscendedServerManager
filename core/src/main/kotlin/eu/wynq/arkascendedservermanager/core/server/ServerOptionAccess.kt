@@ -2,6 +2,7 @@
 
 package eu.wynq.arkascendedservermanager.core.server
 
+import eu.wynq.arkascendedservermanager.appapi.PowerState
 import eu.wynq.arkascendedservermanager.core.db.models.Server
 import eu.wynq.arkascendedservermanager.core.ini.Game
 import eu.wynq.arkascendedservermanager.core.ini.GameUserSettings
@@ -9,7 +10,6 @@ import eu.wynq.arkascendedservermanager.core.ini.MessageOfTheDay
 import eu.wynq.arkascendedservermanager.core.ini.ServerSettings
 import eu.wynq.arkascendedservermanager.core.ini.SessionSettings
 import eu.wynq.arkascendedservermanager.core.ini.ShooterGameMode
-import eu.wynq.arkascendedservermanager.core.managers.PowerState
 import kotlin.reflect.KParameter
 import kotlin.reflect.KProperty1
 import kotlin.reflect.full.memberProperties

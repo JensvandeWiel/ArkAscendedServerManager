@@ -1,7 +1,7 @@
 package eu.wynq.arkascendedservermanager.ui.features.server
 
+import eu.wynq.arkascendedservermanager.appapi.UpdateStatus
 import eu.wynq.arkascendedservermanager.core.db.models.Server
-import eu.wynq.arkascendedservermanager.core.managers.UpdateStatus
 
 data class ServerModel(
     val server: Server? = null,
