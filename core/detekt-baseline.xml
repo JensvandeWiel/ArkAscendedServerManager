@@ -37,12 +37,6 @@
     <ID>MagicNumber:GetExeVersion.kt:16</ID>
     <ID>MagicNumber:Settings.kt:4</ID>
     <ID>MagicNumber:Settings.kt:Administration$65535</ID>
-    <ID>MagicNumber:WebhookManager.kt:WebhookManager$0x4CAF50</ID>
-    <ID>MagicNumber:WebhookManager.kt:WebhookManager$0x607D8B</ID>
-    <ID>MagicNumber:WebhookManager.kt:WebhookManager$0x888888</ID>
-    <ID>MagicNumber:WebhookManager.kt:WebhookManager$0xF44336</ID>
-    <ID>MagicNumber:WebhookManager.kt:WebhookManager$0xFFC107</ID>
-    <ID>MagicNumber:WebhookManager.kt:WebhookManager$0xFFEB3B</ID>
     <ID>MatchingDeclarationName:PathValidation.kt:ValidationResult</ID>
     <ID>MatchingDeclarationName:SteamACF.kt:AcfParser</ID>
     <ID>MaxLineLength:DinoSpawnWeight.kt:DinoSpawnWeight$*</ID>
@@ -56,8 +50,6 @@
     <ID>ReturnCount:PathValidation.kt:fun validatePath: ValidationResult</ID>
     <ID>ReturnCount:PowerManager.kt:PowerManager$fun canStartServer: Boolean</ID>
     <ID>ReturnCount:URLHelper.kt:fun String.isValidUrl: Boolean</ID>
-    <ID>ReturnCount:WebhookManager.kt:WebhookManager$private suspend fun sendWebhook: Result&lt;Unit&gt;</ID>
-    <ID>ReturnCount:WebhookManager.kt:WebhookManager$suspend fun sendPowerStateChange: Result&lt;Unit&gt;</ID>
     <ID>StringShouldBeRawString:AcfParserTest.kt:AcfParserTest$"quote \"inside\" and \\ path"</ID>
     <ID>StringShouldBeRawString:Constants.kt:Constants$"ShooterGame\\Saved\\Config\\WindowsServer"</ID>
     <ID>StringShouldBeRawString:DatabaseRepositoriesTest.kt:DatabaseRepositoriesTest$"start \"Test\" \"C:\\Ark\\Overseer.exe\" TheIsland_WP?Port=7777 -log"</ID>
