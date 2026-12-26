@@ -6,21 +6,6 @@ import kotlinx.serialization.Serializable
  * Transport-agnostic, serializable DTOs for desktop UI, CLI, and future WebUI/daemon clients.
  */
 @Serializable
-data class ServerSummaryDto(
-    val id: String,
-    val profileName: String,
-    val installationLocation: String,
-    val map: String,
-    val serverPort: Int,
-    val queryPort: Int,
-    val rconPort: Int,
-    val slots: Int,
-    val asaApi: Boolean,
-    val clusterId: String? = null,
-    val clusterName: String? = null,
-)
-
-@Serializable
 data class ClusterSummaryDto(
     val id: String,
     val name: String,

@@ -27,7 +27,7 @@ import arkascendedservermanager.ui.generated.resources.server_details_tables_dup
 import arkascendedservermanager.ui.generated.resources.server_details_tables_move_down
 import arkascendedservermanager.ui.generated.resources.server_details_tables_move_up
 import arkascendedservermanager.ui.generated.resources.server_details_tables_remove
-import eu.wynq.arkascendedservermanager.core.catalog.CatalogEntry
+import eu.wynq.arkascendedservermanager.appapi.catalog.CatalogEntry
 import eu.wynq.arkascendedservermanager.ui.components.ClassPickerDialog
 import eu.wynq.arkascendedservermanager.ui.components.FormCheckboxField
 import eu.wynq.arkascendedservermanager.ui.components.FormTextField

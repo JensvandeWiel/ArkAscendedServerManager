@@ -13,7 +13,7 @@ java {
 
 dependencies {
     api(project(":app-api"))
-    api(project(":core"))
+    implementation(project(":core"))
     implementation(libs.steamCmd)
     implementation(libs.kotlinx.coroutinesCore)
     implementation(libs.kotlinLogging)

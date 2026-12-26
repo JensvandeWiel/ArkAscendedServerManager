@@ -18,8 +18,8 @@ import arkascendedservermanager.ui.generated.resources.server_details_override_i
 import arkascendedservermanager.ui.generated.resources.server_details_override_survivor_upload_expiration_hint
 import arkascendedservermanager.ui.generated.resources.server_details_override_survivor_upload_expiration_label
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
-import eu.wynq.arkascendedservermanager.core.ini.ServerSettings
-import eu.wynq.arkascendedservermanager.core.server.defaultValueInt
+import eu.wynq.arkascendedservermanager.appapi.ini.ServerSettings
+import eu.wynq.arkascendedservermanager.appapi.server.defaultValueInt
 import eu.wynq.arkascendedservermanager.ui.components.FormCheckboxField
 import eu.wynq.arkascendedservermanager.ui.components.FormOptionalSliderField
 import eu.wynq.arkascendedservermanager.ui.components.FormSliderField

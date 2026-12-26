@@ -1,6 +1,6 @@
 package eu.wynq.arkascendedservermanager.core.managers
 
-import eu.wynq.arkascendedservermanager.core.db.models.Server
+import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.core.support.AppHttpClient
 import eu.wynq.arkascendedservermanager.core.support.Constants
 import eu.wynq.arkascendedservermanager.core.support.GithubRelease

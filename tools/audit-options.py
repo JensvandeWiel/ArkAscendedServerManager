@@ -35,11 +35,11 @@ LEGACY_MANAGER = Path(
 
 INI_FILES = [
     REPO_ROOT
-    / "core/src/main/kotlin/eu/wynq/arkascendedservermanager/core/ini/GameUserSettings.kt",
-    REPO_ROOT / "core/src/main/kotlin/eu/wynq/arkascendedservermanager/core/ini/Game.kt",
+    / "app-api/src/main/kotlin/eu/wynq/arkascendedservermanager/appapi/ini/GameUserSettings.kt",
+    REPO_ROOT / "app-api/src/main/kotlin/eu/wynq/arkascendedservermanager/appapi/ini/Game.kt",
 ]
 CLI_FILE = (
-    REPO_ROOT / "core/src/main/kotlin/eu/wynq/arkascendedservermanager/core/server/Settings.kt"
+    REPO_ROOT / "app-api/src/main/kotlin/eu/wynq/arkascendedservermanager/appapi/server/Settings.kt"
 )
 UI_DIR = REPO_ROOT / "ui/src/main/kotlin/eu/wynq/arkascendedservermanager/ui"
 UI_SCHEMA = REPO_ROOT / "core/src/main/resources/schema/server-config-ui.json"

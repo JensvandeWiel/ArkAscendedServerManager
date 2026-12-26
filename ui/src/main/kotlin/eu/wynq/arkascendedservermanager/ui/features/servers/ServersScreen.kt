@@ -62,10 +62,11 @@ import arkascendedservermanager.ui.generated.resources.server_import_invalid_ins
 import arkascendedservermanager.ui.generated.resources.server_import_select_root_folder
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import eu.wynq.arkascendedservermanager.appapi.PowerState
-import eu.wynq.arkascendedservermanager.core.db.models.Server
-import eu.wynq.arkascendedservermanager.core.ini.Game
-import eu.wynq.arkascendedservermanager.core.ini.GameUserSettings
-import eu.wynq.arkascendedservermanager.core.server.Settings
+import eu.wynq.arkascendedservermanager.appapi.ServerInfoService
+import eu.wynq.arkascendedservermanager.appapi.ini.Game
+import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings
+import eu.wynq.arkascendedservermanager.appapi.model.Server
+import eu.wynq.arkascendedservermanager.appapi.server.Settings
 import eu.wynq.arkascendedservermanager.ui.components.FormPathField
 import eu.wynq.arkascendedservermanager.ui.helpers.PreviewWrapper
 import eu.wynq.arkascendedservermanager.ui.helpers.getPowerStateLabel
@@ -86,6 +87,7 @@ import org.jetbrains.jewel.ui.component.Text
 import org.jetbrains.jewel.ui.component.VerticallyScrollableContainer
 import org.jetbrains.jewel.ui.icons.AllIconsKeys
 import org.jetbrains.jewel.ui.typography
+import org.koin.compose.koinInject
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
@@ -180,10 +182,12 @@ fun ServersScreen(component: ServersComponent) {
     }
 }
 
-private fun isInstalledPath(path: String?): Boolean {
+private fun isInstalledPath(
+    serverInfoService: ServerInfoService,
+    path: String?,
+): Boolean {
     val normalizedPath = path?.takeIf { it.isNotBlank() } ?: return false
-    return eu.wynq.arkascendedservermanager.appcore
-        .ServerInfoService()
+    return serverInfoService
         .isInstalledAtPath(normalizedPath)
         .onFailure { logger.warn(it) { "Invalid installation path input: $normalizedPath" } }
         .getOrDefault(false)
@@ -342,9 +346,10 @@ fun ImportServerDialog(
     val cancelLabel = stringResource(Res.string.action_cancel)
     val importLabel = stringResource(Res.string.action_import)
     var path by remember { mutableStateOf<String?>(null) }
+    val serverInfoService = koinInject<ServerInfoService>()
     val pathIsInvalid by remember {
         derivedStateOf {
-            !isInstalledPath(path)
+            !isInstalledPath(serverInfoService, path)
         }
     }
     JewelDecoratedDialog(
@@ -368,7 +373,7 @@ fun ImportServerDialog(
                     FormPathField(
                         value = path ?: "",
                         onValueChange = {
-                            val isInstalled = isInstalledPath(it)
+                            val isInstalled = isInstalledPath(serverInfoService, it)
                             if (!isInstalled) {
                                 ToastBannerManager.show(ToastBannerType.ERROR, invalidInstallationPath)
                             } else {

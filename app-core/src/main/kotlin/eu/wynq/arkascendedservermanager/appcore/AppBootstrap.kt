@@ -2,12 +2,24 @@ package eu.wynq.arkascendedservermanager.appcore
 
 import eu.wynq.arkascendedservermanager.core.db.DatabaseHelper
 import eu.wynq.arkascendedservermanager.core.db.repositories.SettingsRepository
+import eu.wynq.arkascendedservermanager.core.support.AppHttpClient
+import eu.wynq.arkascendedservermanager.core.support.LoggerConfigurator
+import eu.wynq.arkascendedservermanager.core.support.PathHelper
 import eu.wynq.arkascendedservermanager.core.support.SteamCMDHelper
 
 /**
  * Headless application bootstrap used by desktop UI (and future daemon/CLI).
  */
 object AppBootstrap {
+    fun configureLogging() {
+        LoggerConfigurator.configureLogging(PathHelper.getLogFilePath())
+    }
+
+    /** Releases process-wide resources on application exit. */
+    fun shutdown() {
+        AppHttpClient.close()
+    }
+
     fun migrateDatabase() {
         DatabaseHelper.migrate()
     }

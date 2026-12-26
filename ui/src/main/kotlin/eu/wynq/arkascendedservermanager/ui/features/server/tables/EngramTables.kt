@@ -26,10 +26,10 @@ import arkascendedservermanager.ui.generated.resources.server_details_tables_eng
 import arkascendedservermanager.ui.generated.resources.server_details_tables_engram_overrides_hint
 import arkascendedservermanager.ui.generated.resources.server_details_tables_engram_overrides_label
 import arkascendedservermanager.ui.generated.resources.server_details_tables_engram_remove_prereq_column
-import eu.wynq.arkascendedservermanager.core.catalog.ArkCatalogs
-import eu.wynq.arkascendedservermanager.core.ini.tables.EngramAutoUnlock
-import eu.wynq.arkascendedservermanager.core.ini.tables.EngramIndexOverride
-import eu.wynq.arkascendedservermanager.core.ini.tables.EngramOverride
+import eu.wynq.arkascendedservermanager.appapi.CatalogApi
+import eu.wynq.arkascendedservermanager.appapi.ini.tables.EngramAutoUnlock
+import eu.wynq.arkascendedservermanager.appapi.ini.tables.EngramIndexOverride
+import eu.wynq.arkascendedservermanager.appapi.ini.tables.EngramOverride
 import eu.wynq.arkascendedservermanager.ui.components.ClassNameCell
 import eu.wynq.arkascendedservermanager.ui.components.DataTable
 import eu.wynq.arkascendedservermanager.ui.components.DataTableColumn
@@ -37,6 +37,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.jewel.ui.component.DefaultButton
 import org.jetbrains.jewel.ui.component.InfoText
 import org.jetbrains.jewel.ui.component.Text
+import org.koin.compose.koinInject
 
 @Composable
 internal fun EngramOverrideTable(
@@ -44,7 +45,7 @@ internal fun EngramOverrideTable(
     onChange: (List<EngramOverride>) -> Unit,
 ) {
     SearchableGroupHeader(stringResource(Res.string.server_details_tables_engram_overrides_label))
-    val entries = ArkCatalogs.engrams
+    val entries = koinInject<CatalogApi>().engrams
     val columns =
         listOf(
             DataTableColumn<EngramOverride>(
@@ -110,7 +111,7 @@ internal fun EngramAutoUnlockTable(
     onChange: (List<EngramAutoUnlock>) -> Unit,
 ) {
     SearchableGroupHeader(stringResource(Res.string.server_details_tables_engram_auto_unlocks_label))
-    val entries = ArkCatalogs.engrams
+    val entries = koinInject<CatalogApi>().engrams
     val columns =
         listOf(
             DataTableColumn<EngramAutoUnlock>(

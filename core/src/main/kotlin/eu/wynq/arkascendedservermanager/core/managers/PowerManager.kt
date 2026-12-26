@@ -1,11 +1,11 @@
 package eu.wynq.arkascendedservermanager.core.managers
 
 import eu.wynq.arkascendedservermanager.appapi.PowerState
-import eu.wynq.arkascendedservermanager.core.db.models.Server
+import eu.wynq.arkascendedservermanager.appapi.model.Server
+import eu.wynq.arkascendedservermanager.appapi.support.sameMajorMinorPatch
 import eu.wynq.arkascendedservermanager.core.rcon.ArkRconClient
 import eu.wynq.arkascendedservermanager.core.rcon.ArkRconConfig
 import eu.wynq.arkascendedservermanager.core.support.Constants
-import eu.wynq.arkascendedservermanager.core.support.sameMajorMinorPatch
 import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.z4kn4fein.semver.Version
 import kotlinx.coroutines.CancellationException

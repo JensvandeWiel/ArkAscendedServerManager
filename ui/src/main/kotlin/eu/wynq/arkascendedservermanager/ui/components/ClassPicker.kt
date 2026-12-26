@@ -32,8 +32,8 @@ import arkascendedservermanager.ui.generated.resources.server_details_tables_cat
 import arkascendedservermanager.ui.generated.resources.server_details_tables_catalog_search
 import arkascendedservermanager.ui.generated.resources.server_details_tables_catalog_title
 import arkascendedservermanager.ui.generated.resources.server_details_tables_catalog_unverified
-import eu.wynq.arkascendedservermanager.core.catalog.ArkCatalogs
-import eu.wynq.arkascendedservermanager.core.catalog.CatalogEntry
+import eu.wynq.arkascendedservermanager.appapi.catalog.CatalogEntry
+import eu.wynq.arkascendedservermanager.appapi.catalog.searchCatalog
 import io.github.kdroidfilter.nucleus.window.jewel.JewelDecoratedDialog
 import io.github.kdroidfilter.nucleus.window.jewel.JewelDialogTitleBar
 import org.jetbrains.compose.resources.stringResource
@@ -96,7 +96,7 @@ fun ClassPickerDialog(
     onDismiss: () -> Unit,
 ) {
     var query by remember { mutableStateOf("") }
-    val filtered = remember(query, entries) { ArkCatalogs.search(entries, query) }
+    val filtered = remember(query, entries) { searchCatalog(entries, query) }
     val dialogState = rememberDialogState(size = DpSize(760.dp, 600.dp))
     val searchInteraction = remember { MutableInteractionSource() }
     val searchHovered by searchInteraction.collectIsHoveredAsState()

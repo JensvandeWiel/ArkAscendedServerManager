@@ -3,15 +3,22 @@
 package eu.wynq.arkascendedservermanager.core.db.repositories
 
 import com.oblac.nomen.Nomen
-import eu.wynq.arkascendedservermanager.core.db.models.Cluster
+import eu.wynq.arkascendedservermanager.appapi.ini.Game
+import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings
+import eu.wynq.arkascendedservermanager.appapi.model.Server
+import eu.wynq.arkascendedservermanager.appapi.server.Settings
+import eu.wynq.arkascendedservermanager.appapi.server.tokenizeStartupString
 import eu.wynq.arkascendedservermanager.core.db.models.ClusterEntity
-import eu.wynq.arkascendedservermanager.core.db.models.Server
 import eu.wynq.arkascendedservermanager.core.db.models.ServerEntity
-import eu.wynq.arkascendedservermanager.core.ini.Game
-import eu.wynq.arkascendedservermanager.core.ini.GameUserSettings
+import eu.wynq.arkascendedservermanager.core.db.models.applyTo
+import eu.wynq.arkascendedservermanager.core.db.models.toCluster
+import eu.wynq.arkascendedservermanager.core.db.models.toServer
+import eu.wynq.arkascendedservermanager.core.files.getGameFromInstall
+import eu.wynq.arkascendedservermanager.core.files.getGusFromInstall
+import eu.wynq.arkascendedservermanager.core.files.getSettingsFromInstall
+import eu.wynq.arkascendedservermanager.core.files.saveGameToInstall
+import eu.wynq.arkascendedservermanager.core.files.saveGusToInstall
 import eu.wynq.arkascendedservermanager.core.managers.InstallManager
-import eu.wynq.arkascendedservermanager.core.server.Settings
-import eu.wynq.arkascendedservermanager.core.server.tokenizeStartupString
 import eu.wynq.arkascendedservermanager.core.support.Constants
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.jetbrains.exposed.v1.dao.with
@@ -45,7 +52,7 @@ object ServersRepository {
         return runCatching {
             val created =
                 transaction {
-                    Server.fromEntity(
+                    (
                         ServerEntity.new {
                             profile_name = name
                             settings = Settings.createForNewServer()
@@ -53,8 +60,8 @@ object ServersRepository {
                             asa_api = false
                             game_user_settings = GameUserSettings.createForNewServer(name)
                             game = Game.createForNewServer()
-                        },
-                    )
+                        }
+                    ).toServer()
                 }
             try {
                 created.saveGusToInstall().getOrThrow()
@@ -135,7 +142,7 @@ object ServersRepository {
                             ClusterEntity.findById(
                                 it,
                             )
-                        }?.let { Cluster.fromEntity(it, includeServers = false) }
+                        }?.let { it.toCluster(includeServers = false) }
                 }
             if (existingCluster != null) {
                 candidate = candidate.copy(cluster = existingCluster)
@@ -151,7 +158,7 @@ object ServersRepository {
             InstallManager.createStartupScript(candidate).getOrThrow()
 
             transaction {
-                Server.fromEntity(
+                (
                     ServerEntity.new {
                         profile_name = candidate.profileName
                         settings = candidate.settings
@@ -160,8 +167,8 @@ object ServersRepository {
                         game_user_settings = candidate.gameUserSettings
                         game = candidate.game
                         cluster = candidate.cluster?.let { ClusterEntity.findById(it.id) }
-                    },
-                )
+                    }
+                ).toServer()
             }
         }
 
@@ -171,7 +178,7 @@ object ServersRepository {
                 val entity =
                     ServerEntity.findById(serverId)
                         ?: throw NoSuchElementException("Server not found: $serverId")
-                Server.fromEntity(entity)
+                (entity).toServer()
             }
         }
 
@@ -180,7 +187,7 @@ object ServersRepository {
             // Phase 1: snapshot DB rows inside a short, I/O-free transaction.
             val dbServers =
                 transaction {
-                    ServerEntity.all().with(ServerEntity::cluster).map(Server::fromEntity)
+                    ServerEntity.all().with(ServerEntity::cluster).map { it.toServer() }
                 }
 
             // Phase 2: perform disk INI sync outside the DB transaction.
@@ -204,7 +211,7 @@ object ServersRepository {
                 transaction {
                     changed.forEach { updated ->
                         ServerEntity.findById(updated.id)?.let { entity ->
-                            Server.applyToEntity(updated, entity)
+                            updated.applyTo(entity)
                         }
                     }
                 }
@@ -247,7 +254,7 @@ object ServersRepository {
             server.saveGameToInstall().getOrThrow()
             transaction {
                 ServerEntity.findById(server.id)?.let { entity ->
-                    Server.applyToEntity(server, entity)
+                    server.applyTo(entity)
                 } ?: throw NoSuchElementException("Server not found: ${server.id}")
             }
         }
@@ -277,7 +284,7 @@ object ServersRepository {
 
             val newServer =
                 transaction {
-                    Server.fromEntity(
+                    (
                         ServerEntity.new {
                             profile_name = newProfileName
                             installation_location = newInstallationLocation
@@ -292,8 +299,8 @@ object ServersRepository {
                                 )
                             game = server.game
                             cluster = server.cluster?.let { ClusterEntity.findById(it.id) }
-                        },
-                    )
+                        }
+                    ).toServer()
                 }
 
             try {

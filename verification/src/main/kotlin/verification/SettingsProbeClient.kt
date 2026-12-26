@@ -1,8 +1,8 @@
 package eu.wynq.arkascendedservermanager.verification
 
 import annotations.IniProperty
-import eu.wynq.arkascendedservermanager.core.ini.ServerSettings
-import eu.wynq.arkascendedservermanager.core.ini.ShooterGameMode
+import eu.wynq.arkascendedservermanager.appapi.ini.ServerSettings
+import eu.wynq.arkascendedservermanager.appapi.ini.ShooterGameMode
 import eu.wynq.arkascendedservermanager.core.rcon.ArkRconClient
 import eu.wynq.arkascendedservermanager.core.rcon.ArkRconConfig
 import kotlinx.serialization.json.Json

@@ -1,5 +1,6 @@
 package eu.wynq.arkascendedservermanager.core.catalog
 
+import eu.wynq.arkascendedservermanager.appapi.catalog.CatalogEntry
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

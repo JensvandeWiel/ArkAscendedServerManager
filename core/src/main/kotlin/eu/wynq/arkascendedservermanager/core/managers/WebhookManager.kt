@@ -1,11 +1,11 @@
 package eu.wynq.arkascendedservermanager.core.managers
 
 import eu.wynq.arkascendedservermanager.appapi.PowerState
-import eu.wynq.arkascendedservermanager.core.db.models.Server
+import eu.wynq.arkascendedservermanager.appapi.model.Server
+import eu.wynq.arkascendedservermanager.appapi.support.isValidUrl
 import eu.wynq.arkascendedservermanager.core.support.AppHttpClient
 import eu.wynq.arkascendedservermanager.core.support.DiscordEmbed
 import eu.wynq.arkascendedservermanager.core.support.WebhookPayload
-import eu.wynq.arkascendedservermanager.core.support.isValidUrl
 import io.ktor.client.HttpClient
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody

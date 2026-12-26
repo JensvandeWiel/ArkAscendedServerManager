@@ -34,7 +34,7 @@ import arkascendedservermanager.ui.generated.resources.server_details_tables_ver
 import arkascendedservermanager.ui.generated.resources.server_details_tables_wild_damage_label
 import arkascendedservermanager.ui.generated.resources.server_details_tables_wild_resistance_label
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
-import eu.wynq.arkascendedservermanager.core.catalog.ArkCatalogs
+import eu.wynq.arkascendedservermanager.appapi.CatalogApi
 import eu.wynq.arkascendedservermanager.ui.components.LazyOptionList
 import eu.wynq.arkascendedservermanager.ui.features.server.search.customTabSearchIndex
 import eu.wynq.arkascendedservermanager.ui.features.server.tables.ClassMultiplierTable
@@ -54,6 +54,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.jewel.ui.component.GroupHeader
 import org.jetbrains.jewel.ui.component.InfoText
 import org.jetbrains.jewel.ui.component.Text
+import org.koin.compose.koinInject
 
 /** Item position of each searchable label key in the list below. */
 internal val tablesSearchItems: Map<String, Int> =
@@ -98,6 +99,7 @@ internal val tablesSearchItems: Map<String, Int> =
 @Composable
 fun TablesTabContent(component: ServerComponent) {
     val model = component.model.subscribeAsState().value
+    val catalog = koinInject<CatalogApi>()
 
     val searchIndex =
         remember { customTabSearchIndex(ServerDetailsTab.TABLES) { tablesSearchItems[it.key] } }
@@ -111,7 +113,7 @@ fun TablesTabContent(component: ServerComponent) {
                 Text(stringResource(Res.string.server_details_tables_intro))
             }
             item(key = "tables_2") {
-                InfoText(stringResource(Res.string.server_details_tables_catalog_info, ArkCatalogs.generatedAt))
+                InfoText(stringResource(Res.string.server_details_tables_catalog_info, catalog.generatedAt))
             }
             item(key = "tables_3") {
                 InfoText(stringResource(Res.string.server_details_tables_invalid_row))
@@ -123,7 +125,7 @@ fun TablesTabContent(component: ServerComponent) {
                 ClassMultiplierTable(
                     title = stringResource(Res.string.server_details_tables_harvest_resource_label),
                     hint = stringResource(Res.string.server_details_tables_harvest_resource_hint),
-                    entries = ArkCatalogs.resources,
+                    entries = catalog.resources,
                     rows = game.shooterGameMode.harvestResourceItemAmountClassMultipliers,
                     onChange = { rows ->
                         component.updateServerGame {
@@ -156,7 +158,7 @@ fun TablesTabContent(component: ServerComponent) {
                 StringListTable(
                     title = stringResource(Res.string.server_details_tables_prevent_breeding_label),
                     hint = stringResource(Res.string.server_details_tables_prevent_breeding_hint),
-                    entries = ArkCatalogs.creatures,
+                    entries = catalog.creatures,
                     rows = game.shooterGameMode.preventBreedingForClassNames,
                     onChange = { rows ->
                         component.updateServerGame {
@@ -203,7 +205,7 @@ fun TablesTabContent(component: ServerComponent) {
                 ClassMultiplierTable(
                     title = stringResource(Res.string.server_details_tables_wild_damage_label),
                     hint = stringResource(Res.string.server_details_tables_class_multiplier_hint),
-                    entries = ArkCatalogs.creatures,
+                    entries = catalog.creatures,
                     rows = game.shooterGameMode.dinoClassDamageMultipliers,
                     onChange = { rows ->
                         component.updateServerGame {
@@ -221,7 +223,7 @@ fun TablesTabContent(component: ServerComponent) {
                 ClassMultiplierTable(
                     title = stringResource(Res.string.server_details_tables_wild_resistance_label),
                     hint = stringResource(Res.string.server_details_tables_class_multiplier_hint),
-                    entries = ArkCatalogs.creatures,
+                    entries = catalog.creatures,
                     rows = game.shooterGameMode.dinoClassResistanceMultipliers,
                     onChange = { rows ->
                         component.updateServerGame {
@@ -239,7 +241,7 @@ fun TablesTabContent(component: ServerComponent) {
                 ClassMultiplierTable(
                     title = stringResource(Res.string.server_details_tables_tamed_damage_label),
                     hint = stringResource(Res.string.server_details_tables_class_multiplier_hint),
-                    entries = ArkCatalogs.creatures,
+                    entries = catalog.creatures,
                     rows = game.shooterGameMode.tamedDinoClassDamageMultipliers,
                     onChange = { rows ->
                         component.updateServerGame {
@@ -257,7 +259,7 @@ fun TablesTabContent(component: ServerComponent) {
                 ClassMultiplierTable(
                     title = stringResource(Res.string.server_details_tables_tamed_resistance_label),
                     hint = stringResource(Res.string.server_details_tables_class_multiplier_hint),
-                    entries = ArkCatalogs.creatures,
+                    entries = catalog.creatures,
                     rows = game.shooterGameMode.tamedDinoClassResistanceMultipliers,
                     onChange = { rows ->
                         component.updateServerGame {
@@ -275,7 +277,7 @@ fun TablesTabContent(component: ServerComponent) {
                 ClassMultiplierTable(
                     title = stringResource(Res.string.server_details_tables_tamed_speed_label),
                     hint = stringResource(Res.string.server_details_tables_class_multiplier_hint),
-                    entries = ArkCatalogs.creatures,
+                    entries = catalog.creatures,
                     rows = game.shooterGameMode.tamedDinoClassSpeedMultipliers,
                     onChange = { rows ->
                         component.updateServerGame {
@@ -293,7 +295,7 @@ fun TablesTabContent(component: ServerComponent) {
                 ClassMultiplierTable(
                     title = stringResource(Res.string.server_details_tables_tamed_stamina_label),
                     hint = stringResource(Res.string.server_details_tables_class_multiplier_hint),
-                    entries = ArkCatalogs.creatures,
+                    entries = catalog.creatures,
                     rows = game.shooterGameMode.tamedDinoClassStaminaMultipliers,
                     onChange = { rows ->
                         component.updateServerGame {
@@ -336,7 +338,7 @@ fun TablesTabContent(component: ServerComponent) {
                 StringListTable(
                     title = stringResource(Res.string.server_details_tables_prevent_tame_label),
                     hint = stringResource(Res.string.server_details_tables_prevent_tame_hint),
-                    entries = ArkCatalogs.creatures,
+                    entries = catalog.creatures,
                     rows = game.shooterGameMode.preventDinoTameClassNames,
                     onChange = { rows ->
                         component.updateServerGame {

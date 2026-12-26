@@ -37,25 +37,31 @@ import arkascendedservermanager.ui.generated.resources.startup_step_checking_upd
 import arkascendedservermanager.ui.generated.resources.startup_step_preparing
 import com.arkivanov.decompose.extensions.compose.lifecycle.LifecycleController
 import com.arkivanov.essenty.lifecycle.LifecycleRegistry
+import eu.wynq.arkascendedservermanager.appapi.CatalogApi
 import eu.wynq.arkascendedservermanager.appapi.ClustersApi
+import eu.wynq.arkascendedservermanager.appapi.InstallCoordinator
+import eu.wynq.arkascendedservermanager.appapi.LogTailPort
+import eu.wynq.arkascendedservermanager.appapi.PowerCoordinator
+import eu.wynq.arkascendedservermanager.appapi.ServerActionPolicy
+import eu.wynq.arkascendedservermanager.appapi.ServerConfigUiService
+import eu.wynq.arkascendedservermanager.appapi.ServerInfoService
+import eu.wynq.arkascendedservermanager.appapi.ServersService
 import eu.wynq.arkascendedservermanager.appapi.SettingsApi
-import eu.wynq.arkascendedservermanager.appcore.ClustersService
+import eu.wynq.arkascendedservermanager.appcore.AppBootstrap
 import eu.wynq.arkascendedservermanager.appcore.ClustersServiceImpl
 import eu.wynq.arkascendedservermanager.appcore.DomainEventBus
 import eu.wynq.arkascendedservermanager.appcore.ExposedClusterRepositoryPort
 import eu.wynq.arkascendedservermanager.appcore.ExposedServerRepositoryPort
 import eu.wynq.arkascendedservermanager.appcore.ExposedSettingsRepositoryPort
 import eu.wynq.arkascendedservermanager.appcore.FileLogTailPort
-import eu.wynq.arkascendedservermanager.appcore.InstallCoordinator
 import eu.wynq.arkascendedservermanager.appcore.InstallCoordinatorImpl
-import eu.wynq.arkascendedservermanager.appcore.LogTailPort
-import eu.wynq.arkascendedservermanager.appcore.PowerCoordinator
 import eu.wynq.arkascendedservermanager.appcore.PowerCoordinatorImpl
-import eu.wynq.arkascendedservermanager.appcore.ServerInfoService
-import eu.wynq.arkascendedservermanager.appcore.ServersService
+import eu.wynq.arkascendedservermanager.appcore.ResourceCatalogApi
+import eu.wynq.arkascendedservermanager.appcore.ResourceServerConfigUiService
+import eu.wynq.arkascendedservermanager.appcore.ServerActionPolicyImpl
+import eu.wynq.arkascendedservermanager.appcore.ServerInfoServiceImpl
 import eu.wynq.arkascendedservermanager.appcore.ServersServiceImpl
 import eu.wynq.arkascendedservermanager.appcore.SettingsServiceImpl
-import eu.wynq.arkascendedservermanager.core.support.AppHttpClient
 import eu.wynq.arkascendedservermanager.ui.features.root.RootComponent
 import eu.wynq.arkascendedservermanager.ui.features.root.RootScreen
 import eu.wynq.arkascendedservermanager.ui.helpers.AppBuildInfo
@@ -204,46 +210,54 @@ private fun ReadyAppContent(
         onDispose {
             bridgeJob.cancel()
             powerCoordinator.shutdown()
-            AppHttpClient.close()
+            AppBootstrap.shutdown()
         }
     }
     val appModule =
         remember(appScope, eventBus, powerCoordinator) {
-            module {
-                single { appScope }
-                single { eventBus }
-                single<PowerCoordinator> { powerCoordinator }
-                single<ServersService> {
-                    ServersServiceImpl(
-                        repository = ExposedServerRepositoryPort(),
-                        eventBus = eventBus,
-                        onServerDeleted = powerCoordinator::removeServer,
-                    )
-                }
-                single<SettingsApi> {
-                    SettingsServiceImpl(repository = ExposedSettingsRepositoryPort(), eventBus = eventBus)
-                }
-                single<InstallCoordinator> {
-                    InstallCoordinatorImpl(
-                        settingsService = get(),
-                        appScope = appScope,
-                        appVersionProvider = { AppBuildInfo.version },
-                        eventBus = eventBus,
-                    )
-                }
-                single<ClustersService> {
-                    ClustersServiceImpl(repository = ExposedClusterRepositoryPort(), eventBus = eventBus)
-                }
-                single<ClustersApi> { get<ClustersService>() }
-                single { ServerInfoService() }
-                single<LogTailPort> { FileLogTailPort() }
-            }
+            buildAppModule(appScope, eventBus, powerCoordinator)
         }
 
     KoinApplication(configuration = koinConfiguration { modules(appModule) }) {
         LifecycleController(lifecycle, windowState)
         MainWindow(windowState = windowState, rootComponent = rootComponent, exitApplication = exitApplication)
     }
+}
+
+internal fun buildAppModule(
+    appScope: CoroutineScope,
+    eventBus: DomainEventBus,
+    powerCoordinator: PowerCoordinator,
+) = module {
+    single { appScope }
+    single { eventBus }
+    single<PowerCoordinator> { powerCoordinator }
+    single<ServersService> {
+        ServersServiceImpl(
+            repository = ExposedServerRepositoryPort(),
+            eventBus = eventBus,
+            onServerDeleted = powerCoordinator::removeServer,
+        )
+    }
+    single<SettingsApi> {
+        SettingsServiceImpl(repository = ExposedSettingsRepositoryPort(), eventBus = eventBus)
+    }
+    single<InstallCoordinator> {
+        InstallCoordinatorImpl(
+            settingsService = get(),
+            appScope = appScope,
+            appVersionProvider = { AppBuildInfo.version },
+            eventBus = eventBus,
+        )
+    }
+    single<ClustersApi> {
+        ClustersServiceImpl(repository = ExposedClusterRepositoryPort(), eventBus = eventBus)
+    }
+    single<ServerInfoService> { ServerInfoServiceImpl() }
+    single<ServerActionPolicy> { ServerActionPolicyImpl() }
+    single<CatalogApi> { ResourceCatalogApi() }
+    single<ServerConfigUiService> { ResourceServerConfigUiService }
+    single<LogTailPort> { FileLogTailPort() }
 }
 
 fun main() {

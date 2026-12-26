@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>CyclomaticComplexMethod:GameUserSettings.kt:ServerSettings$fun validate</ID>
+    <ID>CyclomaticComplexMethod:Settings.kt:Administration$fun validate</ID>
+    <ID>FunctionOnlyReturningConstant:Settings.kt:Options$fun validate</ID>
+    <ID>MagicNumber:Cluster.kt:Cluster$255</ID>
+    <ID>MagicNumber:Game.kt:ShooterGameMode$11</ID>
+    <ID>MagicNumber:Game.kt:ShooterGameMode$7</ID>
+    <ID>MagicNumber:Game.kt:ShooterGameMode.Companion$0.14f</ID>
+    <ID>MagicNumber:Game.kt:ShooterGameMode.Companion$0.17f</ID>
+    <ID>MagicNumber:Game.kt:ShooterGameMode.Companion$0.2f</ID>
+    <ID>MagicNumber:Game.kt:ShooterGameMode.Companion$0.44f</ID>
+    <ID>MagicNumber:Game.kt:ShooterGameMode.Companion$10</ID>
+    <ID>MagicNumber:Game.kt:ShooterGameMode.Companion$11</ID>
+    <ID>MagicNumber:Game.kt:ShooterGameMode.Companion$3</ID>
+    <ID>MagicNumber:Game.kt:ShooterGameMode.Companion$4</ID>
+    <ID>MagicNumber:Game.kt:ShooterGameMode.Companion$5</ID>
+    <ID>MagicNumber:Game.kt:ShooterGameMode.Companion$6</ID>
+    <ID>MagicNumber:Game.kt:ShooterGameMode.Companion$7</ID>
+    <ID>MagicNumber:Game.kt:ShooterGameMode.Companion$8</ID>
+    <ID>MagicNumber:Game.kt:ShooterGameMode.Companion$9</ID>
+    <ID>MagicNumber:GameUserSettings.kt:ServerSettings$100</ID>
+    <ID>MagicNumber:GameUserSettings.kt:ServerSettings$20</ID>
+    <ID>MagicNumber:GameUserSettings.kt:ServerSettings$50</ID>
+    <ID>MagicNumber:GameUserSettings.kt:ServerSettings$86400</ID>
+    <ID>MagicNumber:Settings.kt:4</ID>
+    <ID>MagicNumber:Settings.kt:Administration$65535</ID>
+    <ID>MaxLineLength:DinoSpawnWeight.kt:DinoSpawnWeight$*</ID>
+    <ID>MaxLineLength:EngramOverride.kt:EngramIndexOverride$*</ID>
+    <ID>MaxLineLength:EngramOverride.kt:EngramOverride$*</ID>
+    <ID>MaxLineLength:StackOverride.kt:StackOverride$*</ID>
+    <ID>ReturnCount:URLHelper.kt:fun String.isValidUrl: Boolean</ID>
+    <ID>TooManyFunctions:Game.kt:ShooterGameMode</ID>
+    <ID>TooManyFunctions:GameUserSettings.kt:ServerSettings</ID>
+    <ID>TooManyFunctions:Settings.kt:Administration</ID>
+  </CurrentIssues>
+</SmellBaseline>

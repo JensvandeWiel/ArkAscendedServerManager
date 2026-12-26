@@ -3,7 +3,7 @@
 package eu.wynq.arkascendedservermanager.appcore
 
 import eu.wynq.arkascendedservermanager.appapi.DomainEvent
-import eu.wynq.arkascendedservermanager.core.db.models.Cluster
+import eu.wynq.arkascendedservermanager.appapi.model.Cluster
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlin.test.Test

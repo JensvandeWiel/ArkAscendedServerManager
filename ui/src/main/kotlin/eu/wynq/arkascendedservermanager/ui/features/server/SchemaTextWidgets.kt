@@ -4,10 +4,10 @@ package eu.wynq.arkascendedservermanager.ui.features.server
 
 import androidx.compose.runtime.Composable
 import eu.wynq.arkascendedservermanager.appapi.OptionUiFieldDto
-import eu.wynq.arkascendedservermanager.core.db.models.Server
-import eu.wynq.arkascendedservermanager.core.server.ServerOptionAccess
-import eu.wynq.arkascendedservermanager.core.server.readNullableString
-import eu.wynq.arkascendedservermanager.core.server.readString
+import eu.wynq.arkascendedservermanager.appapi.model.Server
+import eu.wynq.arkascendedservermanager.appapi.server.ServerOptionAccess
+import eu.wynq.arkascendedservermanager.appapi.server.readNullableString
+import eu.wynq.arkascendedservermanager.appapi.server.readString
 import eu.wynq.arkascendedservermanager.ui.components.FormNullableTextField
 import eu.wynq.arkascendedservermanager.ui.components.FormOptionalTextField
 import eu.wynq.arkascendedservermanager.ui.components.FormTextField

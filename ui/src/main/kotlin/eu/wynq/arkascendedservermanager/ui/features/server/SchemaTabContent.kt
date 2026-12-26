@@ -18,10 +18,10 @@ import eu.wynq.arkascendedservermanager.appapi.OptionUiFieldDto
 import eu.wynq.arkascendedservermanager.appapi.OptionWidgetDto
 import eu.wynq.arkascendedservermanager.appapi.PowerState
 import eu.wynq.arkascendedservermanager.appapi.ServerTabSchemaDto
-import eu.wynq.arkascendedservermanager.core.db.models.Server
-import eu.wynq.arkascendedservermanager.core.server.ServerOptionAccess
-import eu.wynq.arkascendedservermanager.core.server.readPowerEvents
-import eu.wynq.arkascendedservermanager.core.server.readStatMap
+import eu.wynq.arkascendedservermanager.appapi.model.Server
+import eu.wynq.arkascendedservermanager.appapi.server.ServerOptionAccess
+import eu.wynq.arkascendedservermanager.appapi.server.readPowerEvents
+import eu.wynq.arkascendedservermanager.appapi.server.readStatMap
 import eu.wynq.arkascendedservermanager.ui.components.CheckboxSectionHeader
 import eu.wynq.arkascendedservermanager.ui.components.FormCheckboxField
 import eu.wynq.arkascendedservermanager.ui.components.FormFloatSliderField

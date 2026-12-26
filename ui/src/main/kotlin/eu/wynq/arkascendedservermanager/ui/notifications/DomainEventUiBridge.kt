@@ -9,8 +9,8 @@ import arkascendedservermanager.ui.generated.resources.server_power_kill_failed
 import arkascendedservermanager.ui.generated.resources.server_power_start_failed
 import arkascendedservermanager.ui.generated.resources.server_power_stop_failed
 import eu.wynq.arkascendedservermanager.appapi.DomainEvent
+import eu.wynq.arkascendedservermanager.appapi.DomainEvents
 import eu.wynq.arkascendedservermanager.appapi.PowerOperation
-import eu.wynq.arkascendedservermanager.appcore.DomainEventBus
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -23,7 +23,7 @@ import org.jetbrains.compose.resources.getString
  */
 object DomainEventUiBridge {
     fun bind(
-        eventBus: DomainEventBus,
+        eventBus: DomainEvents,
         scope: CoroutineScope,
     ): Job =
         scope.launch {

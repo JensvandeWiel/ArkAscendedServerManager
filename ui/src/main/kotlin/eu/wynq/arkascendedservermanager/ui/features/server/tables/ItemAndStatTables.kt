@@ -39,14 +39,15 @@ import arkascendedservermanager.ui.generated.resources.server_details_tables_sta
 import arkascendedservermanager.ui.generated.resources.server_details_tables_stat_clamp_weapon_clip_ammo
 import arkascendedservermanager.ui.generated.resources.server_details_tables_stat_clamp_weapon_damage
 import arkascendedservermanager.ui.generated.resources.server_details_tables_stat_clamp_weight
-import eu.wynq.arkascendedservermanager.core.catalog.ArkCatalogs
-import eu.wynq.arkascendedservermanager.core.ini.tables.StackOverride
+import eu.wynq.arkascendedservermanager.appapi.CatalogApi
+import eu.wynq.arkascendedservermanager.appapi.ini.tables.StackOverride
 import eu.wynq.arkascendedservermanager.ui.components.ClassNameCell
 import eu.wynq.arkascendedservermanager.ui.components.DataTable
 import eu.wynq.arkascendedservermanager.ui.components.DataTableColumn
 import eu.wynq.arkascendedservermanager.ui.components.FormCheckboxField
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.jewel.ui.component.Text
+import org.koin.compose.koinInject
 
 @Composable
 internal fun StackOverrideTable(
@@ -54,7 +55,7 @@ internal fun StackOverrideTable(
     onChange: (List<StackOverride>) -> Unit,
 ) {
     SearchableGroupHeader(stringResource(Res.string.server_details_tables_stack_overrides_label))
-    val entries = ArkCatalogs.items
+    val entries = koinInject<CatalogApi>().items
     val columns =
         listOf(
             DataTableColumn<StackOverride>(

@@ -3,8 +3,10 @@
 package eu.wynq.arkascendedservermanager.core.db.repositories
 
 import com.oblac.nomen.Nomen
-import eu.wynq.arkascendedservermanager.core.db.models.Cluster
+import eu.wynq.arkascendedservermanager.appapi.model.Cluster
 import eu.wynq.arkascendedservermanager.core.db.models.ClusterEntity
+import eu.wynq.arkascendedservermanager.core.db.models.applyTo
+import eu.wynq.arkascendedservermanager.core.db.models.toCluster
 import org.jetbrains.exposed.v1.dao.load
 import org.jetbrains.exposed.v1.dao.with
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
@@ -22,11 +24,10 @@ object ClustersRepository {
                     .get()
 
             transaction {
-                Cluster.fromEntity(
-                    ClusterEntity.new {
+                ClusterEntity
+                    .new {
                         this.name = name
-                    },
-                )
+                    }.toCluster()
             }
         }
 
@@ -36,14 +37,14 @@ object ClustersRepository {
                 val entity =
                     ClusterEntity.findById(clusterId)
                         ?: throw NoSuchElementException("Cluster not found: $clusterId")
-                Cluster.fromEntity(entity.load(ClusterEntity::servers))
+                entity.load(ClusterEntity::servers).toCluster()
             }
         }
 
     fun getClusters(): Result<List<Cluster>> =
         runCatching {
             transaction {
-                ClusterEntity.all().with(ClusterEntity::servers).map(Cluster::fromEntity)
+                ClusterEntity.all().with(ClusterEntity::servers).map { it.toCluster() }
             }
         }
 
@@ -62,7 +63,7 @@ object ClustersRepository {
         runCatching {
             transaction {
                 ClusterEntity.findById(cluster.id)?.let { entity ->
-                    Cluster.applyToEntity(cluster, entity)
+                    cluster.applyTo(entity)
                 } ?: throw IllegalStateException("Cluster not found")
             }
         }

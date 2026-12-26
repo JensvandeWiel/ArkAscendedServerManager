@@ -2,8 +2,8 @@ package eu.wynq.arkascendedservermanager.ui.features.server.search
 
 import eu.wynq.arkascendedservermanager.appapi.OptionWidgetDto
 import eu.wynq.arkascendedservermanager.appapi.PowerState
+import eu.wynq.arkascendedservermanager.appapi.ServerConfigUiSchemaDto
 import eu.wynq.arkascendedservermanager.appapi.TabRendererDto
-import eu.wynq.arkascendedservermanager.appcore.ResourceServerConfigUiService
 import eu.wynq.arkascendedservermanager.ui.components.searchKey
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerDetailsTab
 import eu.wynq.arkascendedservermanager.ui.features.server.powerEventStates
@@ -65,9 +65,12 @@ internal fun customTabSearchIndex(
  * Combined search index: schema-driven tabs come directly from `server-config-ui.json`,
  * while custom tabs (General, Tables, etc.) contribute their entries from `option-search-index.json`.
  */
-internal fun buildOptionSearchEntries(stateLabels: Map<PowerState, String>): List<OptionSearchEntry> {
+internal fun buildOptionSearchEntries(
+    schema: ServerConfigUiSchemaDto,
+    stateLabels: Map<PowerState, String>,
+): List<OptionSearchEntry> {
     val schemaTabs =
-        ResourceServerConfigUiService.schema.tabs
+        schema.tabs
             .filter { it.renderer == TabRendererDto.SCHEMA }
     val schemaEntries =
         schemaTabs.flatMap { tabSchema ->

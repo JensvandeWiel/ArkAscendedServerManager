@@ -20,7 +20,7 @@ import arkascendedservermanager.ui.generated.resources.config_editor_game_user_s
 import arkascendedservermanager.ui.generated.resources.config_editor_warning_custom_fields
 import arkascendedservermanager.ui.generated.resources.config_editor_warning_text
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
-import eu.wynq.arkascendedservermanager.core.support.ConfigCodec
+import eu.wynq.arkascendedservermanager.appapi.support.ConfigCodec
 import eu.wynq.arkascendedservermanager.ui.components.FormTextarea
 import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerManager
 import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerType

@@ -9,8 +9,6 @@ import arkascendedservermanager.ui.generated.resources.startup_step_steamcmd
 import com.arkivanov.decompose.DefaultComponentContext
 import com.arkivanov.essenty.lifecycle.LifecycleRegistry
 import eu.wynq.arkascendedservermanager.appcore.AppBootstrap
-import eu.wynq.arkascendedservermanager.core.support.LoggerConfigurator.configureLogging
-import eu.wynq.arkascendedservermanager.core.support.PathHelper.getLogFilePath
 import eu.wynq.arkascendedservermanager.ui.features.root.RootComponent
 import eu.wynq.arkascendedservermanager.ui.helpers.AppBuildInfo
 import eu.wynq.arkascendedservermanager.ui.helpers.UpdateChannel
@@ -124,7 +122,7 @@ internal suspend fun runStartupSequence(
     onProgress: (StartupState.Starting) -> Unit,
 ): StartupState.Ready {
     onProgress(StartupState.Starting(step = Res.string.startup_step_configuring_logging, percent = 20))
-    val loggingMs = withContext(Dispatchers.IO) { measureTimeMillis { configureLogging(getLogFilePath()) } }
+    val loggingMs = withContext(Dispatchers.IO) { measureTimeMillis { AppBootstrap.configureLogging() } }
 
     onProgress(StartupState.Starting(step = Res.string.startup_step_migrating_database, percent = 40))
     val migrateMs = withContext(Dispatchers.IO) { measureTimeMillis { AppBootstrap.migrateDatabase() } }

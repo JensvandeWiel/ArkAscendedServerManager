@@ -1,5 +1,6 @@
 package eu.wynq.arkascendedservermanager.ui.features.server.search
 
+import eu.wynq.arkascendedservermanager.appcore.ResourceServerConfigUiService
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerDetailsTab
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -55,7 +56,7 @@ class OptionSearchFilterTest {
 
     @Test
     fun `index keys are unique and all entries are searchable`() {
-        val entries = buildOptionSearchEntries(emptyMap())
+        val entries = buildOptionSearchEntries(ResourceServerConfigUiService.schema, emptyMap())
         assertTrue(entries.isNotEmpty())
         val keys = entries.map { "${it.tab}:${it.group}:${it.label}" }
         assertEquals(keys.size, keys.toSet().size, "LazyColumn key collision in option search")

@@ -1,9 +1,10 @@
 package eu.wynq.arkascendedservermanager.core.managers
 
-import eu.wynq.arkascendedservermanager.core.db.models.Server
+import eu.wynq.arkascendedservermanager.appapi.model.Server
+import eu.wynq.arkascendedservermanager.appapi.support.sameMajorMinorPatch
+import eu.wynq.arkascendedservermanager.core.files.makeStartupScriptString
 import eu.wynq.arkascendedservermanager.core.support.Constants
 import eu.wynq.arkascendedservermanager.core.support.getExeVersion
-import eu.wynq.arkascendedservermanager.core.support.sameMajorMinorPatch
 import eu.wynq.arkascendedservermanager.corenative.CoreNative
 import eu.wynq.steamcmd.Error
 import eu.wynq.steamcmd.Failed

@@ -20,15 +20,16 @@ import arkascendedservermanager.ui.generated.resources.server_details_tables_din
 import arkascendedservermanager.ui.generated.resources.server_details_tables_empty
 import arkascendedservermanager.ui.generated.resources.server_details_tables_npc_replacements_hint
 import arkascendedservermanager.ui.generated.resources.server_details_tables_npc_replacements_label
-import eu.wynq.arkascendedservermanager.core.catalog.ArkCatalogs
-import eu.wynq.arkascendedservermanager.core.catalog.CatalogEntry
-import eu.wynq.arkascendedservermanager.core.ini.tables.ClassMultiplier
-import eu.wynq.arkascendedservermanager.core.ini.tables.DinoSpawnWeight
-import eu.wynq.arkascendedservermanager.core.ini.tables.NpcReplacement
+import eu.wynq.arkascendedservermanager.appapi.CatalogApi
+import eu.wynq.arkascendedservermanager.appapi.catalog.CatalogEntry
+import eu.wynq.arkascendedservermanager.appapi.ini.tables.ClassMultiplier
+import eu.wynq.arkascendedservermanager.appapi.ini.tables.DinoSpawnWeight
+import eu.wynq.arkascendedservermanager.appapi.ini.tables.NpcReplacement
 import eu.wynq.arkascendedservermanager.ui.components.ClassNameCell
 import eu.wynq.arkascendedservermanager.ui.components.DataTable
 import eu.wynq.arkascendedservermanager.ui.components.DataTableColumn
 import org.jetbrains.compose.resources.stringResource
+import org.koin.compose.koinInject
 
 @Composable
 internal fun ClassMultiplierTable(
@@ -87,7 +88,7 @@ internal fun DinoSpawnWeightTable(
     onChange: (List<DinoSpawnWeight>) -> Unit,
 ) {
     SearchableGroupHeader(stringResource(Res.string.server_details_tables_dino_spawns_label))
-    val entries = ArkCatalogs.creatures
+    val entries = koinInject<CatalogApi>().creatures
     val columns =
         listOf(
             DataTableColumn<DinoSpawnWeight>(
@@ -156,7 +157,7 @@ internal fun NpcReplacementTable(
     onChange: (List<NpcReplacement>) -> Unit,
 ) {
     SearchableGroupHeader(stringResource(Res.string.server_details_tables_npc_replacements_label))
-    val entries = ArkCatalogs.creatures
+    val entries = koinInject<CatalogApi>().creatures
     val columns =
         listOf(
             DataTableColumn<NpcReplacement>(

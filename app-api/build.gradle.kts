@@ -13,6 +13,10 @@ java {
 
 dependencies {
     implementation(libs.serialization.json)
+    implementation(libs.kotlin.reflect)
+    implementation(libs.ktor.client.core)
+    api(libs.inisaur)
+    api(libs.semver)
     api(libs.kotlinx.coroutinesCore)
     testImplementation(libs.kotlin.test)
 }
