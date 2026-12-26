@@ -52,16 +52,15 @@ object ServersRepository {
         return runCatching {
             val created =
                 transaction {
-                    (
-                        ServerEntity.new {
+                    ServerEntity
+                        .new {
                             profile_name = name
                             settings = Settings.createForNewServer()
                             installation_location = installLocation
                             asa_api = false
                             game_user_settings = GameUserSettings.createForNewServer(name)
                             game = Game.createForNewServer()
-                        }
-                    ).toServer()
+                        }.toServer()
                 }
             try {
                 created.saveGusToInstall().getOrThrow()
@@ -158,8 +157,8 @@ object ServersRepository {
             InstallManager.createStartupScript(candidate).getOrThrow()
 
             transaction {
-                (
-                    ServerEntity.new {
+                ServerEntity
+                    .new {
                         profile_name = candidate.profileName
                         settings = candidate.settings
                         installation_location = candidate.installationLocation
@@ -167,8 +166,7 @@ object ServersRepository {
                         game_user_settings = candidate.gameUserSettings
                         game = candidate.game
                         cluster = candidate.cluster?.let { ClusterEntity.findById(it.id) }
-                    }
-                ).toServer()
+                    }.toServer()
             }
         }
 
@@ -178,7 +176,7 @@ object ServersRepository {
                 val entity =
                     ServerEntity.findById(serverId)
                         ?: throw NoSuchElementException("Server not found: $serverId")
-                (entity).toServer()
+                entity.toServer()
             }
         }
 
@@ -284,8 +282,8 @@ object ServersRepository {
 
             val newServer =
                 transaction {
-                    (
-                        ServerEntity.new {
+                    ServerEntity
+                        .new {
                             profile_name = newProfileName
                             installation_location = newInstallationLocation
                             asa_api = server.asaApi
@@ -299,8 +297,7 @@ object ServersRepository {
                                 )
                             game = server.game
                             cluster = server.cluster?.let { ClusterEntity.findById(it.id) }
-                        }
-                    ).toServer()
+                        }.toServer()
                 }
 
             try {

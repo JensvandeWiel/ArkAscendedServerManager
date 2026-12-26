@@ -106,7 +106,7 @@ Three configuration surfaces are modelled:
 |---|---|---|
 | Launch command | `Settings.Administration` + `Settings.Options` (`app-api/.../server/Settings.kt`) | `ShooterGame/Binaries/Win64/startup.bat` |
 | `GameUserSettings.ini` | `GameUserSettings` â†’ `SessionSettings`, `MessageOfTheDay`, `ServerSettings` (`app-api/.../ini/GameUserSettings.kt`) | `ShooterGame/Saved/Config/WindowsServer/GameUserSettings.ini` |
-| `Game.ini` | `Game` â†’ `ShooterGameMode` (`core/.../ini/Game.kt`) | `ShooterGame/Saved/Config/WindowsServer/Game.ini` |
+| `Game.ini` | `Game` â†’ `ShooterGameMode` (`app-api/.../ini/Game.kt`) | `ShooterGame/Saved/Config/WindowsServer/Game.ini` |
 
 UI is organised as tabs in `ui/src/main/kotlin/features/server/ServerScreen.kt`
 (Info, Profile, General, Management, Environment, Rules, Player, Dino Settings, Config Editor).
@@ -468,7 +468,7 @@ table, edit rows), not a vertical stack of fields.
    install". Import hooks already exist (`Server.getGusFromInstall`, `getGameFromInstall`,
    `Settings.fromStartupScriptString`).
 3. **Experimental marker**: render a small warning icon for properties annotated `@Unsure`
-   (annotation already exists in `core/src/main/kotlin/support/Unsure.kt`).
+   (annotation already exists in `app-api/src/main/kotlin/eu/wynq/arkascendedservermanager/appapi/support/Unsure.kt`).
 4. **Unit discipline**: ARK mixes seconds/minutes. Store exactly what ARK stores; convert only
    in the UI; put the unit in the label (`... (minutes)`), per the add-options skill.
 5. **Validation coverage**: every new numeric option gets a `validateX()` and is wired into
@@ -819,7 +819,7 @@ intentionally not implemented.
 
 ### 7.3 Architecture
 
-**Models (`core/src/main/kotlin/ini/tables/`)**
+**Models (`app-api/src/main/kotlin/eu/wynq/arkascendedservermanager/appapi/ini/tables/`)**
 
 - One data class per row shape, e.g. `DinoSpawnWeight`, `ClassMultiplier`, `NpcReplacement`,
   `EngramOverride`, `EngramAutoUnlock`, `CraftingCost`, `CraftingResource`, `StackOverride`,
@@ -1231,7 +1231,7 @@ Follow `.agents/skills/add-options/SKILL.md`; condensed:
    - `[ServerSettings]` â†’ `GameUserSettings.kt` / `ServerSettings`
    - `[SessionSettings]`, `[MessageOfTheDay]` â†’ same file, matching class
    - `Game.ini` scalar â†’ `Game.kt` / `ShooterGameMode`
-   - `Game.ini` table/struct â†’ `core/.../ini/tables/` + a reference from `ShooterGameMode` (Â§7.3)
+   - `Game.ini` table/struct â†’ `app-api/.../ini/tables/` + a reference from `ShooterGameMode` (Â§7.3)
    - launch boolean â†’ `Settings.kt` / `Options`
    - launch valued/list â†’ `Settings.kt` / `Administration` (or the new launch model)
 3. Type and defaults exactly as ARK expects. Time values stay in ARK units in the model;
@@ -1322,8 +1322,8 @@ serializes deterministically.
 
 ```
 app-api/src/main/kotlin/eu/wynq/arkascendedservermanager/appapi/ini/GameUserSettings.kt     # most GUS additions
-core/src/main/kotlin/ini/Game.kt                 # Game.ini scalar additions
-core/src/main/kotlin/ini/tables/                 # new: table models + ArkStructCodec
+app-api/src/main/kotlin/eu/wynq/arkascendedservermanager/appapi/ini/Game.kt                 # Game.ini scalar additions
+app-api/src/main/kotlin/eu/wynq/arkascendedservermanager/appapi/ini/tables/                 # new: table models + ArkStructCodec
 app-api/src/main/kotlin/eu/wynq/arkascendedservermanager/appapi/server/Settings.kt          # launch args, emitter refactor
 core/src/main/kotlin/support/Constants.kt        # no change expected
 ui/src/main/kotlin/features/server/ServerScreen.kt        # new tabs

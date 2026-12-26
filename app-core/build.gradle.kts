@@ -22,3 +22,11 @@ dependencies {
     testImplementation(libs.kotlin.test)
     testImplementation(libs.konsist)
 }
+
+// ArchitectureBoundaryTest reads every module's sources, so they are inputs of this test task.
+tasks.test {
+    inputs
+        .files(fileTree(rootDir) { include("*/src/main/kotlin/**") })
+        .withPropertyName("architectureSources")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+}

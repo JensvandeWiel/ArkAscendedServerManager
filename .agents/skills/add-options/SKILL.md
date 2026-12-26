@@ -16,10 +16,10 @@ If the option is missing from the CSV, run `python tools/scrape-ark-options.py` 
 Mods are the exception to the usual command-line mapping: ASA mods are stored in `GameUserSettings.ini > [ServerSettings] > ActiveMods` as comma-separated CurseForge project IDs. `-mods=` is legacy import only; do not add new mod handling on the launch line.
 ## 2. Find config option location
 Check `ArkServerOptions.csv` for the given option, and check the location.
-- For GameUserSettings.ini: `core/src/main/kotlin/ini/GameUserSettings.kt`
-- For Game.ini: `core/src/main/kotlin/ini/Game.kt`
-- For Command line options that are booleans: `core/src/main/kotlin/server/Settings.kt > Options`
-- For Command line options that are other types: `core/src/main/kotlin/server/Settings.kt > Administration`
+- For GameUserSettings.ini: `app-api/src/main/kotlin/eu/wynq/arkascendedservermanager/appapi/ini/GameUserSettings.kt`
+- For Game.ini: `app-api/src/main/kotlin/eu/wynq/arkascendedservermanager/appapi/ini/Game.kt`
+- For Command line options that are booleans: `app-api/src/main/kotlin/eu/wynq/arkascendedservermanager/appapi/server/Settings.kt > Options`
+- For Command line options that are other types: `app-api/src/main/kotlin/eu/wynq/arkascendedservermanager/appapi/server/Settings.kt > Administration`
 
 **Placement mapping reference** — The CSV `Location` column determines where an option lives:
   - `Configuration Files > GameUserSettings.ini > [ServerSettings]` → `GameUserSettings.kt` → `ServerSettings` data class
@@ -29,7 +29,7 @@ Check `ArkServerOptions.csv` for the given option, and check the location.
   - `Command line options` (boolean) → `Settings.kt` → `Options`
   - `Command line options` (other types) → `Settings.kt` → `Administration`
   - Mods (CurseForge IDs) → `GameUserSettings.kt` → `ServerSettings.activeMods` (`ActiveMods`); never `-mods`
-  - Structured/repeated Game.ini option (CSV `type` is `(...)`, or the key is repeated/indexed) → `core/src/main/kotlin/ini/tables/` and the Tables tab. Do not force it into a scalar property; see `docs/server-configuration-parity-plan.md` §7.
+  - Structured/repeated Game.ini option (CSV `type` is `(...)`, or the key is repeated/indexed) → `app-api/src/main/kotlin/eu/wynq/arkascendedservermanager/appapi/ini/tables/` and the Tables tab. Do not force it into a scalar property; see `docs/server-configuration-parity-plan.md` §7.
 
 ## 3. Add config option
 Add the option to the selected file, derive attribute usage for correct setup also get default value from `ArkServerOptions.csv` also add `@Unsure` annotation if in the csv `inASA` is `Unknown`

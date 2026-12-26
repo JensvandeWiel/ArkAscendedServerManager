@@ -111,7 +111,7 @@ class ArchitectureBoundaryTest {
             .files
             .filterNot { file -> compositionRoot.any { file.path.replace('\\', '/').endsWith(it) } }
             .assertTrue(additionalMessage = "Depend on an :app-api interface instead") { file ->
-                file.imports.none { it.name.startsWith("eu.wynq.arkascendedservermanager.appcore.") }
+                !file.text.contains("eu.wynq.arkascendedservermanager.appcore.")
             }
     }
 
