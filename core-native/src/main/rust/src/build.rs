@@ -1,12 +1,17 @@
-extern crate winres;
+use std::env;
+use std::process;
 
-fn main() {
+fn run() -> Result<(), String> {
+    println!("cargo:rerun-if-env-changed=AASM_PACKAGE_VERSION");
     let mut res = winres::WindowsResource::new();
-
-    let version = std::env::var("CARGO_PKG_VERSION").unwrap();
+    let version = env::var("AASM_PACKAGE_VERSION")
+        .ok()
+        .filter(|value| !value.trim().is_empty())
+        .or_else(|| env::var("CARGO_PKG_VERSION").ok())
+        .ok_or_else(|| "missing AASM_PACKAGE_VERSION and CARGO_PKG_VERSION".to_string())?;
 
     let win_version = if version.matches('.').count() == 2 {
-        format!("{}.0", version)
+        format!("{version}.0")
     } else {
         version
     };
@@ -16,5 +21,14 @@ fn main() {
     res.set("ProductName", "AASM Core Native");
     res.set("FileDescription", "Native Support library for AASM Core");
 
-    res.compile().unwrap();
+    res.compile()
+        .map_err(|err| format!("failed to compile Windows resource: {err}"))
+}
+
+fn main() {
+    if let Err(err) = run() {
+        eprintln!("cargo:warning={err}");
+        eprintln!("{err}");
+        process::exit(1);
+    }
 }

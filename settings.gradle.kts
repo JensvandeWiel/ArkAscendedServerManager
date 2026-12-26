@@ -79,6 +79,9 @@ include("ui")
 include("core")
 include("core-native")
 include("overseer")
+include("verification")
+include("app-api")
+include("app-core")
 
 // Use the sibling inisaur checkout for local development when present. This lets
 // app changes that rely on an unreleased inisaur fix compile locally; CI keeps
@@ -90,6 +93,18 @@ if (!usePublishedInisaur && localInisaur.resolve("build.gradle.kts").exists()) {
     includeBuild(localInisaur) {
         dependencySubstitution {
             substitute(module("eu.wynq:inisaur")).using(project(":"))
+        }
+    }
+}
+
+// Use the sibling kotlin-steamcmd checkout for local development when present.
+// Pass -PusePublishedSteamCmd to force the published artifact locally.
+val localSteamCmd = file("../kotlin-steamcmd")
+val usePublishedSteamCmd = providers.gradleProperty("usePublishedSteamCmd").isPresent
+if (!usePublishedSteamCmd && localSteamCmd.resolve("build.gradle.kts").exists()) {
+    includeBuild(localSteamCmd) {
+        dependencySubstitution {
+            substitute(module("eu.wynq:kotlin-steamcmd")).using(project(":"))
         }
     }
 }

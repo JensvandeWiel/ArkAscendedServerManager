@@ -1,0 +1,51 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(.editorconfig)",
+      "Write(.editorconfig)",
+      "Edit(.gitattributes)",
+      "Write(.gitattributes)",
+      "Edit(rustfmt.toml)",
+      "Write(rustfmt.toml)",
+      "Edit(clippy.toml)",
+      "Write(clippy.toml)",
+      "Edit(detekt.yml)",
+      "Write(detekt.yml)",
+      "Edit(pyproject.toml)",
+      "Write(pyproject.toml)",
+      "Edit(.guard-files.sha256)",
+      "Write(.guard-files.sha256)",
+      "Edit(.githooks/**)",
+      "Write(.githooks/**)",
+      "Edit(.github/CODEOWNERS)",
+      "Write(.github/CODEOWNERS)",
+      "Edit(.github/workflows/tests.yml)",
+      "Write(.github/workflows/tests.yml)",
+      "Edit(.github/copilot-instructions.md)",
+      "Write(.github/copilot-instructions.md)",
+      "Edit(.claude/**)",
+      "Write(.claude/**)",
+      "Edit(opencode.json)",
+      "Write(opencode.json)",
+      "Edit(AGENTS.md)",
+      "Write(AGENTS.md)",
+      "Edit(CLAUDE.md)",
+      "Write(CLAUDE.md)",
+      "Edit(tools/verify-guard-files.py)",
+      "Write(tools/verify-guard-files.py)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python .claude/hooks/block-guard-edits.py"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -51,10 +51,11 @@ fun <T> DataTable(
             .border(1.dp, JewelTheme.globalColors.borders.normal, RectangleShape),
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(JewelTheme.globalColors.panelBackground)
-                .padding(horizontal = 8.dp, vertical = 4.dp),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .background(JewelTheme.globalColors.panelBackground)
+                    .padding(horizontal = 8.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             columns.forEach { column ->
@@ -74,27 +75,26 @@ fun <T> DataTable(
             LazyColumn(Modifier.fillMaxWidth().heightIn(max = maxBodyHeight.dp)) {
                 itemsIndexed(rows) { index, row ->
                     Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .background(
-                                if (index % 2 == 0) {
-                                    JewelTheme.globalColors.toolwindowBackground
-                                } else {
-                                    JewelTheme.globalColors.panelBackground
-                                }
-                            )
-                            .then(
-                                if (rowError?.invoke(row) == true) {
-                                    Modifier.border(
-                                        width = 1.dp,
-                                        color = JewelTheme.globalColors.outlines.error,
-                                        shape = RectangleShape,
-                                    )
-                                } else {
-                                    Modifier
-                                }
-                            )
-                            .padding(horizontal = 8.dp, vertical = 2.dp),
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .background(
+                                    if (index % 2 == 0) {
+                                        JewelTheme.globalColors.toolwindowBackground
+                                    } else {
+                                        JewelTheme.globalColors.panelBackground
+                                    },
+                                ).then(
+                                    if (rowError?.invoke(row) == true) {
+                                        Modifier.border(
+                                            width = 1.dp,
+                                            color = JewelTheme.globalColors.outlines.error,
+                                            shape = RectangleShape,
+                                        )
+                                    } else {
+                                        Modifier
+                                    },
+                                ).padding(horizontal = 8.dp, vertical = 2.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         columns.forEach { column ->
@@ -109,4 +109,3 @@ fun <T> DataTable(
         }
     }
 }
-

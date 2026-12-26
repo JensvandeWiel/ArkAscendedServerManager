@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalUuidApi::class)
 
-package db.models
+package eu.wynq.arkascendedservermanager.core.db.models
 
 import eu.wynq.arkascendedservermanager.core.db.models.Server
 import eu.wynq.arkascendedservermanager.core.db.models.ServerEntity
@@ -16,27 +16,39 @@ object ClustersTable : UuidTable("clusters") {
     val name = varchar("name", 255)
 }
 
-class ClusterEntity(id: EntityID<Uuid>) : UuidEntity(id) {
+class ClusterEntity(
+    id: EntityID<Uuid>,
+) : UuidEntity(id) {
     companion object : UuidEntityClass<ClusterEntity>(ClustersTable)
 
     var name by ClustersTable.name
     val servers by ServerEntity optionalReferrersOn ServersTable.cluster
 }
 
-
-data class Cluster(val id: Uuid, val name: String, val servers: List<Server> = emptyList()) {
+data class Cluster(
+    val id: Uuid,
+    val name: String,
+    val servers: List<Server> = emptyList(),
+) {
     companion object {
-        fun fromEntity(entity: ClusterEntity, includeServers: Boolean = true) = Cluster(
+        fun fromEntity(
+            entity: ClusterEntity,
+            includeServers: Boolean = true,
+        ) = Cluster(
             id = entity.id.value,
             name = entity.name,
-            servers = if (includeServers) entity.servers.map { Server.fromEntity(it) } else emptyList()
+            servers = if (includeServers) entity.servers.map { Server.fromEntity(it) } else emptyList(),
         )
 
-        fun toEntity(cluster: Cluster) = ClusterEntity.new(cluster.id) {
-            name = cluster.name
-        }
+        fun toEntity(cluster: Cluster) =
+            ClusterEntity.new(cluster.id) {
+                name = cluster.name
+            }
 
-        fun applyToEntity(cluster: Cluster, entity: ClusterEntity) {
+        fun applyToEntity(
+            cluster: Cluster,
+            entity: ClusterEntity,
+        ) {
             entity.name = cluster.name
         }
     }

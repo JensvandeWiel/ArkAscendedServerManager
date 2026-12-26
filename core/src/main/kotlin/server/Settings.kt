@@ -1,10 +1,9 @@
 package eu.wynq.arkascendedservermanager.core.server
 
 import eu.wynq.arkascendedservermanager.core.managers.PowerState
+import eu.wynq.arkascendedservermanager.core.support.Unsure
 import eu.wynq.arkascendedservermanager.core.support.isValidUrl
 import kotlinx.serialization.Serializable
-import support.Unsure
-import java.awt.Stroke
 import java.lang.reflect.Field
 import kotlin.random.Random
 import kotlin.reflect.KParameter
@@ -31,7 +30,7 @@ enum class ArgKind {
 @Serializable
 data class Settings(
     val administration: Administration = Administration(),
-    val options: Options = Options()
+    val options: Options = Options(),
 ) {
     fun validate() = administration.validate() && options.validate()
 
@@ -39,18 +38,17 @@ data class Settings(
         administration.toStartupScriptArguments() + options.getEnabledOptions()
 
     companion object {
-        fun createForNewServer(): Settings {
-            return Settings(
+        fun createForNewServer(): Settings =
+            Settings(
                 Administration(),
-                Options()
+                Options(),
             )
-        }
 
         fun fromStartupScriptString(startupScript: String): Settings {
             val parsed = parseStartupScript(startupScript)
             return Settings(
                 administration = Administration.fromParsedStartupScript(parsed),
-                options = Options.fromParsedStartupScript(parsed)
+                options = Options.fromParsedStartupScript(parsed),
             )
         }
     }
@@ -60,47 +58,34 @@ data class Settings(
 data class Administration(
     @field:ArgOption(name = "Map", kind = ArgKind.RAW, order = 0)
     val map: String = "TheIsland_WP",
-
     @field:ArgOption(name = "Port", kind = ArgKind.QUERY, order = 1)
     val serverPort: Int = 7777,
-
-
     @Unsure
     @field:ArgOption(name = "QueryPort", kind = ArgKind.QUERY, order = 2)
     val queryPort: Int = 27015,
-
     @Unsure
     @field:ArgOption(name = "RCONEnabled", kind = ArgKind.BOOLEAN_QUERY, order = 3)
     val rconEnabled: Boolean = true,
-
     @field:ArgOption(name = "RCONPort", kind = ArgKind.QUERY, order = 4)
     val rconPort: Int = 27020,
-
     @field:ArgOption(name = "ServerPassword", kind = ArgKind.QUERY, order = 5)
     val serverPassword: String? = null,
-
     @field:ArgOption(name = "ServerAdminPassword", kind = ArgKind.QUERY, order = 6)
     val adminPassword: String = getRandomString(),
-
     @field:ArgOption(name = "WinLiveMaxPlayers", kind = ArgKind.FLAG_VALUE, order = 7)
     val slots: Int = 70,
-
     // Mods live in GameUserSettings.ini [ServerSettings] ActiveMods. `-mods` is
     // parsed for legacy imports, and the launch line always mirrors ActiveMods so
     // both ASA routes agree.
     val mods: List<String> = emptyList(),
-
     @field:ArgOption(name = "clusterid", kind = ArgKind.FLAG_VALUE, order = 9)
     val clusterId: String? = null,
-
     @field:ArgOption(name = "ClusterDirOverride", kind = ArgKind.FLAG_VALUE, order = 10)
     val clusterDirOverride: String? = null,
-
     @field:ArgOption(name = "culture", kind = ArgKind.FLAG_VALUE, order = 11)
     val culture: String? = null,
     @field:ArgOption(name = "ActiveEvent", kind = ArgKind.FLAG_VALUE, order = 12)
     val activeEvent: String? = null,
-
     @field:ArgOption(name = "GBUsageToForceRestart", kind = ArgKind.FLAG_VALUE, order = 20)
     val gbUsageToForceRestart: Float? = null,
     @Unsure
@@ -116,66 +101,106 @@ data class Administration(
     val ip: String? = null,
     @field:ArgOption(name = "ServerPlatform", kind = ArgKind.FLAG_VALUE, order = 26)
     val serverPlatform: String? = null,
-
     /** Raw escape hatch; appended to the launch arguments verbatim. */
     val extraArgs: String? = null,
-
     val restartAfterCrash: Boolean = false,
-
     val sendServerUpdatesToDiscord: Boolean = false,
     val sendServerUpdatesWebhookUrl: String? = null,
     val sendServerUpdatesEvents: Set<PowerState> = emptySet(),
 ) {
-    fun validate() = validateServerPassword()
-            && validateAdminPassword()
-            && validateSlots()
-            && validateMods()
-            && validateMap()
-            && validateQueryPort()
-            && validatePeerPort()
-            && validateRconPort()
-            && validateServerPort()
-            && validateCulture()
-            && validateSendServerUpdatesWebhookUrl()
-            && validateActiveEvent()
-            && validateGbUsageToForceRestart()
-            && validateMaxNumOfSaveBackups()
-            && validateCustomNotificationUrl()
-            && validateServerIp()
-            && validateIp()
-            && validateServerPlatform()
-            && validateAltSaveDirectoryName()
-
+    fun validate() =
+        validateServerPassword() &&
+            validateAdminPassword() &&
+            validateSlots() &&
+            validateMods() &&
+            validateMap() &&
+            validateQueryPort() &&
+            validatePeerPort() &&
+            validateRconPort() &&
+            validateServerPort() &&
+            validateCulture() &&
+            validateSendServerUpdatesWebhookUrl() &&
+            validateActiveEvent() &&
+            validateGbUsageToForceRestart() &&
+            validateMaxNumOfSaveBackups() &&
+            validateCustomNotificationUrl() &&
+            validateServerIp() &&
+            validateIp() &&
+            validateServerPlatform() &&
+            validateAltSaveDirectoryName()
 
     fun validateServerPassword() = serverPassword == null || serverPassword.isNotBlank()
+
     fun validateAdminPassword() = adminPassword.isNotBlank()
+
     fun validateSlots() = slots > 0
-    fun validateMods() = mods.all { mod ->
-        mod.isNotBlank() && mod.isNumeric()
-    }
+
+    fun validateMods() =
+        mods.all { mod ->
+            mod.isNotBlank() && mod.isNumeric()
+        }
 
     fun validateMap() = map.isNotBlank()
-    fun validateQueryPort() = queryPort in 1..65535
-    fun validatePeerPort() = peerPort in 1..65535 && peerPort == serverPort + 1
-    fun validateRconPort() = rconPort in 1..65535
-    fun validateServerPort() = serverPort in 1..65535
-    fun validateCulture() = culture == null || culture.isNotBlank() && locales.contains(culture)
-    fun validateActiveEvent() = activeEvent == null || activeEvent.isNotBlank() && activeEvent.split(" ").size == 1
-    fun validateGbUsageToForceRestart() = gbUsageToForceRestart == null || gbUsageToForceRestart >= 0
-    fun validateMaxNumOfSaveBackups() = maxNumOfSaveBackups == null || maxNumOfSaveBackups >= 0
-    fun validateCustomNotificationUrl() = customNotificationUrl == null || (customNotificationUrl.isNotBlank() && customNotificationUrl.isValidUrl())
-    fun validateServerIp() = serverIp == null || serverIp.isNotBlank()
-    fun validateIp() = ip == null || ip.isNotBlank()
-    fun validateServerPlatform() = serverPlatform == null || serverPlatform.isNotBlank()
-    fun validateAltSaveDirectoryName() = altSaveDirectoryName == null || altSaveDirectoryName.isNotBlank()
-    fun validateSendServerUpdatesWebhookUrl() =
-        sendServerUpdatesWebhookUrl == null || sendServerUpdatesWebhookUrl.isNotBlank() && sendServerUpdatesWebhookUrl.isValidUrl()
 
-    val locales = listOf(
-        "ca", "cs", "da", "de", "en", "es", "eu", "fi", "fr", "hu",
-        "it", "ja", "ka", "ko", "nl", "pl", "pt_BR", "ru", "sv", "th",
-        "tr", "zh", "zh-Hans-CN", "zh-TW"
-    )
+    fun validateQueryPort() = queryPort in 1..65535
+
+    fun validatePeerPort() = peerPort in 1..65535 && peerPort == serverPort + 1
+
+    fun validateRconPort() = rconPort in 1..65535
+
+    fun validateServerPort() = serverPort in 1..65535
+
+    fun validateCulture() = culture == null || culture.isNotBlank() && locales.contains(culture)
+
+    fun validateActiveEvent() = activeEvent == null || activeEvent.isNotBlank() && activeEvent.split(" ").size == 1
+
+    fun validateGbUsageToForceRestart() = gbUsageToForceRestart == null || gbUsageToForceRestart >= 0
+
+    fun validateMaxNumOfSaveBackups() = maxNumOfSaveBackups == null || maxNumOfSaveBackups >= 0
+
+    fun validateCustomNotificationUrl() =
+        customNotificationUrl == null || (customNotificationUrl.isNotBlank() && customNotificationUrl.isValidUrl())
+
+    fun validateServerIp() = serverIp == null || serverIp.isNotBlank()
+
+    fun validateIp() = ip == null || ip.isNotBlank()
+
+    fun validateServerPlatform() = serverPlatform == null || serverPlatform.isNotBlank()
+
+    fun validateAltSaveDirectoryName() = altSaveDirectoryName == null || altSaveDirectoryName.isNotBlank()
+
+    fun validateSendServerUpdatesWebhookUrl() =
+        sendServerUpdatesWebhookUrl == null ||
+            sendServerUpdatesWebhookUrl.isNotBlank() &&
+            sendServerUpdatesWebhookUrl.isValidUrl()
+
+    val locales =
+        listOf(
+            "ca",
+            "cs",
+            "da",
+            "de",
+            "en",
+            "es",
+            "eu",
+            "fi",
+            "fr",
+            "hu",
+            "it",
+            "ja",
+            "ka",
+            "ko",
+            "nl",
+            "pl",
+            "pt_BR",
+            "ru",
+            "sv",
+            "th",
+            "tr",
+            "zh",
+            "zh-Hans-CN",
+            "zh-TW",
+        )
 
     val peerPort: Int
         get() = serverPort + 1
@@ -184,23 +209,31 @@ data class Administration(
         buildStartupArguments(this) + listOfNotNull(extraArgs?.takeIf { it.isNotBlank() })
 
     companion object {
-        internal fun fromParsedStartupScript(parsed: ParsedStartupScript): Administration {
-            return parseByArgOptions(
-                parsed, customValues = mapOf<String, () -> Any?>(
-                "rconEnabled" to {
-                    parsed.queryValues["RCONEnabled"]?.toBooleanOrNull()
-                        ?: if (parsed.queryValues["RCONPort"]?.toIntOrNull() != null) true else Administration().rconEnabled
-                },
-                // Legacy import only: new profiles store mods in ActiveMods.
-                "mods" to {
-                    val raw: String? = parsed.dashValues["mods"] ?: parsed.queryValues["GameModIds"]
-                    raw
-                        ?.split(',')
-                        ?.mapNotNull { value -> value.trim().takeIf { it.isNotEmpty() && it.isNumeric() } }
-                        ?: emptyList()
-                }
-            ))
-        }
+        fun fromParsedStartupScript(parsed: ParsedStartupScript): Administration =
+            parseByArgOptions(
+                parsed,
+                customValues =
+                    mapOf<String, () -> Any?>(
+                        "rconEnabled" to {
+                            parsed.queryValues["RCONEnabled"]?.toBooleanOrNull()
+                                ?: if (parsed.queryValues["RCONPort"]?.toIntOrNull() !=
+                                    null
+                                ) {
+                                    true
+                                } else {
+                                    Administration().rconEnabled
+                                }
+                        },
+                        // Legacy import only: new profiles store mods in ActiveMods.
+                        "mods" to {
+                            val raw: String? = parsed.dashValues["mods"] ?: parsed.queryValues["GameModIds"]
+                            raw
+                                ?.split(',')
+                                ?.mapNotNull { value -> value.trim().takeIf { it.isNotEmpty() && it.isNumeric() } }
+                                ?: emptyList()
+                        },
+                    ),
+            )
     }
 }
 
@@ -214,10 +247,11 @@ private fun buildStartupArguments(instance: Any): List<String> {
 
     startupArgFields(instance).forEach { field ->
         val argOption = field.argOptionOrNull() ?: return@forEach
-        val value = runCatching {
-            field.isAccessible = true
-            field.get(instance)
-        }.getOrNull() ?: return@forEach
+        val value =
+            runCatching {
+                field.isAccessible = true
+                field.get(instance)
+            }.getOrNull() ?: return@forEach
 
         when (argOption.kind) {
             ArgKind.RAW -> (value as? String)?.takeIf { it.isNotBlank() }?.let(head::append)
@@ -235,18 +269,22 @@ private fun buildStartupArguments(instance: Any): List<String> {
 
             ArgKind.FLAG_VALUE -> {
                 when (value) {
-                    is String -> value.takeIf { it.isNotBlank() }
-                        ?.let { trailingArguments.add("-${argOption.name}=$it") }
+                    is String ->
+                        value
+                            .takeIf { it.isNotBlank() }
+                            ?.let { trailingArguments.add("-${argOption.name}=$it") }
 
-                    else -> value?.let { trailingArguments.add("-${argOption.name}=$it") }
+                    else -> trailingArguments.add("-${argOption.name}=$value")
                 }
             }
 
             ArgKind.FLAG -> if (argOption.force || value == true) trailingArguments.add("-${argOption.name}")
             ArgKind.LIST -> {
                 val list = value as? List<*> ?: emptyList<Any?>()
-                val sanitized = list.filterIsInstance<String>()
-                    .mapNotNull { item -> item.trim().takeIf { it.isNotEmpty() && it.isNumeric() } }
+                val sanitized =
+                    list
+                        .filterIsInstance<String>()
+                        .mapNotNull { item -> item.trim().takeIf { it.isNotEmpty() && it.isNumeric() } }
                 if (sanitized.isNotEmpty()) {
                     trailingArguments.add("-${argOption.name}=${sanitized.joinToString(",")}")
                 }
@@ -275,13 +313,14 @@ private fun getRandomString(): String {
 
 private fun String.isNumeric() = all { it.isDigit() }
 
-private fun String.toBooleanOrNull(): Boolean? = when (trim().lowercase()) {
-    "true", "1", "yes" -> true
-    "false", "0", "no" -> false
-    else -> null
-}
+private fun String.toBooleanOrNull(): Boolean? =
+    when (trim().lowercase()) {
+        "true", "1", "yes" -> true
+        "false", "0", "no" -> false
+        else -> null
+    }
 
-internal data class ParsedStartupScript(
+data class ParsedStartupScript(
     val map: String?,
     val queryValues: Map<String, String>,
     val dashValues: Map<String, String>,
@@ -292,26 +331,28 @@ private fun parseStartupScript(startupScript: String): ParsedStartupScript {
     // Tokenize respecting quoted strings
     val tokens = tokenizeStartupString(startupScript)
 
-    val argumentTokens = buildList {
-        if (tokens.firstOrNull() == "start") {
-            // tokens layout possibilities:
-            // old format: [start, path, map?...] -> start args at index 2
-            // new format: [start, profileName, path, map?...] -> start args at index 3
-            val startIndex = when {
-                tokens.size >= 3 && !looksLikePath(tokens[1]) && looksLikePath(tokens[2]) -> 3
-                tokens.size >= 2 && looksLikePath(tokens[1]) -> 2
-                else -> 2
+    val argumentTokens =
+        buildList {
+            if (tokens.firstOrNull() == "start") {
+                // tokens layout possibilities:
+                // old format: [start, path, map?...] -> start args at index 2
+                // new format: [start, profileName, path, map?...] -> start args at index 3
+                val startIndex =
+                    when {
+                        tokens.size >= 3 && !looksLikePath(tokens[1]) && looksLikePath(tokens[2]) -> 3
+                        tokens.size >= 2 && looksLikePath(tokens[1]) -> 2
+                        else -> 2
+                    }
+                for (index in startIndex until tokens.size) add(tokens[index])
+            } else {
+                addAll(tokens)
             }
-            for (index in startIndex until tokens.size) add(tokens[index])
-        } else {
-            addAll(tokens)
         }
-    }
 
     return parseArgumentTokens(argumentTokens)
 }
 
-internal fun parseArgumentTokens(argumentTokens: List<String>): ParsedStartupScript {
+fun parseArgumentTokens(argumentTokens: List<String>): ParsedStartupScript {
     var parsedMap: String? = null
     val queryValues = linkedMapOf<String, String>()
     val dashValues = linkedMapOf<String, String>()
@@ -345,7 +386,7 @@ internal fun parseArgumentTokens(argumentTokens: List<String>): ParsedStartupScr
 }
 
 /** Parses the actual process command line (executable path followed by server launch arguments). */
-internal fun parseProcessCommandLine(commandLine: String): ParsedStartupScript {
+fun parseProcessCommandLine(commandLine: String): ParsedStartupScript {
     val tokens = tokenizeStartupString(commandLine)
     return parseArgumentTokens(tokens.drop(1))
 }
@@ -374,9 +415,11 @@ private fun tokenizeStartupString(input: String): List<String> {
     return result
 }
 
-private fun looksLikePath(token: String): Boolean {
-    return token.contains('\\') || token.contains('/') || token.contains(':') || token.endsWith(".exe", ignoreCase = true)
-}
+private fun looksLikePath(token: String): Boolean =
+    token.contains('\\') ||
+        token.contains('/') ||
+        token.contains(':') ||
+        token.endsWith(".exe", ignoreCase = true)
 
 private fun parseSegment(
     segment: String,
@@ -407,13 +450,12 @@ private fun parseSegment(
     }
 }
 
-private fun startupArgFields(instance: Any): List<Field> {
-    return instance.javaClass.declaredFields
+private fun startupArgFields(instance: Any): List<Field> =
+    instance.javaClass.declaredFields
         .asSequence()
         .filter { field -> field.argOptionOrNull() != null }
         .sortedBy { field -> field.argOptionOrNull()?.order ?: Int.MAX_VALUE }
         .toList()
-}
 
 private fun Field.argOptionOrNull(): ArgOption? = annotations.filterIsInstance<ArgOption>().firstOrNull()
 
@@ -483,7 +525,10 @@ private fun parseArgOptionValue(
     }
 }
 
-private fun parseScalarValue(raw: String, parameter: KParameter): Any? {
+private fun parseScalarValue(
+    raw: String,
+    parameter: KParameter,
+): Any? {
     val classifier = parameter.type.classifier
     return when (classifier) {
         Int::class -> raw.toIntOrNull() ?: MissingParsedValue
@@ -592,8 +637,6 @@ data class Options(
     fun getEnabledOptions(): List<String> = buildStartupArguments(this)
 
     companion object {
-        internal fun fromParsedStartupScript(parsed: ParsedStartupScript): Options {
-            return parseByArgOptions(parsed)
-        }
+        internal fun fromParsedStartupScript(parsed: ParsedStartupScript): Options = parseByArgOptions(parsed)
     }
 }

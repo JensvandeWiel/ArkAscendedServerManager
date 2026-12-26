@@ -111,13 +111,13 @@ fn run_server(
 
     #[cfg(windows)]
     {
-        return run_server_with_pty(
+        run_server_with_pty(
             &launch,
             args,
             &server_writer,
             &overseer_writer,
             shutdown_requested,
-        );
+        )
     }
 
     #[cfg(not(windows))]
@@ -169,7 +169,7 @@ fn run_server_with_pty(
         .map_err(|err| io::Error::other(format!("failed to clone PTY reader: {err}")))?;
 
     let stream_writer = Arc::clone(server_writer);
-    let stream_thread = thread::spawn(move || stream_to_log(reader, stream_writer));
+    let stream_thread = thread::spawn(move || stream_to_log(reader, &stream_writer));
 
     let status = wait_for_child_exit(child.as_mut(), shutdown_requested)?;
 
@@ -254,11 +254,7 @@ fn open_server_log_file(log_path: &Path) -> io::Result<File> {
 fn open_overseer_log_file(log_path: &Path) -> io::Result<File> {
     ensure_parent_dir(log_path)?;
 
-    OpenOptions::new()
-        .create(true)
-        .write(true)
-        .append(true)
-        .open(log_path)
+    OpenOptions::new().create(true).append(true).open(log_path)
 }
 
 fn ensure_parent_dir(path: &Path) -> io::Result<()> {
@@ -268,7 +264,7 @@ fn ensure_parent_dir(path: &Path) -> io::Result<()> {
     Ok(())
 }
 
-fn stream_to_log<R: Read>(mut reader: R, writer: Arc<Mutex<File>>) -> io::Result<usize> {
+fn stream_to_log<R: Read>(mut reader: R, writer: &Arc<Mutex<File>>) -> io::Result<usize> {
     let mut buffer = [0_u8; 8192];
     let mut total_bytes = 0_usize;
     let mut sanitizer = OutputSanitizer::new();
@@ -314,8 +310,7 @@ fn join_stream_thread(handle: thread::JoinHandle<io::Result<usize>>) -> io::Resu
 fn write_meta_line(writer: &Arc<Mutex<File>>, message: &str) -> io::Result<()> {
     let now = SystemTime::now()
         .duration_since(UNIX_EPOCH)
-        .map(|d| d.as_secs())
-        .unwrap_or(0);
+        .map_or(0, |d| d.as_secs());
     let line = format!("[overseer {now}] {message}\n");
 
     let mut log = writer
@@ -376,7 +371,6 @@ mod tests {
         let _ = fs::remove_file(overseer_log_path);
     }
 
-
     #[test]
     fn stream_to_log_sanitizes_chunks_and_flushes_tail() {
         use super::stream_to_log;
@@ -389,7 +383,7 @@ mod tests {
         let expected = "first green\nsecond\n";
         let bytes_written = {
             let file = File::create(&path).expect("create stream log");
-            stream_to_log(Cursor::new(input), Arc::new(Mutex::new(file)))
+            stream_to_log(Cursor::new(input), &Arc::new(Mutex::new(file)))
                 .expect("stream_to_log should succeed")
         };
 

@@ -1,4 +1,4 @@
-package managers
+package eu.wynq.arkascendedservermanager.core.managers
 
 import eu.wynq.arkascendedservermanager.core.db.models.Server
 import eu.wynq.arkascendedservermanager.core.ini.Game
@@ -20,7 +20,6 @@ import kotlin.uuid.Uuid
 
 @OptIn(ExperimentalUuidApi::class)
 class AsaApiVersionTest {
-
     private lateinit var root: Path
 
     @BeforeTest
@@ -33,14 +32,15 @@ class AsaApiVersionTest {
         root.toFile().deleteRecursively()
     }
 
-    private fun server() = Server(
-        id = Uuid.parse("123e4567-e89b-12d3-a456-426614174000"),
-        profileName = "API Test Server",
-        installationLocation = root.toAbsolutePath().toString(),
-        settings = Settings(),
-        gameUserSettings = GameUserSettings(),
-        game = Game(),
-    )
+    private fun server() =
+        Server(
+            id = Uuid.parse("123e4567-e89b-12d3-a456-426614174000"),
+            profileName = "API Test Server",
+            installationLocation = root.toAbsolutePath().toString(),
+            settings = Settings(),
+            gameUserSettings = GameUserSettings(),
+            game = Game(),
+        )
 
     @Test
     fun `display formats tags with leading zero minor versions`() {
@@ -76,8 +76,11 @@ class AsaApiVersionTest {
 
         assertTrue(AsaApiInstallManager.isInstalled(server))
         assertEquals("2.03.0", AsaApiInstallManager.getApiVersionAsString(server))
-        assertEquals("2.03.0", AsaApiInstallManager.getApiVersion(server)?.let {
-            AsaApiInstallManager.displayAsaApiVersion(it)
-        })
+        assertEquals(
+            "2.03.0",
+            AsaApiInstallManager.getApiVersion(server)?.let {
+                AsaApiInstallManager.displayAsaApiVersion(it)
+            },
+        )
     }
 }

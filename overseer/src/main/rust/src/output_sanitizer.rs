@@ -170,7 +170,8 @@ mod tests {
     #[test]
     fn strips_osc_sequences_terminated_by_bel_or_st() {
         let mut sanitizer = OutputSanitizer::new();
-        let cleaned = sanitizer.filter(b"a\x1b]0;title\x07b\x1b]8;;https://example.com\x1b\\link\x1b]8;;\x1b\\c");
+        let cleaned = sanitizer
+            .filter(b"a\x1b]0;title\x07b\x1b]8;;https://example.com\x1b\\link\x1b]8;;\x1b\\c");
 
         assert_eq!(cleaned, b"ablinkc");
     }
@@ -192,7 +193,7 @@ mod tests {
 
         let tail = sanitizer.finish();
         assert_eq!(tail, b"\n");
-        assert!(sanitizer.finish().is_empty());
+        assert_eq!(sanitizer.finish(), Vec::<u8>::new());
     }
 
     #[test]
@@ -204,7 +205,6 @@ mod tests {
         // An incomplete CSI sequence is held until it is terminated.
         let mut truncated = OutputSanitizer::new();
         assert_eq!(truncated.filter(b"visible\x1b[31"), b"visible");
-        assert!(truncated.finish().is_empty());
+        assert_eq!(truncated.finish(), Vec::<u8>::new());
     }
-
 }

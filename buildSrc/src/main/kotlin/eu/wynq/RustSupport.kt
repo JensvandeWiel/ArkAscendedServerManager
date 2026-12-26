@@ -51,8 +51,8 @@ abstract class RustupSetupTask @Inject constructor(
             commandLine("rustc", "--version")
             isIgnoreExitValue = true
         }
-        if (result.exitValue != 0) {
-            logger.lifecycle("Rust toolchain missing. Please install rustup.")
+        check(result.exitValue == 0) {
+            "Rust toolchain missing or unavailable (exit ${result.exitValue}). Please install rustup."
         }
     }
 }
@@ -69,6 +69,11 @@ abstract class CargoBuildTask @Inject constructor(
     @get:InputFile
     @get:PathSensitive(PathSensitivity.RELATIVE)
     abstract val cargoManifest: RegularFileProperty
+
+    @get:Optional
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val cargoLock: RegularFileProperty
 
     @get:Input
     abstract val toolchain: Property<String>
@@ -98,39 +103,32 @@ abstract class CargoBuildTask @Inject constructor(
         val cargoTargetDir = projectLayout.buildDirectory.dir("cargo-target").get().asFile
         val targetOutputDir = target.orNull?.let { File(cargoTargetDir, "$it/release") } ?: File(cargoTargetDir, "release")
         val outputFile = outputBinary.get().asFile
-        val originalManifest = cargoManifest.get().asFile
-        val originalManifestText = originalManifest.readText()
-        val overriddenManifestText = cargoProjectVersion.orNull?.let { version ->
-            createManifestWithOverriddenPackageVersion(originalManifestText, version, originalManifest.absolutePath)
-        }
+        val manifest = cargoManifest.get().asFile
 
-        try {
-            if (overriddenManifestText != null && overriddenManifestText != originalManifestText) {
-                originalManifest.writeText(overriddenManifestText)
+        execOperations.exec {
+            workingDir = manifest.parentFile
+            // Pass package version via environment variable so checked-in Cargo.toml
+            // is never mutated during builds (safe for parallel builds and build caching).
+            cargoProjectVersion.orNull?.takeIf { it.isNotBlank() }?.let { version ->
+                environment("AASM_PACKAGE_VERSION", version)
             }
-            execOperations.exec {
-                workingDir = originalManifest.parentFile
-                val cargoCommand = mutableListOf(
-                    "cargo",
-                    "+${toolchain.get()}",
-                    "build",
-                    "--release",
-                    "--manifest-path",
-                    originalManifest.absolutePath,
-                    "--target-dir",
-                    cargoTargetDir.absolutePath,
-                )
-                target.orNull?.let { cargoCommand.addAll(listOf("--target", it)) }
-                cargoCommand.addAll(cargoArgs.get())
-                commandLine(cargoCommand)
-            }
-        } finally {
-            if (overriddenManifestText != null) {
-                originalManifest.writeText(originalManifestText)
-            }
+            val cargoCommand = mutableListOf(
+                "cargo",
+                "+${toolchain.get()}",
+                "build",
+                "--release",
+                "--manifest-path",
+                manifest.absolutePath,
+                "--target-dir",
+                cargoTargetDir.absolutePath,
+            )
+            target.orNull?.let { cargoCommand.addAll(listOf("--target", it)) }
+            cargoCommand.addAll(cargoArgs.get())
+            commandLine(cargoCommand)
         }
 
         val builtBinary = File(targetOutputDir, outputFile.name)
+        check(builtBinary.isFile) { "Expected Cargo build artifact at ${builtBinary.absolutePath}" }
         outputFile.parentFile.mkdirs()
         builtBinary.copyTo(outputFile, overwrite = true)
     }
@@ -167,38 +165,3 @@ fun inferCrateName(cargoToml: File, isLibrary: Boolean): String {
         ?: readSectionName(cargoToml, "lib")
         ?: error("Unable to determine crate name from ${cargoToml.absolutePath}")
 }
-
-private fun createManifestWithOverriddenPackageVersion(cargoTomlContent: String, version: String, manifestPath: String): String {
-    val packageHeader = "[package]"
-    var inPackage = false
-    var updatedVersion = false
-    val updatedLines = cargoTomlContent.lines().map { line ->
-        val trimmed = line.trim()
-        when {
-            trimmed == packageHeader -> {
-                inPackage = true
-                line
-            }
-
-            trimmed.startsWith("[") -> {
-                inPackage = false
-                line
-            }
-
-            inPackage && trimmed.substringBefore("=").trim() == "version" -> {
-                updatedVersion = true
-                val indent = line.takeWhile { it == ' ' || it == '\t' }
-                "${indent}version = \"$version\""
-            }
-
-            else -> line
-        }
-    }
-
-    require(updatedVersion) {
-        "Unable to override Cargo package version; no version key found in [package] section of $manifestPath"
-    }
-
-    return updatedLines.joinToString(System.lineSeparator())
-}
-

@@ -1,0 +1,22 @@
+* text=auto eol=lf
+
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+gradlew text eol=lf
+.githooks/* text eol=lf
+
+*.png binary
+*.ico binary
+*.webp binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.jar binary
+*.exe binary
+*.dll binary
+*.zip binary
+*.bin binary
+*.pdf binary
+*.ttf binary
+*.otf binary

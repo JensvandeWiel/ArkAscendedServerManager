@@ -19,7 +19,7 @@ h2 = "2.5.252"
 flyway = "13.15.0"
 nomenEstOmen = "2.2.1"
 koin-bom = "4.2.2"
-steamCmd = "0.2.0"
+steamCmd = "0.3.1"
 ktor-version ="3.6.3"
 oshi = "7.9.0"
 inisaur = "0.6.0"
@@ -27,6 +27,9 @@ foundationDesktop = "1.7.0"
 filekit = "0.17.1"
 # Keep in sync with Compose Multiplatform's Skiko version.
 skiko = "0.156.1"
+ktlintPlugin = "15.0.1"
+detekt = "2.0.0-alpha.8"
+konsist = "1.0.0-beta.1"
 
 [libraries]
 filekit-dialogs-compose = { module = "io.github.vinceglb:filekit-dialogs-compose", version.ref = "filekit" }
@@ -81,6 +84,7 @@ ktor-serialization-kotlinxJson = { module = "io.ktor:ktor-serialization-kotlinx-
 semver = { module = "io.github.z4kn4fein:semver", version = "3.1.0" }
 oshi = { module = "com.github.oshi:oshi-core-ffm", version.ref = "oshi" }
 androidx-foundation-desktop = { group = "androidx.compose.foundation", name = "foundation-desktop", version.ref = "foundationDesktop" }
+konsist = { module = "com.lemonappdev:konsist", version.ref = "konsist" }
 
 [plugins]
 composeHotReload = { id = "org.jetbrains.compose.hot-reload", version.ref = "composeHotReload" }
@@ -90,3 +94,5 @@ kotlinJvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 nucleus = { id = "io.github.kdroidfilter.nucleus", version.ref = "nucleus" }
 serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 rust = { id = "eu.wynq.rust" }
+ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlintPlugin" }
+detekt = { id = "dev.detekt", version.ref = "detekt" }

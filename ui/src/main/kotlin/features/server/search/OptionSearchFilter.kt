@@ -12,12 +12,18 @@ internal fun filterOptionSearchEntries(
     tabLabels: Map<ServerDetailsTab, String>,
     limit: Int = 100,
 ): List<OptionSearchEntry> {
-    val tokens = query.trim().lowercase().split(Regex("\\s+")).filter { it.isNotEmpty() }
-    return entries.filter { entry ->
-        tokens.all { token ->
-            entry.label.contains(token, ignoreCase = true) ||
-                entry.hint?.contains(token, ignoreCase = true) == true ||
-                tabLabels[entry.tab]?.contains(token, ignoreCase = true) == true
-        }
-    }.take(limit)
+    val tokens =
+        query
+            .trim()
+            .lowercase()
+            .split(Regex("\\s+"))
+            .filter { it.isNotEmpty() }
+    return entries
+        .filter { entry ->
+            tokens.all { token ->
+                entry.label.contains(token, ignoreCase = true) ||
+                    entry.hint?.contains(token, ignoreCase = true) == true ||
+                    tabLabels[entry.tab]?.contains(token, ignoreCase = true) == true
+            }
+        }.take(limit)
 }

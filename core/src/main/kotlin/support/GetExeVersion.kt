@@ -1,4 +1,4 @@
-package support
+package eu.wynq.arkascendedservermanager.core.support
 
 import com.sun.jna.Memory
 import com.sun.jna.platform.win32.Kernel32
@@ -29,7 +29,7 @@ fun getExeVersion(filePath: String): io.github.z4kn4fein.semver.Version? {
     val versionPtr = pointer.value
     val bytes = ByteArray(16)
     versionPtr.read(0, bytes, 0, 16)
-    
+
     val bb = ByteBuffer.wrap(bytes, 8, 8).order(ByteOrder.LITTLE_ENDIAN)
     val dwFileVersionMS = bb.int
     val dwFileVersionLS = bb.int
@@ -38,5 +38,6 @@ fun getExeVersion(filePath: String): io.github.z4kn4fein.semver.Version? {
     val v2 = dwFileVersionMS and 0xffff
     val v3 = (dwFileVersionLS ushr 16) and 0xffff
 
-    return io.github.z4kn4fein.semver.Version(v1, v2, v3)
+    return io.github.z4kn4fein.semver
+        .Version(v1, v2, v3)
 }

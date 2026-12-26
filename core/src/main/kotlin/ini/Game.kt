@@ -1,5 +1,6 @@
 package eu.wynq.arkascendedservermanager.core.ini
 
+import ArrayType
 import IniFile
 import annotations.IniArray
 import annotations.IniProperty
@@ -7,7 +8,6 @@ import annotations.IniSection
 import annotations.IniSerializable
 import annotations.OmitIfNull
 import annotations.WithIgnored
-import ArrayType
 import eu.wynq.arkascendedservermanager.core.ini.tables.ClassMultiplier
 import eu.wynq.arkascendedservermanager.core.ini.tables.DinoSpawnWeight
 import eu.wynq.arkascendedservermanager.core.ini.tables.EngramAutoUnlock
@@ -16,7 +16,7 @@ import eu.wynq.arkascendedservermanager.core.ini.tables.EngramOverride
 import eu.wynq.arkascendedservermanager.core.ini.tables.NpcReplacement
 import eu.wynq.arkascendedservermanager.core.ini.tables.StackOverride
 import eu.wynq.arkascendedservermanager.core.ini.tables.TeleportEntry
-import support.Unsure
+import eu.wynq.arkascendedservermanager.core.support.Unsure
 import kotlinx.serialization.Serializable
 
 @IniSection("/Script/ShooterGame.ShooterGameMode")
@@ -299,93 +299,252 @@ data class ShooterGameMode(
     val perLevelStatsMultiplierDinoWild: Map<Int, Float>? = null,
 ) {
     companion object {
-        fun createPlayerBaseStatMultipliersDefault() = mapOf(0 to 1.0f, 1 to 1.0f, 2 to 1.0f, 3 to 1.0f, 4 to 1.0f, 5 to 1.0f, 6 to 1.0f, 7 to 1.0f, 8 to 1.0f, 9 to 1.0f, 10 to 1.0f, 11 to 1.0f)
-        fun createPerLevelStatsMultiplierPlayerDefault() = mapOf(0 to 1.0f, 1 to 1.0f, 2 to 1.0f, 3 to 1.0f, 4 to 1.0f, 5 to 1.0f, 6 to 1.0f, 7 to 1.0f, 8 to 1.0f, 9 to 1.0f, 10 to 1.0f, 11 to 1.0f)
+        fun createPlayerBaseStatMultipliersDefault() =
+            mapOf(
+                0 to 1.0f,
+                1 to 1.0f,
+                2 to 1.0f,
+                3 to 1.0f,
+                4 to 1.0f,
+                5 to 1.0f,
+                6 to 1.0f,
+                7 to 1.0f,
+                8 to 1.0f,
+                9 to 1.0f,
+                10 to 1.0f,
+                11 to 1.0f,
+            )
 
-        fun createPerLevelStatsMultiplierDinoTamedDefault() = mapOf(0 to 0.2f, 1 to 1.0f, 2 to 1.0f, 3 to 1.0f, 4 to 1.0f, 5 to 1.0f, 6 to 1.0f, 7 to 1.0f, 8 to 0.17f, 9 to 1.0f, 10 to 1.0f, 11 to 1.0f)
-        fun createPerLevelStatsMultiplierDinoTamedAddDefault() = mapOf(0 to 0.14f, 1 to 1.0f, 2 to 1.0f, 3 to 1.0f, 4 to 1.0f, 5 to 1.0f, 6 to 1.0f, 7 to 1.0f, 8 to 0.14f, 9 to 1.0f, 10 to 1.0f, 11 to 1.0f)
-        fun createPerLevelStatsMultiplierDinoTamedAffinityDefault() = mapOf(0 to 0.44f, 1 to 1.0f, 2 to 1.0f, 3 to 1.0f, 4 to 1.0f, 5 to 1.0f, 6 to 1.0f, 7 to 1.0f, 8 to 0.44f, 9 to 1.0f, 10 to 1.0f, 11 to 1.0f)
-        fun createPerLevelStatsMultiplierDinoWildDefault() = mapOf(0 to 1.0f, 1 to 1.0f, 2 to 1.0f, 3 to 1.0f, 4 to 1.0f, 5 to 1.0f, 6 to 1.0f, 7 to 1.0f, 8 to 1.0f, 9 to 1.0f, 10 to 1.0f, 11 to 1.0f)
+        fun createPerLevelStatsMultiplierPlayerDefault() =
+            mapOf(
+                0 to 1.0f,
+                1 to 1.0f,
+                2 to 1.0f,
+                3 to 1.0f,
+                4 to 1.0f,
+                5 to 1.0f,
+                6 to 1.0f,
+                7 to 1.0f,
+                8 to 1.0f,
+                9 to 1.0f,
+                10 to 1.0f,
+                11 to 1.0f,
+            )
+
+        fun createPerLevelStatsMultiplierDinoTamedDefault() =
+            mapOf(
+                0 to 0.2f,
+                1 to 1.0f,
+                2 to 1.0f,
+                3 to 1.0f,
+                4 to 1.0f,
+                5 to 1.0f,
+                6 to 1.0f,
+                7 to 1.0f,
+                8 to 0.17f,
+                9 to 1.0f,
+                10 to 1.0f,
+                11 to 1.0f,
+            )
+
+        fun createPerLevelStatsMultiplierDinoTamedAddDefault() =
+            mapOf(
+                0 to 0.14f,
+                1 to 1.0f,
+                2 to 1.0f,
+                3 to 1.0f,
+                4 to 1.0f,
+                5 to 1.0f,
+                6 to 1.0f,
+                7 to 1.0f,
+                8 to 0.14f,
+                9 to 1.0f,
+                10 to 1.0f,
+                11 to 1.0f,
+            )
+
+        fun createPerLevelStatsMultiplierDinoTamedAffinityDefault() =
+            mapOf(
+                0 to 0.44f,
+                1 to 1.0f,
+                2 to 1.0f,
+                3 to 1.0f,
+                4 to 1.0f,
+                5 to 1.0f,
+                6 to 1.0f,
+                7 to 1.0f,
+                8 to 0.44f,
+                9 to 1.0f,
+                10 to 1.0f,
+                11 to 1.0f,
+            )
+
+        fun createPerLevelStatsMultiplierDinoWildDefault() =
+            mapOf(
+                0 to 1.0f,
+                1 to 1.0f,
+                2 to 1.0f,
+                3 to 1.0f,
+                4 to 1.0f,
+                5 to 1.0f,
+                6 to 1.0f,
+                7 to 1.0f,
+                8 to 1.0f,
+                9 to 1.0f,
+                10 to 1.0f,
+                11 to 1.0f,
+            )
     }
+
     fun validateMaxNumberOfPlayersInTribe() = maxNumberOfPlayersInTribe >= 0
+
     fun validatePhotoModeRangeLimit() = photoModeRangeLimit >= 0
+
     fun validateWirelessCrafting() = wirelessCraftingRangeOverride >= 0
+
     fun validateGenerators() = limitGeneratorsNum >= 0 && limitGeneratorsRange >= 0
+
     fun validateTurrets() = limitTurretsNum >= 0 && limitTurretsRange >= 0
-    fun validateBreedingMultipliers() = listOf(
-        matingIntervalMultiplier,
-        matingSpeedMultiplier,
-        eggHatchSpeedMultiplier,
-        babyMatureSpeedMultiplier,
-        babyFoodConsumptionSpeedMultiplier,
-        babyImprintAmountMultiplier,
-        babyImprintingStatScaleMultiplier,
-        babyCuddleIntervalMultiplier,
-        babyCuddleGracePeriodMultiplier,
-        babyCuddleLoseImprintQualitySpeedMultiplier,
-    ).all { it >= 0 }
+
+    fun validateBreedingMultipliers() =
+        listOf(
+            matingIntervalMultiplier,
+            matingSpeedMultiplier,
+            eggHatchSpeedMultiplier,
+            babyMatureSpeedMultiplier,
+            babyFoodConsumptionSpeedMultiplier,
+            babyImprintAmountMultiplier,
+            babyImprintingStatScaleMultiplier,
+            babyCuddleIntervalMultiplier,
+            babyCuddleGracePeriodMultiplier,
+            babyCuddleLoseImprintQualitySpeedMultiplier,
+        ).all { it >= 0 }
+
     fun validateDestroyTamesOverLevelClamp() = destroyTamesOverLevelClamp >= 0
-    fun validateEnvironmentExtras() = listOf(
-        globalPoweredBatteryDurabilityDecreasePerSecond,
-        fuelConsumptionIntervalMultiplier,
-        fishingLootQualityMultiplier,
-        supplyCrateLootQualityMultiplier,
-    ).all { it >= 0 }
-    fun validateClassMultipliers() = listOf(
-        dinoClassDamageMultipliers,
-        dinoClassResistanceMultipliers,
-        tamedDinoClassDamageMultipliers,
-        tamedDinoClassResistanceMultipliers,
-        tamedDinoClassSpeedMultipliers,
-        tamedDinoClassStaminaMultipliers,
-        harvestResourceItemAmountClassMultipliers,
-    ).all { rows ->
-        rows.all { it.className.isNotBlank() && it.multiplier >= 0 } &&
+
+    fun validateEnvironmentExtras() =
+        listOf(
+            globalPoweredBatteryDurabilityDecreasePerSecond,
+            fuelConsumptionIntervalMultiplier,
+            fishingLootQualityMultiplier,
+            supplyCrateLootQualityMultiplier,
+        ).all { it >= 0 }
+
+    fun validateClassMultipliers() =
+        listOf(
+            dinoClassDamageMultipliers,
+            dinoClassResistanceMultipliers,
+            tamedDinoClassDamageMultipliers,
+            tamedDinoClassResistanceMultipliers,
+            tamedDinoClassSpeedMultipliers,
+            tamedDinoClassStaminaMultipliers,
+            harvestResourceItemAmountClassMultipliers,
+        ).all { rows ->
+            rows.all { it.className.isNotBlank() && it.multiplier >= 0 } &&
                 rows.map { it.className }.distinct().size == rows.size
-    }
-    fun validateDinoSpawnWeights() = dinoSpawnWeightMultipliers.all {
-        it.dinoNameTag.isNotBlank() && it.spawnWeightMultiplier >= 0 && it.spawnLimitPercentage >= 0
-    } && dinoSpawnWeightMultipliers.map { it.dinoNameTag.lowercase() }.distinct().size == dinoSpawnWeightMultipliers.size
-    fun validateNpcReplacements() = npcReplacements.all { it.fromClassName.isNotBlank() } &&
+        }
+
+    fun validateDinoSpawnWeights() =
+        dinoSpawnWeightMultipliers.all {
+            it.dinoNameTag.isNotBlank() && it.spawnWeightMultiplier >= 0 && it.spawnLimitPercentage >= 0
+        } &&
+            dinoSpawnWeightMultipliers.map { it.dinoNameTag.lowercase() }.distinct().size ==
+            dinoSpawnWeightMultipliers.size
+
+    fun validateNpcReplacements() =
+        npcReplacements.all { it.fromClassName.isNotBlank() } &&
             npcReplacements.map { it.fromClassName.lowercase() }.distinct().size == npcReplacements.size
-    fun validateEngramOverrides() = overrideNamedEngramEntries.all {
-        it.engramClassName.isNotBlank() && it.engramPointsCost >= 0 && it.engramLevelRequirement >= 0
-    } && overrideNamedEngramEntries.map { it.engramClassName.lowercase() }.distinct().size == overrideNamedEngramEntries.size
-    fun validateEngramAutoUnlocks() = engramEntryAutoUnlocks.all {
-        it.engramClassName.isNotBlank() && it.levelToAutoUnlock >= 0
-    } && engramEntryAutoUnlocks.map { it.engramClassName.lowercase() }.distinct().size == engramEntryAutoUnlocks.size
-    fun validateIndexedEngramOverrides() = overrideEngramEntries.all {
-        it.engramIndex >= 0 && it.engramPointsCost >= 0 && it.engramLevelRequirement >= 0
-    } && overrideEngramEntries.map { it.engramIndex }.distinct().size == overrideEngramEntries.size
-    fun validateClassLists() = listOf(preventBreedingForClassNames, preventDinoTameClassNames).all { classes ->
-        classes.all { it.isNotBlank() } && classes.map { it.lowercase() }.distinct().size == classes.size
-    }
-    fun validateItemStatClamps() = itemStatClamps?.let { clamps ->
-        clamps.keys.all { it in 0..7 } && clamps.values.all { it >= 0 }
-    } ?: true
-    fun validateMutagenLevelBoosts() = listOf(mutagenLevelBoost, mutagenLevelBoostBred).all { boosts ->
-        boosts == null || (boosts.keys.all { it in 0..11 } && boosts.values.all { it >= 0 })
-    }
-    fun validateTeleports() = cheatTeleportLocations.all {
-        it.teleportName.isNotBlank() &&
-                !it.teleportLocation.x.isNaN() && !it.teleportLocation.y.isNaN() && !it.teleportLocation.z.isNaN()
-    } && cheatTeleportLocations.map { it.teleportName.lowercase() }.distinct().size == cheatTeleportLocations.size
-    fun validateStackOverrides() = configOverrideItemMaxQuantity.all {
-        it.itemClassString.isNotBlank() && it.quantity.maxItemQuantity >= 1
-    } && configOverrideItemMaxQuantity.map { it.itemClassString.lowercase() }.distinct().size == configOverrideItemMaxQuantity.size
+
+    fun validateEngramOverrides() =
+        overrideNamedEngramEntries.all {
+            it.engramClassName.isNotBlank() && it.engramPointsCost >= 0 && it.engramLevelRequirement >= 0
+        } &&
+            overrideNamedEngramEntries.map { it.engramClassName.lowercase() }.distinct().size ==
+            overrideNamedEngramEntries.size
+
+    fun validateEngramAutoUnlocks() =
+        engramEntryAutoUnlocks.all {
+            it.engramClassName.isNotBlank() && it.levelToAutoUnlock >= 0
+        } &&
+            engramEntryAutoUnlocks.map { it.engramClassName.lowercase() }.distinct().size == engramEntryAutoUnlocks.size
+
+    fun validateIndexedEngramOverrides() =
+        overrideEngramEntries.all {
+            it.engramIndex >= 0 && it.engramPointsCost >= 0 && it.engramLevelRequirement >= 0
+        } &&
+            overrideEngramEntries.map { it.engramIndex }.distinct().size == overrideEngramEntries.size
+
+    fun validateClassLists() =
+        listOf(preventBreedingForClassNames, preventDinoTameClassNames).all { classes ->
+            classes.all { it.isNotBlank() } && classes.map { it.lowercase() }.distinct().size == classes.size
+        }
+
+    fun validateItemStatClamps() =
+        itemStatClamps?.let { clamps ->
+            clamps.keys.all { it in 0..7 } && clamps.values.all { it >= 0 }
+        } ?: true
+
+    fun validateMutagenLevelBoosts() =
+        listOf(mutagenLevelBoost, mutagenLevelBoostBred).all { boosts ->
+            boosts == null || (boosts.keys.all { it in 0..11 } && boosts.values.all { it >= 0 })
+        }
+
+    fun validateTeleports() =
+        cheatTeleportLocations.all {
+            it.teleportName.isNotBlank() &&
+                !it.teleportLocation.x.isNaN() &&
+                !it.teleportLocation.y.isNaN() &&
+                !it.teleportLocation.z.isNaN()
+        } &&
+            cheatTeleportLocations.map { it.teleportName.lowercase() }.distinct().size == cheatTeleportLocations.size
+
+    fun validateStackOverrides() =
+        configOverrideItemMaxQuantity.all {
+            it.itemClassString.isNotBlank() && it.quantity.maxItemQuantity >= 1
+        } &&
+            configOverrideItemMaxQuantity.map { it.itemClassString.lowercase() }.distinct().size ==
+            configOverrideItemMaxQuantity.size
+
     fun validateLevelEngramPoints() = overridePlayerLevelEngramPoints.all { it >= 0 }
-    fun validateExcludeItemIndices() = excludeItemIndices.all { it >= 0 } &&
+
+    fun validateExcludeItemIndices() =
+        excludeItemIndices.all { it >= 0 } &&
             excludeItemIndices.distinct().size == excludeItemIndices.size
-    fun validateTables() = validateDinoSpawnWeights() && validateNpcReplacements() &&
-            validateEngramOverrides() && validateEngramAutoUnlocks() && validateIndexedEngramOverrides() &&
-            validateClassLists() && validateItemStatClamps() && validateMutagenLevelBoosts() &&
-            validateTeleports() && validateStackOverrides() && validateLevelEngramPoints() &&
+
+    fun validateTables() =
+        validateDinoSpawnWeights() &&
+            validateNpcReplacements() &&
+            validateEngramOverrides() &&
+            validateEngramAutoUnlocks() &&
+            validateIndexedEngramOverrides() &&
+            validateClassLists() &&
+            validateItemStatClamps() &&
+            validateMutagenLevelBoosts() &&
+            validateTeleports() &&
+            validateStackOverrides() &&
+            validateLevelEngramPoints() &&
             validateExcludeItemIndices()
+
     fun validateTribeSlotReuseCooldown() = tribeSlotReuseCooldown >= 0
+
     fun validateMaxAlliancesPerTribe() = maxAlliancesPerTribe >= 0
+
     fun validateMaxTribesPerAlliance() = maxTribesPerAlliance >= 0
-    fun validate() = validateMaxNumberOfPlayersInTribe() && validatePhotoModeRangeLimit() && validateWirelessCrafting() && validateGenerators() && validateTurrets() && validateBreedingMultipliers() && validateDestroyTamesOverLevelClamp() && validateEnvironmentExtras() && validateClassMultipliers() && validateTables() && validateTribeSlotReuseCooldown()
-            && validateMaxAlliancesPerTribe() && validateMaxTribesPerAlliance()
+
+    fun validate() =
+        validateMaxNumberOfPlayersInTribe() &&
+            validatePhotoModeRangeLimit() &&
+            validateWirelessCrafting() &&
+            validateGenerators() &&
+            validateTurrets() &&
+            validateBreedingMultipliers() &&
+            validateDestroyTamesOverLevelClamp() &&
+            validateEnvironmentExtras() &&
+            validateClassMultipliers() &&
+            validateTables() &&
+            validateTribeSlotReuseCooldown() &&
+            validateMaxAlliancesPerTribe() &&
+            validateMaxTribesPerAlliance()
 }
 
 @IniSerializable
@@ -394,9 +553,10 @@ data class Game(
     override val ignoredKeys: IniFile = IniFile(),
     @IniSection
     val shooterGameMode: ShooterGameMode = ShooterGameMode(),
-): WithIgnored {
+) : WithIgnored {
     companion object {
         fun createForNewServer() = Game()
     }
+
     fun validate() = shooterGameMode.validate()
 }

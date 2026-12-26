@@ -1,0 +1,17 @@
+# Protected guardrail files — require repository owner review.
+/.editorconfig @JensvandeWiel
+/.gitattributes @JensvandeWiel
+/rustfmt.toml @JensvandeWiel
+/clippy.toml @JensvandeWiel
+/detekt.yml @JensvandeWiel
+/pyproject.toml @JensvandeWiel
+/.guard-files.sha256 @JensvandeWiel
+/.githooks/ @JensvandeWiel
+/.github/CODEOWNERS @JensvandeWiel
+/.github/workflows/tests.yml @JensvandeWiel
+/.github/copilot-instructions.md @JensvandeWiel
+/.claude/ @JensvandeWiel
+/opencode.json @JensvandeWiel
+/AGENTS.md @JensvandeWiel
+/CLAUDE.md @JensvandeWiel
+/tools/verify-guard-files.py @JensvandeWiel

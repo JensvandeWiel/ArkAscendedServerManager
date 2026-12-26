@@ -21,7 +21,6 @@ import kotlin.uuid.Uuid
 
 @OptIn(ExperimentalUuidApi::class)
 class ServerIoTest {
-
     private lateinit var root: Path
 
     @BeforeTest
@@ -34,36 +33,42 @@ class ServerIoTest {
         root.toFile().deleteRecursively()
     }
 
-    private fun server(asaApi: Boolean = false): Server = Server(
-        id = Uuid.parse("123e4567-e89b-12d3-a456-426614174000"),
-        profileName = "IO Test Server",
-        installationLocation = root.toAbsolutePath().toString(),
-        asaApi = asaApi,
-        settings = Settings(
-            administration = Administration(
-                map = "TheIsland_WP",
-                serverPort = 7780,
-                queryPort = 27015,
-                rconEnabled = true,
-                rconPort = 27020,
-                serverPassword = "secret",
-                adminPassword = "Admin123!",
-                slots = 42,
-                mods = listOf("111"),
-            )
-        ),
-        gameUserSettings = GameUserSettings().copy(
-            sessionSettings = SessionSettings("IO Server"),
-            serverSettings = ServerSettings(
-                activeMods = listOf(111, 222),
-                tamingSpeedMultiplier = 2.0f,
-                maxTamedDinos = 1234,
-            )
-        ),
-        game = Game().copy(
-            shooterGameMode = Game().shooterGameMode.copy(maxNumberOfPlayersInTribe = 5)
+    private fun server(asaApi: Boolean = false): Server =
+        Server(
+            id = Uuid.parse("123e4567-e89b-12d3-a456-426614174000"),
+            profileName = "IO Test Server",
+            installationLocation = root.toAbsolutePath().toString(),
+            asaApi = asaApi,
+            settings =
+                Settings(
+                    administration =
+                        Administration(
+                            map = "TheIsland_WP",
+                            serverPort = 7780,
+                            queryPort = 27015,
+                            rconEnabled = true,
+                            rconPort = 27020,
+                            serverPassword = "secret",
+                            adminPassword = "Admin123!",
+                            slots = 42,
+                            mods = listOf("111"),
+                        ),
+                ),
+            gameUserSettings =
+                GameUserSettings().copy(
+                    sessionSettings = SessionSettings("IO Server"),
+                    serverSettings =
+                        ServerSettings(
+                            activeMods = listOf(111, 222),
+                            tamingSpeedMultiplier = 2.0f,
+                            maxTamedDinos = 1234,
+                        ),
+                ),
+            game =
+                Game().copy(
+                    shooterGameMode = Game().shooterGameMode.copy(maxNumberOfPlayersInTribe = 5),
+                ),
         )
-    )
 
     @Test
     fun `writes and reads both INI files`() {
@@ -141,7 +146,7 @@ class ServerIoTest {
             [ServerSettings]
             ActiveMods=111
             SomeFutureModKey=keep-me
-            """.trimIndent()
+            """.trimIndent(),
         )
 
         val loaded = server().getGusFromInstall().getOrThrow()!!

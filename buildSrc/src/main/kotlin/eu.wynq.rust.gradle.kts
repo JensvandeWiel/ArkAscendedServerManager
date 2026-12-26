@@ -17,6 +17,10 @@ val cargoBuild = tasks.register("cargoBuild", CargoBuildTask::class.java) {
     dependsOn(rustupSetup)
     sourceDir.set(layout.projectDirectory.dir("src/main/rust/src"))
     cargoManifest.set(layout.projectDirectory.file("Cargo.toml"))
+    val lockFile = layout.projectDirectory.file("Cargo.lock")
+    if (lockFile.asFile.exists()) {
+        cargoLock.set(lockFile)
+    }
     toolchain.set(rustExtension.toolchain)
     cargoArgs.set(rustExtension.cargoArgs)
     cargoProjectVersion.set(rustExtension.cargoProjectVersion)

@@ -1,0 +1,10 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>CyclomaticComplexMethod:Ports.kt:fun InstallStatus.toSnapshot: InstallProgressSnapshot</ID>
+    <ID>TooGenericExceptionCaught:InstallCoordinator.kt:InstallCoordinatorImpl$t: Throwable</ID>
+    <ID>TooGenericExceptionCaught:PowerCoordinator.kt:PowerCoordinatorImpl$t: Throwable</ID>
+    <ID>TooManyFunctions:Ports.kt:ServerInfoService</ID>
+  </CurrentIssues>
+</SmellBaseline>

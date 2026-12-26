@@ -1,0 +1,31 @@
+#!/usr/bin/env sh
+set -eu
+
+if command -v python >/dev/null 2>&1; then
+    PYTHON=python
+elif command -v python3 >/dev/null 2>&1; then
+    PYTHON=python3
+else
+    echo "pre-push: python not found." >&2
+    exit 1
+fi
+
+"$PYTHON" tools/verify-guard-files.py
+"$PYTHON" -m unittest discover -s tools -p "test_*.py"
+"$PYTHON" tools/audit-options.py --check
+
+if command -v ruff >/dev/null 2>&1; then
+    ruff check tools/
+    ruff format --check tools/
+fi
+
+if command -v cargo >/dev/null 2>&1; then
+    cargo fmt --manifest-path core-native/Cargo.toml -- --check
+    cargo fmt --manifest-path overseer/Cargo.toml -- --check
+    cargo clippy --manifest-path core-native/Cargo.toml --all-targets -- -D warnings
+    cargo clippy --manifest-path overseer/Cargo.toml --all-targets -- -D warnings
+    cargo test --manifest-path core-native/Cargo.toml
+    cargo test --manifest-path overseer/Cargo.toml
+fi
+
+./gradlew check --console=plain

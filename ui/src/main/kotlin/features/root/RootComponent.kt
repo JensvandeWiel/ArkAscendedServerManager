@@ -16,38 +16,43 @@ import com.arkivanov.decompose.router.stack.navigate
 import com.arkivanov.decompose.value.Value
 import eu.wynq.arkascendedservermanager.ui.features.clusters.ClustersComponent
 import eu.wynq.arkascendedservermanager.ui.features.clusters.ClustersScreen
-import io.github.oshai.kotlinlogging.KotlinLogging
-import kotlinx.serialization.Serializable
-import org.jetbrains.jewel.ui.icons.AllIconsKeys
 import eu.wynq.arkascendedservermanager.ui.features.info.InfoComponent
 import eu.wynq.arkascendedservermanager.ui.features.info.InfoScreen
+import eu.wynq.arkascendedservermanager.ui.features.server.ServerComponent
 import eu.wynq.arkascendedservermanager.ui.features.servers.ServersComponent
 import eu.wynq.arkascendedservermanager.ui.features.servers.ServersScreen
 import eu.wynq.arkascendedservermanager.ui.features.settings.SettingsComponent
 import eu.wynq.arkascendedservermanager.ui.features.settings.SettingsScreen
-import eu.wynq.arkascendedservermanager.ui.features.server.ServerComponent
-import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.stringResource
+import io.github.oshai.kotlinlogging.KotlinLogging
+import kotlinx.serialization.Serializable
+import org.jetbrains.jewel.ui.icons.AllIconsKeys
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
-class RootComponent(context: ComponentContext) : ComponentContext by context {
+class RootComponent(
+    context: ComponentContext,
+) : ComponentContext by context {
     private val logger = KotlinLogging.logger {}
+
     sealed class Child {
         class Servers(
-            val component: ServersComponent
+            val component: ServersComponent,
         ) : Child()
+
         class Settings(
-            val component: SettingsComponent
+            val component: SettingsComponent,
         ) : Child()
+
         class Info(
-            val component: InfoComponent
+            val component: InfoComponent,
         ) : Child()
+
         class Server(
-            val component: ServerComponent
+            val component: ServerComponent,
         ) : Child()
+
         class Clusters(
-            val component: ClustersComponent
+            val component: ClustersComponent,
         ) : Child()
     }
 
@@ -56,45 +61,52 @@ class RootComponent(context: ComponentContext) : ComponentContext by context {
     sealed class Config {
         @Serializable
         object Servers : Config()
+
         @Serializable
         object Settings : Config()
+
         @Serializable
         object Info : Config()
+
         @Serializable
-        data class Server(val serverId: String) : Config()
+        data class Server(
+            val serverId: String,
+        ) : Config()
+
         object Clusters : Config()
     }
 
-    val pages: List<Page<out Child>> = listOf(
-        Page<Child.Servers>(
-            title = Res.string.page_servers,
-            config = Config.Servers,
-            iconKey = AllIconsKeys.Toolwindows.ToolWindowServer,
-            section = PageSection.TOP,
-            content = { child -> ServersScreen(child.component) }
-        ),
-        Page<Child.Clusters>(
-            title = Res.string.page_clusters,
-            config = Config.Clusters,
-            iconKey = AllIconsKeys.Javaee.WebModuleGroup,
-            section = PageSection.TOP,
-            content = { child -> ClustersScreen(child.component) }
-        ),
-        Page<Child.Info>(
-            title = Res.string.page_info,
-            config = Config.Info,
-            iconKey = AllIconsKeys.General.ShowInfos,
-            section = PageSection.BOTTOM,
-            content = { child -> InfoScreen(child.component) }
-        ),
-        Page<Child.Settings>(
-            title = Res.string.page_settings,
-            config = Config.Settings,
-            iconKey = AllIconsKeys.General.Settings,
-            section = PageSection.BOTTOM,
-            content = { child -> SettingsScreen(child.component) }
-        ),
-    )
+    val pages: List<Page<out Child>> =
+        listOf(
+            Page<Child.Servers>(
+                title = Res.string.page_servers,
+                config = Config.Servers,
+                iconKey = AllIconsKeys.Toolwindows.ToolWindowServer,
+                section = PageSection.TOP,
+                content = { child -> ServersScreen(child.component) },
+            ),
+            Page<Child.Clusters>(
+                title = Res.string.page_clusters,
+                config = Config.Clusters,
+                iconKey = AllIconsKeys.Javaee.WebModuleGroup,
+                section = PageSection.TOP,
+                content = { child -> ClustersScreen(child.component) },
+            ),
+            Page<Child.Info>(
+                title = Res.string.page_info,
+                config = Config.Info,
+                iconKey = AllIconsKeys.General.ShowInfos,
+                section = PageSection.BOTTOM,
+                content = { child -> InfoScreen(child.component) },
+            ),
+            Page<Child.Settings>(
+                title = Res.string.page_settings,
+                config = Config.Settings,
+                iconKey = AllIconsKeys.General.Settings,
+                section = PageSection.BOTTOM,
+                content = { child -> SettingsScreen(child.component) },
+            ),
+        )
 
     val topPages = pages.filter { it.section == PageSection.TOP }
     val bottomPages = pages.filter { it.section == PageSection.BOTTOM }
@@ -103,46 +115,57 @@ class RootComponent(context: ComponentContext) : ComponentContext by context {
 
     private val navigation = StackNavigation<Config>()
 
-    val stack: Value<ChildStack<*, Child>> = childStack(
-        source = navigation,
-        serializer = Config.serializer(),
-        initialConfiguration = Config.Info,
-        childFactory = ::createChild,
-    )
+    val stack: Value<ChildStack<*, Child>> =
+        childStack(
+            source = navigation,
+            serializer = Config.serializer(),
+            initialConfiguration = Config.Info,
+            childFactory = ::createChild,
+        )
 
-    private fun createChild(config: Config, context: ComponentContext): Child =
+    private fun createChild(
+        config: Config,
+        context: ComponentContext,
+    ): Child =
         when (config) {
-            is Config.Servers -> Child.Servers(
-                component = ServersComponent(
-                    componentContext = context,
-                    onOpenServer = ::openServer,
+            is Config.Servers ->
+                Child.Servers(
+                    component =
+                        ServersComponent(
+                            componentContext = context,
+                            onOpenServer = ::openServer,
+                        ),
                 )
-            )
-            is Config.Settings -> Child.Settings(
-                component = SettingsComponent(context)
-            )
-            is Config.Info -> Child.Info(
-                component = InfoComponent(context)
-            )
+            is Config.Settings ->
+                Child.Settings(
+                    component = SettingsComponent(context),
+                )
+            is Config.Info ->
+                Child.Info(
+                    component = InfoComponent(context),
+                )
             is Config.Server -> {
-                val parsedServerId = try {
-                    Uuid.parse(config.serverId)
-                } catch (_: IllegalArgumentException) {
-                    logger.warn { "Invalid server UUID in navigation config: ${config.serverId}" }
-                    return Child.Info(component = InfoComponent(context))
-                }
+                val parsedServerId =
+                    try {
+                        Uuid.parse(config.serverId)
+                    } catch (_: IllegalArgumentException) {
+                        logger.warn { "Invalid server UUID in navigation config: ${config.serverId}" }
+                        return Child.Info(component = InfoComponent(context))
+                    }
 
                 Child.Server(
-                    component = ServerComponent(
-                        componentContext = context,
-                        serverId = parsedServerId,
-                        onServerDeleted = ::onServerDeleted
-                    )
+                    component =
+                        ServerComponent(
+                            componentContext = context,
+                            serverId = parsedServerId,
+                            onServerDeleted = ::onServerDeleted,
+                        ),
                 )
             }
-            Config.Clusters -> Child.Clusters(
-                component = ClustersComponent(context)
-            )
+            Config.Clusters ->
+                Child.Clusters(
+                    component = ClustersComponent(context),
+                )
         }
 
     fun pageFor(config: Config): Page<out Child>? = pagesByConfig[config]

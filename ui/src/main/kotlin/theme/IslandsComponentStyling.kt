@@ -6,11 +6,44 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import org.jetbrains.jewel.intui.core.theme.IntUiDarkTheme
 import org.jetbrains.jewel.intui.core.theme.IntUiLightTheme
-import org.jetbrains.jewel.intui.standalone.styling.*
+import org.jetbrains.jewel.intui.standalone.styling.Default
+import org.jetbrains.jewel.intui.standalone.styling.Editor
+import org.jetbrains.jewel.intui.standalone.styling.Outlined
+import org.jetbrains.jewel.intui.standalone.styling.Undecorated
+import org.jetbrains.jewel.intui.standalone.styling.dark
+import org.jetbrains.jewel.intui.standalone.styling.default
+import org.jetbrains.jewel.intui.standalone.styling.defaults
+import org.jetbrains.jewel.intui.standalone.styling.light
+import org.jetbrains.jewel.intui.standalone.styling.outlined
+import org.jetbrains.jewel.intui.standalone.styling.undecorated
 import org.jetbrains.jewel.intui.standalone.theme.dark
 import org.jetbrains.jewel.intui.standalone.theme.light
 import org.jetbrains.jewel.ui.ComponentStyling
-import org.jetbrains.jewel.ui.component.styling.*
+import org.jetbrains.jewel.ui.component.styling.ButtonMetrics
+import org.jetbrains.jewel.ui.component.styling.ButtonStyle
+import org.jetbrains.jewel.ui.component.styling.CheckboxMetrics
+import org.jetbrains.jewel.ui.component.styling.CheckboxStyle
+import org.jetbrains.jewel.ui.component.styling.ComboBoxColors
+import org.jetbrains.jewel.ui.component.styling.ComboBoxMetrics
+import org.jetbrains.jewel.ui.component.styling.ComboBoxStyle
+import org.jetbrains.jewel.ui.component.styling.DividerMetrics
+import org.jetbrains.jewel.ui.component.styling.DividerStyle
+import org.jetbrains.jewel.ui.component.styling.DropdownColors
+import org.jetbrains.jewel.ui.component.styling.DropdownMetrics
+import org.jetbrains.jewel.ui.component.styling.DropdownStyle
+import org.jetbrains.jewel.ui.component.styling.MenuMetrics
+import org.jetbrains.jewel.ui.component.styling.MenuStyle
+import org.jetbrains.jewel.ui.component.styling.SimpleListItemColors
+import org.jetbrains.jewel.ui.component.styling.SimpleListItemStyle
+import org.jetbrains.jewel.ui.component.styling.TabColors
+import org.jetbrains.jewel.ui.component.styling.TabStyle
+import org.jetbrains.jewel.ui.component.styling.TextAreaMetrics
+import org.jetbrains.jewel.ui.component.styling.TextAreaStyle
+import org.jetbrains.jewel.ui.component.styling.TextFieldMetrics
+import org.jetbrains.jewel.ui.component.styling.TextFieldStyle
+import org.jetbrains.jewel.ui.component.styling.TooltipColors
+import org.jetbrains.jewel.ui.component.styling.TooltipMetrics
+import org.jetbrains.jewel.ui.component.styling.TooltipStyle
 import kotlin.time.Duration.Companion.milliseconds
 
 private val roundedCorner = CornerSize(8.dp)
@@ -78,7 +111,11 @@ fun islandsComponentStyling(
                 ),
             comboBoxStyle =
                 ComboBoxStyle.Default.dark(
-                    colors = ComboBoxColors.Default.dark(borderFocused = accent, nonEditableBackground = IntUiDarkTheme.colors.gray(2)),
+                    colors =
+                        ComboBoxColors.Default.dark(
+                            borderFocused = accent,
+                            nonEditableBackground = IntUiDarkTheme.colors.grayOrNull(2) ?: Color(0xFF2B2D30),
+                        ),
                     metrics = ComboBoxMetrics.default(cornerSize = roundedCorner),
                 ),
             simpleListItemStyle =
@@ -112,11 +149,13 @@ fun islandsComponentStyling(
                             fullDisappearDelay = 30000.milliseconds,
                         ),
                 ),
-            dividerStyle = DividerStyle.dark(
-                metrics = DividerMetrics.defaults(
-                    thickness = 2.dp
-                )
-            ),
+            dividerStyle =
+                DividerStyle.dark(
+                    metrics =
+                        DividerMetrics.defaults(
+                            thickness = 2.dp,
+                        ),
+                ),
         )
     } else {
         ComponentStyling.light(
@@ -171,7 +210,11 @@ fun islandsComponentStyling(
                 ),
             comboBoxStyle =
                 ComboBoxStyle.Default.light(
-                    colors = ComboBoxColors.Default.light(borderFocused = accent, nonEditableBackground = IntUiLightTheme.colors.gray(14)),
+                    colors =
+                        ComboBoxColors.Default.light(
+                            borderFocused = accent,
+                            nonEditableBackground = IntUiLightTheme.colors.grayOrNull(14) ?: Color(0xFFF7F8FA),
+                        ),
                     metrics = ComboBoxMetrics.default(cornerSize = roundedCorner),
                 ),
             simpleListItemStyle =
@@ -211,10 +254,12 @@ fun islandsComponentStyling(
                             fullDisappearDelay = 30000.milliseconds,
                         ),
                 ),
-            dividerStyle = DividerStyle.light(
-                metrics = DividerMetrics.defaults(
-                    thickness = 2.dp
-                )
-            ),
+            dividerStyle =
+                DividerStyle.light(
+                    metrics =
+                        DividerMetrics.defaults(
+                            thickness = 2.dp,
+                        ),
+                ),
         )
     }

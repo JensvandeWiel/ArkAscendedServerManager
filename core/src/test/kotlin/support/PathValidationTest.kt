@@ -7,7 +7,6 @@ import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
 class PathValidationTest {
-
     @Test
     fun `blank paths are rejected with a reason`() {
         val blank = validatePath("   ")
@@ -26,7 +25,11 @@ class PathValidationTest {
 
     @Test
     fun `absolute paths are accepted`() {
-        val absolute = java.nio.file.Path.of("").toAbsolutePath().toString()
+        val absolute =
+            java.nio.file.Path
+                .of("")
+                .toAbsolutePath()
+                .toString()
         assertTrue(validatePath(absolute).isValid)
         assertTrue(isValidPath(absolute))
     }

@@ -11,6 +11,17 @@ permissions:
   packages: read
 
 jobs:
+  guard-files:
+    name: Guard file integrity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Verify protected guardrail files
+        run: python tools/verify-guard-files.py
+
   python:
     name: Data pipeline
     runs-on: ubuntu-latest
@@ -19,6 +30,12 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.15"
+      - name: Install ruff
+        run: python -m pip install ruff
+      - name: Ruff lint and format
+        run: |
+          ruff check tools/
+          ruff format --check tools/
       - name: Scraper tests
         run: python -m unittest discover -s tools -p "test_*.py" -v
       - name: Option audit
@@ -37,13 +54,17 @@ jobs:
           distribution: temurin
           java-version: "25"
       - uses: gradle/actions/setup-gradle@v6
-      - name: Core tests
-        run: ./gradlew.bat :core:test --console=plain
-      - name: UI tests
-        run: ./gradlew.bat :ui:test --console=plain
+      - name: Kotlin lint and detekt
+        run: ./gradlew.bat ktlintCheck detekt --console=plain
+      - name: Module tests
+        run: ./gradlew.bat :core-native:test :core:test :verification:test :app-api:test :app-core:test :ui:test --console=plain
       - name: UI compile
         run: ./gradlew.bat :ui:compileKotlin --console=plain
-      - name: Native Rust tests
+      - name: Rust format, clippy, and tests
         run: |
+          cargo fmt --manifest-path core-native/Cargo.toml -- --check
+          cargo fmt --manifest-path overseer/Cargo.toml -- --check
+          cargo clippy --manifest-path core-native/Cargo.toml --all-targets -- -D warnings
+          cargo clippy --manifest-path overseer/Cargo.toml --all-targets -- -D warnings
           cargo test --manifest-path core-native/Cargo.toml
           cargo test --manifest-path overseer/Cargo.toml

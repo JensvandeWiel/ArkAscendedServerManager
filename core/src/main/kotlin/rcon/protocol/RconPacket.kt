@@ -5,10 +5,10 @@ import java.io.InputStream
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
-internal data class SourceRconPacket(
+data class SourceRconPacket(
     val id: Int,
     val type: Int,
-    val body: ByteArray
+    val body: ByteArray,
 ) {
     fun bodyAsAscii(): String = body.toString(Charsets.US_ASCII)
 
@@ -18,9 +18,10 @@ internal data class SourceRconPacket(
             "RCON packet body is too large: ${body.size} bytes"
         }
 
-        val buffer = ByteBuffer
-            .allocate(packetSize + Int.SIZE_BYTES)
-            .order(ByteOrder.LITTLE_ENDIAN)
+        val buffer =
+            ByteBuffer
+                .allocate(packetSize + Int.SIZE_BYTES)
+                .order(ByteOrder.LITTLE_ENDIAN)
 
         buffer.putInt(packetSize)
         buffer.putInt(id)
@@ -55,11 +56,12 @@ internal data class SourceRconPacket(
                 "Malformed RCON packet: body is not null-terminated"
             }
 
-            val secondStringTerminator = findByte(
-                remaining,
-                value = 0.toByte(),
-                startIndex = bodyTerminatorIndex + 1
-            )
+            val secondStringTerminator =
+                findByte(
+                    remaining,
+                    value = 0.toByte(),
+                    startIndex = bodyTerminatorIndex + 1,
+                )
             require(secondStringTerminator >= 0) {
                 "Malformed RCON packet: second string terminator is missing"
             }
@@ -68,7 +70,10 @@ internal data class SourceRconPacket(
             return SourceRconPacket(id = id, type = type, body = body)
         }
 
-        private fun readExactly(input: InputStream, byteCount: Int): ByteArray {
+        private fun readExactly(
+            input: InputStream,
+            byteCount: Int,
+        ): ByteArray {
             val bytes = ByteArray(byteCount)
             var offset = 0
 
@@ -100,7 +105,11 @@ internal data class SourceRconPacket(
             return ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN).int
         }
 
-        private fun findByte(bytes: ByteArray, value: Byte, startIndex: Int): Int {
+        private fun findByte(
+            bytes: ByteArray,
+            value: Byte,
+            startIndex: Int,
+        ): Int {
             for (index in startIndex until bytes.size) {
                 if (bytes[index] == value) return index
             }
@@ -109,7 +118,7 @@ internal data class SourceRconPacket(
     }
 }
 
-internal object SourceRconPacketType {
+object SourceRconPacketType {
     const val SERVERDATA_RESPONSE_VALUE = 0
     const val SERVERDATA_AUTH_RESPONSE = 2
     const val SERVERDATA_EXECCOMMAND = 2

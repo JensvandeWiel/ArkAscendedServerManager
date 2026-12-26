@@ -6,13 +6,80 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import arkascendedservermanager.ui.generated.resources.Res
+import arkascendedservermanager.ui.generated.resources.server_details_environment_base_temperature_hint
+import arkascendedservermanager.ui.generated.resources.server_details_environment_base_temperature_label
+import arkascendedservermanager.ui.generated.resources.server_details_environment_battery_durability_hint
+import arkascendedservermanager.ui.generated.resources.server_details_environment_battery_durability_label
+import arkascendedservermanager.ui.generated.resources.server_details_environment_clamp_item_spoiling_times_hint
+import arkascendedservermanager.ui.generated.resources.server_details_environment_clamp_item_spoiling_times_label
+import arkascendedservermanager.ui.generated.resources.server_details_environment_clamp_resource_harvest_damage_hint
+import arkascendedservermanager.ui.generated.resources.server_details_environment_clamp_resource_harvest_damage_label
+import arkascendedservermanager.ui.generated.resources.server_details_environment_craft_xp_multiplier_hint
+import arkascendedservermanager.ui.generated.resources.server_details_environment_craft_xp_multiplier_label
+import arkascendedservermanager.ui.generated.resources.server_details_environment_crop_decay_speed_hint
+import arkascendedservermanager.ui.generated.resources.server_details_environment_crop_decay_speed_label
+import arkascendedservermanager.ui.generated.resources.server_details_environment_crop_growth_speed_hint
+import arkascendedservermanager.ui.generated.resources.server_details_environment_crop_growth_speed_label
+import arkascendedservermanager.ui.generated.resources.server_details_environment_day_cycle_speed_hint
+import arkascendedservermanager.ui.generated.resources.server_details_environment_day_cycle_speed_label
+import arkascendedservermanager.ui.generated.resources.server_details_environment_day_time_speed_hint
+import arkascendedservermanager.ui.generated.resources.server_details_environment_day_time_speed_label
+import arkascendedservermanager.ui.generated.resources.server_details_environment_difficulty_group
+import arkascendedservermanager.ui.generated.resources.server_details_environment_disable_weather_fog_hint
+import arkascendedservermanager.ui.generated.resources.server_details_environment_disable_weather_fog_label
+import arkascendedservermanager.ui.generated.resources.server_details_environment_earned_xp_multipliers
+import arkascendedservermanager.ui.generated.resources.server_details_environment_fishing_loot_quality_hint
+import arkascendedservermanager.ui.generated.resources.server_details_environment_fishing_loot_quality_label
+import arkascendedservermanager.ui.generated.resources.server_details_environment_fuel_consumption_interval_hint
+import arkascendedservermanager.ui.generated.resources.server_details_environment_fuel_consumption_interval_label
+import arkascendedservermanager.ui.generated.resources.server_details_environment_generic_xp_multiplier_hint
+import arkascendedservermanager.ui.generated.resources.server_details_environment_generic_xp_multiplier_label
+import arkascendedservermanager.ui.generated.resources.server_details_environment_global_corpse_decomposition_time_hint
+import arkascendedservermanager.ui.generated.resources.server_details_environment_global_corpse_decomposition_time_label
+import arkascendedservermanager.ui.generated.resources.server_details_environment_global_item_decomposition_time_hint
+import arkascendedservermanager.ui.generated.resources.server_details_environment_global_item_decomposition_time_label
+import arkascendedservermanager.ui.generated.resources.server_details_environment_global_spoiling_time_hint
+import arkascendedservermanager.ui.generated.resources.server_details_environment_global_spoiling_time_label
+import arkascendedservermanager.ui.generated.resources.server_details_environment_hair_growth_speed_hint
+import arkascendedservermanager.ui.generated.resources.server_details_environment_hair_growth_speed_label
+import arkascendedservermanager.ui.generated.resources.server_details_environment_harvest_amount_hint
+import arkascendedservermanager.ui.generated.resources.server_details_environment_harvest_amount_label
+import arkascendedservermanager.ui.generated.resources.server_details_environment_harvest_health_hint
+import arkascendedservermanager.ui.generated.resources.server_details_environment_harvest_health_label
+import arkascendedservermanager.ui.generated.resources.server_details_environment_harvest_xp_multiplier_hint
+import arkascendedservermanager.ui.generated.resources.server_details_environment_harvest_xp_multiplier_label
+import arkascendedservermanager.ui.generated.resources.server_details_environment_kill_xp_multiplier_hint
+import arkascendedservermanager.ui.generated.resources.server_details_environment_kill_xp_multiplier_label
+import arkascendedservermanager.ui.generated.resources.server_details_environment_lay_egg_interval_hint
+import arkascendedservermanager.ui.generated.resources.server_details_environment_lay_egg_interval_label
+import arkascendedservermanager.ui.generated.resources.server_details_environment_loot_group
+import arkascendedservermanager.ui.generated.resources.server_details_environment_multipliers
+import arkascendedservermanager.ui.generated.resources.server_details_environment_night_time_speed_hint
+import arkascendedservermanager.ui.generated.resources.server_details_environment_night_time_speed_label
+import arkascendedservermanager.ui.generated.resources.server_details_environment_options
+import arkascendedservermanager.ui.generated.resources.server_details_environment_override_official_difficulty_hint
+import arkascendedservermanager.ui.generated.resources.server_details_environment_override_official_difficulty_label
+import arkascendedservermanager.ui.generated.resources.server_details_environment_poop_interval_hint
+import arkascendedservermanager.ui.generated.resources.server_details_environment_poop_interval_label
+import arkascendedservermanager.ui.generated.resources.server_details_environment_resource_respawn_period_hint
+import arkascendedservermanager.ui.generated.resources.server_details_environment_resource_respawn_period_label
+import arkascendedservermanager.ui.generated.resources.server_details_environment_special_xp_multiplier_hint
+import arkascendedservermanager.ui.generated.resources.server_details_environment_special_xp_multiplier_label
+import arkascendedservermanager.ui.generated.resources.server_details_environment_supply_crate_loot_quality_hint
+import arkascendedservermanager.ui.generated.resources.server_details_environment_supply_crate_loot_quality_label
+import arkascendedservermanager.ui.generated.resources.server_details_environment_suppress_replenishment_radius_players_hint
+import arkascendedservermanager.ui.generated.resources.server_details_environment_suppress_replenishment_radius_players_label
+import arkascendedservermanager.ui.generated.resources.server_details_environment_suppress_replenishment_radius_structures_hint
+import arkascendedservermanager.ui.generated.resources.server_details_environment_suppress_replenishment_radius_structures_label
+import arkascendedservermanager.ui.generated.resources.server_details_environment_taming_speed_hint
+import arkascendedservermanager.ui.generated.resources.server_details_environment_taming_speed_label
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import eu.wynq.arkascendedservermanager.ui.components.FormCheckboxField
 import eu.wynq.arkascendedservermanager.ui.components.FormFloatSliderField
-import org.jetbrains.compose.resources.stringResource
-import arkascendedservermanager.ui.generated.resources.*
-import org.jetbrains.jewel.ui.component.GroupHeader
 import eu.wynq.arkascendedservermanager.ui.components.optionScrollState
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.jewel.ui.component.GroupHeader
 import org.jetbrains.jewel.ui.component.VerticallyScrollableContainer
 import org.jetbrains.jewel.ui.component.scrollbarContentSafePadding
 
@@ -23,7 +90,7 @@ fun EnvironmentTabContent(component: ServerComponent) {
     VerticallyScrollableContainer(scrollState = optionScrollState()) {
         Column(
             modifier = Modifier.padding(end = scrollbarContentSafePadding()),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
+            verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             model.server?.run {
                 GroupHeader(stringResource(Res.string.server_details_environment_multipliers))
@@ -70,7 +137,9 @@ fun EnvironmentTabContent(component: ServerComponent) {
                     gameUserSettings.serverSettings.resourcesRespawnPeriodMultiplier,
                     onValueChange = { newValue ->
                         component.updateServerGameUserSettings {
-                            it.copy(serverSettings = it.serverSettings.copy(resourcesRespawnPeriodMultiplier = newValue))
+                            it.copy(
+                                serverSettings = it.serverSettings.copy(resourcesRespawnPeriodMultiplier = newValue),
+                            )
                         }
                     },
                     label = stringResource(Res.string.server_details_environment_resource_respawn_period_label),
@@ -83,27 +152,46 @@ fun EnvironmentTabContent(component: ServerComponent) {
                     game.shooterGameMode.resourceNoReplenishRadiusPlayers,
                     onValueChange = { newValue ->
                         component.updateServerGame {
-                            it.copy(shooterGameMode = it.shooterGameMode.copy(resourceNoReplenishRadiusPlayers = newValue))
+                            it.copy(
+                                shooterGameMode = it.shooterGameMode.copy(resourceNoReplenishRadiusPlayers = newValue),
+                            )
                         }
                     },
-                    label = stringResource(Res.string.server_details_environment_suppress_replenishment_radius_players_label),
+                    label =
+                        stringResource(
+                            Res.string.server_details_environment_suppress_replenishment_radius_players_label,
+                        ),
                     valueRange = 0.0f..10.0f,
                     allowOutsideRange = true,
                     showManualInput = true,
-                    hint = stringResource(Res.string.server_details_environment_suppress_replenishment_radius_players_hint),
+                    hint =
+                        stringResource(
+                            Res.string.server_details_environment_suppress_replenishment_radius_players_hint,
+                        ),
                 )
                 FormFloatSliderField(
                     game.shooterGameMode.resourceNoReplenishRadiusStructures,
                     onValueChange = { newValue ->
                         component.updateServerGame {
-                            it.copy(shooterGameMode = it.shooterGameMode.copy(resourceNoReplenishRadiusStructures = newValue))
+                            it.copy(
+                                shooterGameMode =
+                                    it.shooterGameMode.copy(
+                                        resourceNoReplenishRadiusStructures = newValue,
+                                    ),
+                            )
                         }
                     },
-                    label = stringResource(Res.string.server_details_environment_suppress_replenishment_radius_structures_label),
+                    label =
+                        stringResource(
+                            Res.string.server_details_environment_suppress_replenishment_radius_structures_label,
+                        ),
                     valueRange = 0.0f..10.0f,
                     allowOutsideRange = true,
                     showManualInput = true,
-                    hint = stringResource(Res.string.server_details_environment_suppress_replenishment_radius_structures_hint),
+                    hint =
+                        stringResource(
+                            Res.string.server_details_environment_suppress_replenishment_radius_structures_hint,
+                        ),
                 )
                 FormFloatSliderField(
                     game.shooterGameMode.baseTemperatureMultiplier,
@@ -129,7 +217,7 @@ fun EnvironmentTabContent(component: ServerComponent) {
                     valueRange = 0.0f..10.0f,
                     allowOutsideRange = true,
                     showManualInput = true,
-                    hint = stringResource(Res.string.server_details_environment_day_cycle_speed_hint)
+                    hint = stringResource(Res.string.server_details_environment_day_cycle_speed_hint),
                 )
                 FormFloatSliderField(
                     gameUserSettings.serverSettings.dayTimeSpeedScale,
@@ -142,7 +230,7 @@ fun EnvironmentTabContent(component: ServerComponent) {
                     valueRange = 0.0f..10.0f,
                     allowOutsideRange = true,
                     showManualInput = true,
-                    hint = stringResource(Res.string.server_details_environment_day_time_speed_hint)
+                    hint = stringResource(Res.string.server_details_environment_day_time_speed_hint),
                 )
                 FormFloatSliderField(
                     gameUserSettings.serverSettings.nightTimeSpeedScale,
@@ -155,7 +243,7 @@ fun EnvironmentTabContent(component: ServerComponent) {
                     valueRange = 0.0f..10.0f,
                     allowOutsideRange = true,
                     showManualInput = true,
-                    hint = stringResource(Res.string.server_details_environment_night_time_speed_hint)
+                    hint = stringResource(Res.string.server_details_environment_night_time_speed_hint),
                 )
                 FormFloatSliderField(
                     game.shooterGameMode.globalSpoilingTimeMultiplier,
@@ -174,7 +262,12 @@ fun EnvironmentTabContent(component: ServerComponent) {
                     game.shooterGameMode.globalItemDecompositionTimeMultiplier,
                     onValueChange = { newValue ->
                         component.updateServerGame {
-                            it.copy(shooterGameMode = it.shooterGameMode.copy(globalItemDecompositionTimeMultiplier = newValue))
+                            it.copy(
+                                shooterGameMode =
+                                    it.shooterGameMode.copy(
+                                        globalItemDecompositionTimeMultiplier = newValue,
+                                    ),
+                            )
                         }
                     },
                     label = stringResource(Res.string.server_details_environment_global_item_decomposition_time_label),
@@ -187,10 +280,18 @@ fun EnvironmentTabContent(component: ServerComponent) {
                     game.shooterGameMode.globalCorpseDecompositionTimeMultiplier,
                     onValueChange = { newValue ->
                         component.updateServerGame {
-                            it.copy(shooterGameMode = it.shooterGameMode.copy(globalCorpseDecompositionTimeMultiplier = newValue))
+                            it.copy(
+                                shooterGameMode =
+                                    it.shooterGameMode.copy(
+                                        globalCorpseDecompositionTimeMultiplier = newValue,
+                                    ),
+                            )
                         }
                     },
-                    label = stringResource(Res.string.server_details_environment_global_corpse_decomposition_time_label),
+                    label =
+                        stringResource(
+                            Res.string.server_details_environment_global_corpse_decomposition_time_label,
+                        ),
                     valueRange = 0.0f..10.0f,
                     allowOutsideRange = true,
                     showManualInput = true,
@@ -328,8 +429,6 @@ fun EnvironmentTabContent(component: ServerComponent) {
                     hint = stringResource(Res.string.server_details_environment_special_xp_multiplier_hint),
                 )
 
-
-
                 GroupHeader(stringResource(Res.string.server_details_environment_options))
                 FormCheckboxField(
                     gameUserSettings.serverSettings.clampResourceHarvestDamage,
@@ -395,7 +494,9 @@ fun EnvironmentTabContent(component: ServerComponent) {
                     game.shooterGameMode.supplyCrateLootQualityMultiplier,
                     onValueChange = { newValue ->
                         component.updateServerGame {
-                            it.copy(shooterGameMode = it.shooterGameMode.copy(supplyCrateLootQualityMultiplier = newValue))
+                            it.copy(
+                                shooterGameMode = it.shooterGameMode.copy(supplyCrateLootQualityMultiplier = newValue),
+                            )
                         }
                     },
                     label = stringResource(Res.string.server_details_environment_supply_crate_loot_quality_label),
@@ -408,7 +509,9 @@ fun EnvironmentTabContent(component: ServerComponent) {
                     game.shooterGameMode.fuelConsumptionIntervalMultiplier,
                     onValueChange = { newValue ->
                         component.updateServerGame {
-                            it.copy(shooterGameMode = it.shooterGameMode.copy(fuelConsumptionIntervalMultiplier = newValue))
+                            it.copy(
+                                shooterGameMode = it.shooterGameMode.copy(fuelConsumptionIntervalMultiplier = newValue),
+                            )
                         }
                     },
                     label = stringResource(Res.string.server_details_environment_fuel_consumption_interval_label),
@@ -421,7 +524,12 @@ fun EnvironmentTabContent(component: ServerComponent) {
                     game.shooterGameMode.globalPoweredBatteryDurabilityDecreasePerSecond,
                     onValueChange = { newValue ->
                         component.updateServerGame {
-                            it.copy(shooterGameMode = it.shooterGameMode.copy(globalPoweredBatteryDurabilityDecreasePerSecond = newValue))
+                            it.copy(
+                                shooterGameMode =
+                                    it.shooterGameMode.copy(
+                                        globalPoweredBatteryDurabilityDecreasePerSecond = newValue,
+                                    ),
+                            )
                         }
                     },
                     label = stringResource(Res.string.server_details_environment_battery_durability_label),
@@ -434,4 +542,3 @@ fun EnvironmentTabContent(component: ServerComponent) {
         }
     }
 }
-

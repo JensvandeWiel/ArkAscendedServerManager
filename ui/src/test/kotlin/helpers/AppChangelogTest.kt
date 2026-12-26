@@ -6,7 +6,6 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class AppChangelogTest {
-
     @Test
     fun `blank version has a deterministic fallback message`() {
         assertEquals(

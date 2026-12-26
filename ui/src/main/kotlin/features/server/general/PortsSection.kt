@@ -6,7 +6,20 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import arkascendedservermanager.ui.generated.resources.*
+import arkascendedservermanager.ui.generated.resources.Res
+import arkascendedservermanager.ui.generated.resources.server_details_group_ports
+import arkascendedservermanager.ui.generated.resources.server_details_peer_port_hint
+import arkascendedservermanager.ui.generated.resources.server_details_peer_port_label
+import arkascendedservermanager.ui.generated.resources.server_details_query_port_hint
+import arkascendedservermanager.ui.generated.resources.server_details_query_port_label
+import arkascendedservermanager.ui.generated.resources.server_details_rcon_hint
+import arkascendedservermanager.ui.generated.resources.server_details_rcon_label
+import arkascendedservermanager.ui.generated.resources.server_details_rcon_port_hint
+import arkascendedservermanager.ui.generated.resources.server_details_rcon_port_label
+import arkascendedservermanager.ui.generated.resources.server_details_rcon_server_game_log_buffer_hint
+import arkascendedservermanager.ui.generated.resources.server_details_rcon_server_game_log_buffer_label
+import arkascendedservermanager.ui.generated.resources.server_details_server_port_hint
+import arkascendedservermanager.ui.generated.resources.server_details_server_port_label
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import eu.wynq.arkascendedservermanager.ui.components.CheckboxSectionHeader
 import eu.wynq.arkascendedservermanager.ui.components.FormTextField
@@ -35,7 +48,7 @@ fun PortsSection(component: ServerComponent) {
         GroupHeader(portsGroupLabel)
         Row(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             FormTextField(
                 value = settings.administration.serverPort.toString(),
@@ -99,9 +112,13 @@ fun PortsSection(component: ServerComponent) {
             },
             label = rconPortLabel,
             hint = rconPortHint,
-            error = if (settings.administration.rconEnabled)
-                !settings.administration.validateRconPort() else false,
-            enabled = settings.administration.rconEnabled
+            error =
+                if (settings.administration.rconEnabled) {
+                    !settings.administration.validateRconPort()
+                } else {
+                    false
+                },
+            enabled = settings.administration.rconEnabled,
         )
         FormTextField(
             value = gameUserSettings.serverSettings.rconServerGameLogBuffer.toString(),
@@ -116,8 +133,7 @@ fun PortsSection(component: ServerComponent) {
             label = rconServerGameLogBufferLabel,
             hint = rconServerGameLogBufferHint,
             error = !gameUserSettings.serverSettings.validateRconServerGameLogBuffer(),
-            enabled = settings.administration.rconEnabled
+            enabled = settings.administration.rconEnabled,
         )
     }
 }
-

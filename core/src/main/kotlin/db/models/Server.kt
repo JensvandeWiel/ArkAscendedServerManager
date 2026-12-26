@@ -2,9 +2,9 @@
 
 package eu.wynq.arkascendedservermanager.core.db.models
 
-import db.models.Cluster
-import db.models.ClusterEntity
-import db.models.ClustersTable
+import eu.wynq.arkascendedservermanager.core.db.models.Cluster
+import eu.wynq.arkascendedservermanager.core.db.models.ClusterEntity
+import eu.wynq.arkascendedservermanager.core.db.models.ClustersTable
 import eu.wynq.arkascendedservermanager.core.ini.Game
 import eu.wynq.arkascendedservermanager.core.ini.GameUserSettings
 import eu.wynq.arkascendedservermanager.core.server.Settings
@@ -16,29 +16,33 @@ import org.jetbrains.exposed.v1.core.dao.id.EntityID
 import org.jetbrains.exposed.v1.core.dao.id.UuidTable
 import org.jetbrains.exposed.v1.dao.UuidEntity
 import org.jetbrains.exposed.v1.dao.UuidEntityClass
-import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import org.jetbrains.exposed.v1.json.json
 import serialization.IniSerializer
 import java.nio.file.Path
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
-val format = Json {
-    encodeDefaults = true
-    ignoreUnknownKeys = true
-}
+private val serverDbJson =
+    Json {
+        encodeDefaults = true
+        ignoreUnknownKeys = true
+    }
 
 object ServersTable : UuidTable("servers") {
     val profile_name = varchar("profile_name", 255)
     val installation_location = varchar("installation_location", 255)
     val asa_api = bool("asa_api").default(false)
-    val settings = json<Settings>("settings",format)
-    val game_user_settings = json<GameUserSettings>("game_user_settings",format)
-    val game = json<Game>("game", format)
+    val settings = json<Settings>("settings", serverDbJson)
+    val game_user_settings = json<GameUserSettings>("game_user_settings", serverDbJson)
+    val game = json<Game>("game", serverDbJson)
     val cluster = optReference("cluster", ClustersTable)
 }
 
-class ServerEntity(id: EntityID<Uuid>) : UuidEntity(id) {
+// Property names mirror SQL column names in Flyway migrations.
+@Suppress("ktlint:standard:property-naming")
+class ServerEntity(
+    id: EntityID<Uuid>,
+) : UuidEntity(id) {
     companion object : UuidEntityClass<ServerEntity>(ServersTable)
 
     var profile_name by ServersTable.profile_name
@@ -61,18 +65,22 @@ data class Server(
     val cluster: Cluster? = null,
 ) {
     companion object {
-        fun fromEntity(entity: ServerEntity): Server = transaction { Server(
-            id = entity.id.value,
-            profileName = entity.profile_name,
-            installationLocation = entity.installation_location,
-            settings = entity.settings,
-            asaApi = entity.asa_api,
-            gameUserSettings = entity.game_user_settings,
-            game = entity.game,
-            cluster = entity.cluster?.let { Cluster.fromEntity(it, includeServers = false) }
-        ) }
+        fun fromEntity(entity: ServerEntity): Server =
+            Server(
+                id = entity.id.value,
+                profileName = entity.profile_name,
+                installationLocation = entity.installation_location,
+                settings = entity.settings,
+                asaApi = entity.asa_api,
+                gameUserSettings = entity.game_user_settings,
+                game = entity.game,
+                cluster = entity.cluster?.let { Cluster.fromEntity(it, includeServers = false) },
+            )
 
-        fun applyToEntity(server: Server, entity: ServerEntity) = transaction {
+        fun applyToEntity(
+            server: Server,
+            entity: ServerEntity,
+        ) {
             entity.profile_name = server.profileName
             entity.settings = server.settings
             entity.installation_location = server.installationLocation
@@ -83,9 +91,15 @@ data class Server(
         }
     }
 
-    fun validate() = validateProfileName() && settings.validate() && validateInstallationLocation() && gameUserSettings.validate() && game.validate()
+    fun validate() =
+        validateProfileName() &&
+            settings.validate() &&
+            validateInstallationLocation() &&
+            gameUserSettings.validate() &&
+            game.validate()
 
     fun validateProfileName() = profileName.isNotBlank()
+
     fun validateInstallationLocation() = isValidPath(installationLocation)
 
     fun makeStartupScriptString(): String {
@@ -94,7 +108,16 @@ data class Server(
         sb.append("start ")
         sb.append("$profileName (Managed by Ark Ascended Server Manager)".quote())
         sb.append(" ")
-        sb.append(Path.of(installationLocation, Constants.SERVER_BINARY_PATH, executableName).toAbsolutePath().toString().quote())
+        sb.append(
+            Path
+                .of(
+                    installationLocation,
+                    Constants.SERVER_BINARY_PATH,
+                    executableName,
+                ).toAbsolutePath()
+                .toString()
+                .quote(),
+        )
         sb.append(" ")
         val arguments = settings.toStartupScriptArguments().toMutableList()
         // Keep the INI list and the launch-line list identical. ActiveMods is the
@@ -105,49 +128,54 @@ data class Server(
         return sb.toString()
     }
 
-    fun getGusFromInstall(): Result<GameUserSettings?> = runCatching {
-        val path = Path.of(installationLocation, Constants.GAME_USER_SETTINGS_PATH)
-        if (path.toFile().exists()) {
-            val text = path.toFile().readText()
-            IniSerializer.deserialize<GameUserSettings>(text)
-        } else {
-            null
+    fun getGusFromInstall(): Result<GameUserSettings?> =
+        runCatching {
+            val path = Path.of(installationLocation, Constants.GAME_USER_SETTINGS_PATH)
+            if (path.toFile().exists()) {
+                val text = path.toFile().readText()
+                IniSerializer.deserialize<GameUserSettings>(text)
+            } else {
+                null
+            }
         }
-    }
 
-    fun getGameFromInstall(): Result<Game?> = runCatching {
-        val path = Path.of(installationLocation, Constants.GAME_PATH)
-        if (path.toFile().exists()) {
-            IniSerializer.deserialize<Game>(path.toFile().readText())
-        } else {
-            null
+    fun getGameFromInstall(): Result<Game?> =
+        runCatching {
+            val path = Path.of(installationLocation, Constants.GAME_PATH)
+            if (path.toFile().exists()) {
+                IniSerializer.deserialize<Game>(path.toFile().readText())
+            } else {
+                null
+            }
         }
-    }
 
-    fun getSettingsFromInstall(): Result<Settings?> = runCatching {
-        val path = Path.of(installationLocation, Constants.STARTUP_SCRIPT_PATH)
-        if (path.toFile().exists()) {
-            Settings.fromStartupScriptString(path.toFile().readText())
-        } else {
-            null
+    fun getSettingsFromInstall(): Result<Settings?> =
+        runCatching {
+            val path = Path.of(installationLocation, Constants.STARTUP_SCRIPT_PATH)
+            if (path.toFile().exists()) {
+                Settings.fromStartupScriptString(path.toFile().readText())
+            } else {
+                null
+            }
         }
-    }
 
-    fun saveGusToInstall(): Result<Unit> = runCatching {
-        val iniContent = IniSerializer.serialize(gameUserSettings)
-        val path = Path.of(installationLocation, Constants.GAME_USER_SETTINGS_PATH)
-        if (!path.parent.toFile().exists()) {
-            path.parent.toFile().mkdirs()
+    fun saveGusToInstall(): Result<Unit> =
+        runCatching {
+            val iniContent = IniSerializer.serialize(gameUserSettings)
+            val path = Path.of(installationLocation, Constants.GAME_USER_SETTINGS_PATH)
+            if (!path.parent.toFile().exists()) {
+                path.parent.toFile().mkdirs()
+            }
+            path.toFile().writeText(iniContent)
         }
-        path.toFile().writeText(iniContent)
-    }
 
-    fun saveGameToInstall(): Result<Unit> = runCatching {
-        val iniContent = IniSerializer.serialize(game)
-        val path = Path.of(installationLocation, Constants.GAME_PATH)
-        if (!path.parent.toFile().exists()) {
-            path.parent.toFile().mkdirs()
+    fun saveGameToInstall(): Result<Unit> =
+        runCatching {
+            val iniContent = IniSerializer.serialize(game)
+            val path = Path.of(installationLocation, Constants.GAME_PATH)
+            if (!path.parent.toFile().exists()) {
+                path.parent.toFile().mkdirs()
+            }
+            path.toFile().writeText(iniContent)
         }
-        path.toFile().writeText(iniContent)
-    }
 }

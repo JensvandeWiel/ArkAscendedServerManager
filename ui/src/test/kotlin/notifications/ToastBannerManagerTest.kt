@@ -9,7 +9,6 @@ import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
 
 class ToastBannerManagerTest {
-
     @BeforeTest
     fun setUp() {
         ToastBannerManager.dismissAll()
@@ -23,9 +22,10 @@ class ToastBannerManagerTest {
     @Test
     fun `show assigns unique ids and replaces zero ids`() {
         val firstId = ToastBannerManager.show(ToastBannerType.INFO, "first")
-        val secondId = ToastBannerManager.show(
-            ToastBanner(id = 0L, type = ToastBannerType.WARNING, text = "second"),
-        )
+        val secondId =
+            ToastBannerManager.show(
+                ToastBanner(id = 0L, type = ToastBannerType.WARNING, text = "second"),
+            )
 
         assertTrue(firstId > 0L)
         assertTrue(secondId > 0L)
@@ -39,9 +39,10 @@ class ToastBannerManagerTest {
     @Test
     fun `explicit ids are preserved and dismissal removes only one toast`() {
         val firstId = ToastBannerManager.show(ToastBannerType.SUCCESS, "first")
-        val explicitId = ToastBannerManager.show(
-            ToastBanner(id = 999L, type = ToastBannerType.ERROR, text = "explicit"),
-        )
+        val explicitId =
+            ToastBannerManager.show(
+                ToastBanner(id = 999L, type = ToastBannerType.ERROR, text = "explicit"),
+            )
         assertEquals(999L, explicitId)
 
         ToastBannerManager.dismiss(firstId)
@@ -57,13 +58,14 @@ class ToastBannerManagerTest {
     fun `convenience overload fills defaults and action lists`() {
         val action = ToastLinkAction(label = "Open", tooltip = "Open settings")
         val iconAction = ToastIconAction(iconKey = AllIconsKeys.General.Close, contentDescription = "Close")
-        val id = ToastBannerManager.show(
-            type = ToastBannerType.INFO,
-            text = "hello",
-            title = "Title",
-            linkActions = listOf(action),
-            iconActions = listOf(iconAction),
-        )
+        val id =
+            ToastBannerManager.show(
+                type = ToastBannerType.INFO,
+                text = "hello",
+                title = "Title",
+                linkActions = listOf(action),
+                iconActions = listOf(iconAction),
+            )
 
         val toast = ToastBannerManager.toasts.value.single()
         assertEquals(id, toast.id)

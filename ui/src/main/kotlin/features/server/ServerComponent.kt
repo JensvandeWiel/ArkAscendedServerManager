@@ -6,32 +6,41 @@ import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
 import com.arkivanov.decompose.value.update
-import db.models.Cluster
+import com.arkivanov.essenty.lifecycle.doOnDestroy
+import eu.wynq.arkascendedservermanager.appapi.InstallProgressSnapshot
+import eu.wynq.arkascendedservermanager.appcore.ClustersService
+import eu.wynq.arkascendedservermanager.appcore.InstallCoordinator
+import eu.wynq.arkascendedservermanager.appcore.LogTailPort
+import eu.wynq.arkascendedservermanager.appcore.PowerCoordinator
+import eu.wynq.arkascendedservermanager.appcore.ServerInfoService
+import eu.wynq.arkascendedservermanager.appcore.ServersService
+import eu.wynq.arkascendedservermanager.appcore.SettingsService
+import eu.wynq.arkascendedservermanager.core.db.models.Cluster
 import eu.wynq.arkascendedservermanager.core.db.models.Server
 import eu.wynq.arkascendedservermanager.core.ini.Game
 import eu.wynq.arkascendedservermanager.core.ini.GameUserSettings
-import eu.wynq.arkascendedservermanager.core.managers.AsaApiInstallManager
-import eu.wynq.arkascendedservermanager.core.managers.InstallManager
-import eu.wynq.arkascendedservermanager.core.managers.InstallStatus
 import eu.wynq.arkascendedservermanager.core.managers.PowerState
 import eu.wynq.arkascendedservermanager.core.managers.UpdateStatus
 import eu.wynq.arkascendedservermanager.core.server.Administration
 import eu.wynq.arkascendedservermanager.core.server.Options
 import eu.wynq.arkascendedservermanager.core.server.Settings
-import eu.wynq.arkascendedservermanager.core.support.Constants
-import eu.wynq.arkascendedservermanager.core.support.watchFileContent
-import support.sameMajorMinorPatch
-import eu.wynq.arkascendedservermanager.ui.stores.*
+import eu.wynq.arkascendedservermanager.core.support.sameMajorMinorPatch
 import eu.wynq.arkascendedservermanager.ui.helpers.AppBuildInfo
 import io.github.oshai.kotlinlogging.KotlinLogging
-import kotlinx.coroutines.*
+import io.github.z4kn4fein.semver.Version
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
-import io.github.z4kn4fein.semver.Version
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import java.awt.Desktop
+import java.io.File
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
@@ -56,19 +65,23 @@ class ServerComponent(
     componentContext: ComponentContext,
     private val onServerDeleted: (uuid: Uuid) -> Unit,
     private val serverId: Uuid,
-) : ComponentContext by componentContext, KoinComponent {
+) : ComponentContext by componentContext,
+    KoinComponent {
     private val logger = KotlinLogging.logger {}
     private val appScope: CoroutineScope by inject()
-    private val serversStore: ServersStore by inject()
-    private val installStore: InstallStore by inject()
-    private val powerStore: PowerStore by inject()
-    private val clustersStore: ClustersStore by inject()
-    private val settingsStore: SettingsStore by inject()
-    val installStatus: StateFlow<InstallStatus> = installStore.getProgress(serverId)
+    private val serversService: ServersService by inject()
+    private val installCoordinator: InstallCoordinator by inject()
+    private val powerCoordinator: PowerCoordinator by inject()
+    private val clustersService: ClustersService by inject()
+    private val settingsService: SettingsService by inject()
+    private val serverInfoService: ServerInfoService by inject()
+    private val logTailPort: LogTailPort by inject()
+
+    val installStatus: StateFlow<InstallProgressSnapshot> = installCoordinator.getProgress(serverId)
     private val _model = MutableValue(ServerModel())
     val model: Value<ServerModel> get() = _model
-    val error: StateFlow<String?> = serversStore.error
-    val clusters = clustersStore.clusters
+    val error: StateFlow<String?> = serversService.error
+    val clusters = clustersService.clusters
     private val _selectedTab = MutableValue(ServerDetailsTab.INFO)
     val selectedTab: Value<ServerDetailsTab> get() = _selectedTab
     private var _serverPowerState: StateFlow<PowerState> = MutableStateFlow(PowerState.Unknown)
@@ -77,197 +90,213 @@ class ServerComponent(
     val logs: StateFlow<List<String>> = _logs
     private var logJob: Job? = null
 
-    private val _logger = KotlinLogging.logger {}
-
     init {
-        serversStore.getServer(serverId).onSuccess { loadedServer ->
-            _model.update { it.copy(server = loadedServer, initialServer = loadedServer) }
-            refreshInstallationInfo(loadedServer)
-            bindPowerState(loadedServer)
-            if (loadedServer.asaApi) {
-                startLogWatching(loadedServer)
-            }
-        }.onFailure {
-            logger.warn(it) { "Server missing during component init: $serverId" }
+        lifecycle.doOnDestroy {
+            logJob?.cancel()
+            logJob = null
         }
+
+        serversService
+            .getServer(serverId)
+            .onSuccess { loadedServer ->
+                _model.update { it.copy(server = loadedServer, initialServer = loadedServer) }
+                refreshInstallationInfo(loadedServer)
+                bindPowerState(loadedServer)
+                if (loadedServer.asaApi) {
+                    startLogWatching(loadedServer)
+                }
+            }.onFailure {
+                logger.warn(it) { "Server missing during component init: $serverId" }
+            }
     }
 
+    fun canStartServer(
+        server: Server,
+        powerState: PowerState,
+        installStatus: InstallProgressSnapshot,
+    ): Boolean =
+        serverInfoService.canStartServer(
+            server = server,
+            powerState = powerState,
+            installStatus = installStatus,
+            isInstalled = _model.value.isInstalled,
+            apiIsInstalled = _model.value.apiIsInstalled,
+            isOverseerInstalled = _model.value.isOverseerInstalled,
+            overseerVersion = _model.value.overseerVersion,
+            currentAppVersion = AppBuildInfo.version,
+        )
+
+    fun canStopServer(
+        powerState: PowerState,
+        installStatus: InstallProgressSnapshot,
+    ): Boolean = serverInfoService.canStopServer(powerState, installStatus)
+
+    fun canKillServer(
+        powerState: PowerState,
+        installStatus: InstallProgressSnapshot,
+    ): Boolean = serverInfoService.canKillServer(powerState, installStatus)
+
+    fun canUpdateOrInstallServer(
+        powerState: PowerState,
+        installStatus: InstallProgressSnapshot,
+    ): Boolean = serverInfoService.canUpdateOrInstallServer(powerState, installStatus)
+
     fun onDeletionDialogDismissed() {
-        _model.update {
-            it.copy(deleteDialogOpen = false)
-        }
+        _model.update { it.copy(deleteDialogOpen = false) }
     }
 
     fun updateServerCluster(cluster: Cluster?) {
         if (cluster == null) {
-            updateServer {
-                it.copy(cluster = null)
-            }
-            updateServerAdministrationSettings {
-                it.copy(clusterId = null, clusterDirOverride = null)
-            }
+            updateServer { it.copy(cluster = null) }
+            updateServerAdministrationSettings { it.copy(clusterId = null, clusterDirOverride = null) }
         } else {
-            val dataPath = settingsStore.settings.value?.dataPath
-
-            updateServer {
-                it.copy(cluster = cluster)
-            }
+            val dataPath = settingsService.settings.value?.dataPath
+            updateServer { it.copy(cluster = cluster) }
             updateServerAdministrationSettings {
-                it.copy(clusterDirOverride = dataPath, clusterId = cluster.id.toString())
+                it.copy(
+                    clusterDirOverride = dataPath,
+                    clusterId = cluster.id.toString(),
+                )
             }
         }
     }
 
     fun onDeletionDialogConfirmed() {
-        _model.update {
-            it.copy(deleteDialogOpen = false)
+        _model.update { it.copy(deleteDialogOpen = false) }
+        val currentServer =
+            model.value.server ?: run {
+                logger.warn { "Delete confirmed without loaded server: $serverId" }
+                return
+            }
+        serversService.deleteServer(currentServer).onSuccess {
+            logJob?.cancel()
+            logJob = null
+            onServerDeleted(serverId)
         }
-        val currentServer = model.value.server ?: run {
-            logger.warn { "Delete confirmed without loaded server: $serverId" }
-            return
-        }
-        serversStore.deleteServer(currentServer)
-        onServerDeleted(serverId)
     }
 
     fun openDeleteDialog() {
-        _model.update {
-            it.copy(deleteDialogOpen = true)
-        }
+        _model.update { it.copy(deleteDialogOpen = true) }
     }
 
     fun startInstall() {
-        val currentServer = _model.value.server
-        if (currentServer != null) {
-            installStore.startInstall(currentServer)
-        }
+        _model.value.server?.let(installCoordinator::startInstall)
     }
 
     fun selectTab(tab: ServerDetailsTab) {
         _selectedTab.value = tab
     }
 
-    fun selectInfoTab() {
-        selectTab(ServerDetailsTab.INFO)
-    }
+    fun selectInfoTab() = selectTab(ServerDetailsTab.INFO)
 
-    fun selectGeneralTab() {
-        selectTab(ServerDetailsTab.GENERAL)
-    }
+    fun selectGeneralTab() = selectTab(ServerDetailsTab.GENERAL)
 
-    fun selectManagementTab() {
-        selectTab(ServerDetailsTab.MANAGEMENT)
-    }
+    fun selectManagementTab() = selectTab(ServerDetailsTab.MANAGEMENT)
 
-    fun selectConfigEditorTab() {
-        selectTab(ServerDetailsTab.CONFIG_EDITOR)
-    }
+    fun selectConfigEditorTab() = selectTab(ServerDetailsTab.CONFIG_EDITOR)
 
-    fun selectEnvironmentTab() {
-        selectTab(ServerDetailsTab.ENVIRONMENT)
-    }
+    fun selectEnvironmentTab() = selectTab(ServerDetailsTab.ENVIRONMENT)
 
-    fun selectRulesTab() {
-        selectTab(ServerDetailsTab.RULES)
-    }
+    fun selectRulesTab() = selectTab(ServerDetailsTab.RULES)
 
-    fun selectProfileTab() {
-        selectTab(ServerDetailsTab.PROFILE)
-    }
+    fun selectProfileTab() = selectTab(ServerDetailsTab.PROFILE)
 
-    fun selectPlayerTab() {
-        selectTab(ServerDetailsTab.PLAYER)
-    }
+    fun selectPlayerTab() = selectTab(ServerDetailsTab.PLAYER)
 
-    fun selectDinoSettingsTab() {
-        selectTab(ServerDetailsTab.DINO_SETTINGS)
-    }
+    fun selectDinoSettingsTab() = selectTab(ServerDetailsTab.DINO_SETTINGS)
 
-    fun selectTablesTab() {
-        selectTab(ServerDetailsTab.TABLES)
-    }
+    fun selectTablesTab() = selectTab(ServerDetailsTab.TABLES)
 
-    fun selectChatAndHudTab() {
-        selectTab(ServerDetailsTab.CHAT_AND_HUD)
-    }
+    fun selectChatAndHudTab() = selectTab(ServerDetailsTab.CHAT_AND_HUD)
 
-    fun selectStructuresAndItemsTab() {
-        selectTab(ServerDetailsTab.STRUCTURES_AND_ITEMS)
-    }
+    fun selectStructuresAndItemsTab() = selectTab(ServerDetailsTab.STRUCTURES_AND_ITEMS)
 
-    fun selectAdminAndSecurityTab() {
-        selectTab(ServerDetailsTab.ADMIN_AND_SECURITY)
-    }
+    fun selectAdminAndSecurityTab() = selectTab(ServerDetailsTab.ADMIN_AND_SECURITY)
 
-    fun selectAdvancedAndLaunchTab() {
-        selectTab(ServerDetailsTab.ADVANCED_AND_LAUNCH)
-    }
+    fun selectAdvancedAndLaunchTab() = selectTab(ServerDetailsTab.ADVANCED_AND_LAUNCH)
 
     suspend fun checkUpdateAvailable() {
         val server = _model.value.server ?: return
 
-        val gameUpdateResult = InstallManager.canUpdate(server)
-        val gameUpdateStatus = if (gameUpdateResult.isFailure) {
-            logger.error(gameUpdateResult.exceptionOrNull()) { "Failed to check for update for ${server.profileName} (${server.id})" }
-            UpdateStatus.Unknown
-        } else {
-            if (gameUpdateResult.getOrNull() == true) UpdateStatus.Available else UpdateStatus.UpToDate
-        }
-
-        val apiUpdateStatus = if (server.asaApi && _model.value.apiIsInstalled == true) {
-            runCatching {
-                val currentApiVersion = AsaApiInstallManager.getApiVersion(server) ?: return@runCatching UpdateStatus.Unknown
-                val latestApiVersion = AsaApiInstallManager.getLatestRelease().getOrThrow().version
-                if (currentApiVersion == latestApiVersion) UpdateStatus.UpToDate else UpdateStatus.Available
-            }.getOrElse {
-                logger.error(it) { "Failed to check API update for ${server.profileName} (${server.id})" }
-                UpdateStatus.Unknown
-            }
-        } else {
-            UpdateStatus.Unknown
-        }
-
-        val overseerUpdateStatus = if (server.asaApi && _model.value.isOverseerInstalled == true) {
-            runCatching {
-                val currentOverseerVersion = AsaApiInstallManager.getOverseerVersion(server) ?: return@runCatching UpdateStatus.Unknown
-                val appVersion = Version.parse(AppBuildInfo.version)
-                if (currentOverseerVersion.sameMajorMinorPatch(appVersion)) UpdateStatus.UpToDate else UpdateStatus.Available
-            }.getOrElse {
-                logger.error(it) { "Failed to check Overseer update for ${server.profileName} (${server.id})" }
-                UpdateStatus.Unknown
-            }
-        } else {
-            UpdateStatus.Unknown
-        }
-
-        try {
-            _model.update { state ->
-                if (state.server == null) {
-                    state
-                } else {
-                    state.copy(
-                        hasUpdateAvailable = gameUpdateStatus,
-                        apiUpdateStatus = apiUpdateStatus,
-                        overseerUpdateStatus = overseerUpdateStatus,
-                    )
+        val gameUpdateResult = serverInfoService.canUpdateGame(server, settingsService.settings.value?.steamcmdPath)
+        val gameUpdateStatus =
+            if (gameUpdateResult.isFailure) {
+                logger.error(gameUpdateResult.exceptionOrNull()) {
+                    "Failed to check for update for ${server.profileName} (${server.id})"
                 }
+                UpdateStatus.Unknown
+            } else {
+                if (gameUpdateResult.getOrNull() == true) UpdateStatus.Available else UpdateStatus.UpToDate
             }
-        } catch (t: Throwable) {
-            logger.error(t) { "Failed to update model with update check result for ${_model.value.server?.profileName} (${_model.value.server?.id})" }
+
+        val apiUpdateStatus =
+            if (server.asaApi && _model.value.apiIsInstalled == true) {
+                runCatching {
+                    val currentApiVersion =
+                        serverInfoService.getCurrentApiVersion(server)
+                            ?: return@runCatching UpdateStatus.Unknown
+                    val latestApiVersion = serverInfoService.getLatestApiVersion().getOrThrow()
+                    if (currentApiVersion == latestApiVersion) UpdateStatus.UpToDate else UpdateStatus.Available
+                }.getOrElse {
+                    logger.error(it) { "Failed to check API update for ${server.profileName} (${server.id})" }
+                    UpdateStatus.Unknown
+                }
+            } else {
+                UpdateStatus.Unknown
+            }
+
+        val overseerUpdateStatus =
+            if (server.asaApi && _model.value.isOverseerInstalled == true) {
+                runCatching {
+                    val currentOverseerVersion =
+                        serverInfoService.getCurrentOverseerVersion(server)
+                            ?: return@runCatching UpdateStatus.Unknown
+                    val appVersion = Version.parse(AppBuildInfo.version)
+                    if (currentOverseerVersion.sameMajorMinorPatch(
+                            appVersion,
+                        )
+                    ) {
+                        UpdateStatus.UpToDate
+                    } else {
+                        UpdateStatus.Available
+                    }
+                }.getOrElse {
+                    logger.error(it) { "Failed to check Overseer update for ${server.profileName} (${server.id})" }
+                    UpdateStatus.Unknown
+                }
+            } else {
+                UpdateStatus.Unknown
+            }
+
+        _model.update { state ->
+            if (state.server == null) {
+                state
+            } else {
+                state.copy(
+                    hasUpdateAvailable = gameUpdateStatus,
+                    apiUpdateStatus = apiUpdateStatus,
+                    overseerUpdateStatus = overseerUpdateStatus,
+                )
+            }
         }
     }
 
     fun saveServer() {
         _model.value.server?.let { currentServer ->
-            serversStore.updateServer(currentServer)
-            runCatching { InstallManager.createStartupScript(currentServer) }
-                .onFailure { throwable ->
-                    logger.error(throwable) { "Failed to create startup script for ${currentServer.profileName} (${currentServer.id})" }
+            val saveResult = serversService.updateServer(currentServer)
+            if (saveResult.isFailure) return
+
+            serverInfoService.createStartupScript(currentServer).onFailure { throwable ->
+                logger.error(throwable) {
+                    "Failed to create startup script for ${currentServer.profileName} (${currentServer.id})"
                 }
+            }
 
             if (currentServer.cluster != _model.value.initialServer?.cluster) {
-                logger.info { "Server ${currentServer.profileName} (${currentServer.id}) cluster changed, refreshing cluster list" }
-                clustersStore.loadClusters()
+                logger.info {
+                    "Server ${currentServer.profileName} (${currentServer.id}) cluster changed, refreshing cluster list"
+                }
+                clustersService.loadClusters()
             }
 
             _model.update { state -> state.copy(initialServer = currentServer) }
@@ -277,31 +306,33 @@ class ServerComponent(
                 startLogWatching(currentServer)
             } else {
                 logJob?.cancel()
+                logJob = null
                 _logs.value = emptyList()
             }
         }
     }
 
     fun startServer() {
-        _model.value.server?.let(powerStore::startServer)
+        _model.value.server?.let(powerCoordinator::startServer)
     }
 
     fun stopServer() {
-        _model.value.server?.let(powerStore::stopServer)
+        _model.value.server?.let(powerCoordinator::stopServer)
     }
 
     fun killServer() {
-        _model.value.server?.let(powerStore::killServer)
+        _model.value.server?.let(powerCoordinator::killServer)
     }
 
     fun refreshInstallationInfo() {
         _model.value.initialServer?.let { refreshInstallationInfo(it) }
     }
 
-    fun refreshInfo() = appScope.launch {
-        refreshInstallationInfo()
-        checkUpdateAvailable()
-    }
+    fun refreshInfo() =
+        appScope.launch {
+            refreshInstallationInfo()
+            checkUpdateAvailable()
+        }
 
     private fun refreshInstallationInfo(server: Server) {
         if (_model.value.initialServer != server) return
@@ -326,40 +357,40 @@ class ServerComponent(
                     }
                 }
 
-                val installationInfo = withContext(Dispatchers.IO) {
-                    ServerInstallationInfo(
-                        isInstalled = InstallManager.isInstalled(server),
-                        version = InstallManager.getServerVersion(server),
-                        apiVersion = if (server.asaApi) AsaApiInstallManager.getApiVersionAsString(server) else null,
-                        apiIsInstalled = AsaApiInstallManager.isInstalled(server),
-                        overseerIsInstalled = AsaApiInstallManager.isOverseerInstalled(server),
-                        overseerVersion = AsaApiInstallManager.getOverseerVersionAsString(server),
-                    )
-                }
+                val info =
+                    withContext(Dispatchers.IO) {
+                        serverInfoService.readInstallationInfo(server)
+                    }
 
                 _model.update { state ->
                     if (state.initialServer == server) {
                         state.copy(
-                            isInstalled = installationInfo.isInstalled,
-                            version = installationInfo.version,
-                            apiIsInstalled = installationInfo.apiIsInstalled,
-                            apiVersion = installationInfo.apiVersion,
-                            isOverseerInstalled = installationInfo.overseerIsInstalled,
-                            overseerVersion = installationInfo.overseerVersion,
+                            isInstalled = info.isInstalled,
+                            version = info.version,
+                            apiIsInstalled = info.apiIsInstalled,
+                            apiVersion = info.apiVersion,
+                            isOverseerInstalled = info.overseerIsInstalled,
+                            overseerVersion = info.overseerVersion,
                         )
                     } else {
                         state
                     }
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (t: Throwable) {
                 logger.error(t) { "Failed to refresh installation info for ${server.profileName} (${server.id})" }
             }
         }
     }
 
-    fun openServerDir(): Result<Unit> = runCatching {
-        Desktop.getDesktop().open(java.io.File(model.value.server?.installationLocation ?: return Result.failure(IllegalStateException("Server not loaded"))))
-    }
+    fun openServerDir(): Result<Unit> =
+        runCatching {
+            val location =
+                model.value.server?.installationLocation
+                    ?: return Result.failure(IllegalStateException("Server not loaded"))
+            Desktop.getDesktop().open(File(location))
+        }
 
     fun updateServer(closure: (server: Server) -> Server) {
         _model.update { state ->
@@ -369,8 +400,7 @@ class ServerComponent(
 
     fun updateServerSettings(closure: (server: Settings) -> Settings) {
         _model.update { state ->
-            state.server?.let { state.copy(server = state.server.copy(settings = closure(state.server.settings))) }
-                ?: state
+            state.server?.let { state.copy(server = it.copy(settings = closure(it.settings))) } ?: state
         }
     }
 
@@ -378,11 +408,13 @@ class ServerComponent(
         _model.update { state ->
             state.server?.let {
                 state.copy(
-                    server = state.server.copy(
-                        settings = state.server.settings.copy(
-                            administration = closure(state.server.settings.administration)
-                        )
-                    )
+                    server =
+                        it.copy(
+                            settings =
+                                it.settings.copy(
+                                    administration = closure(it.settings.administration),
+                                ),
+                        ),
                 )
             } ?: state
         }
@@ -392,13 +424,13 @@ class ServerComponent(
         _model.update { state ->
             state.server?.let {
                 state.copy(
-                    server = state.server.copy(
-                        settings = state.server.settings.copy(
-                            options = closure(
-                                state.server.settings.options
-                            )
-                        )
-                    )
+                    server =
+                        it.copy(
+                            settings =
+                                it.settings.copy(
+                                    options = closure(it.settings.options),
+                                ),
+                        ),
                 )
             } ?: state
         }
@@ -406,47 +438,38 @@ class ServerComponent(
 
     fun updateServerGameUserSettings(closure: (server: GameUserSettings) -> GameUserSettings) {
         _model.update { state ->
-            state.server?.let { state.copy(server = state.server.copy(gameUserSettings = closure(state.server.gameUserSettings))) }
-                ?: state
+            state.server?.let { state.copy(server = it.copy(gameUserSettings = closure(it.gameUserSettings))) } ?: state
         }
     }
 
     fun updateServerGame(closure: (game: Game) -> Game) {
         _model.update { state ->
-            state.server?.let { state.copy(server = state.server.copy(game = closure(state.server.game))) } ?: state
+            state.server?.let { state.copy(server = it.copy(game = closure(it.game))) } ?: state
         }
     }
 
     private fun bindPowerState(server: Server) {
-        _serverPowerState = powerStore.getPowerState(server)
+        _serverPowerState = powerCoordinator.getPowerState(server)
     }
 
     private fun startLogWatching(server: Server) {
         logJob?.cancel()
-        logJob = appScope.launch {
-            try {
-                val logFile = java.io.File(server.installationLocation, Constants.OVERSEER_SERVER_LOG_PATH)
-                _logger.info { "Starting log watcher for ${server.profileName} (${server.id} at ${logFile.absolutePath})" }
-                watchFileContent(logFile).collect { line ->
-                    _logs.update { (it + line).takeLast(100) }
+        logJob =
+            appScope.launch {
+                try {
+                    logger.info { "Starting log watcher for ${server.profileName} (${server.id})" }
+                    logTailPort.tailServerLog(server).collect { line ->
+                        _logs.update { (it + line).takeLast(100) }
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (t: Throwable) {
+                    logger.error(t) { "Log watcher failed for ${server.profileName} (${server.id}): ${t.message}" }
                 }
-            } catch (t: Throwable) {
-                logger.error(t) { "Log watcher failed for ${server.profileName} (${server.id}): ${t.message}" }
             }
-        }
     }
 
     fun clearLogs() {
         _logs.value = emptyList()
     }
-
-    private data class ServerInstallationInfo(
-        val isInstalled: Boolean,
-        val apiIsInstalled: Boolean,
-        val apiVersion: String?,
-        val overseerIsInstalled: Boolean,
-        val overseerVersion: String?,
-        val version: String?,
-    )
-
 }

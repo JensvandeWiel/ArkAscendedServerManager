@@ -1,11 +1,18 @@
 @file:OptIn(ExperimentalFoundationApi::class, ExperimentalUuidApi::class)
+
 package eu.wynq.arkascendedservermanager.ui.features.clusters
 
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.TooltipPlacement
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -16,26 +23,25 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import arkascendedservermanager.ui.generated.resources.Res
-import arkascendedservermanager.ui.generated.resources.*
+import arkascendedservermanager.ui.generated.resources.clusters_add_cluster
+import arkascendedservermanager.ui.generated.resources.clusters_delete_dialog_message
+import arkascendedservermanager.ui.generated.resources.clusters_delete_dialog_title
+import arkascendedservermanager.ui.generated.resources.clusters_name_hint
+import arkascendedservermanager.ui.generated.resources.clusters_name_label
+import arkascendedservermanager.ui.generated.resources.clusters_remove_cluster
+import arkascendedservermanager.ui.generated.resources.clusters_title
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
-import db.models.Cluster
+import eu.wynq.arkascendedservermanager.core.db.models.Cluster
 import eu.wynq.arkascendedservermanager.ui.components.ConfirmationDialog
 import eu.wynq.arkascendedservermanager.ui.components.FormTextField
-import eu.wynq.arkascendedservermanager.ui.helpers.AppChangelog
-import eu.wynq.arkascendedservermanager.ui.helpers.AppBuildInfo
-import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.exposed.v1.core.Column
 import org.jetbrains.jewel.foundation.ExperimentalJewelApi
 import org.jetbrains.jewel.foundation.theme.JewelTheme
-import org.jetbrains.jewel.intui.markdown.standalone.ProvideMarkdownStyling
-import org.jetbrains.jewel.markdown.Markdown
 import org.jetbrains.jewel.ui.Orientation
 import org.jetbrains.jewel.ui.component.Divider
-import org.jetbrains.jewel.ui.component.ExternalLink
 import org.jetbrains.jewel.ui.component.IconActionButton
-import org.jetbrains.jewel.ui.component.Text
 import org.jetbrains.jewel.ui.component.InfoText
+import org.jetbrains.jewel.ui.component.Text
 import org.jetbrains.jewel.ui.icons.AllIconsKeys
 import org.jetbrains.jewel.ui.typography
 import kotlin.uuid.ExperimentalUuidApi
@@ -46,9 +52,15 @@ fun ClustersScreen(component: ClustersComponent) {
     val model by component.model.subscribeAsState()
 
     if (model.isDeleteClusterDialogOpen != null) {
-        ConfirmationDialog(component::onDeletionDialogConfirmed, component::onDeletionDialogDismissed,
+        ConfirmationDialog(
+            component::onDeletionDialogConfirmed,
+            component::onDeletionDialogDismissed,
             title = stringResource(Res.string.clusters_delete_dialog_title),
-            message = stringResource(Res.string.clusters_delete_dialog_message, model.isDeleteClusterDialogOpen?.name ?: ""),
+            message =
+                stringResource(
+                    Res.string.clusters_delete_dialog_message,
+                    model.isDeleteClusterDialogOpen?.name ?: "",
+                ),
         )
     }
 
@@ -62,20 +74,22 @@ fun ClustersScreen(component: ClustersComponent) {
                 onClick = component::createCluster,
                 focusable = false,
                 tooltip = { Text(stringResource(Res.string.clusters_add_cluster)) },
-                tooltipPlacement = TooltipPlacement.ComponentRect(
-                    Alignment.CenterStart,
-                    Alignment.CenterStart,
-                    offset = DpOffset((-6).dp, 0.dp)
-                ),
+                tooltipPlacement =
+                    TooltipPlacement.ComponentRect(
+                        Alignment.CenterStart,
+                        Alignment.CenterStart,
+                        offset = DpOffset((-6).dp, 0.dp),
+                    ),
             )
         }
         Divider(
-            Orientation.Horizontal, Modifier
-                .fillMaxWidth()
+            Orientation.Horizontal,
+            Modifier
+                .fillMaxWidth(),
         )
         LazyColumn(
             verticalArrangement = Arrangement.spacedBy(12.dp),
-            modifier = Modifier.fillMaxSize().padding(8.dp)
+            modifier = Modifier.fillMaxSize().padding(8.dp),
         ) {
             items(clusters.size) { index ->
                 ClusterCard(
@@ -90,8 +104,20 @@ fun ClustersScreen(component: ClustersComponent) {
 
 @OptIn(ExperimentalJewelApi::class)
 @Composable
-fun ClusterCard(cluster: Cluster, onClusterUpdate: (Cluster) -> Unit, onClusterDeleteClicked: (Cluster) -> Unit) {
-    Column(Modifier.fillMaxWidth().background(JewelTheme.globalColors.panelBackground, RoundedCornerShape(8.dp)).padding(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+fun ClusterCard(
+    cluster: Cluster,
+    onClusterUpdate: (Cluster) -> Unit,
+    onClusterDeleteClicked: (Cluster) -> Unit,
+) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .background(
+                JewelTheme.globalColors.panelBackground,
+                RoundedCornerShape(8.dp),
+            ).padding(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
         Column {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column {
@@ -102,15 +128,16 @@ fun ClusterCard(cluster: Cluster, onClusterUpdate: (Cluster) -> Unit, onClusterD
                 IconActionButton(
                     key = AllIconsKeys.General.Delete,
                     contentDescription = stringResource(Res.string.clusters_remove_cluster),
-                    onClick = { onClusterDeleteClicked(cluster)},
+                    onClick = { onClusterDeleteClicked(cluster) },
                     focusable = false,
                     tooltip = { Text(stringResource(Res.string.clusters_remove_cluster)) },
-                    tooltipPlacement = TooltipPlacement.ComponentRect(
-                        Alignment.CenterStart,
-                        Alignment.CenterStart,
-                        offset = DpOffset((-6).dp, 0.dp)
-                    ),
-                    enabled = cluster.servers.isEmpty()
+                    tooltipPlacement =
+                        TooltipPlacement.ComponentRect(
+                            Alignment.CenterStart,
+                            Alignment.CenterStart,
+                            offset = DpOffset((-6).dp, 0.dp),
+                        ),
+                    enabled = cluster.servers.isEmpty(),
                 )
             }
         }

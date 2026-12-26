@@ -27,9 +27,11 @@ object CoreNativeBindings {
     private fun resolveSearchPaths(searchPath: Path?): List<String> {
         val directPath = searchPath?.toAbsolutePath()?.toString()
         val jnaPath = System.getProperty(SEARCH_PATH_PROPERTY)
-        val resourcesDir = System.getProperty(COMPOSE_RESOURCES_PROPERTY)
-            ?.takeIf { it.isNotBlank() }
-            ?.let(::File)
+        val resourcesDir =
+            System
+                .getProperty(COMPOSE_RESOURCES_PROPERTY)
+                ?.takeIf { it.isNotBlank() }
+                ?.let(::File)
         val resourcesPath = resourcesDir?.absolutePath
         val resourcesNativePath = resourcesDir?.let { File(it, PACKAGED_NATIVE_SUBDIR).absolutePath }
 
@@ -40,8 +42,11 @@ object CoreNativeBindings {
     }
 }
 
+// JNA binds directly to exported C symbol and parameter names in `core_native`.
+@Suppress("FunctionNaming", "FunctionParameterNaming", "ktlint:standard:function-naming")
 interface CoreNativeLibrary : Library {
     fun core_native_get_asa_version(exec_path: String): Pointer?
+
     fun core_native_free_string(raw: Pointer?)
 }
 
@@ -49,8 +54,9 @@ object CoreNative {
     private val nativeLibrary: CoreNativeLibrary by lazy { CoreNativeBindings.load() }
 
     fun getAsaVersion(execPath: Path): String? {
-        val nativeString = nativeLibrary.core_native_get_asa_version(execPath.toAbsolutePath().toString())
-            ?: return null
+        val nativeString =
+            nativeLibrary.core_native_get_asa_version(execPath.toAbsolutePath().toString())
+                ?: return null
 
         return try {
             nativeString.getString(0)
@@ -59,5 +65,3 @@ object CoreNative {
         }
     }
 }
-
-

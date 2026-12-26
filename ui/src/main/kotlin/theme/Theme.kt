@@ -1,12 +1,14 @@
 package eu.wynq.arkascendedservermanager.ui.theme
 
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import arkascendedservermanager.ui.generated.resources.Res
 import arkascendedservermanager.ui.generated.resources.nunito
+import eu.wynq.arkascendedservermanager.ui.utils.AccentColor
+import eu.wynq.arkascendedservermanager.ui.utils.islandsComponentStyling
 import io.github.kdroidfilter.nucleus.darkmodedetector.isSystemInDarkMode
 import org.jetbrains.compose.resources.Font
 import org.jetbrains.jewel.foundation.BorderColors
@@ -23,8 +25,6 @@ import org.jetbrains.jewel.intui.standalone.theme.darkThemeDefinition
 import org.jetbrains.jewel.intui.standalone.theme.light
 import org.jetbrains.jewel.intui.standalone.theme.lightThemeDefinition
 import org.jetbrains.jewel.ui.ComponentStyling
-import eu.wynq.arkascendedservermanager.ui.utils.AccentColor
-import eu.wynq.arkascendedservermanager.ui.utils.islandsComponentStyling
 
 object ThemeUtils {
     enum class ThemeMode {

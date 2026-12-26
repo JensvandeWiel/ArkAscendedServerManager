@@ -36,4 +36,3 @@ fun SavesSection(component: ServerComponent) {
         )
     }
 }
-

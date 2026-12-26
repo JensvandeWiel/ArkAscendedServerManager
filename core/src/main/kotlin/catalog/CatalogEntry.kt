@@ -27,10 +27,10 @@ data class CatalogEntry(
         if (tokens.isEmpty()) return true
         return tokens.all { token ->
             name.contains(token, ignoreCase = true) ||
-                    className.contains(token, ignoreCase = true) ||
-                    category?.contains(token, ignoreCase = true) == true ||
-                    nameTag?.contains(token, ignoreCase = true) == true ||
-                    aliases.any { it.contains(token, ignoreCase = true) }
+                className.contains(token, ignoreCase = true) ||
+                category?.contains(token, ignoreCase = true) == true ||
+                nameTag?.contains(token, ignoreCase = true) == true ||
+                aliases.any { it.contains(token, ignoreCase = true) }
         }
     }
 }
@@ -58,8 +58,9 @@ object ArkCatalogs {
     @Synchronized
     private fun catalog(kind: String): Catalog {
         return catalogs.getOrPut(kind) {
-            val stream = ArkCatalogs::class.java.getResourceAsStream("/catalogs/asa/$kind.json")
-                ?: return@getOrPut Catalog()
+            val stream =
+                ArkCatalogs::class.java.getResourceAsStream("/catalogs/asa/$kind.json")
+                    ?: return@getOrPut Catalog()
             stream.use { input ->
                 json.decodeFromString<Catalog>(input.reader(Charsets.UTF_8).readText())
             }
@@ -68,7 +69,11 @@ object ArkCatalogs {
 
     fun load(kind: String): List<CatalogEntry> = catalog(kind).entries
 
-    fun search(entries: List<CatalogEntry>, query: String, limit: Int = 100): List<CatalogEntry> {
+    fun search(
+        entries: List<CatalogEntry>,
+        query: String,
+        limit: Int = 100,
+    ): List<CatalogEntry> {
         val trimmed = query.trim()
         val filtered = if (trimmed.isEmpty()) entries else entries.filter { it.matches(trimmed) }
         return filtered.take(limit)

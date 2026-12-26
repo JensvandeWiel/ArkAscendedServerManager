@@ -1,15 +1,14 @@
-package managers
+package eu.wynq.arkascendedservermanager.core.managers
 
 import eu.wynq.arkascendedservermanager.core.managers.AsaApiInstallManager
+import eu.wynq.arkascendedservermanager.core.support.sameMajorMinorPatch
 import io.github.z4kn4fein.semver.toVersion
-import support.sameMajorMinorPatch
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class VersionTest {
-
     @Test
     fun `AsaApi display keeps leading zeros from the tag`() {
         assertEquals("2.03.0", AsaApiInstallManager.displayAsaApiVersion("2.03"))

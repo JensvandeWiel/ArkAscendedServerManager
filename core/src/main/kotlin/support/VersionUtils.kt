@@ -1,4 +1,4 @@
-package support
+package eu.wynq.arkascendedservermanager.core.support
 
 import io.github.z4kn4fein.semver.Version
 

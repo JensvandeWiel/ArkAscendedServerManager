@@ -5,13 +5,18 @@ package eu.wynq.arkascendedservermanager.ui.features.server.general
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import arkascendedservermanager.ui.generated.resources.*
+import arkascendedservermanager.ui.generated.resources.Res
+import arkascendedservermanager.ui.generated.resources.clusters_configuration_group
+import arkascendedservermanager.ui.generated.resources.clusters_none
+import arkascendedservermanager.ui.generated.resources.server_details_cluster_dir_override_hint
+import arkascendedservermanager.ui.generated.resources.server_details_cluster_dir_override_label
+import arkascendedservermanager.ui.generated.resources.server_details_cluster_id_hint
+import arkascendedservermanager.ui.generated.resources.server_details_cluster_id_label
+import arkascendedservermanager.ui.generated.resources.server_details_cluster_label
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import eu.wynq.arkascendedservermanager.ui.components.FormSelectField
 import eu.wynq.arkascendedservermanager.ui.components.FormTextField
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerComponent
-import kotlinx.coroutines.runBlocking
-import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.jewel.ui.component.GroupHeader
 import kotlin.uuid.ExperimentalUuidApi
@@ -25,8 +30,8 @@ fun ClusterSection(component: ServerComponent) {
     val clusterDirOverrideLabel = stringResource(Res.string.server_details_cluster_dir_override_label)
     val clusterDirOverrideHint = stringResource(Res.string.server_details_cluster_dir_override_hint)
     val clustersConfigurationGroup = stringResource(Res.string.clusters_configuration_group)
+    val clustersNoneLabel = stringResource(Res.string.clusters_none)
     val clusters by component.clusters.collectAsState()
-
 
     model.server?.run {
         GroupHeader(clustersConfigurationGroup)
@@ -34,11 +39,9 @@ fun ClusterSection(component: ServerComponent) {
             value = cluster,
             onValueChange = component::updateServerCluster,
             options = clusters.values.toList(),
-            optionLabel = { clusterOption ->
-                clusterOption?.name ?: runBlocking { getString(Res.string.clusters_none) }
-            },
+            optionLabel = { clusterOption -> clusterOption?.name ?: clustersNoneLabel },
             label = clusterLabel,
-            compareWith = { a, b -> a?.id == b?.id }
+            compareWith = { a, b -> a?.id == b?.id },
         )
         FormTextField(
             value = settings.administration.clusterId ?: "",
@@ -56,4 +59,3 @@ fun ClusterSection(component: ServerComponent) {
         )
     }
 }
-

@@ -29,7 +29,10 @@ class OptionSearchNavigation(
         private set
     var viewportTop: Int by mutableIntStateOf(0)
 
-    fun select(tabName: String, label: String) {
+    fun select(
+        tabName: String,
+        label: String,
+    ) {
         targetLabel = label
         targetTabName = tabName
         targetToken += 1
@@ -44,8 +47,7 @@ class OptionSearchNavigation(
 val LocalOptionSearchNavigation = compositionLocalOf<OptionSearchNavigation?> { null }
 
 @Composable
-fun optionScrollState(): ScrollState =
-    LocalOptionSearchNavigation.current?.scrollState ?: remember { ScrollState(0) }
+fun optionScrollState(): ScrollState = LocalOptionSearchNavigation.current?.scrollState ?: remember { ScrollState(0) }
 
 /**
  * Attaches a scroll target and highlight border to a form field when its label is
@@ -64,11 +66,12 @@ fun Modifier.optionSearchAnchor(label: String?): Modifier {
             handledToken = navigation.targetToken
             // Let the target tab finish layout before scrolling.
             delay(40)
-            val targetOffset = (
-                navigation.scrollState.value +
-                    lastY -
-                    navigation.viewportTop -
-                    24
+            val targetOffset =
+                (
+                    navigation.scrollState.value +
+                        lastY -
+                        navigation.viewportTop -
+                        24
                 ).coerceAtLeast(0)
             navigation.scrollState.animateScrollTo(targetOffset)
         }

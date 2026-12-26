@@ -1,11 +1,11 @@
 package eu.wynq.arkascendedservermanager.core.ini
 
+import ArrayType
 import annotations.IniArray
 import annotations.IniProperty
 import annotations.IniSection
 import annotations.IniSerializable
 import annotations.IniStruct
-import ArrayType
 import kotlinx.serialization.Serializable
 import serialization.IniSerializer
 import kotlin.test.Test
@@ -37,17 +37,18 @@ data class TestTableGame(
 )
 
 class TableRoundTripTest {
-
     @Test
     fun `repeated struct lines round-trip`() {
-        val game = TestTableGame(
-            TestTableGameMode(
-                damage = listOf(
-                    TestClassMultiplier("MegaRex_Character_BP_C", 0.1f),
-                    TestClassMultiplier("Rex_Character_BP_C", 10.0f),
-                )
+        val game =
+            TestTableGame(
+                TestTableGameMode(
+                    damage =
+                        listOf(
+                            TestClassMultiplier("MegaRex_Character_BP_C", 0.1f),
+                            TestClassMultiplier("Rex_Character_BP_C", 10.0f),
+                        ),
+                ),
             )
-        )
 
         val text = IniSerializer.serialize(game)
 

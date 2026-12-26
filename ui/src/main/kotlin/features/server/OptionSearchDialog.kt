@@ -25,7 +25,25 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.rememberDialogState
-import arkascendedservermanager.ui.generated.resources.*
+import arkascendedservermanager.ui.generated.resources.Res
+import arkascendedservermanager.ui.generated.resources.action_cancel
+import arkascendedservermanager.ui.generated.resources.server_details_admin_and_security_tab
+import arkascendedservermanager.ui.generated.resources.server_details_advanced_and_launch_tab
+import arkascendedservermanager.ui.generated.resources.server_details_chat_and_hud_tab
+import arkascendedservermanager.ui.generated.resources.server_details_dino_settings_tab
+import arkascendedservermanager.ui.generated.resources.server_details_environment_tab
+import arkascendedservermanager.ui.generated.resources.server_details_find_settings_count
+import arkascendedservermanager.ui.generated.resources.server_details_find_settings_empty
+import arkascendedservermanager.ui.generated.resources.server_details_find_settings_search_label
+import arkascendedservermanager.ui.generated.resources.server_details_find_settings_title
+import arkascendedservermanager.ui.generated.resources.server_details_general_tab
+import arkascendedservermanager.ui.generated.resources.server_details_info_tab
+import arkascendedservermanager.ui.generated.resources.server_details_management_tab
+import arkascendedservermanager.ui.generated.resources.server_details_player_tab
+import arkascendedservermanager.ui.generated.resources.server_details_profile_tab
+import arkascendedservermanager.ui.generated.resources.server_details_rules_tab
+import arkascendedservermanager.ui.generated.resources.server_details_structures_and_items_tab
+import arkascendedservermanager.ui.generated.resources.server_details_tables_tab
 import eu.wynq.arkascendedservermanager.ui.components.FormTextField
 import eu.wynq.arkascendedservermanager.ui.features.server.search.OptionSearchEntry
 import eu.wynq.arkascendedservermanager.ui.features.server.search.filterOptionSearchEntries
@@ -44,27 +62,35 @@ fun OptionSearchDialog(
     onDismiss: () -> Unit,
 ) {
     var query by remember { mutableStateOf("") }
-    val tabLabels = ServerDetailsTab.entries.associateWith { tab ->
-        when (tab) {
-            ServerDetailsTab.INFO -> stringResource(Res.string.server_details_info_tab)
-            ServerDetailsTab.GENERAL -> stringResource(Res.string.server_details_general_tab)
-            ServerDetailsTab.PROFILE -> stringResource(Res.string.server_details_profile_tab)
-            ServerDetailsTab.MANAGEMENT -> stringResource(Res.string.server_details_management_tab)
-            ServerDetailsTab.ENVIRONMENT -> stringResource(Res.string.server_details_environment_tab)
-            ServerDetailsTab.RULES -> stringResource(Res.string.server_details_rules_tab)
-            ServerDetailsTab.PLAYER -> stringResource(Res.string.server_details_player_tab)
-            ServerDetailsTab.DINO_SETTINGS -> stringResource(Res.string.server_details_dino_settings_tab)
-            ServerDetailsTab.TABLES -> stringResource(Res.string.server_details_tables_tab)
-            ServerDetailsTab.STRUCTURES_AND_ITEMS -> stringResource(Res.string.server_details_structures_and_items_tab)
-            ServerDetailsTab.ADMIN_AND_SECURITY -> stringResource(Res.string.server_details_admin_and_security_tab)
-            ServerDetailsTab.ADVANCED_AND_LAUNCH -> stringResource(Res.string.server_details_advanced_and_launch_tab)
-            ServerDetailsTab.CHAT_AND_HUD -> stringResource(Res.string.server_details_chat_and_hud_tab)
-            ServerDetailsTab.CONFIG_EDITOR -> "Config Editor"
+    val tabLabels =
+        ServerDetailsTab.entries.associateWith { tab ->
+            when (tab) {
+                ServerDetailsTab.INFO -> stringResource(Res.string.server_details_info_tab)
+                ServerDetailsTab.GENERAL -> stringResource(Res.string.server_details_general_tab)
+                ServerDetailsTab.PROFILE -> stringResource(Res.string.server_details_profile_tab)
+                ServerDetailsTab.MANAGEMENT -> stringResource(Res.string.server_details_management_tab)
+                ServerDetailsTab.ENVIRONMENT -> stringResource(Res.string.server_details_environment_tab)
+                ServerDetailsTab.RULES -> stringResource(Res.string.server_details_rules_tab)
+                ServerDetailsTab.PLAYER -> stringResource(Res.string.server_details_player_tab)
+                ServerDetailsTab.DINO_SETTINGS -> stringResource(Res.string.server_details_dino_settings_tab)
+                ServerDetailsTab.TABLES -> stringResource(Res.string.server_details_tables_tab)
+                ServerDetailsTab.STRUCTURES_AND_ITEMS ->
+                    stringResource(
+                        Res.string.server_details_structures_and_items_tab,
+                    )
+                ServerDetailsTab.ADMIN_AND_SECURITY -> stringResource(Res.string.server_details_admin_and_security_tab)
+                ServerDetailsTab.ADVANCED_AND_LAUNCH ->
+                    stringResource(
+                        Res.string.server_details_advanced_and_launch_tab,
+                    )
+                ServerDetailsTab.CHAT_AND_HUD -> stringResource(Res.string.server_details_chat_and_hud_tab)
+                ServerDetailsTab.CONFIG_EDITOR -> "Config Editor"
+            }
         }
-    }
-    val filtered = remember(query, tabLabels) {
-        filterOptionSearchEntries(query, optionSearchEntries, tabLabels)
-    }
+    val filtered =
+        remember(query, tabLabels) {
+            filterOptionSearchEntries(query, optionSearchEntries, tabLabels)
+        }
     val dialogState = rememberDialogState(size = DpSize(760.dp, 620.dp))
 
     JewelDecoratedDialog(
@@ -88,7 +114,11 @@ fun OptionSearchDialog(
                     modifier = Modifier.fillMaxWidth(),
                 )
                 Text(
-                    stringResource(Res.string.server_details_find_settings_count, filtered.size, optionSearchEntries.size),
+                    stringResource(
+                        Res.string.server_details_find_settings_count,
+                        filtered.size,
+                        optionSearchEntries.size,
+                    ),
                     style = JewelTheme.typography.labelTextStyle,
                 )
                 if (filtered.isEmpty()) {
@@ -102,16 +132,15 @@ fun OptionSearchDialog(
                             val interaction = remember { MutableInteractionSource() }
                             val hovered by interaction.collectIsHoveredAsState()
                             Column(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .background(
-                                        if (hovered) JewelTheme.globalColors.panelBackground else Color.Transparent,
-                                    )
-                                    .hoverable(interaction)
-                                    .clickable(interactionSource = interaction, indication = null) {
-                                        onSelect(entry)
-                                    }
-                                    .padding(vertical = 6.dp, horizontal = 4.dp),
+                                modifier =
+                                    Modifier
+                                        .fillMaxWidth()
+                                        .background(
+                                            if (hovered) JewelTheme.globalColors.panelBackground else Color.Transparent,
+                                        ).hoverable(interaction)
+                                        .clickable(interactionSource = interaction, indication = null) {
+                                            onSelect(entry)
+                                        }.padding(vertical = 6.dp, horizontal = 4.dp),
                                 verticalArrangement = Arrangement.spacedBy(2.dp),
                             ) {
                                 Row(

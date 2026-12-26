@@ -5,7 +5,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import arkascendedservermanager.ui.generated.resources.*
+import arkascendedservermanager.ui.generated.resources.Res
+import arkascendedservermanager.ui.generated.resources.server_details_group_motd
+import arkascendedservermanager.ui.generated.resources.server_details_motd_duration_hint
+import arkascendedservermanager.ui.generated.resources.server_details_motd_duration_label
+import arkascendedservermanager.ui.generated.resources.server_details_motd_message_hint
+import arkascendedservermanager.ui.generated.resources.server_details_motd_message_label
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import eu.wynq.arkascendedservermanager.ui.components.FormSliderField
 import eu.wynq.arkascendedservermanager.ui.components.FormTextarea
@@ -34,7 +39,7 @@ fun MotdSection(component: ServerComponent) {
             label = motdMessageLabel,
             modifier = Modifier.fillMaxWidth().height(150.dp),
             hint = motdMessageHint,
-            error = !gameUserSettings.messageOfTheDay.validate()
+            error = !gameUserSettings.messageOfTheDay.validate(),
         )
         FormSliderField(
             value = gameUserSettings.messageOfTheDay.duration,
