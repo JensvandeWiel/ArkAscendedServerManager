@@ -4,6 +4,7 @@ import com.lemonappdev.konsist.api.Konsist
 import com.lemonappdev.konsist.api.verify.assertTrue
 import java.nio.file.Path
 import kotlin.test.Test
+import kotlin.test.assertEquals
 
 class ArchitectureBoundaryTest {
     private fun projectRoot(): Path {
@@ -92,6 +93,67 @@ class ArchitectureBoundaryTest {
                     "eu.wynq.arkascendedservermanager.core.support.SteamCMDHelper",
                     "eu.wynq.arkascendedservermanager.verification.",
                 ),
+        )
+    }
+
+    // Shrink-only: move the type behind :app-api and delete its line. Never add one.
+    private val remainingUiCoreImports =
+        """
+        catalog.ArkCatalogs
+        catalog.CatalogEntry
+        db.models.Server
+        ini.Game
+        ini.GameUserSettings
+        ini.ServerSettings
+        ini.tables.ClassMultiplier
+        ini.tables.DinoSpawnWeight
+        ini.tables.EngramAutoUnlock
+        ini.tables.EngramIndexOverride
+        ini.tables.EngramOverride
+        ini.tables.NpcReplacement
+        ini.tables.StackOverride
+        ini.tables.TeleportEntry
+        server.Administration
+        server.Options
+        server.ServerOptionAccess
+        server.Settings
+        server.defaultValueInt
+        server.defaultValueString
+        server.readBoolean
+        server.readInt
+        server.readNullableInt
+        server.readNullableString
+        server.readPowerEvents
+        server.readStatMap
+        server.readString
+        support.AppHttpClient
+        support.ConfigCodec
+        support.LoggerConfigurator.configureLogging
+        support.PathHelper.getLogFilePath
+        support.sameMajorMinorPatch
+        """.trimIndent().lines().toSet()
+
+    @Test
+    fun `ui imports from core only shrink`() {
+        val prefix = "eu.wynq.arkascendedservermanager.core."
+        val actual =
+            Konsist
+                .scopeFromExternalDirectory(moduleMainPath("ui"))
+                .imports
+                .map { it.name }
+                .filter { it.startsWith(prefix) }
+                .map { it.removePrefix(prefix) }
+                .toSet()
+
+        assertEquals(
+            emptySet(),
+            actual - remainingUiCoreImports,
+            "New :core imports in :ui; expose them via :app-api",
+        )
+        assertEquals(
+            emptySet(),
+            remainingUiCoreImports - actual,
+            "Delete these from remainingUiCoreImports",
         )
     }
 
