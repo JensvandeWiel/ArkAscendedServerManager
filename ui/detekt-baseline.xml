@@ -2,35 +2,19 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>CyclomaticComplexMethod:DinoPerLevelTamedAddSection.kt:@OptIn(ExperimentalUuidApi::class) @Composable internal fun ColumnScope.dinoPerLevelTamedAddSection</ID>
-    <ID>CyclomaticComplexMethod:DinoPerLevelTamedAffinitySection.kt:@OptIn(ExperimentalUuidApi::class) @Composable internal fun ColumnScope.dinoPerLevelTamedAffinitySection</ID>
-    <ID>CyclomaticComplexMethod:DinoPerLevelTamedSection.kt:@OptIn(ExperimentalUuidApi::class) @Composable internal fun ColumnScope.dinoPerLevelTamedSection</ID>
-    <ID>CyclomaticComplexMethod:DinoPerLevelWildSection.kt:@OptIn(ExperimentalUuidApi::class) @Composable internal fun ColumnScope.dinoPerLevelWildSection</ID>
     <ID>CyclomaticComplexMethod:FormSliderField.kt:@Composable fun FormSliderField</ID>
     <ID>CyclomaticComplexMethod:InfoTabContent.kt:@Composable fun InstallationInfo</ID>
     <ID>CyclomaticComplexMethod:InlineToastBanners.kt:@Composable private fun ToastInlineBanner</ID>
     <ID>CyclomaticComplexMethod:IslandsComponentStyling.kt:@OptIn(ExperimentalFoundationApi::class) fun islandsComponentStyling: ComponentStyling</ID>
     <ID>CyclomaticComplexMethod:OptionSearchDialog.kt:@Composable fun OptionSearchDialog</ID>
-    <ID>CyclomaticComplexMethod:PlayerTabContent.kt:@OptIn(ExperimentalUuidApi::class) @Composable fun PlayerTabContent</ID>
-    <ID>CyclomaticComplexMethod:ServerScreen.kt:@Composable fun ServerScreen</ID>
-    <ID>LongMethod:AdminAndSecurityTabContent.kt:@Composable fun AdminAndSecurityTabContent</ID>
-    <ID>LongMethod:AdvancedAndLaunchTabContent.kt:@Composable fun AdvancedAndLaunchTabContent</ID>
-    <ID>LongMethod:ChatAndHudTabContent.kt:@Composable fun ChatAndHudTabContent</ID>
     <ID>LongMethod:ClassPicker.kt:@Composable fun ClassPickerDialog</ID>
     <ID>LongMethod:ClusterTributeSection.kt:@Composable fun ClusterTributeSection</ID>
     <ID>LongMethod:ConfigEditorTabContent.kt:@OptIn(ExperimentalUuidApi::class) @Composable fun ConfigEditorTabContent</ID>
     <ID>LongMethod:DataTable.kt:@Composable fun &lt;T&gt; DataTable</ID>
-    <ID>LongMethod:DinoCoreSections.kt:@OptIn(ExperimentalUuidApi::class) @Composable internal fun ColumnScope.dinoCoreSections</ID>
-    <ID>LongMethod:DinoPerLevelTamedAddSection.kt:@OptIn(ExperimentalUuidApi::class) @Composable internal fun ColumnScope.dinoPerLevelTamedAddSection</ID>
-    <ID>LongMethod:DinoPerLevelTamedAffinitySection.kt:@OptIn(ExperimentalUuidApi::class) @Composable internal fun ColumnScope.dinoPerLevelTamedAffinitySection</ID>
-    <ID>LongMethod:DinoPerLevelTamedSection.kt:@OptIn(ExperimentalUuidApi::class) @Composable internal fun ColumnScope.dinoPerLevelTamedSection</ID>
-    <ID>LongMethod:DinoPerLevelWildSection.kt:@OptIn(ExperimentalUuidApi::class) @Composable internal fun ColumnScope.dinoPerLevelWildSection</ID>
     <ID>LongMethod:DinoTables.kt:@Composable internal fun DinoSpawnWeightTable</ID>
-    <ID>LongMethod:DinoTamingAndBreedingSections.kt:@OptIn(ExperimentalUuidApi::class) @Composable internal fun ColumnScope.dinoTamingAndBreedingSections</ID>
     <ID>LongMethod:DomainEventUiBridge.kt:DomainEventUiBridge$fun bind: Job</ID>
     <ID>LongMethod:EngramTables.kt:@Composable internal fun EngramIndexOverrideTable</ID>
     <ID>LongMethod:EngramTables.kt:@Composable internal fun EngramOverrideTable</ID>
-    <ID>LongMethod:EnvironmentTabContent.kt:@Composable fun EnvironmentTabContent</ID>
     <ID>LongMethod:FormField.kt:@Composable fun FormOptionalTextField</ID>
     <ID>LongMethod:FormPathField.kt:@Composable fun FormPathField</ID>
     <ID>LongMethod:FormSliderField.kt:@Composable fun FormFloatSliderField</ID>
@@ -41,20 +25,15 @@
     <ID>LongMethod:InlineToastBanners.kt:@Composable private fun ToastInlineBanner</ID>
     <ID>LongMethod:IslandsComponentStyling.kt:@OptIn(ExperimentalFoundationApi::class) fun islandsComponentStyling: ComponentStyling</ID>
     <ID>LongMethod:Main.kt:fun main</ID>
-    <ID>LongMethod:ManagementTabContent.kt:@OptIn(ExperimentalUuidApi::class) @Composable fun ManagementTabContent</ID>
     <ID>LongMethod:MapAndModsSection.kt:@Composable fun MapAndModsSection</ID>
     <ID>LongMethod:OptionSearchDialog.kt:@Composable fun OptionSearchDialog</ID>
-    <ID>LongMethod:PlayerTabContent.kt:@OptIn(ExperimentalUuidApi::class) @Composable fun PlayerTabContent</ID>
     <ID>LongMethod:PortsSection.kt:@Composable fun PortsSection</ID>
     <ID>LongMethod:PowerStatePresentationTest.kt:PowerStatePresentationTest$@Test fun `update button text follows install and update state`</ID>
-    <ID>LongMethod:RulesTabContent.kt:@OptIn(ExperimentalUuidApi::class) @Composable fun RulesTabContent</ID>
     <ID>LongMethod:ServerComponent.kt:ServerComponent$suspend fun checkUpdateAvailable</ID>
     <ID>LongMethod:ServerOptionsSection.kt:@Composable fun ServerOptionsSection</ID>
-    <ID>LongMethod:ServerScreen.kt:@Composable fun ServerScreen</ID>
     <ID>LongMethod:ServersScreen.kt:@Composable fun ImportServerDialog</ID>
     <ID>LongMethod:ServersScreen.kt:@Composable fun ServerCard</ID>
     <ID>LongMethod:ServersScreen.kt:@OptIn(ExperimentalFoundationApi::class) @Composable fun ServersScreen</ID>
-    <ID>LongMethod:StructuresAndItemsTabContent.kt:@Composable fun StructuresAndItemsTabContent</ID>
     <ID>LongMethod:TablesTabContent.kt:@Composable fun TablesTabContent</ID>
     <ID>LongMethod:TributeDownloadSection.kt:@Composable fun TributeDownloadSection</ID>
     <ID>MagicNumber:AccentButtonColors.kt:0.10f</ID>
@@ -72,42 +51,6 @@
     <ID>MagicNumber:AccentColor.kt:AccentColor$6</ID>
     <ID>MagicNumber:ClusterTributeSection.kt:60</ID>
     <ID>MagicNumber:ClustersScreen.kt:6</ID>
-    <ID>MagicNumber:DinoPerLevelTamedAddSection.kt:10</ID>
-    <ID>MagicNumber:DinoPerLevelTamedAddSection.kt:11</ID>
-    <ID>MagicNumber:DinoPerLevelTamedAddSection.kt:3</ID>
-    <ID>MagicNumber:DinoPerLevelTamedAddSection.kt:4</ID>
-    <ID>MagicNumber:DinoPerLevelTamedAddSection.kt:5</ID>
-    <ID>MagicNumber:DinoPerLevelTamedAddSection.kt:6</ID>
-    <ID>MagicNumber:DinoPerLevelTamedAddSection.kt:7</ID>
-    <ID>MagicNumber:DinoPerLevelTamedAddSection.kt:8</ID>
-    <ID>MagicNumber:DinoPerLevelTamedAddSection.kt:9</ID>
-    <ID>MagicNumber:DinoPerLevelTamedAffinitySection.kt:10</ID>
-    <ID>MagicNumber:DinoPerLevelTamedAffinitySection.kt:11</ID>
-    <ID>MagicNumber:DinoPerLevelTamedAffinitySection.kt:3</ID>
-    <ID>MagicNumber:DinoPerLevelTamedAffinitySection.kt:4</ID>
-    <ID>MagicNumber:DinoPerLevelTamedAffinitySection.kt:5</ID>
-    <ID>MagicNumber:DinoPerLevelTamedAffinitySection.kt:6</ID>
-    <ID>MagicNumber:DinoPerLevelTamedAffinitySection.kt:7</ID>
-    <ID>MagicNumber:DinoPerLevelTamedAffinitySection.kt:8</ID>
-    <ID>MagicNumber:DinoPerLevelTamedAffinitySection.kt:9</ID>
-    <ID>MagicNumber:DinoPerLevelTamedSection.kt:10</ID>
-    <ID>MagicNumber:DinoPerLevelTamedSection.kt:11</ID>
-    <ID>MagicNumber:DinoPerLevelTamedSection.kt:3</ID>
-    <ID>MagicNumber:DinoPerLevelTamedSection.kt:4</ID>
-    <ID>MagicNumber:DinoPerLevelTamedSection.kt:5</ID>
-    <ID>MagicNumber:DinoPerLevelTamedSection.kt:6</ID>
-    <ID>MagicNumber:DinoPerLevelTamedSection.kt:7</ID>
-    <ID>MagicNumber:DinoPerLevelTamedSection.kt:8</ID>
-    <ID>MagicNumber:DinoPerLevelTamedSection.kt:9</ID>
-    <ID>MagicNumber:DinoPerLevelWildSection.kt:10</ID>
-    <ID>MagicNumber:DinoPerLevelWildSection.kt:11</ID>
-    <ID>MagicNumber:DinoPerLevelWildSection.kt:3</ID>
-    <ID>MagicNumber:DinoPerLevelWildSection.kt:4</ID>
-    <ID>MagicNumber:DinoPerLevelWildSection.kt:5</ID>
-    <ID>MagicNumber:DinoPerLevelWildSection.kt:6</ID>
-    <ID>MagicNumber:DinoPerLevelWildSection.kt:7</ID>
-    <ID>MagicNumber:DinoPerLevelWildSection.kt:8</ID>
-    <ID>MagicNumber:DinoPerLevelWildSection.kt:9</ID>
     <ID>MagicNumber:DomainEventUiBridge.kt:DomainEventUiBridge$5_000L</ID>
     <ID>MagicNumber:InfoTabContent.kt:0xff000000</ID>
     <ID>MagicNumber:InfoTabContent.kt:0xffffffff</ID>
@@ -122,15 +65,6 @@
     <ID>MagicNumber:ItemAndStatTables.kt:7</ID>
     <ID>MagicNumber:Main.kt:100</ID>
     <ID>MagicNumber:OptionSearchNavigation.kt:40</ID>
-    <ID>MagicNumber:PlayerTabContent.kt:10</ID>
-    <ID>MagicNumber:PlayerTabContent.kt:11</ID>
-    <ID>MagicNumber:PlayerTabContent.kt:3</ID>
-    <ID>MagicNumber:PlayerTabContent.kt:4</ID>
-    <ID>MagicNumber:PlayerTabContent.kt:5</ID>
-    <ID>MagicNumber:PlayerTabContent.kt:6</ID>
-    <ID>MagicNumber:PlayerTabContent.kt:7</ID>
-    <ID>MagicNumber:PlayerTabContent.kt:8</ID>
-    <ID>MagicNumber:PlayerTabContent.kt:9</ID>
     <ID>MagicNumber:PowerStatePresentation.kt:PowerStatePresentation$0xFF4CAF50</ID>
     <ID>MagicNumber:PowerStatePresentation.kt:PowerStatePresentation$0xFF607D8B</ID>
     <ID>MagicNumber:PowerStatePresentation.kt:PowerStatePresentation$0xFF888888</ID>
@@ -139,7 +73,6 @@
     <ID>MagicNumber:PowerStatePresentation.kt:PowerStatePresentation$0xFFFFEB3B</ID>
     <ID>MagicNumber:RootScreen.kt:20</ID>
     <ID>MagicNumber:ServerComponent.kt:ServerComponent$100</ID>
-    <ID>MagicNumber:ServerScreen.kt:6</ID>
     <ID>MagicNumber:ServersScreen.kt:6</ID>
     <ID>MagicNumber:TableCommon.kt:6</ID>
     <ID>MagicNumber:Theme.kt:ThemeUtils$0xFF181A1D</ID>
