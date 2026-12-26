@@ -58,7 +58,6 @@
     <ID>InvalidPackageDeclaration:StackOverride.kt:package eu.wynq.arkascendedservermanager.core.ini.tables</ID>
     <ID>InvalidPackageDeclaration:SteamACF.kt:package eu.wynq.arkascendedservermanager.core.support</ID>
     <ID>InvalidPackageDeclaration:SteamCMDHelper.kt:package eu.wynq.arkascendedservermanager.core.support</ID>
-    <ID>InvalidPackageDeclaration:SteamCMDNet.kt:package eu.wynq.arkascendedservermanager.core.support</ID>
     <ID>InvalidPackageDeclaration:TableRoundTripTest.kt:package eu.wynq.arkascendedservermanager.core.ini</ID>
     <ID>InvalidPackageDeclaration:TeleportEntry.kt:package eu.wynq.arkascendedservermanager.core.ini.tables</ID>
     <ID>InvalidPackageDeclaration:URLHelper.kt:package eu.wynq.arkascendedservermanager.core.support</ID>
