@@ -61,6 +61,12 @@ object PowerManager {
             val process =
                 getProcess(server).getOrElse {
                     return@withContext PowerState.Unknown
+                } ?: if (server.asaApi) {
+                    getProcess(server, getWrapper = false).getOrElse {
+                        return@withContext PowerState.Unknown
+                    }
+                } else {
+                    null
                 }
 
             if (process == null) {
@@ -248,15 +254,23 @@ object PowerManager {
         !installStatus.isInstalling() &&
             (powerState == PowerState.Running || powerState == PowerState.Starting || powerState == PowerState.Stopping)
 
+    internal fun buildKillCommand(pid: Int): List<String> = listOf("taskkill", "/PID", pid.toString(), "/T", "/F")
+
     suspend fun killServer(server: Server): Result<Unit> =
         withContext(Dispatchers.IO) {
             val process =
                 getProcess(server).getOrElse {
                     return@withContext Result.failure(IllegalStateException("Failed to get process", it))
+                } ?: if (server.asaApi) {
+                    getProcess(server, getWrapper = false).getOrElse {
+                        return@withContext Result.failure(IllegalStateException("Failed to get process", it))
+                    }
+                } else {
+                    null
                 } ?: return@withContext Result.failure(IllegalStateException("Server process not found"))
 
             runCatching {
-                val killProcess = ProcessBuilder("taskkill", "/PID", process.processID.toString(), "/F").start()
+                val killProcess = ProcessBuilder(buildKillCommand(process.processID)).start()
                 val finished = killProcess.waitFor(TASKKILL_TIMEOUT_SECONDS, TimeUnit.SECONDS)
                 if (!finished) {
                     killProcess.destroyForcibly()

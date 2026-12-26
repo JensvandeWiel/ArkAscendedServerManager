@@ -77,6 +77,45 @@ class AsaApiInstallManagerZipTest {
     }
 
     @Test
+    fun `extractZipSafely rejects intermediate symlinks and leaves no partial files`() {
+        val root = tempDir.resolve("install").also { Files.createDirectories(it) }
+        val outside = tempDir.resolve("outside").also { Files.createDirectories(it) }
+        // Creating symlinks needs developer mode or elevation on Windows.
+        if (runCatching { Files.createSymbolicLink(root.resolve("link"), outside) }.isFailure) return
+        val archive =
+            zipBytes(
+                listOf(
+                    "first.txt" to "ok".toByteArray(),
+                    "link/sub/escaped.txt" to "pwned".toByteArray(),
+                ),
+            )
+
+        assertFailsWith<SecurityException> {
+            AsaApiInstallManager.extractZipSafely(ByteArrayInputStream(archive), root)
+        }
+        assertFalse(outside.resolve("sub").toFile().exists())
+        assertFalse(root.resolve("first.txt").toFile().exists())
+    }
+
+    @Test
+    fun `extractZipSafely leaves no partial or staging files when a later entry fails`() {
+        val root = tempDir.resolve("install")
+        val archive =
+            zipBytes(
+                listOf(
+                    "first.txt" to "ok".toByteArray(),
+                    "../escaped.txt" to "pwned".toByteArray(),
+                ),
+            )
+
+        assertFailsWith<SecurityException> {
+            AsaApiInstallManager.extractZipSafely(ByteArrayInputStream(archive), root)
+        }
+        assertFalse(root.resolve("first.txt").toFile().exists())
+        assertEquals(listOf("install"), tempDir.toFile().list()?.toList())
+    }
+
+    @Test
     fun `extractZipSafely enforces max entry count limit`() {
         val root = tempDir.resolve("install")
         val archive =

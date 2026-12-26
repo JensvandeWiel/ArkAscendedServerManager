@@ -4,7 +4,7 @@ import eu.wynq.arkascendedservermanager.ui.features.server.ServerDetailsTab
 
 /**
  * Filters the generated option-search index using every whitespace-separated token.
- * Tokens match the option label, its hint, or the localized tab label.
+ * Tokens match the option label, its hint, its stat group, or the localized tab label.
  */
 internal fun filterOptionSearchEntries(
     query: String,
@@ -23,6 +23,7 @@ internal fun filterOptionSearchEntries(
             tokens.all { token ->
                 entry.label.contains(token, ignoreCase = true) ||
                     entry.hint?.contains(token, ignoreCase = true) == true ||
+                    entry.context?.contains(token, ignoreCase = true) == true ||
                     tabLabels[entry.tab]?.contains(token, ignoreCase = true) == true
             }
         }.take(limit)

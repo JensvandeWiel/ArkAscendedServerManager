@@ -2,6 +2,8 @@ package eu.wynq.arkascendedservermanager.ui.components
 
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.border
+import androidx.compose.foundation.gestures.ScrollableState
+import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -28,24 +30,47 @@ class OptionSearchNavigation(
     var targetToken: Int by mutableIntStateOf(0)
         private set
     var viewportTop: Int by mutableIntStateOf(0)
-    var lazyKeyIndex: Map<String, Int> by mutableStateOf(emptyMap())
+
+    /** Disambiguates labels repeated across stat groups; null for ordinary options. */
+    var targetGroup: String? by mutableStateOf(null)
+        private set
+
+    /** Last token an anchor scrolled to, so recomposed lazy items do not scroll again. */
+    var anchoredToken: Int = 0
 
     fun select(
         tabName: String,
         label: String,
+        group: String? = null,
     ) {
         targetLabel = label
+        targetGroup = group
         targetTabName = tabName
         targetToken += 1
     }
 
     fun clear() {
         targetLabel = null
+        targetGroup = null
         targetTabName = null
     }
 }
 
+/** Key of an option within a tab's lazy-list index. */
+fun searchKey(
+    label: String,
+    group: String? = null,
+): String = if (group == null) label else "$group/$label"
+
+private const val ANCHOR_TOP_MARGIN_PX = 24
+
 val LocalOptionSearchNavigation = compositionLocalOf<OptionSearchNavigation?> { null }
+
+/** Group of the option being composed, matched against [OptionSearchNavigation.targetGroup]. */
+val LocalOptionSearchGroup = compositionLocalOf<String?> { null }
+
+/** Scrollable that hosts the current options, when it is not [OptionSearchNavigation.scrollState]. */
+val LocalOptionSearchScrollable = compositionLocalOf<ScrollableState?> { null }
 
 @Composable
 fun optionScrollState(): ScrollState = LocalOptionSearchNavigation.current?.scrollState ?: remember { ScrollState(0) }
@@ -59,22 +84,17 @@ fun Modifier.optionSearchAnchor(label: String?): Modifier {
     val navigation = LocalOptionSearchNavigation.current ?: return this
     if (label == null || navigation.targetLabel != label) return this
 
-    var lastY by remember { mutableIntStateOf(0) }
-    var handledToken by remember { mutableIntStateOf(-1) }
+    if (navigation.targetGroup != null && navigation.targetGroup != LocalOptionSearchGroup.current) return this
 
-    LaunchedEffect(navigation.targetToken, lastY, navigation.viewportTop) {
-        if (lastY > 0 && navigation.viewportTop > 0 && handledToken != navigation.targetToken) {
-            handledToken = navigation.targetToken
+    val scrollable = LocalOptionSearchScrollable.current ?: navigation.scrollState
+    var lastY by remember { mutableIntStateOf(0) }
+
+    LaunchedEffect(navigation.targetToken, lastY > 0, navigation.viewportTop > 0) {
+        if (lastY > 0 && navigation.viewportTop > 0 && navigation.anchoredToken != navigation.targetToken) {
             // Let the target tab finish layout before scrolling.
             delay(40)
-            val targetOffset =
-                (
-                    navigation.scrollState.value +
-                        lastY -
-                        navigation.viewportTop -
-                        24
-                ).coerceAtLeast(0)
-            navigation.scrollState.animateScrollTo(targetOffset)
+            navigation.anchoredToken = navigation.targetToken
+            scrollable.animateScrollBy((lastY - navigation.viewportTop - ANCHOR_TOP_MARGIN_PX).toFloat())
         }
     }
 

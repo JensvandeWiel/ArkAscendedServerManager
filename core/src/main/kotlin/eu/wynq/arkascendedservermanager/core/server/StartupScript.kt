@@ -82,7 +82,7 @@ fun parseProcessCommandLine(commandLine: String): ParsedStartupScript {
     return parseArgumentTokens(tokens.drop(1))
 }
 
-private fun tokenizeStartupString(input: String): List<String> {
+internal fun tokenizeStartupString(input: String): List<String> {
     val result = mutableListOf<String>()
     var i = 0
     val n = input.length

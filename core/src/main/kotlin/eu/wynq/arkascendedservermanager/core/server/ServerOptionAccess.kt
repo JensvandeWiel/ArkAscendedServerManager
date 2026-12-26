@@ -75,15 +75,11 @@ object ServerOptionAccess {
         file: String,
         section: String,
         validatorName: String?,
-    ): Boolean =
-        if (validatorName.isNullOrBlank()) {
-            true
-        } else {
-            val target = resolveOptionTarget(server, file, section)
-            val method =
-                target.javaClass.methods.firstOrNull { it.name == validatorName && it.parameterCount == 0 }
-            method?.invoke(target) as? Boolean ?: true
-        }
+    ): Boolean {
+        if (validatorName.isNullOrBlank()) return true
+        val validator = optionValidators[validatorName] ?: error("Unknown option validator '$validatorName'")
+        return validator(resolveOptionTarget(server, file, section))
+    }
 }
 
 fun ServerOptionAccess.readBoolean(

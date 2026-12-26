@@ -140,7 +140,7 @@ private fun ServerDialogs(
     if (optionSearchOpen) {
         OptionSearchDialog(
             onSelect = { entry ->
-                optionSearchNavigation.select(entry.tab.name, entry.label)
+                optionSearchNavigation.select(entry.tab.name, entry.label, entry.group)
                 component.selectTab(entry.tab)
                 onDismissSearch()
             },

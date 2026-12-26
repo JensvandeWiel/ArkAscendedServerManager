@@ -63,8 +63,8 @@ def tab_for(path: Path) -> str | None:
     return TAB_BY_FILE.get(path.name)
 
 
-def collect_entries(strings: dict[str, str]) -> list[tuple[str, str, str | None]]:
-    entries: dict[tuple[str, str], tuple[str, str, str | None]] = {}
+def collect_entries(strings: dict[str, str]) -> list[dict[str, str | None]]:
+    entries: dict[tuple[str, str], dict[str, str | None]] = {}
     paths = (
         sorted(UI_SERVER.glob("*.kt"))
         + sorted((UI_SERVER / "general").glob("*.kt"))
@@ -84,33 +84,36 @@ def collect_entries(strings: dict[str, str]) -> list[tuple[str, str, str | None]
             if not label:
                 continue
             hint = strings.get(f"{match.group(1)}_hint")
-            entries[(tab, label)] = (tab, label, hint)
-    return sorted(entries.values(), key=lambda item: (item[0], item[1].lower()))
+            # key and source let the UI map an entry to its lazy-list item.
+            entries[(tab, label)] = {
+                "tab": tab,
+                "label": label,
+                "hint": hint,
+                "key": key,
+                "source": path.stem,
+            }
+    return sorted(entries.values(), key=lambda item: (item["tab"], item["label"].lower()))
 
 
-def write_index(entries: list[tuple[str, str, str | None]]) -> None:
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    payload = [{"tab": tab, "label": label, "hint": hint} for tab, label, hint in entries]
-    OUT.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"wrote {OUT.relative_to(ROOT)} ({len(entries)} entries)")
+def render_index(entries: list[dict[str, str | None]]) -> str:
+    return json.dumps(entries, indent=2, ensure_ascii=False) + "\n"
 
 
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true", help="fail if the generated index is stale")
     args = parser.parse_args()
-    strings = load_strings()
-    entries = collect_entries(strings)
+    entries = collect_entries(load_strings())
+    payload = render_index(entries)
     if args.check:
-        # Regenerate into a temporary file for comparison without touching the tree.
-        before = OUT.read_text(encoding="utf-8") if OUT.exists() else None
-        write_index(entries)
-        after = OUT.read_text(encoding="utf-8")
-        if before is not None and before != after:
-            print("option-search index was stale; regenerated it")
+        if not OUT.exists() or OUT.read_text(encoding="utf-8") != payload:
+            print(f"option-search index is missing or stale: {OUT}")
             return 1
+        print(f"option-search index up to date ({len(entries)} entries)")
         return 0
-    write_index(entries)
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(payload, encoding="utf-8")
+    print(f"wrote {OUT} ({len(entries)} entries)")
     return 0
 
 

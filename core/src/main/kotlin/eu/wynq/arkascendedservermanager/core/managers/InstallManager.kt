@@ -94,6 +94,8 @@ object InstallManager {
                 emit(InstallingAPI())
                 try {
                     installAPI(server)
+                } catch (e: CancellationException) {
+                    throw e
                 } catch (e: Exception) {
                     emit(InstallError("API Installation failed: ${e.message}"))
                     return@flow
@@ -141,21 +143,21 @@ object InstallManager {
         return version
     }
 
-    fun createStartupScript(server: Server): Result<Unit> {
-        val content = server.makeStartupScriptString()
+    fun createStartupScript(server: Server): Result<Unit> =
+        runCatching {
+            val content = server.makeStartupScriptString()
 
-        val scriptPath = Path.of(server.installationLocation, Constants.STARTUP_SCRIPT_PATH).normalize()
-        if (!scriptPath.parent.toFile().exists()) {
-            scriptPath.parent.toFile().mkdirs()
+            val scriptPath = Path.of(server.installationLocation, Constants.STARTUP_SCRIPT_PATH).normalize()
+            val parent = scriptPath.parent
+            if (parent != null && !Files.isDirectory(parent)) {
+                Files.createDirectories(parent)
+            }
+
+            scriptPath.toFile().let {
+                it.writeText(content)
+                it.setExecutable(true)
+            }
         }
-
-        scriptPath.toFile().let {
-            it.writeText(content)
-            it.setExecutable(true)
-        }
-
-        return Result.success(Unit)
-    }
 
     internal fun installBinaryWithChecksum(
         binaryStream: InputStream,

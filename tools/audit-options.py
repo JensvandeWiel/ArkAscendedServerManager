@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import io
 import json
 import re
 import sys
@@ -353,6 +354,35 @@ def is_repeated_or_struct(row: dict[str, str]) -> bool:
     )
 
 
+def without_legacy(path: Path, text: str) -> str:
+    """Drop legacy-derived content so hosts without the legacy checkout can still check."""
+    if path.suffix == ".csv":
+        rows = list(csv.reader(io.StringIO(text)))
+        if not rows:
+            return text
+        keep = [i for i, name in enumerate(rows[0]) if not name.startswith("legacy")]
+        return "\n".join(",".join(repr(row[i]) for i in keep) for row in rows)
+    text = re.sub(r"^- Legacy ARK Server Manager:.*\n", "", text, flags=re.MULTILINE)
+    return re.sub(
+        r"^## Legacy manager comparison\n.*?(?=^## )", "", text, flags=re.MULTILINE | re.DOTALL
+    )
+
+
+def stale_outputs(outputs: dict[Path, str], has_legacy: bool) -> list[Path]:
+    stale = []
+    for path, expected in outputs.items():
+        if not path.exists():
+            stale.append(path)
+            continue
+        actual = "\n".join(path.read_text(encoding="utf-8").splitlines())
+        expected = "\n".join(expected.splitlines())
+        if not has_legacy:
+            actual, expected = without_legacy(path, actual), without_legacy(path, expected)
+        if actual != expected:
+            stale.append(path)
+    return stale
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true", help="exit 1 when action items exist")
@@ -576,13 +606,13 @@ def main() -> int:
         if not any(norm(row["name"]) == norm(entry["name"]) for row in rows)
     ]
 
-    # Write the full matrix.
-    with OUT_CSV.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(matrix[0].keys()), lineterminator="\r\n")
-        writer.writeheader()
-        writer.writerows(matrix)
+    # Render the full matrix.
+    csv_buffer = io.StringIO(newline="")
+    writer = csv.DictWriter(csv_buffer, fieldnames=list(matrix[0].keys()), lineterminator="\r\n")
+    writer.writeheader()
+    writer.writerows(matrix)
 
-    # Write the report.
+    # Render the report.
     total = len(rows)
     asa = Counter(row.get("inASA", "") for row in rows)
     lines = []
@@ -767,7 +797,14 @@ def main() -> int:
     )
     lines.append("")
 
-    OUT_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    outputs = {OUT_CSV: csv_buffer.getvalue(), OUT_MD: "\n".join(lines) + "\n"}
+    stale: list[Path] = []
+    if args.check:
+        stale = stale_outputs(outputs, bool(legacy))
+    else:
+        with OUT_CSV.open("w", encoding="utf-8", newline="") as handle:
+            handle.write(outputs[OUT_CSV])
+        OUT_MD.write_text(outputs[OUT_MD], encoding="utf-8")
 
     print(f"wiki rows: {total}")
     print(f"modelled: {len(ini)} INI + {len(cli)} launch")
@@ -777,8 +814,12 @@ def main() -> int:
         f"legacy: {len(legacy)} entries, {len(legacy_only)} only, {len(legacy_conflicts)} conflicts"
     )
     print(f"status: {dict(sections)}")
-    print(f"wrote {OUT_MD.relative_to(REPO_ROOT)} and {OUT_CSV.relative_to(REPO_ROOT)}")
-    if issues and args.check:
+    if args.check:
+        for path in stale:
+            print(f"stale: {path.name} (run python tools/audit-options.py)")
+    else:
+        print(f"wrote {OUT_MD.name} and {OUT_CSV.name}")
+    if args.check and (issues or stale):
         return 1
     return 0
 

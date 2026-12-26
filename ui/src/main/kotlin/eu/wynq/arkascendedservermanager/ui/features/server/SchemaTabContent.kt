@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -24,9 +26,10 @@ import eu.wynq.arkascendedservermanager.ui.components.CheckboxSectionHeader
 import eu.wynq.arkascendedservermanager.ui.components.FormCheckboxField
 import eu.wynq.arkascendedservermanager.ui.components.FormFloatSliderField
 import eu.wynq.arkascendedservermanager.ui.components.LazyOptionList
-import eu.wynq.arkascendedservermanager.ui.components.LocalOptionSearchNavigation
+import eu.wynq.arkascendedservermanager.ui.components.LocalOptionSearchGroup
 import eu.wynq.arkascendedservermanager.ui.components.optionHeaderText
 import eu.wynq.arkascendedservermanager.ui.components.optionRow
+import eu.wynq.arkascendedservermanager.ui.components.searchKey
 import eu.wynq.arkascendedservermanager.ui.helpers.getPowerStateLabel
 import org.jetbrains.jewel.ui.component.Text
 import kotlin.uuid.ExperimentalUuidApi
@@ -42,40 +45,47 @@ fun SchemaTabContent(
 ) {
     val modelState = component.model.subscribeAsState()
     val server = modelState.value.server ?: return
-    val navigation = LocalOptionSearchNavigation.current
+    val stateLabels = powerEventStates.associateWith { getPowerStateLabel(it) }
+    val searchIndex = remember(tabSchema, stateLabels) { schemaSearchIndex(tabSchema, stateLabels) }
 
-    val labelIndex = remember(tabSchema) { buildLabelIndex(tabSchema) }
-    if (navigation != null && navigation.targetTabName == tabSchema.id) {
-        navigation.lazyKeyIndex = labelIndex
-    }
-
-    LazyOptionList {
-        tabSchema.sections.forEach { section ->
-            if (section.header != null) {
-                optionHeaderText(section.header!!, key = "${tabSchema.id}:${section.id}")
-            }
-            section.fields.forEach { field ->
-                renderSchemaField(component, server, field)
+    // A new list per tab keeps the scroll position of one tab from leaking into the next.
+    key(tabSchema.id) {
+        LazyOptionList(searchIndex = searchIndex) {
+            tabSchema.sections.forEach { section ->
+                if (section.header != null) {
+                    optionHeaderText(section.header!!, key = "${tabSchema.id}:${section.id}")
+                }
+                section.fields.forEach { field ->
+                    renderSchemaField(component, server, field)
+                }
             }
         }
     }
 }
 
-private fun buildLabelIndex(tabSchema: ServerTabSchemaDto): Map<String, Int> =
+/** Maps each searchable option to its item position, mirroring the items emitted above. */
+internal fun schemaSearchIndex(
+    tabSchema: ServerTabSchemaDto,
+    stateLabels: Map<PowerState, String>,
+): Map<String, Int> =
     buildMap {
         var idx = 0
-        tabSchema.sections.forEach { sec ->
-            if (sec.header != null) idx++
-            sec.fields.forEach { field ->
-                putIfAbsent(field.label, idx)
-                idx++
-                if (field.widget == OptionWidgetDto.STAT_GROUP) {
-                    field.stats.forEach { stat ->
-                        putIfAbsent(stat.label, idx)
-                        idx++
+        tabSchema.sections.forEach { section ->
+            if (section.header != null) idx++
+            section.fields.forEach { field ->
+                if (field.widget == OptionWidgetDto.POWER_STATE_EVENTS) {
+                    val rows = powerEventStates.chunked(POWER_STATES_PER_ROW)
+                    rows.forEachIndexed { row, states ->
+                        states.forEach { state ->
+                            putIfAbsent(searchKey(field.label.format(stateLabels[state])), idx + row)
+                        }
                     }
-                } else if (field.widget == OptionWidgetDto.POWER_STATE_EVENTS) {
-                    idx += 2
+                    idx += rows.size
+                } else {
+                    putIfAbsent(searchKey(field.label), idx++)
+                    if (field.widget == OptionWidgetDto.STAT_GROUP) {
+                        field.stats.forEach { stat -> putIfAbsent(searchKey(stat.label, field.id), idx++) }
+                    }
                 }
             }
         }
@@ -158,26 +168,28 @@ private fun LazyListScope.renderStatGroup(
         contentType = { "float_slider" },
     ) { idx ->
         val stat = field.stats[idx]
-        FormFloatSliderField(
-            value = currentMap?.get(stat.index) ?: defaults[stat.index] ?: stat.defaultValue,
-            onValueChange = { newVal ->
-                component.updateServer { current ->
-                    val existing =
-                        ServerOptionAccess
-                            .readStatMap(current, field.file, field.section, field.field)
-                            ?.toMutableMap()
-                            ?: defaults.toMutableMap()
-                    existing[stat.index] = newVal
-                    ServerOptionAccess.writeValue(current, field.file, field.section, field.field, existing)
-                }
-            },
-            label = stat.label,
-            hint = stat.hint,
-            valueRange = minVal..maxVal,
-            showManualInput = true,
-            allowOutsideRange = true,
-            enabled = currentMap != null,
-        )
+        CompositionLocalProvider(LocalOptionSearchGroup provides field.id) {
+            FormFloatSliderField(
+                value = currentMap?.get(stat.index) ?: defaults[stat.index] ?: stat.defaultValue,
+                onValueChange = { newVal ->
+                    component.updateServer { current ->
+                        val existing =
+                            ServerOptionAccess
+                                .readStatMap(current, field.file, field.section, field.field)
+                                ?.toMutableMap()
+                                ?: defaults.toMutableMap()
+                        existing[stat.index] = newVal
+                        ServerOptionAccess.writeValue(current, field.file, field.section, field.field, existing)
+                    }
+                },
+                label = stat.label,
+                hint = stat.hint,
+                valueRange = minVal..maxVal,
+                showManualInput = true,
+                allowOutsideRange = true,
+                enabled = currentMap != null,
+            )
+        }
     }
 }
 
@@ -188,7 +200,7 @@ private fun LazyListScope.renderPowerStateEvents(
 ) {
     val enabled = isFieldEnabled(server, field)
     val currentEvents = ServerOptionAccess.readPowerEvents(server, field.file, field.section, field.field)
-    val states = PowerState.entries.filter { it != PowerState.Unknown }.chunked(2)
+    val states = powerEventStates.chunked(POWER_STATES_PER_ROW)
 
     items(
         count = states.size,
@@ -220,7 +232,7 @@ private fun LazyListScope.renderPowerStateEvents(
                     modifier = Modifier.weight(1f),
                 )
             }
-            if (rowStates.size == 1) {
+            if (rowStates.size < POWER_STATES_PER_ROW) {
                 Spacer(Modifier.weight(1f))
             }
         }

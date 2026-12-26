@@ -55,6 +55,7 @@ internal fun renderCheckboxHeader(
     enabled: Boolean,
 ) {
     val raw = ServerOptionAccess.readValue(server, field.file, field.section, field.field)
+    val error = isFieldInvalid(server, field)
     CheckboxSectionHeader(
         checked = isCheckboxHeaderChecked(field, raw),
         onCheckedChange = { next ->
@@ -62,30 +63,9 @@ internal fun renderCheckboxHeader(
         },
         label = field.label,
         hint = field.hint,
+        error = error,
     )
 }
-
-private fun isCheckboxHeaderChecked(
-    field: OptionUiFieldDto,
-    raw: Any?,
-): Boolean =
-    when {
-        field.enabledWhenNotNull || raw == null || raw is Number -> raw != null
-        field.invertValue -> !(raw as? Boolean ?: false)
-        else -> raw as? Boolean ?: false
-    }
-
-private fun nextCheckboxHeaderValue(
-    field: OptionUiFieldDto,
-    raw: Any?,
-    next: Boolean,
-): Any? =
-    when {
-        field.enabledWhenNotNull || raw == null || raw is Number ->
-            if (next) (field.defaultValue?.toFloatOrNull() ?: DEFAULT_OPTIONAL_FLOAT) else null
-        field.invertValue -> !next
-        else -> next
-    }
 
 @Composable
 internal fun renderIntSlider(
@@ -107,6 +87,7 @@ internal fun renderIntSlider(
         allowOutsideRange = field.allowOutsideRange,
         labelPosition = field.toLabelPosition(),
         enabled = enabled,
+        error = isFieldInvalid(server, field),
     )
 }
 
@@ -120,9 +101,8 @@ internal fun renderFloatSlider(
     val minVal = field.min ?: DEFAULT_FLOAT_MIN
     val maxVal = field.max ?: DEFAULT_FLOAT_MAX
     val raw = ServerOptionAccess.readValue(server, field.file, field.section, field.field)
-    val value = (raw as? Number)?.toFloat() ?: (field.defaultValue?.toFloatOrNull() ?: minVal)
     FormFloatSliderField(
-        value = value,
+        value = floatSliderValue(field, raw, minVal),
         onValueChange = { next -> writeSchemaField(component, field, next) },
         label = field.label,
         hint = field.hint,
@@ -132,6 +112,7 @@ internal fun renderFloatSlider(
         allowOutsideRange = field.allowOutsideRange,
         labelPosition = field.toLabelPosition(),
         enabled = enabled,
+        error = isFieldInvalid(server, field),
     )
 }
 
@@ -144,10 +125,8 @@ internal fun renderOptionalIntSlider(
 ) {
     val minVal = field.min?.toInt() ?: DEFAULT_INT_MIN
     val maxVal = field.max?.toInt() ?: DEFAULT_INT_MAX
-    val defaultVal =
-        (ServerOptionAccess.defaultOptionValue(field.file, field.section, field.field) as? Number)?.toInt()
-            ?: field.defaultValue?.toIntOrNull()
-            ?: minVal
+    val modelDefault = ServerOptionAccess.defaultOptionValue(field.file, field.section, field.field)
+    val defaultVal = optionalIntDefault(field, modelDefault, minVal)
     FormOptionalSliderField(
         value = ServerOptionAccess.readNullableInt(server, field.file, field.section, field.field),
         onValueChange = { next -> writeSchemaField(component, field, next) },
@@ -160,8 +139,14 @@ internal fun renderOptionalIntSlider(
         allowOutsideRange = field.allowOutsideRange,
         labelPosition = field.toLabelPosition(),
         enabled = enabled,
+        error = isFieldInvalid(server, field),
     )
 }
+
+internal fun isFieldInvalid(
+    server: Server,
+    field: OptionUiFieldDto,
+): Boolean = !ServerOptionAccess.validateOption(server, field.file, field.section, field.validator)
 
 private fun OptionUiFieldDto.toLabelPosition(): LabelPosition =
     if (labelPosition.equals("Above", ignoreCase = true)) LabelPosition.Above else LabelPosition.Inline
@@ -170,4 +155,3 @@ private const val DEFAULT_INT_MIN = 0
 private const val DEFAULT_INT_MAX = 100
 private const val DEFAULT_FLOAT_MIN = 0.0f
 private const val DEFAULT_FLOAT_MAX = 10.0f
-private const val DEFAULT_OPTIONAL_FLOAT = 8.0f

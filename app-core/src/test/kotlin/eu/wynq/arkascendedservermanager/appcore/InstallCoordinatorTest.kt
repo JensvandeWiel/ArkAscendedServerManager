@@ -17,6 +17,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
@@ -133,6 +134,31 @@ class InstallCoordinatorTest {
                 )
                 assertEquals(InstallProgressSnapshot.Failed("checksum mismatch"), progress.value)
                 collector.cancel()
+            } finally {
+                scope.cancel()
+            }
+        }
+
+    @Test
+    fun `invalid steamcmd does not clobber an active install and cancellation resets to Idle`() =
+        runBlocking {
+            val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+            try {
+                val settings = FakeSettingsService(DbSettings(steamcmdPath = "C:\\steamcmd"))
+                val backend = FakeInstallBackend(emissions = List(1_000) { InstallProgressSnapshot.InstallingApi })
+                val coordinator = InstallCoordinatorImpl(settings, scope, { "1.0.0" }, backend, DomainEventBus())
+                val srv = server()
+                val progress = coordinator.getProgress(srv.id)
+                coordinator.startInstall(srv)
+                withTimeout(2_000L) { progress.first { it == InstallProgressSnapshot.InstallingApi } }
+
+                backend.valid = false
+                coordinator.startInstall(srv)
+                assertEquals(InstallProgressSnapshot.InstallingApi, progress.value)
+
+                scope.cancel()
+                withTimeout(2_000L) { progress.first { it == InstallProgressSnapshot.Idle } }
+                Unit
             } finally {
                 scope.cancel()
             }

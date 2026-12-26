@@ -126,7 +126,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Taming Speed",
               "hint": "Specifies the scaling factor for creature taming speed. Higher values make taming faster.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
@@ -144,7 +144,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Harvest Amount",
               "hint": "Specifies the scaling factor for yields from all harvesting activities (chopping down trees, picking berries, carving carcasses, mining rocks, etc.). Higher values increase the amount of materials harvested with each strike.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
@@ -162,7 +162,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Harvest Health",
               "hint": "Specifies the scaling factor for the \"health\" of items that can be harvested (trees, rocks, carcasses, etc.). Higher values increase the amount of damage (i.e., \"number of strikes\") such objects can withstand before being destroyed, which results in higher overall harvest yields.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
@@ -180,7 +180,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Resource Respawn Period",
               "hint": "Specifies the scaling factor for the re-spawn rate for resource nodes (trees, rocks, bushes, etc.). Lower values cause nodes to re-spawn more frequently.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
@@ -198,7 +198,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Suppress Replenishment Radius (Players)",
               "hint": "Controls how resources regrow closer or farther away from players. Values higher than 1.0 increase the distance around players where resources are not allowed to grow back. Values between 0 and 1.0 will reduce it.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
@@ -216,7 +216,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Suppress Replenishment Radius (Structures)",
               "hint": "Controls how resources regrow closer or farther away from structures. Values higher than 1.0 increase the distance around structures where resources are not allowed to grow back. Values between 0 and 1.0 will reduce it.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
@@ -234,7 +234,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Base Temperature",
               "hint": "Specifies the map base temperature scaling factor: lower value makes the environment colder, higher value makes the environment hotter.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
@@ -252,7 +252,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Day Cycle Speed",
               "hint": "Specifies the scaling factor for the passage of time in the ARK, controlling how often day changes to night and night changes to day. The default value 1 provides the same cycle speed as the single player experience (and the official public servers). Values lower than 1 slow down the cycle; higher values accelerate it. Base time when value is 1 appears to be 1-minute real time equals approx. 28-minutes game time. Thus, for an approximate 24-hour day/night cycle in game, use .035 for the value.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
@@ -270,7 +270,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Day Time Speed",
               "hint": "Specifies the scaling factor for the passage of time in the ARK during the day. This value determines the length of each day, relative to the length of each night (as specified by NightTimeSpeedScale). Lowering this value increases the length of each day.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
@@ -288,7 +288,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Night Time Speed",
               "hint": "Specifies the scaling factor for the passage of time in the ARK during the night. This value determines the length of each night, relative to the length of each day (as specified by DayTimeSpeedScale). Lowering this value increases the length of each night.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
@@ -306,7 +306,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Global Spoiling Time",
               "hint": "Scales the spoiling time of perishables globally. Higher values prolong the time.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
@@ -324,7 +324,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Global Item Decomposition Time",
               "hint": "Scales the decomposition time of dropped items, loot bags etc. globally. Higher values prolong the time.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
@@ -342,7 +342,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Global Corpse Decomposition Time",
               "hint": "Scales the decomposition time of corpses, (player and creature), globally. Higher values prolong the time.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
@@ -360,7 +360,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Crop Decay Speed",
               "hint": "Scales the speed of crop decay in plots. A higher value decrease (by percentage) speed of crop decay in plots.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
@@ -378,7 +378,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Crop Growth Speed",
               "hint": "Scales the speed of crop growth in plots. A higher value increases (by percentage) speed of crop growth.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
@@ -396,7 +396,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Lay Egg Interval",
               "hint": "Scales the time between eggs are spawning / being laid. Higher number increases it (by percentage).",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
@@ -414,7 +414,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Poop Interval",
               "hint": "Scales how frequently survivors can poop. Higher value decreases it (by percentage).",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
@@ -432,7 +432,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Hair Growth Speed",
               "hint": "Scales the hair growth. Higher values increase speed of growth.",
-              "defaultValue": "0.0f",
+              "defaultValue": "0.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
@@ -456,7 +456,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Generic XP Multiplier",
               "hint": "Scales the amount of XP earned for generic XP (automatic over time).",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
@@ -474,7 +474,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Craft XP Multiplier",
               "hint": "Overrides items crafting resource requirements. See Item related section for more details.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
@@ -492,7 +492,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Harvest XP Multiplier",
               "hint": "Scales the amount of XP earned for harvesting.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
@@ -510,7 +510,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Kill XP Multiplier",
               "hint": "Scale the amount of XP earned for a kill.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
@@ -528,7 +528,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Special XP Multiplier",
               "hint": "Scale the amount of XP earned for SpecialEvent.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
@@ -612,14 +612,15 @@
               "widget": "FLOAT_SLIDER",
               "label": "Override official difficulty",
               "hint": "Sets the exact difficulty multiplier. 0 uses DifficultyOffset instead.",
-              "defaultValue": "0.0f",
+              "defaultValue": "0.0",
               "min": 0.0,
               "max": 20.0,
               "steps": 0,
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Inline",
-              "unsure": false
+              "unsure": false,
+              "validator": "validateOverrideOfficialDifficulty"
             }
           ]
         },
@@ -636,14 +637,15 @@
               "widget": "FLOAT_SLIDER",
               "label": "Fishing loot quality multiplier",
               "hint": "Scales the quality of fishing loot. Default is 1.0; 1-5 is typical.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Inline",
-              "unsure": true
+              "unsure": true,
+              "validator": "validateEnvironmentExtras"
             },
             {
               "id": "environment:/Script/ShooterGame.ShooterGameMode:supplyCrateLootQualityMultiplier",
@@ -654,14 +656,15 @@
               "widget": "FLOAT_SLIDER",
               "label": "Supply crate loot quality multiplier",
               "hint": "Scales the quality of supply crate loot. Default is 1.0; 1-5 is typical.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Inline",
-              "unsure": true
+              "unsure": true,
+              "validator": "validateEnvironmentExtras"
             },
             {
               "id": "environment:/Script/ShooterGame.ShooterGameMode:fuelConsumptionIntervalMultiplier",
@@ -672,14 +675,15 @@
               "widget": "FLOAT_SLIDER",
               "label": "Fuel consumption interval multiplier",
               "hint": "Scales the interval at which fuel is consumed.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Inline",
-              "unsure": true
+              "unsure": true,
+              "validator": "validateEnvironmentExtras"
             },
             {
               "id": "environment:/Script/ShooterGame.ShooterGameMode:globalPoweredBatteryDurabilityDecreasePerSecond",
@@ -690,14 +694,15 @@
               "widget": "FLOAT_SLIDER",
               "label": "Battery durability loss per second",
               "hint": "Durability lost per second by powered batteries. Default is 3.0.",
-              "defaultValue": "3.0f",
+              "defaultValue": "3.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Inline",
-              "unsure": true
+              "unsure": true,
+              "validator": "validateEnvironmentExtras"
             }
           ]
         }
@@ -875,25 +880,6 @@
               "unsure": false
             },
             {
-              "id": "rules:ServerSettings:preventTribeAlliances:dup_drop",
-              "file": "GameUserSettings.ini",
-              "section": "ServerSettings",
-              "field": "preventTribeAlliances",
-              "key": "PreventTribeAlliances",
-              "widget": "CHECKBOX",
-              "label": "Allow Tribe Alliances",
-              "hint": "If enabled, allows tribes to officially declare alliances with each other.",
-              "defaultValue": "false",
-              "min": null,
-              "max": null,
-              "steps": 0,
-              "showManualInput": false,
-              "allowOutsideRange": false,
-              "labelPosition": "Inline",
-              "unsure": false,
-              "invertValue": true
-            },
-            {
               "id": "rules:/Script/ShooterGame.ShooterGameMode:showCreativeMode",
               "file": "Game.ini",
               "section": "/Script/ShooterGame.ShooterGameMode",
@@ -1028,7 +1014,8 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": true
+              "unsure": true,
+              "validator": "validateMaxNumberOfPlayersInTribe"
             },
             {
               "id": "rules:ServerSettings:tribeNameChangeCooldown",
@@ -1046,7 +1033,8 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false
+              "unsure": false,
+              "validator": "validateTribeNameChangeCooldown"
             },
             {
               "id": "rules:/Script/ShooterGame.ShooterGameMode:tribeSlotReuseCooldown",
@@ -1064,7 +1052,8 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": true
+              "unsure": true,
+              "validator": "validateTribeSlotReuseCooldown"
             },
             {
               "id": "rules:ServerSettings:preventTribeAlliances",
@@ -1105,7 +1094,8 @@
               "enabledWhenFile": "GameUserSettings.ini",
               "enabledWhenSection": "ServerSettings",
               "enabledWhenField": "preventTribeAlliances",
-              "invertEnabled": true
+              "invertEnabled": true,
+              "validator": "validateMaxAlliancesPerTribe"
             },
             {
               "id": "rules:/Script/ShooterGame.ShooterGameMode:maxTribesPerAlliance",
@@ -1127,7 +1117,8 @@
               "enabledWhenFile": "GameUserSettings.ini",
               "enabledWhenSection": "ServerSettings",
               "enabledWhenField": "preventTribeAlliances",
-              "invertEnabled": true
+              "invertEnabled": true,
+              "validator": "validateMaxTribesPerAlliance"
             },
             {
               "id": "rules:/Script/ShooterGame.ShooterGameMode:pveAllowTribeWar",
@@ -1192,7 +1183,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Custom Recipe Effectiveness Multiplier",
               "hint": "Scales the effectiveness of custom recipes. A higher value increases (by percentage) their effectiveness.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.1,
               "max": 5.0,
               "steps": 0,
@@ -1213,7 +1204,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Custom Recipe Skill Multiplier",
               "hint": "Scales the effect of the players crafting speed level that is used as a base for the formula in creating a custom recipe. A higher number increases (by percentage) the effect.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.1,
               "max": 5.0,
               "steps": 0,
@@ -1258,7 +1249,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Offline protection interval (seconds)",
               "hint": "Grace period after logging out before offline protection ends. 0 uses ARK's default.",
-              "defaultValue": "0.0f",
+              "defaultValue": "0.0",
               "min": 0.0,
               "max": 3600.0,
               "steps": 0,
@@ -1268,7 +1259,8 @@
               "unsure": false,
               "enabledWhenFile": "GameUserSettings.ini",
               "enabledWhenSection": "ServerSettings",
-              "enabledWhenField": "preventOfflinePvP"
+              "enabledWhenField": "preventOfflinePvP",
+              "validator": "validatePreventOfflinePvPInterval"
             }
           ]
         },
@@ -1417,14 +1409,15 @@
               "widget": "FLOAT_SLIDER",
               "label": "PvE dino decay period multiplier",
               "hint": "Scales the PvE dino decay period.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false
+              "unsure": false,
+              "validator": "validatePveDinoDecayPeriodMultiplier"
             }
           ]
         },
@@ -1604,7 +1597,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "XP Multiplier",
               "hint": "Specifies the scaling factor for the experience received by players, tribes and tames for various actions. Higher values increase XP amounts awarded for various actions.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.1,
               "max": 5.0,
               "steps": 0,
@@ -1622,7 +1615,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Player Damage Multiplier",
               "hint": "Specifies the scaling factor for the damage players deal with their attacks. The default value 1 provides normal damage. Higher values increase damage. Lower values decrease it.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.1,
               "max": 5.0,
               "steps": 0,
@@ -1640,7 +1633,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Player Resistance Multiplier",
               "hint": "Specifies the scaling factor for the resistance to damage players receive when attacked. The default value 1 provides normal damage. Higher values decrease resistance, increasing damage per attack. Lower values increase it, reducing damage per attack.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.1,
               "max": 5.0,
               "steps": 0,
@@ -1658,7 +1651,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Player Water Drain Multiplier",
               "hint": "Specifies the scaling factor for player characters' water consumption. Higher values increase water consumption (player characters get thirsty faster).",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.1,
               "max": 5.0,
               "steps": 0,
@@ -1676,7 +1669,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Player Food Drain Multiplier",
               "hint": "Specifies the scaling factor for player characters' food consumption. Higher values increase food consumption (player characters get hungry faster).",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.1,
               "max": 5.0,
               "steps": 0,
@@ -1694,7 +1687,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Player Stamina Drain Multiplier",
               "hint": "Specifies the scaling factor for player characters' stamina consumption. Higher values increase stamina consumption (player characters get tired faster).",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.1,
               "max": 5.0,
               "steps": 0,
@@ -1712,7 +1705,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Player Health Recovery Multiplier",
               "hint": "Specifies the scaling factor for player characters' health recovery. Higher values increase the recovery rate (player characters heal faster).",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.1,
               "max": 5.0,
               "steps": 0,
@@ -1730,7 +1723,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Player Harvesting Damage Multiplier",
               "hint": "Scales the damage done to a harvestable item/entity by a Player. A higher value increases it (by percentage): the higher number, the faster the survivors collects.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.1,
               "max": 5.0,
               "steps": 0,
@@ -1748,7 +1741,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Crafting Skill Bonus Multiplier",
               "hint": "Scales the bonus received from upgrading the Crafting Skill.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.1,
               "max": 5.0,
               "steps": 0,
@@ -1766,7 +1759,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Max Fall Speed Multiplier",
               "hint": "Defines the falling speed multiplier at which players starts taking fall damage. The higher this setting is, the longer players can fall without taking fall damage.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.1,
               "max": 5.0,
               "steps": 0,
@@ -1784,14 +1777,15 @@
               "widget": "FLOAT_SLIDER",
               "label": "Oxygen swim speed multiplier",
               "hint": "Scales how much the oxygen stat contributes to swim speed.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.1,
               "max": 10.0,
               "steps": 0,
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Inline",
-              "unsure": false
+              "unsure": false,
+              "validator": "validateOxygenSwimSpeed"
             },
             {
               "id": "player:ServerSettings:implantSuicideCd",
@@ -1802,14 +1796,15 @@
               "widget": "FLOAT_SLIDER",
               "label": "Implant suicide cooldown (seconds)",
               "hint": "Cooldown before a survivor can use the implant to suicide. Default is 28800 (8 hours).",
-              "defaultValue": "28800.0f",
+              "defaultValue": "28800.0",
               "min": 0.0,
               "max": 86400.0,
               "steps": 0,
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Inline",
-              "unsure": false
+              "unsure": false,
+              "validator": "validateImplantSuicideCd"
             }
           ]
         },
@@ -2039,7 +2034,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Raid Food Drain Multiplier",
               "hint": "Affects how quickly the food drains on such raid dinos (e.g.: Titanosaurus).",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.1,
               "max": 5.0,
               "steps": 0,
@@ -2106,7 +2101,8 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false
+              "unsure": false,
+              "validator": "validateSoftTameLimits"
             },
             {
               "id": "dino_settings:ServerSettings:maxTamedDinosSoftTameLimitCountdownForDeletionDuration",
@@ -2124,7 +2120,8 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false
+              "unsure": false,
+              "validator": "validateSoftTameLimits"
             },
             {
               "id": "dino_settings:ServerSettings:destroyTamesOverTheSoftTameLimit",
@@ -2160,7 +2157,8 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false
+              "unsure": false,
+              "validator": "validateDestroyTamesOverLevelClamp"
             }
           ]
         },
@@ -2177,7 +2175,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Dino Health Recovery Multiplier",
               "hint": "Specifies the scaling factor for creatures\\' health recovery. Higher values increase the recovery rate (creatures heal faster).",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.1,
               "max": 5.0,
               "steps": 0,
@@ -2195,7 +2193,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Dino Stamina Drain Multiplier",
               "hint": "Specifies the scaling factor for creatures\\' stamina consumption. Higher values increase stamina consumption (creatures get tired faster).",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.1,
               "max": 5.0,
               "steps": 0,
@@ -2213,7 +2211,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Damage Multiplier",
               "hint": "Specifies the scaling factor for the damage tame creatures deal with their attacks. The default value 1 provides normal damage. Higher values increase damage. Lower values decrease it.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.1,
               "max": 5.0,
               "steps": 0,
@@ -2231,7 +2229,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Resistance Multiplier",
               "hint": "Specifies the scaling factor for the resistance to damage tame creatures receive when attacked. The default value 1 provides normal damage. Higher values decrease resistance, increasing damage per attack. Lower values increase it, reducing damage per attack.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.1,
               "max": 5.0,
               "steps": 0,
@@ -2249,7 +2247,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Food Drain Multiplier",
               "hint": "Scales how fast tame creatures consume food.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.1,
               "max": 5.0,
               "steps": 0,
@@ -2267,7 +2265,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Torpor Drain Multiplier",
               "hint": "Scales how fast tamed creatures lose torpor.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.1,
               "max": 5.0,
               "steps": 0,
@@ -2285,7 +2283,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Dino Harvesting Damage Multiplier",
               "hint": "Scales the damage done to a harvestable item/entity by a tame. A higher number increases (by percentage) the speed of harvesting.",
-              "defaultValue": "3.2f",
+              "defaultValue": "3.2",
               "min": 0.1,
               "max": 10.0,
               "steps": 0,
@@ -2303,7 +2301,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Passive Tame Interval Multiplier",
               "hint": "Scales how often a survivor gets tame requests for passive tame creatures.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.1,
               "max": 5.0,
               "steps": 0,
@@ -2327,7 +2325,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Damage Multiplier",
               "hint": "Specifies the scaling factor for the damage wild creatures deal with their attacks. The default value 1 provides normal damage. Higher values increase damage. Lower values decrease it.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.1,
               "max": 5.0,
               "steps": 0,
@@ -2345,7 +2343,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Resistance Multiplier",
               "hint": "Specifies the scaling factor for the resistance to damage wild creatures receive when attacked. The default value 1 provides normal damage. Higher values decrease resistance, increasing damage per attack. Lower values increase it, reducing damage per attack.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.1,
               "max": 5.0,
               "steps": 0,
@@ -2363,7 +2361,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Food Drain Multiplier",
               "hint": "Scales how fast wild creatures consume food.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.1,
               "max": 5.0,
               "steps": 0,
@@ -2381,7 +2379,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Torpor Drain Multiplier",
               "hint": "Scales how fast wild creatures lose torpor.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.1,
               "max": 5.0,
               "steps": 0,
@@ -2405,7 +2403,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Dino Turret Damage Multiplier",
               "hint": "Scales the damage done by Turrets towards a creature. A higher value increases it (by percentage).",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.1,
               "max": 5.0,
               "steps": 0,
@@ -2429,14 +2427,15 @@
               "widget": "FLOAT_SLIDER",
               "label": "Dino food drain multiplier",
               "hint": "Scales food consumption for all dinos. Default is 1.0.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false
+              "unsure": false,
+              "validator": "validateDinoFoodDrain"
             },
             {
               "id": "dino_settings:ServerSettings:allowAnyoneBabyImprintCuddle",
@@ -2507,14 +2506,15 @@
               "widget": "FLOAT_SLIDER",
               "label": "Mating interval multiplier",
               "hint": "Scales the time between matings. Lower values allow mating more often.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false
+              "unsure": false,
+              "validator": "validateBreedingMultipliers"
             },
             {
               "id": "dino_settings:/Script/ShooterGame.ShooterGameMode:matingSpeedMultiplier",
@@ -2525,14 +2525,15 @@
               "widget": "FLOAT_SLIDER",
               "label": "Mating speed multiplier",
               "hint": "Scales how fast dinos mate.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false
+              "unsure": false,
+              "validator": "validateBreedingMultipliers"
             },
             {
               "id": "dino_settings:/Script/ShooterGame.ShooterGameMode:eggHatchSpeedMultiplier",
@@ -2543,14 +2544,15 @@
               "widget": "FLOAT_SLIDER",
               "label": "Egg hatch speed multiplier",
               "hint": "Scales how fast fertilized eggs hatch.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false
+              "unsure": false,
+              "validator": "validateBreedingMultipliers"
             },
             {
               "id": "dino_settings:/Script/ShooterGame.ShooterGameMode:babyMatureSpeedMultiplier",
@@ -2561,14 +2563,15 @@
               "widget": "FLOAT_SLIDER",
               "label": "Baby mature speed multiplier",
               "hint": "Scales how fast babies mature.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false
+              "unsure": false,
+              "validator": "validateBreedingMultipliers"
             },
             {
               "id": "dino_settings:/Script/ShooterGame.ShooterGameMode:babyFoodConsumptionSpeedMultiplier",
@@ -2579,14 +2582,15 @@
               "widget": "FLOAT_SLIDER",
               "label": "Baby food consumption multiplier",
               "hint": "Scales how fast babies eat.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false
+              "unsure": false,
+              "validator": "validateBreedingMultipliers"
             },
             {
               "id": "dino_settings:/Script/ShooterGame.ShooterGameMode:babyImprintAmountMultiplier",
@@ -2597,14 +2601,15 @@
               "widget": "FLOAT_SLIDER",
               "label": "Baby imprint amount multiplier",
               "hint": "Scales the imprint percentage gained per cuddle.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false
+              "unsure": false,
+              "validator": "validateBreedingMultipliers"
             },
             {
               "id": "dino_settings:/Script/ShooterGame.ShooterGameMode:babyImprintingStatScaleMultiplier",
@@ -2615,14 +2620,15 @@
               "widget": "FLOAT_SLIDER",
               "label": "Imprint stat scale multiplier",
               "hint": "Scales the stat bonus from imprinting. Set to 0 to disable it.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false
+              "unsure": false,
+              "validator": "validateBreedingMultipliers"
             },
             {
               "id": "dino_settings:/Script/ShooterGame.ShooterGameMode:babyCuddleIntervalMultiplier",
@@ -2633,14 +2639,15 @@
               "widget": "FLOAT_SLIDER",
               "label": "Cuddle interval multiplier",
               "hint": "Scales how often babies want to cuddle.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false
+              "unsure": false,
+              "validator": "validateBreedingMultipliers"
             },
             {
               "id": "dino_settings:/Script/ShooterGame.ShooterGameMode:babyCuddleGracePeriodMultiplier",
@@ -2651,14 +2658,15 @@
               "widget": "FLOAT_SLIDER",
               "label": "Cuddle grace period multiplier",
               "hint": "Scales how long you can delay a cuddle before imprint quality drops.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false
+              "unsure": false,
+              "validator": "validateBreedingMultipliers"
             },
             {
               "id": "dino_settings:/Script/ShooterGame.ShooterGameMode:babyCuddleLoseImprintQualitySpeedMultiplier",
@@ -2669,14 +2677,15 @@
               "widget": "FLOAT_SLIDER",
               "label": "Cuddle quality loss multiplier",
               "hint": "Scales how fast imprint quality drops after the grace period.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false
+              "unsure": false,
+              "validator": "validateBreedingMultipliers"
             }
           ]
         },
@@ -3166,14 +3175,15 @@
               "widget": "FLOAT_SLIDER",
               "label": "Structure resistance multiplier",
               "hint": "Scales how much damage structures take. Higher values make structures tougher.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false
+              "unsure": false,
+              "validator": "validateStructureMultipliers"
             },
             {
               "id": "structures_and_items:ServerSettings:structurePreventResourceRadiusMultiplier",
@@ -3184,14 +3194,15 @@
               "widget": "FLOAT_SLIDER",
               "label": "Resource prevention radius multiplier",
               "hint": "Scales the radius around structures where resources cannot respawn.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false
+              "unsure": false,
+              "validator": "validateStructureMultipliers"
             },
             {
               "id": "structures_and_items:ServerSettings:theMaxStructuresInRange",
@@ -3209,7 +3220,8 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false
+              "unsure": false,
+              "validator": "validateStructureLimits"
             },
             {
               "id": "structures_and_items:ServerSettings:ignoreLimitMaxStructuresInRangeTypeFlag",
@@ -3244,14 +3256,15 @@
               "widget": "FLOAT_SLIDER",
               "label": "Per-platform structure multiplier",
               "hint": "Multiplier for the number of structures allowed on a platform saddle.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false
+              "unsure": false,
+              "validator": "validateStructureMultipliers"
             },
             {
               "id": "structures_and_items:ServerSettings:platformSaddleBuildAreaBoundsMultiplier",
@@ -3262,14 +3275,15 @@
               "widget": "FLOAT_SLIDER",
               "label": "Platform build area multiplier",
               "hint": "Multiplier for the build area bounds around platform saddles.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false
+              "unsure": false,
+              "validator": "validateStructureMultipliers"
             },
             {
               "id": "structures_and_items:ServerSettings:maxPlatformSaddleStructureLimit",
@@ -3287,7 +3301,8 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": true
+              "unsure": true,
+              "validator": "validateStructureLimits"
             },
             {
               "id": "structures_and_items:ServerSettings:overrideStructurePlatformPrevention",
@@ -3340,14 +3355,15 @@
               "widget": "FLOAT_SLIDER",
               "label": "Pickup time after placement (seconds)",
               "hint": "Seconds after placement during which a structure can be picked up. Default is 30.",
-              "defaultValue": "30.0f",
+              "defaultValue": "30.0",
               "min": 0.0,
               "max": 300.0,
               "steps": 0,
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false
+              "unsure": false,
+              "validator": "validateStructurePickup"
             },
             {
               "id": "structures_and_items:ServerSettings:structurePickupHoldDuration",
@@ -3358,14 +3374,15 @@
               "widget": "FLOAT_SLIDER",
               "label": "Pickup hold duration (seconds)",
               "hint": "Seconds the pickup key must be held. Default is 0.5.",
-              "defaultValue": "0.5f",
+              "defaultValue": "0.5",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false
+              "unsure": false,
+              "validator": "validateStructurePickup"
             }
           ]
         },
@@ -3400,14 +3417,15 @@
               "widget": "FLOAT_SLIDER",
               "label": "PvE decay period multiplier",
               "hint": "Scales the PvE structure decay period.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": true
+              "unsure": true,
+              "validator": "validateStructureDecay"
             },
             {
               "id": "structures_and_items:ServerSettings:pvPStructureDecay",
@@ -3436,14 +3454,15 @@
               "widget": "FLOAT_SLIDER",
               "label": "Auto-destroy old structures multiplier",
               "hint": "Scales the auto-destroy timer for old structures. Requires the AutoDestroyStructures launch flag below.",
-              "defaultValue": "0.0f",
+              "defaultValue": "0.0",
               "min": 0.0,
               "max": 10.0,
               "steps": 0,
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": true
+              "unsure": true,
+              "validator": "validateStructureDecay"
             },
             {
               "id": "structures_and_items:Options:autoDestroyStructures",
@@ -3521,7 +3540,8 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": true
+              "unsure": true,
+              "validator": "validateTurrets"
             },
             {
               "id": "structures_and_items:/Script/ShooterGame.ShooterGameMode:limitTurretsRange",
@@ -3532,14 +3552,15 @@
               "widget": "FLOAT_SLIDER",
               "label": "Turret limit range",
               "hint": "Radius, in Unreal units, used for the turret limit. Default is 10000.",
-              "defaultValue": "10000.0f",
+              "defaultValue": "10000.0",
               "min": 0.0,
               "max": 50000.0,
               "steps": 0,
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": true
+              "unsure": true,
+              "validator": "validateTurrets"
             }
           ]
         },
@@ -3574,14 +3595,15 @@
               "widget": "FLOAT_SLIDER",
               "label": "Item stack size multiplier",
               "hint": "Global multiplier for item stack sizes.",
-              "defaultValue": "1.0f",
+              "defaultValue": "1.0",
               "min": 0.0,
               "max": 100.0,
               "steps": 0,
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false
+              "unsure": false,
+              "validator": "validateItemStack"
             }
           ]
         },
@@ -3677,7 +3699,8 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false
+              "unsure": false,
+              "validator": "validateWirelessCrafting"
             }
           ]
         },
@@ -3701,7 +3724,8 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false
+              "unsure": false,
+              "validator": "validateGenerators"
             },
             {
               "id": "structures_and_items:/Script/ShooterGame.ShooterGameMode:limitGeneratorsRange",
@@ -3719,7 +3743,8 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false
+              "unsure": false,
+              "validator": "validateGenerators"
             }
           ]
         }
@@ -3743,14 +3768,15 @@
               "widget": "OPTIONAL_TEXT",
               "label": "Ban list URL",
               "hint": "Ban list URL, sets the global ban list.",
-              "defaultValue": null,
+              "defaultValue": "https://cdn2.arkdedicated.com/asa/BanList.txt",
               "min": null,
               "max": null,
               "steps": 0,
               "showManualInput": false,
               "allowOutsideRange": false,
               "labelPosition": "Inline",
-              "unsure": false
+              "unsure": false,
+              "validator": "validateBanListUrl"
             },
             {
               "id": "admin_and_security:ServerSettings:adminListUrl",
@@ -3901,14 +3927,15 @@
               "widget": "FLOAT_SLIDER",
               "label": "Allowed cheaters refresh interval (seconds)",
               "hint": "Seconds between refreshes of the allowed-cheaters list. Default is 600.",
-              "defaultValue": "600.0f",
+              "defaultValue": "600.0",
               "min": 0.0,
               "max": 3600.0,
               "steps": 0,
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false
+              "unsure": false,
+              "validator": "validateUpdateAllowedCheatersInterval"
             }
           ]
         },
@@ -4238,14 +4265,15 @@
               "widget": "CHECKBOX_HEADER",
               "label": "Memory guard",
               "hint": "Enables -GBUsageToForceRestart; saves and restarts when RAM usage exceeds the limit.",
-              "defaultValue": null,
+              "defaultValue": "35.0",
               "min": null,
               "max": null,
               "steps": 0,
               "showManualInput": false,
               "allowOutsideRange": false,
               "labelPosition": "Inline",
-              "unsure": false
+              "unsure": false,
+              "validator": "validateGbUsageToForceRestart"
             },
             {
               "id": "advanced_and_launch:Administration:gbUsageToForceRestart",
@@ -4256,7 +4284,7 @@
               "widget": "FLOAT_SLIDER",
               "label": "Memory limit (GB)",
               "hint": "RAM limit for the memory guard. Default is 35 GB; 0 disables it.",
-              "defaultValue": null,
+              "defaultValue": "35.0",
               "min": 0.0,
               "max": 128.0,
               "steps": 0,
@@ -4267,7 +4295,8 @@
               "enabledWhenFile": "LaunchArgs",
               "enabledWhenSection": "Administration",
               "enabledWhenField": "gbUsageToForceRestart",
-              "enabledWhenNotNull": true
+              "enabledWhenNotNull": true,
+              "validator": "validateGbUsageToForceRestart"
             },
             {
               "id": "advanced_and_launch:Options:noHangDetection",
@@ -4356,14 +4385,15 @@
               "widget": "OPTIONAL_INT_SLIDER",
               "label": "Max save backups",
               "hint": "Adds -MaxNumOfSaveBackups. Default is 20; 0 keeps every backup.",
-              "defaultValue": null,
+              "defaultValue": "20",
               "min": 0.0,
               "max": 100.0,
               "steps": 0,
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Inline",
-              "unsure": true
+              "unsure": true,
+              "validator": "validateMaxNumOfSaveBackups"
             },
             {
               "id": "advanced_and_launch:Administration:altSaveDirectoryName",
@@ -4616,7 +4646,7 @@
               "widget": "STRING_LIST",
               "label": "Passive mods (CurseForge IDs)",
               "hint": "Comma-separated IDs for -passivemods; loads mod data without enabling gameplay.",
-              "defaultValue": "emptyList()",
+              "defaultValue": null,
               "min": null,
               "max": null,
               "steps": 0,
@@ -5035,7 +5065,8 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false
+              "unsure": false,
+              "validator": "validatePhotoModeRangeLimit"
             }
           ]
         }

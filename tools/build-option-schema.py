@@ -28,14 +28,15 @@ CLI_FILE = ROOT / "core/src/main/kotlin/eu/wynq/arkascendedservermanager/core/se
 OUT = ROOT / "core/src/main/resources/schema/asa-options-schema.json"
 
 INI_SECTION_RE = re.compile(r'@IniSection\("([^"]+)"\)')
-DATA_CLASS_RE = re.compile(r"^data class\s+(\w+)\s*\(")
-INI_PROP_RE = re.compile(r'@IniProperty\("([^"]+)"\)')
-INI_ARRAY_RE = re.compile(r'@IniArray\("([^"]+)"')
-ARG_OPTION_RE = re.compile(
-    r'@field:ArgOption\(name\s*=\s*"([^"]+)"(?:,\s*kind\s*=\s*ArgKind\.(\w+))?'
-)
-FIELD_DECL_RE = re.compile(r"^val\s+(\w+)\s*:\s*([^=,\)]+?)(?:\s*=\s*(.+?))?,?\s*$")
+DATA_CLASS_RE = re.compile(r"^data class\s+(\w+)\s*\(", re.MULTILINE)
+INI_PROP_RE = re.compile(r'@IniProperty\(\s*"([^"]+)"')
+INI_ARRAY_RE = re.compile(r'@IniArray\(\s*"([^"]+)"')
+ARG_OPTION_RE = re.compile(r"@field:ArgOption\(([^)]*)\)")
+ARG_NAME_RE = re.compile(r'(?:^\s*|\bname\s*=\s*)"([^"]+)"')
+ARG_KIND_RE = re.compile(r"ArgKind\.(\w+)")
+VAL_RE = re.compile(r"\bval\s+(\w+)\s*:")
 UNSURE_RE = re.compile(r"@(?:param:|field:)?Unsure\b")
+STRING_OR_COMMENT_RE = re.compile(r'("(?:\\.|[^"\\\n])*")|//[^\n]*|/\*.*?\*/', re.DOTALL)
 
 
 def clean_default(raw: str | None) -> str | None:
@@ -47,127 +48,115 @@ def clean_default(raw: str | None) -> str | None:
     return val
 
 
+def strip_comments(text: str) -> str:
+    return STRING_OR_COMMENT_RE.sub(lambda m: m.group(1) or "", text)
+
+
+def scan_top_level(text: str, start: int, stops: str) -> int:
+    """Index of the first char from `stops` outside brackets and strings, else len(text)."""
+    depth = 0
+    index = start
+    while index < len(text):
+        char = text[index]
+        if char == '"':
+            index += 1
+            while index < len(text) and text[index] != '"':
+                index += 2 if text[index] == "\\" else 1
+        elif depth == 0 and char in stops:
+            return index
+        elif char in "([{<":
+            depth += 1
+        elif char in ")]}" or (char == ">" and text[index - 1] != "-"):
+            depth -= 1
+        index += 1
+    return len(text)
+
+
+def constructor_params(text: str):
+    """Yield (class_name, section, parameter_chunks) for every data class."""
+    text = strip_comments(text)
+    previous_end = 0
+    for match in DATA_CLASS_RE.finditer(text):
+        sections = INI_SECTION_RE.findall(text, previous_end, match.start())
+        chunks = []
+        index = match.end()
+        while index < len(text):
+            end = scan_top_level(text, index, ",)")
+            chunk = text[index:end].strip()
+            if chunk:
+                chunks.append(chunk)
+            index = end + 1
+            if end >= len(text) or text[end] == ")":
+                break
+        previous_end = index
+        yield match.group(1), sections[-1] if sections else None, chunks
+
+
+def parse_declaration(chunk: str) -> tuple[str, str, str | None] | None:
+    match = VAL_RE.search(chunk)
+    if not match:
+        return None
+    type_end = scan_top_level(chunk, match.end(), "=")
+    default = chunk[type_end + 1 :].strip() if type_end < len(chunk) else None
+    return match.group(1), " ".join(chunk[match.end() : type_end].split()), default
+
+
+def option(key, file, section, chunk, declaration, kind) -> dict:
+    field_name, field_type, default_raw = declaration
+    return {
+        "key": key,
+        "file": file,
+        "section": section,
+        "field": field_name,
+        "type": field_type,
+        "defaultValue": clean_default(default_raw),
+        "unsure": bool(UNSURE_RE.search(chunk)),
+        "kind": kind,
+    }
+
+
 def parse_ini_file(path: Path, ini_file_name: str) -> list[dict]:
     options: list[dict] = []
-    current_section: str | None = None
-    in_class = False
-    pending_key: str | None = None
-    pending_kind: str | None = None
-    pending_unsure = False
-    brace_depth = 0
-
-    for raw_line in path.read_text(encoding="utf-8").splitlines():
-        line = raw_line.strip()
-        if not in_class:
-            sec_m = INI_SECTION_RE.search(line)
-            if sec_m:
-                current_section = sec_m.group(1)
+    for _, section, chunks in constructor_params(path.read_text(encoding="utf-8")):
+        if section is None:
+            continue
+        for chunk in chunks:
+            array = INI_ARRAY_RE.search(chunk)
+            prop = array or INI_PROP_RE.search(chunk)
+            declaration = parse_declaration(chunk)
+            if not prop or not declaration:
                 continue
-            cls_m = DATA_CLASS_RE.match(line)
-            if cls_m and current_section is not None:
-                in_class = True
-                brace_depth = 0
-                pending_key = None
-                pending_kind = None
-                pending_unsure = False
-            continue
-
-        if line.startswith(")") and brace_depth == 0:
-            in_class = False
-            current_section = None
-            pending_key = None
-            pending_kind = None
-            pending_unsure = False
-            continue
-
-        if UNSURE_RE.search(line):
-            pending_unsure = True
-        prop_m = INI_PROP_RE.search(line)
-        if prop_m:
-            pending_key = prop_m.group(1)
-            pending_kind = "PROPERTY"
-            continue
-        arr_m = INI_ARRAY_RE.search(line)
-        if arr_m:
-            pending_key = arr_m.group(1)
-            pending_kind = "ARRAY"
-            continue
-
-        field_m = FIELD_DECL_RE.match(line)
-        if field_m and pending_key is not None and current_section is not None:
-            field_name, field_type, default_raw = field_m.groups()
+            kind = "ARRAY" if "@IniArray" in chunk else "PROPERTY"
             options.append(
-                {
-                    "key": pending_key,
-                    "file": ini_file_name,
-                    "section": current_section,
-                    "field": field_name,
-                    "type": field_type.strip(),
-                    "defaultValue": clean_default(default_raw),
-                    "unsure": pending_unsure,
-                    "kind": pending_kind,
-                }
+                option(prop.group(1), ini_file_name, section, chunk, declaration, kind)
             )
-            pending_key = None
-            pending_kind = None
-            pending_unsure = False
-
     return options
 
 
 def parse_cli_file(path: Path) -> list[dict]:
     options: list[dict] = []
-    current_class: str | None = None
-    pending_key: str | None = None
-    pending_kind: str | None = None
-    pending_unsure = False
-
-    for raw_line in path.read_text(encoding="utf-8").splitlines():
-        line = raw_line.strip()
-        cls_m = DATA_CLASS_RE.match(line)
-        if cls_m and cls_m.group(1) in ("Administration", "Options"):
-            current_class = cls_m.group(1)
-            pending_key = None
-            pending_kind = None
-            pending_unsure = False
+    for class_name, _, chunks in constructor_params(path.read_text(encoding="utf-8")):
+        if class_name not in ("Administration", "Options"):
             continue
-
-        if current_class is None:
-            continue
-        if line.startswith(")"):
-            current_class = None
-            pending_key = None
-            pending_kind = None
-            pending_unsure = False
-            continue
-
-        if UNSURE_RE.search(line):
-            pending_unsure = True
-        arg_m = ARG_OPTION_RE.search(line)
-        if arg_m:
-            pending_key = arg_m.group(1)
-            pending_kind = arg_m.group(2) or "QUERY"
-            continue
-
-        field_m = FIELD_DECL_RE.match(line)
-        if field_m and pending_key is not None:
-            field_name, field_type, default_raw = field_m.groups()
+        for chunk in chunks:
+            annotation = ARG_OPTION_RE.search(chunk)
+            declaration = parse_declaration(chunk)
+            if not annotation or not declaration:
+                continue
+            name = ARG_NAME_RE.search(annotation.group(1))
+            if not name:
+                raise ValueError(f"ArgOption without a name: {chunk}")
+            kind = ARG_KIND_RE.search(annotation.group(1))
             options.append(
-                {
-                    "key": pending_key,
-                    "file": "LaunchArgs",
-                    "section": current_class,
-                    "field": field_name,
-                    "type": field_type.strip(),
-                    "defaultValue": clean_default(default_raw),
-                    "unsure": pending_unsure,
-                    "kind": pending_kind,
-                }
+                option(
+                    name.group(1),
+                    "LaunchArgs",
+                    class_name,
+                    chunk,
+                    declaration,
+                    kind.group(1) if kind else "QUERY",
+                )
             )
-            pending_key = None
-            pending_kind = None
-            pending_unsure = False
-
     return options
 
 

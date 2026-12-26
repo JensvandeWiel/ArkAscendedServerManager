@@ -8,6 +8,7 @@ import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -26,20 +27,16 @@ fun LazyOptionList(
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues = PaddingValues(end = scrollbarContentSafePadding(), bottom = 4.dp),
     verticalArrangement: Arrangement.Vertical = Arrangement.spacedBy(6.dp),
+    searchIndex: Map<String, Int> = emptyMap(),
     content: LazyListScope.() -> Unit,
 ) {
     val listState = rememberLazyListState()
     val navigation = LocalOptionSearchNavigation.current
 
     if (navigation != null) {
-        val currentTab = navigation.targetTabName
-        LaunchedEffect(navigation.targetToken, currentTab) {
-            if (navigation.targetLabel != null) {
-                val targetIndex = navigation.lazyKeyIndex[navigation.targetLabel]
-                if (targetIndex != null && targetIndex >= 0) {
-                    listState.animateScrollToItem(targetIndex)
-                }
-            }
+        LaunchedEffect(navigation.targetToken, searchIndex) {
+            val label = navigation.targetLabel ?: return@LaunchedEffect
+            searchIndex[searchKey(label, navigation.targetGroup)]?.let { listState.scrollToItem(it) }
         }
     }
 
@@ -47,13 +44,15 @@ fun LazyOptionList(
         scrollState = listState,
         modifier = modifier.fillMaxSize(),
     ) {
-        LazyColumn(
-            state = listState,
-            contentPadding = contentPadding,
-            verticalArrangement = verticalArrangement,
-            modifier = Modifier.fillMaxSize(),
-            content = content,
-        )
+        CompositionLocalProvider(LocalOptionSearchScrollable provides listState) {
+            LazyColumn(
+                state = listState,
+                contentPadding = contentPadding,
+                verticalArrangement = verticalArrangement,
+                modifier = Modifier.fillMaxSize(),
+                content = content,
+            )
+        }
     }
 }
 

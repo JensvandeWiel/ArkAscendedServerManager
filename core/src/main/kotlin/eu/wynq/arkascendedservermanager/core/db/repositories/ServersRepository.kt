@@ -11,7 +11,9 @@ import eu.wynq.arkascendedservermanager.core.ini.Game
 import eu.wynq.arkascendedservermanager.core.ini.GameUserSettings
 import eu.wynq.arkascendedservermanager.core.managers.InstallManager
 import eu.wynq.arkascendedservermanager.core.server.Settings
+import eu.wynq.arkascendedservermanager.core.server.tokenizeStartupString
 import eu.wynq.arkascendedservermanager.core.support.Constants
+import io.github.oshai.kotlinlogging.KotlinLogging
 import org.jetbrains.exposed.v1.dao.with
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import java.nio.file.Path
@@ -19,6 +21,8 @@ import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
 object ServersRepository {
+    private val logger = KotlinLogging.logger {}
+
     fun createServer(): Result<Server> {
         val snakeCaseName =
             Nomen
@@ -97,8 +101,7 @@ object ServersRepository {
             val startupScript = installPath.resolve(Constants.STARTUP_SCRIPT_PATH).toFile()
             val hasAsaApi =
                 if (startupScript.exists()) {
-                    val scriptText = startupScript.readText()
-                    scriptText.contains("AsaApiLoader") || scriptText.contains("Overseer")
+                    launchesAsaApi(startupScript.readText())
                 } else {
                     false
                 }
@@ -181,28 +184,18 @@ object ServersRepository {
                 }
 
             // Phase 2: perform disk INI sync outside the DB transaction.
+            // A broken install keeps its database row and must not hide the other servers.
             val synced =
                 dbServers.map { server ->
-                    val installGus = server.getGusFromInstall().getOrThrow()
-                    val installGame = server.getGameFromInstall().getOrThrow()
-                    var updatedServer = server
-                    if (installGus != null) {
-                        updatedServer =
-                            updatedServer.copy(
-                                gameUserSettings =
-                                    installGus.migrateLegacyMods(
-                                        updatedServer.settings.administration.mods,
-                                    ),
-                            )
-                    } else {
-                        server.saveGusToInstall().getOrThrow()
-                    }
-                    if (installGame != null) {
-                        updatedServer = updatedServer.copy(game = installGame)
-                    } else {
-                        server.saveGameToInstall().getOrThrow()
-                    }
-                    updatedServer to (updatedServer != server)
+                    runCatching { syncFromInstall(server) }
+                        .map { it to (it != server) }
+                        .getOrElse { cause ->
+                            logger.error(cause) {
+                                "Failed to sync INI files for ${server.profileName} (${server.id}); " +
+                                    "using the stored configuration"
+                            }
+                            server to false
+                        }
                 }
 
             // Phase 3: persist only changed rows in a short transaction.
@@ -218,6 +211,34 @@ object ServersRepository {
             }
 
             synced.map { it.first }
+        }
+
+    private fun syncFromInstall(server: Server): Server {
+        val installGus = server.getGusFromInstall().getOrThrow()
+        val installGame = server.getGameFromInstall().getOrThrow()
+        var updatedServer = server
+        if (installGus != null) {
+            updatedServer =
+                updatedServer.copy(
+                    gameUserSettings = installGus.migrateLegacyMods(updatedServer.settings.administration.mods),
+                )
+        } else {
+            server.saveGusToInstall().getOrThrow()
+        }
+        if (installGame != null) {
+            updatedServer = updatedServer.copy(game = installGame)
+        } else {
+            server.saveGameToInstall().getOrThrow()
+        }
+        return updatedServer
+    }
+
+    // Matches the launched executable only, so a profile name or folder containing "Overseer" is ignored.
+    private fun launchesAsaApi(startupScript: String): Boolean =
+        tokenizeStartupString(startupScript).any { token ->
+            val fileName = token.substringAfterLast('\\').substringAfterLast('/')
+            fileName.equals(Constants.OVERSEER_EXECUTABLE_NAME, ignoreCase = true) ||
+                fileName.equals(Constants.ASA_API_EXECUTABLE_NAME, ignoreCase = true)
         }
 
     fun saveServer(server: Server): Result<Unit> =
