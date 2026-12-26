@@ -1,29 +1,21 @@
 package eu.wynq.arkascendedservermanager.appcore
 
 import eu.wynq.arkascendedservermanager.appapi.DomainEvent
-import eu.wynq.arkascendedservermanager.core.db.models.Settings
+import eu.wynq.arkascendedservermanager.appapi.SettingsApi
+import eu.wynq.arkascendedservermanager.appapi.SettingsDto
 import io.github.oshai.kotlinlogging.KotlinLogging
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-interface SettingsService {
-    val settings: StateFlow<Settings?>
-    val error: StateFlow<String?>
-
-    fun loadSettings()
-
-    fun updateSettings(settings: Settings): Result<Unit>
-}
-
 class SettingsServiceImpl(
     private val repository: SettingsRepositoryPort = ExposedSettingsRepositoryPort(),
     private val eventBus: DomainEventBus = DomainEventBus(),
     loadOnInit: Boolean = true,
-) : SettingsService {
+) : SettingsApi {
     private val logger = KotlinLogging.logger {}
-    private val _settings = MutableStateFlow<Settings?>(null)
-    override val settings: StateFlow<Settings?> = _settings.asStateFlow()
+    private val _settings = MutableStateFlow<SettingsDto?>(null)
+    override val settings: StateFlow<SettingsDto?> = _settings.asStateFlow()
     private val _error = MutableStateFlow<String?>(null)
     override val error: StateFlow<String?> = _error.asStateFlow()
 
@@ -37,7 +29,7 @@ class SettingsServiceImpl(
         repository
             .getSettings()
             .onSuccess {
-                _settings.value = it
+                _settings.value = it.toDto()
                 _error.value = null
             }.onFailure { cause ->
                 logger.error(cause) { "Failed to load settings" }
@@ -46,11 +38,11 @@ class SettingsServiceImpl(
             }
     }
 
-    override fun updateSettings(settings: Settings): Result<Unit> {
+    override fun updateSettings(settings: SettingsDto): Result<Unit> {
         val previous = _settings.value
         _settings.value = settings
         return repository
-            .saveSettings(settings)
+            .saveSettings(settings.toDomain())
             .onSuccess {
                 _error.value = null
             }.onFailure { cause ->

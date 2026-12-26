@@ -1,5 +1,7 @@
 package eu.wynq.arkascendedservermanager.appapi
 
+import kotlinx.coroutines.flow.StateFlow
+
 /**
  * Transport-agnostic contracts implemented by headless :app-core and suitable for RPC/HTTP/WebSocket layers.
  */
@@ -9,14 +11,30 @@ interface ServerQueryApi {
     suspend fun getServer(serverId: String): ServerSummaryDto?
 }
 
-interface ClusterQueryApi {
-    suspend fun listClusters(): List<ClusterSummaryDto>
+interface ClustersApi {
+    /** Clusters keyed by id. */
+    val clusters: StateFlow<Map<String, ClusterSummaryDto>>
+    val error: StateFlow<String?>
+
+    fun loadClusters()
+
+    fun createCluster(): Result<ClusterSummaryDto>
+
+    fun renameCluster(
+        clusterId: String,
+        name: String,
+    ): Result<Unit>
+
+    fun deleteCluster(clusterId: String): Result<Unit>
 }
 
 interface SettingsApi {
-    suspend fun getSettings(): SettingsDto?
+    val settings: StateFlow<SettingsDto?>
+    val error: StateFlow<String?>
 
-    suspend fun saveSettings(settings: SettingsDto): Result<Unit>
+    fun loadSettings()
+
+    fun updateSettings(settings: SettingsDto): Result<Unit>
 }
 
 interface OptionSchemaApi {

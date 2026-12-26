@@ -50,26 +50,27 @@ class ClustersServiceTest {
                 launch(start = kotlinx.coroutines.CoroutineStart.UNDISPATCHED) { bus.events.collect { events.add(it) } }
 
             val created = service.createCluster().getOrThrow()
-            assertEquals(created.id, service.getCluster(created.id).getOrThrow().id)
+            assertEquals(created.id, service.findCluster(created.id)?.id.toString())
 
             repo.failWith = IllegalStateException("cluster busy")
-            assertTrue(service.updateCluster(created.copy(name = "Updated")).isFailure)
+            assertTrue(service.renameCluster(created.id, "Updated").isFailure)
             assertEquals("cluster busy", service.error.value)
             assertEquals(created.name, service.clusters.value[created.id]?.name)
 
-            assertTrue(service.deleteCluster(created).isFailure)
+            assertTrue(service.deleteCluster(created.id).isFailure)
             assertTrue(service.clusters.value.containsKey(created.id))
 
             repo.failWith = null
-            assertTrue(service.updateCluster(created.copy(name = "Updated")).isSuccess)
+            assertTrue(service.renameCluster(created.id, "Updated").isSuccess)
             assertEquals("Updated", service.clusters.value[created.id]?.name)
             assertNull(service.error.value)
 
-            assertTrue(service.deleteCluster(created).isSuccess)
+            assertTrue(service.deleteCluster(created.id).isSuccess)
             assertTrue(service.clusters.value.isEmpty())
+            assertTrue(service.renameCluster(created.id, "Gone").isFailure)
 
             kotlinx.coroutines.yield()
             job.cancel()
-            assertEquals(2, events.filterIsInstance<DomainEvent.ClusterOperationFailed>().size)
+            assertEquals(3, events.filterIsInstance<DomainEvent.ClusterOperationFailed>().size)
         }
 }

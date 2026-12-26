@@ -11,8 +11,8 @@ import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
 import com.arkivanov.decompose.value.update
-import eu.wynq.arkascendedservermanager.appcore.ClustersService
-import eu.wynq.arkascendedservermanager.core.db.models.Cluster
+import eu.wynq.arkascendedservermanager.appapi.ClusterSummaryDto
+import eu.wynq.arkascendedservermanager.appapi.ClustersApi
 import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerManager
 import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerType
 import kotlinx.coroutines.CoroutineScope
@@ -26,7 +26,7 @@ class ClustersComponent(
     componentContext: ComponentContext,
 ) : ComponentContext by componentContext,
     KoinComponent {
-    val clustersService: ClustersService by inject()
+    val clustersService: ClustersApi by inject()
     private val appScope: CoroutineScope by inject()
     private val _model: MutableValue<ClustersModel> = MutableValue(ClustersModel())
     val model: Value<ClustersModel> get() = _model
@@ -37,8 +37,11 @@ class ClustersComponent(
         clustersService.loadClusters()
     }
 
-    fun updateCluster(cluster: Cluster) {
-        clustersService.updateCluster(cluster)
+    fun renameCluster(
+        clusterId: String,
+        name: String,
+    ) {
+        clustersService.renameCluster(clusterId, name)
     }
 
     fun createCluster() {
@@ -57,8 +60,8 @@ class ClustersComponent(
         }
     }
 
-    private fun deleteCluster(cluster: Cluster) {
-        val res = clustersService.deleteCluster(cluster)
+    private fun deleteCluster(cluster: ClusterSummaryDto) {
+        val res = clustersService.deleteCluster(cluster.id)
         if (res.isFailure) {
             appScope.launch {
                 val cause = res.exceptionOrNull()
@@ -83,7 +86,7 @@ class ClustersComponent(
         }
     }
 
-    fun onDeleteClusterClicked(cluster: Cluster) {
+    fun onDeleteClusterClicked(cluster: ClusterSummaryDto) {
         _model.update { it.copy(isDeleteClusterDialogOpen = cluster) }
     }
 

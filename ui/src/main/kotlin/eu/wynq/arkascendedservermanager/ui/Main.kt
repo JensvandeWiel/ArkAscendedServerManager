@@ -37,6 +37,8 @@ import arkascendedservermanager.ui.generated.resources.startup_step_checking_upd
 import arkascendedservermanager.ui.generated.resources.startup_step_preparing
 import com.arkivanov.decompose.extensions.compose.lifecycle.LifecycleController
 import com.arkivanov.essenty.lifecycle.LifecycleRegistry
+import eu.wynq.arkascendedservermanager.appapi.ClustersApi
+import eu.wynq.arkascendedservermanager.appapi.SettingsApi
 import eu.wynq.arkascendedservermanager.appcore.ClustersService
 import eu.wynq.arkascendedservermanager.appcore.ClustersServiceImpl
 import eu.wynq.arkascendedservermanager.appcore.DomainEventBus
@@ -52,7 +54,6 @@ import eu.wynq.arkascendedservermanager.appcore.PowerCoordinatorImpl
 import eu.wynq.arkascendedservermanager.appcore.ServerInfoService
 import eu.wynq.arkascendedservermanager.appcore.ServersService
 import eu.wynq.arkascendedservermanager.appcore.ServersServiceImpl
-import eu.wynq.arkascendedservermanager.appcore.SettingsService
 import eu.wynq.arkascendedservermanager.appcore.SettingsServiceImpl
 import eu.wynq.arkascendedservermanager.core.support.AppHttpClient
 import eu.wynq.arkascendedservermanager.ui.features.root.RootComponent
@@ -219,7 +220,7 @@ private fun ReadyAppContent(
                         onServerDeleted = powerCoordinator::removeServer,
                     )
                 }
-                single<SettingsService> {
+                single<SettingsApi> {
                     SettingsServiceImpl(repository = ExposedSettingsRepositoryPort(), eventBus = eventBus)
                 }
                 single<InstallCoordinator> {
@@ -233,6 +234,7 @@ private fun ReadyAppContent(
                 single<ClustersService> {
                     ClustersServiceImpl(repository = ExposedClusterRepositoryPort(), eventBus = eventBus)
                 }
+                single<ClustersApi> { get<ClustersService>() }
                 single { ServerInfoService() }
                 single<LogTailPort> { FileLogTailPort() }
             }

@@ -13,5 +13,6 @@ java {
 
 dependencies {
     implementation(libs.serialization.json)
+    api(libs.kotlinx.coroutinesCore)
     testImplementation(libs.kotlin.test)
 }
