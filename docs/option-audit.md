@@ -64,299 +64,299 @@ reported here, not silently resolved. `ase-only` rows are expected (SOTF/PGM/ASE
 
 | Option | File | Type | Default | ASA | UI | Unsure | Implemented | Issues |
 |---|---|---|---|---|---|---|---|---|
-| `bAllowCustomRecipes` | Game.kt | Boolean | true | Unknown | yes | yes | Yes |  |
-| `bAllowFlyerSpeedLeveling` | Game.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `bAllowSpeedLeveling` | Game.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `bAllowUnlimitedRespecs` | Game.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `BabyCuddleGracePeriodMultiplier` | Game.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `BabyCuddleIntervalMultiplier` | Game.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `BabyCuddleLoseImprintQualitySpeedMultiplier` | Game.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `BabyFoodConsumptionSpeedMultiplier` | Game.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `BabyImprintAmountMultiplier` | Game.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `BabyImprintingStatScaleMultiplier` | Game.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `BabyMatureSpeedMultiplier` | Game.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `BaseTemperatureMultiplier` | Game.kt | Float | 1.0f | Unknown | yes | yes | Yes |  |
+| `bAllowCustomRecipes` | Game.kt | Boolean | true | Unknown | **no** | yes | Yes |  |
+| `bAllowFlyerSpeedLeveling` | Game.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `bAllowSpeedLeveling` | Game.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `bAllowUnlimitedRespecs` | Game.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `BabyCuddleGracePeriodMultiplier` | Game.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `BabyCuddleIntervalMultiplier` | Game.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `BabyCuddleLoseImprintQualitySpeedMultiplier` | Game.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `BabyFoodConsumptionSpeedMultiplier` | Game.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `BabyImprintAmountMultiplier` | Game.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `BabyImprintingStatScaleMultiplier` | Game.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `BabyMatureSpeedMultiplier` | Game.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `BaseTemperatureMultiplier` | Game.kt | Float | 1.0f | Unknown | **no** | yes | Yes |  |
 | `CheatTeleportLocations` | Game.kt | List<TeleportEntry> | emptyList() | Yes | yes |  | Yes |  |
 | `ConfigOverrideItemMaxQuantity` | Game.kt | List<StackOverride> | emptyList() | Unknown | yes | yes | Yes |  |
-| `CraftXPMultiplier` | Game.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `CraftingSkillBonusMultiplier` | Game.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `CropDecaySpeedMultiplier` | Game.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `CropGrowthSpeedMultiplier` | Game.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `CustomRecipeEffectivenessMultiplier` | Game.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `CustomRecipeSkillMultiplier` | Game.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `DestroyTamesOverLevelClamp` | Game.kt | Int | 0 | Yes | yes |  | Yes |  |
+| `CraftXPMultiplier` | Game.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `CraftingSkillBonusMultiplier` | Game.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `CropDecaySpeedMultiplier` | Game.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `CropGrowthSpeedMultiplier` | Game.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `CustomRecipeEffectivenessMultiplier` | Game.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `CustomRecipeSkillMultiplier` | Game.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `DestroyTamesOverLevelClamp` | Game.kt | Int | 0 | Yes | **no** |  | Yes |  |
 | `DinoClassDamageMultipliers` | Game.kt | List<ClassMultiplier> | emptyList() | Unknown | yes | yes | Yes |  |
 | `DinoClassResistanceMultipliers` | Game.kt | List<ClassMultiplier> | emptyList() | Unknown | yes | yes | Yes |  |
-| `DinoHarvestingDamageMultiplier` | Game.kt | Float | 3.2f | Unknown | yes | yes | Yes |  |
+| `DinoHarvestingDamageMultiplier` | Game.kt | Float | 3.2f | Unknown | **no** | yes | Yes |  |
 | `DinoSpawnWeightMultipliers` | Game.kt | List<DinoSpawnWeight> | emptyList() | Unknown | yes | yes | Yes |  |
-| `DinoTurretDamageMultiplier` | Game.kt | Float | 1.0f | Unknown | yes | yes | Yes |  |
-| `bDisableFriendlyFire` | Game.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `bDisableLootCrates` | Game.kt | Boolean | false | Unknown | yes | yes | Yes |  |
-| `bDisablePhotoMode` | Game.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `bDisableStructurePlacementCollision` | Game.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `bDisableWirelessCrafting` | Game.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `bDisableWirelessCraftingForDinos` | Game.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `bDisableWirelessCraftingForPlayers` | Game.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `bDisableWirelessCraftingForStructures` | Game.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `EggHatchSpeedMultiplier` | Game.kt | Float | 1.0f | Yes | yes |  | Yes |  |
+| `DinoTurretDamageMultiplier` | Game.kt | Float | 1.0f | Unknown | **no** | yes | Yes |  |
+| `bDisableFriendlyFire` | Game.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `bDisableLootCrates` | Game.kt | Boolean | false | Unknown | **no** | yes | Yes |  |
+| `bDisablePhotoMode` | Game.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `bDisableStructurePlacementCollision` | Game.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `bDisableWirelessCrafting` | Game.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `bDisableWirelessCraftingForDinos` | Game.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `bDisableWirelessCraftingForPlayers` | Game.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `bDisableWirelessCraftingForStructures` | Game.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `EggHatchSpeedMultiplier` | Game.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
 | `EngramEntryAutoUnlocks` | Game.kt | List<EngramAutoUnlock> | emptyList() | Unknown | yes | yes | Yes |  |
 | `ExcludeItemIndices` | Game.kt | List<Int> | emptyList() | Yes | yes |  | Yes |  |
-| `FishingLootQualityMultiplier` | Game.kt | Float | 1.0f | Unknown | yes | yes | Yes |  |
-| `FuelConsumptionIntervalMultiplier` | Game.kt | Float | 1.0f | Unknown | yes | yes | Yes |  |
-| `GenericXPMultiplier` | Game.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `GlobalCorpseDecompositionTimeMultiplier` | Game.kt | Float | 1.0f | Unknown | yes | yes | Yes |  |
-| `GlobalItemDecompositionTimeMultiplier` | Game.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `GlobalPoweredBatteryDurabilityDecreasePerSecond` | Game.kt | Float | 3.0f | Unknown | yes | yes | Yes |  |
-| `GlobalSpoilingTimeMultiplier` | Game.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `HairGrowthSpeedMultiplier` | Game.kt | Float | 0.0f | Yes | yes |  | Yes |  |
-| `bHardLimitTurretsInRange` | Game.kt | Boolean | false | Unknown | yes | yes | Yes |  |
+| `FishingLootQualityMultiplier` | Game.kt | Float | 1.0f | Unknown | **no** | yes | Yes |  |
+| `FuelConsumptionIntervalMultiplier` | Game.kt | Float | 1.0f | Unknown | **no** | yes | Yes |  |
+| `GenericXPMultiplier` | Game.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `GlobalCorpseDecompositionTimeMultiplier` | Game.kt | Float | 1.0f | Unknown | **no** | yes | Yes |  |
+| `GlobalItemDecompositionTimeMultiplier` | Game.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `GlobalPoweredBatteryDurabilityDecreasePerSecond` | Game.kt | Float | 3.0f | Unknown | **no** | yes | Yes |  |
+| `GlobalSpoilingTimeMultiplier` | Game.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `HairGrowthSpeedMultiplier` | Game.kt | Float | 0.0f | Yes | **no** |  | Yes |  |
+| `bHardLimitTurretsInRange` | Game.kt | Boolean | false | Unknown | **no** | yes | Yes |  |
 | `HarvestResourceItemAmountClassMultipliers` | Game.kt | List<ClassMultiplier> | emptyList() | Yes | yes |  | Yes |  |
-| `HarvestXPMultiplier` | Game.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `bIgnoreStructuresPreventionVolumes` | Game.kt | Boolean | false | Yes | yes |  | Yes |  |
+| `HarvestXPMultiplier` | Game.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `bIgnoreStructuresPreventionVolumes` | Game.kt | Boolean | false | Yes | **no** |  | Yes |  |
 | `ItemStatClamps` | Game.kt | Map<Int, Int>? | null | Unknown | yes | yes | Yes |  |
-| `KillXPMultiplier` | Game.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `LayEggIntervalMultiplier` | Game.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `LimitGeneratorsNum` | Game.kt | Int | 3 | Yes | yes |  | Yes |  |
-| `LimitGeneratorsRange` | Game.kt | Int | 15000 | Yes | yes |  | Yes |  |
-| `bLimitTurretsInRange` | Game.kt | Boolean | true | Unknown | yes | yes | Yes |  |
-| `LimitTurretsNum` | Game.kt | Int | 100 | Unknown | yes | yes | Yes |  |
-| `LimitTurretsRange` | Game.kt | Float | 10000.0f | Unknown | yes | yes | Yes |  |
-| `MatingIntervalMultiplier` | Game.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `MatingSpeedMultiplier` | Game.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `MaxAlliancesPerTribe` | Game.kt | Int | 0 | Unknown | yes | yes | Yes |  |
-| `MaxFallSpeedMultiplier` | Game.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `MaxNumberOfPlayersInTribe` | Game.kt | Int | 0 | Unknown | yes | yes | Yes |  |
-| `MaxTribesPerAlliance` | Game.kt | Int | 0 | Unknown | yes | yes | Yes |  |
+| `KillXPMultiplier` | Game.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `LayEggIntervalMultiplier` | Game.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `LimitGeneratorsNum` | Game.kt | Int | 3 | Yes | **no** |  | Yes |  |
+| `LimitGeneratorsRange` | Game.kt | Int | 15000 | Yes | **no** |  | Yes |  |
+| `bLimitTurretsInRange` | Game.kt | Boolean | true | Unknown | **no** | yes | Yes |  |
+| `LimitTurretsNum` | Game.kt | Int | 100 | Unknown | **no** | yes | Yes |  |
+| `LimitTurretsRange` | Game.kt | Float | 10000.0f | Unknown | **no** | yes | Yes |  |
+| `MatingIntervalMultiplier` | Game.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `MatingSpeedMultiplier` | Game.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `MaxAlliancesPerTribe` | Game.kt | Int | 0 | Unknown | **no** | yes | Yes |  |
+| `MaxFallSpeedMultiplier` | Game.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `MaxNumberOfPlayersInTribe` | Game.kt | Int | 0 | Unknown | **no** | yes | Yes |  |
+| `MaxTribesPerAlliance` | Game.kt | Int | 0 | Unknown | **no** | yes | Yes |  |
 | `MutagenLevelBoost` | Game.kt | Map<Int, Int>? | null | Unknown | yes | yes | Yes |  |
 | `MutagenLevelBoost_Bred` | Game.kt | Map<Int, Int>? | null | Unknown | yes | yes | Yes |  |
 | `NPCReplacements` | Game.kt | List<NpcReplacement> | emptyList() | Unknown | yes | yes | Yes |  |
 | `OverrideEngramEntries` | Game.kt | List<EngramIndexOverride> | emptyList() | Unknown | yes | yes | Yes |  |
 | `OverrideNamedEngramEntries` | Game.kt | List<EngramOverride> | emptyList() | Yes | yes |  | Yes |  |
 | `OverridePlayerLevelEngramPoints` | Game.kt | List<Int> | emptyList() | Unknown | yes | yes | Yes |  |
-| `PassiveTameIntervalMultiplier` | Game.kt | Float | 1.0f | Unknown | yes | yes | Yes |  |
-| `PerLevelStatsMultiplier_DinoTamed` | Game.kt | Map<Int, Float>? | null | Unknown | yes | yes | Yes |  |
-| `PerLevelStatsMultiplier_DinoTamed_Add` | Game.kt | Map<Int, Float>? | null | - | yes | yes |  | not in wiki table |
-| `PerLevelStatsMultiplier_DinoTamed_Affinity` | Game.kt | Map<Int, Float>? | null | - | yes | yes |  | not in wiki table |
-| `PerLevelStatsMultiplier_DinoWild` | Game.kt | Map<Int, Float>? | null | Unknown | yes | yes | Yes |  |
-| `PerLevelStatsMultiplier_Player` | Game.kt | Map<Int, Float>? | null | Yes | yes |  | Yes |  |
-| `PhotoModeRangeLimit` | Game.kt | Int | 3000 | Yes | yes |  | Yes |  |
-| `PlayerBaseStatMultipliers` | Game.kt | Map<Int, Float>? | null | Unknown | yes | yes | Yes |  |
-| `PlayerHarvestingDamageMultiplier` | Game.kt | Float | 1.0f | Unknown | yes | yes | Yes |  |
-| `PoopIntervalMultiplier` | Game.kt | Float | 1.0f | Yes | yes |  | Yes |  |
+| `PassiveTameIntervalMultiplier` | Game.kt | Float | 1.0f | Unknown | **no** | yes | Yes |  |
+| `PerLevelStatsMultiplier_DinoTamed` | Game.kt | Map<Int, Float>? | null | Unknown | **no** | yes | Yes |  |
+| `PerLevelStatsMultiplier_DinoTamed_Add` | Game.kt | Map<Int, Float>? | null | - | **no** | yes |  | not in wiki table |
+| `PerLevelStatsMultiplier_DinoTamed_Affinity` | Game.kt | Map<Int, Float>? | null | - | **no** | yes |  | not in wiki table |
+| `PerLevelStatsMultiplier_DinoWild` | Game.kt | Map<Int, Float>? | null | Unknown | **no** | yes | Yes |  |
+| `PerLevelStatsMultiplier_Player` | Game.kt | Map<Int, Float>? | null | Yes | **no** |  | Yes |  |
+| `PhotoModeRangeLimit` | Game.kt | Int | 3000 | Yes | **no** |  | Yes |  |
+| `PlayerBaseStatMultipliers` | Game.kt | Map<Int, Float>? | null | Unknown | **no** | yes | Yes |  |
+| `PlayerHarvestingDamageMultiplier` | Game.kt | Float | 1.0f | Unknown | **no** | yes | Yes |  |
+| `PoopIntervalMultiplier` | Game.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
 | `PreventBreedingForClassNames` | Game.kt | List<String> | emptyList() | Yes | yes |  | Yes |  |
 | `PreventDinoTameClassNames` | Game.kt | List<String> | emptyList() | Unknown | yes | yes | Yes |  |
-| `bPvEDisableFriendlyFire` | Game.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `bPvEAllowTribeWar` | Game.kt | Boolean | true | Unknown | yes | yes | Yes |  |
-| `bPvEAllowTribeWarCancel` | Game.kt | Boolean | false | Unknown | yes | yes | Yes |  |
-| `ResourceNoReplenishRadiusPlayers` | Game.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `ResourceNoReplenishRadiusStructures` | Game.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `bShowCreativeMode` | Game.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `SpecialXPMultiplier` | Game.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `SupplyCrateLootQualityMultiplier` | Game.kt | Float | 1.0f | Unknown | yes | yes | Yes |  |
-| `TamedDinoCharacterFoodDrainMultiplier` | Game.kt | Float | 1.0f | Unknown | yes | yes | Yes |  |
+| `bPvEDisableFriendlyFire` | Game.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `bPvEAllowTribeWar` | Game.kt | Boolean | true | Unknown | **no** | yes | Yes |  |
+| `bPvEAllowTribeWarCancel` | Game.kt | Boolean | false | Unknown | **no** | yes | Yes |  |
+| `ResourceNoReplenishRadiusPlayers` | Game.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `ResourceNoReplenishRadiusStructures` | Game.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `bShowCreativeMode` | Game.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `SpecialXPMultiplier` | Game.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `SupplyCrateLootQualityMultiplier` | Game.kt | Float | 1.0f | Unknown | **no** | yes | Yes |  |
+| `TamedDinoCharacterFoodDrainMultiplier` | Game.kt | Float | 1.0f | Unknown | **no** | yes | Yes |  |
 | `TamedDinoClassDamageMultipliers` | Game.kt | List<ClassMultiplier> | emptyList() | Unknown | yes | yes | Yes |  |
 | `TamedDinoClassResistanceMultipliers` | Game.kt | List<ClassMultiplier> | emptyList() | Unknown | yes | yes | Yes |  |
 | `TamedDinoClassSpeedMultipliers` | Game.kt | List<ClassMultiplier> | emptyList() | - | yes | yes |  | not in wiki table |
 | `TamedDinoClassStaminaMultipliers` | Game.kt | List<ClassMultiplier> | emptyList() | - | yes | yes |  | not in wiki table |
-| `TamedDinoTorporDrainMultiplier` | Game.kt | Float | 1.0f | Unknown | yes | yes | Yes |  |
-| `TribeSlotReuseCooldown` | Game.kt | Int | 0 | Unknown | yes | yes | Yes |  |
-| `bUseDinoLevelUpAnimations` | Game.kt | Boolean | true | Yes | yes |  | Yes |  |
-| `bUseSingleplayerSettings` | Game.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `WildDinoCharacterFoodDrainMultiplier` | Game.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `WildDinoTorporDrainMultiplier` | Game.kt | Float | 1.0f | Unknown | yes | yes | Yes |  |
-| `WirelessCraftingRangeOverride` | Game.kt | Int | 3000 | Yes | yes |  | Yes |  |
+| `TamedDinoTorporDrainMultiplier` | Game.kt | Float | 1.0f | Unknown | **no** | yes | Yes |  |
+| `TribeSlotReuseCooldown` | Game.kt | Int | 0 | Unknown | **no** | yes | Yes |  |
+| `bUseDinoLevelUpAnimations` | Game.kt | Boolean | true | Yes | **no** |  | Yes |  |
+| `bUseSingleplayerSettings` | Game.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `WildDinoCharacterFoodDrainMultiplier` | Game.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `WildDinoTorporDrainMultiplier` | Game.kt | Float | 1.0f | Unknown | **no** | yes | Yes |  |
+| `WirelessCraftingRangeOverride` | Game.kt | Int | 3000 | Yes | **no** |  | Yes |  |
 | `ActiveMapMod` | GameUserSettings.kt | Int? | null | Yes | yes |  | Yes |  |
 | `ActiveMods` | GameUserSettings.kt | List<Int> | emptyList() | Yes | yes |  | Yes |  |
-| `AdminListURL` | GameUserSettings.kt | String? | null | Yes | yes |  | Yes |  |
-| `AdminLogging` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `AllowAnyoneBabyImprintCuddle` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `AllowCaveBuildingPvE` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `AllowCaveBuildingPvP` | GameUserSettings.kt | Boolean | true | Yes | yes |  | Yes |  |
-| `AllowCrateSpawnsOnTopOfStructures` | GameUserSettings.kt | Boolean | false | Unknown | yes | yes | Yes |  |
-| `AllowCryoFridgeOnSaddle` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `AllowFlyerCarryPvE` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `AllowFlyingStaminaRecovery` | GameUserSettings.kt | Boolean | false | Unknown | yes | yes | Yes |  |
-| `AllowHideDamageSourceFromLogs` | GameUserSettings.kt | Boolean | true | Yes | yes |  | Yes |  |
-| `AllowHitMarkers` | GameUserSettings.kt | Boolean | true | Yes | yes |  | Yes |  |
-| `AllowMultipleAttachedC4` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `AllowRaidDinoFeeding` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `AllowThirdPersonPlayer` | GameUserSettings.kt | Boolean | true | Yes | yes |  | Yes |  |
-| `AlwaysAllowStructurePickup` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `AutoDestroyOldStructuresMultiplier` | GameUserSettings.kt | Float | 0.0f | Unknown | yes | yes | Yes |  |
+| `AdminListURL` | GameUserSettings.kt | String? | null | Yes | **no** |  | Yes |  |
+| `AdminLogging` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `AllowAnyoneBabyImprintCuddle` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `AllowCaveBuildingPvE` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `AllowCaveBuildingPvP` | GameUserSettings.kt | Boolean | true | Yes | **no** |  | Yes |  |
+| `AllowCrateSpawnsOnTopOfStructures` | GameUserSettings.kt | Boolean | false | Unknown | **no** | yes | Yes |  |
+| `AllowCryoFridgeOnSaddle` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `AllowFlyerCarryPvE` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `AllowFlyingStaminaRecovery` | GameUserSettings.kt | Boolean | false | Unknown | **no** | yes | Yes |  |
+| `AllowHideDamageSourceFromLogs` | GameUserSettings.kt | Boolean | true | Yes | **no** |  | Yes |  |
+| `AllowHitMarkers` | GameUserSettings.kt | Boolean | true | Yes | **no** |  | Yes |  |
+| `AllowMultipleAttachedC4` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `AllowRaidDinoFeeding` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `AllowThirdPersonPlayer` | GameUserSettings.kt | Boolean | true | Yes | **no** |  | Yes |  |
+| `AlwaysAllowStructurePickup` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `AutoDestroyOldStructuresMultiplier` | GameUserSettings.kt | Float | 0.0f | Unknown | **no** | yes | Yes |  |
 | `AutoSavePeriodMinutes` | GameUserSettings.kt | Int | 15 | Yes | yes |  | Yes |  |
-| `BadWordListURL` | GameUserSettings.kt | String? | null | Yes | yes |  | Yes |  |
-| `BadWordWhiteListURL` | GameUserSettings.kt | String? | null | Yes | yes |  | Yes |  |
-| `BanListURL` | GameUserSettings.kt | String? | null | Yes | yes |  | Yes |  |
-| `ClampItemSpoilingTimes` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `ClampItemStats` | GameUserSettings.kt | Boolean | false | Unknown | yes | yes | Yes |  |
-| `ClampResourceHarvestDamage` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `CosmeticWhitelistOverride` | GameUserSettings.kt | String? | null | Yes | yes |  | Yes |  |
+| `BadWordListURL` | GameUserSettings.kt | String? | null | Yes | **no** |  | Yes |  |
+| `BadWordWhiteListURL` | GameUserSettings.kt | String? | null | Yes | **no** |  | Yes |  |
+| `BanListURL` | GameUserSettings.kt | String? | null | Yes | **no** |  | Yes |  |
+| `ClampItemSpoilingTimes` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `ClampItemStats` | GameUserSettings.kt | Boolean | false | Unknown | **no** | yes | Yes |  |
+| `ClampResourceHarvestDamage` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `CosmeticWhitelistOverride` | GameUserSettings.kt | String? | null | Yes | **no** |  | Yes |  |
 | `CrossARKAllowForeignDinoDownloads` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
 | `CustomDynamicConfigUrl` | GameUserSettings.kt | String? | null | Unknown | yes | yes | Yes |  |
 | `CustomLiveTuningUrl` | GameUserSettings.kt | String? | null | Yes | yes |  | Yes |  |
-| `DayCycleSpeedScale` | GameUserSettings.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `DayTimeSpeedScale` | GameUserSettings.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `DestroyTamesOverTheSoftTameLimit` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
+| `DayCycleSpeedScale` | GameUserSettings.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `DayTimeSpeedScale` | GameUserSettings.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `DestroyTamesOverTheSoftTameLimit` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
 | `DifficultyOffset` | GameUserSettings.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `DinoCharacterFoodDrainMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `DinoCharacterHealthRecoveryMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `DinoCharacterStaminaDrainMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `DinoDamageMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `DinoResistanceMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `DisableCryopodEnemyCheck` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `DisableCryopodFridgeRequirement` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `DisableDinoDecayPvE` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `DisableImprintDinoBuff` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `DisablePvEGamma` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `DisableStructureDecayPvE` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `DisableWeatherFog` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `DontAlwaysNotifyPlayerJoined` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
+| `DinoCharacterFoodDrainMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `DinoCharacterHealthRecoveryMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `DinoCharacterStaminaDrainMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `DinoDamageMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `DinoResistanceMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `DisableCryopodEnemyCheck` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `DisableCryopodFridgeRequirement` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `DisableDinoDecayPvE` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `DisableImprintDinoBuff` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `DisablePvEGamma` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `DisableStructureDecayPvE` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `DisableWeatherFog` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `DontAlwaysNotifyPlayerJoined` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
 | `Duration` | GameUserSettings.kt | Int | 20 | Yes | yes |  | Yes |  |
-| `EnableCryoSicknessPVE` | GameUserSettings.kt | Boolean | false | Unknown | yes | yes | Yes |  |
-| `EnableExtraStructurePreventionVolumes` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `EnableMeshBitingProtection` | GameUserSettings.kt | Boolean | true | Unknown | yes | yes | Yes |  |
-| `EnablePvPGamma` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `ForceAllStructureLocking` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `ForceGachaUnhappyInCaves` | GameUserSettings.kt | Boolean | true | Yes | yes |  | Yes |  |
-| `globalVoiceChat` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `HarvestAmountMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `HarvestHealthMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `IgnoreLimitMaxStructuresInRangeTypeFlag` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `IgnorePVPMountedWeaponryRestrictions` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `ImplantSuicideCD` | GameUserSettings.kt | Float | 28800.0f | Yes | yes |  | Yes |  |
-| `ItemStackSizeMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | yes |  | Yes |  |
+| `EnableCryoSicknessPVE` | GameUserSettings.kt | Boolean | false | Unknown | **no** | yes | Yes |  |
+| `EnableExtraStructurePreventionVolumes` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `EnableMeshBitingProtection` | GameUserSettings.kt | Boolean | true | Unknown | **no** | yes | Yes |  |
+| `EnablePvPGamma` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `ForceAllStructureLocking` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `ForceGachaUnhappyInCaves` | GameUserSettings.kt | Boolean | true | Yes | **no** |  | Yes |  |
+| `globalVoiceChat` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `HarvestAmountMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `HarvestHealthMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `IgnoreLimitMaxStructuresInRangeTypeFlag` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `IgnorePVPMountedWeaponryRestrictions` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `ImplantSuicideCD` | GameUserSettings.kt | Float | 28800.0f | Yes | **no** |  | Yes |  |
+| `ItemStackSizeMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
 | `KickIdlePlayersPeriod` | GameUserSettings.kt | Int | 3600 | Yes | yes |  | Yes |  |
-| `MaxPersonalTamedDinos` | GameUserSettings.kt | Int | 0 | Yes | yes |  | Yes |  |
-| `MaxPlatformSaddleStructureLimit` | GameUserSettings.kt | Int | 75 | Unknown | yes | yes | Yes |  |
-| `MaxTamedDinos` | GameUserSettings.kt | Int | 5000 | Yes | yes |  | Yes |  |
-| `MaxTamedDinos_SoftTameLimit` | GameUserSettings.kt | Int | 5000 | Yes | yes |  | Yes |  |
-| `MaxTamedDinos_SoftTameLimit_CountdownForDeletionDuration` | GameUserSettings.kt | Int | 604800 | Yes | yes |  | Yes |  |
+| `MaxPersonalTamedDinos` | GameUserSettings.kt | Int | 0 | Yes | **no** |  | Yes |  |
+| `MaxPlatformSaddleStructureLimit` | GameUserSettings.kt | Int | 75 | Unknown | **no** | yes | Yes |  |
+| `MaxTamedDinos` | GameUserSettings.kt | Int | 5000 | Yes | **no** |  | Yes |  |
+| `MaxTamedDinos_SoftTameLimit` | GameUserSettings.kt | Int | 5000 | Yes | **no** |  | Yes |  |
+| `MaxTamedDinos_SoftTameLimit_CountdownForDeletionDuration` | GameUserSettings.kt | Int | 604800 | Yes | **no** |  | Yes |  |
 | `MaxTributeDinos` | GameUserSettings.kt | Int | 20 | Yes | yes |  | Yes |  |
 | `MaxTributeItems` | GameUserSettings.kt | Int | 50 | Yes | yes |  | Yes |  |
 | `Message` | GameUserSettings.kt | String | "" | Yes | yes |  | Yes |  |
 | `MinimumDinoReuploadInterval` | GameUserSettings.kt | Int? | null | Unknown | yes | yes | Yes |  |
-| `MultiHome` | GameUserSettings.kt | String? | null | Unknown | yes | yes | Yes |  |
-| `NightTimeSpeedScale` | GameUserSettings.kt | Float | 1.0f | Yes | yes |  | Yes |  |
+| `MultiHome` | GameUserSettings.kt | String? | null | Unknown | **no** | yes | Yes |  |
+| `NightTimeSpeedScale` | GameUserSettings.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
 | `NoTributeDownloads` | GameUserSettings.kt | Boolean | true | Yes | yes |  | Yes |  |
-| `NonPermanentDiseases` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `OverrideOfficialDifficulty` | GameUserSettings.kt | Float | 0.0f | Yes | yes |  | Yes |  |
-| `OverrideStructurePlatformPrevention` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `OxygenSwimSpeedStatMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `PerPlatformMaxStructuresMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `PlatformSaddleBuildAreaBoundsMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `PlayerCharacterFoodDrainMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `PlayerCharacterHealthRecoveryMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `PlayerCharacterStaminaDrainMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `PlayerCharacterWaterDrainMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `PlayerDamageMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `PlayerResistanceMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `PreventDiseases` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
+| `NonPermanentDiseases` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `OverrideOfficialDifficulty` | GameUserSettings.kt | Float | 0.0f | Yes | **no** |  | Yes |  |
+| `OverrideStructurePlatformPrevention` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `OxygenSwimSpeedStatMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `PerPlatformMaxStructuresMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `PlatformSaddleBuildAreaBoundsMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `PlayerCharacterFoodDrainMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `PlayerCharacterHealthRecoveryMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `PlayerCharacterStaminaDrainMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `PlayerCharacterWaterDrainMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `PlayerDamageMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `PlayerResistanceMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `PreventDiseases` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
 | `PreventDownloadDinos` | GameUserSettings.kt | Boolean | true | Yes | yes |  | Yes |  |
 | `PreventDownloadItems` | GameUserSettings.kt | Boolean | true | Yes | yes |  | Yes |  |
 | `PreventDownloadSurvivors` | GameUserSettings.kt | Boolean | true | Yes | yes |  | Yes |  |
-| `PreventMateBoost` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `PreventOfflinePvP` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `PreventOfflinePvPInterval` | GameUserSettings.kt | Float | 0.0f | Yes | yes |  | Yes |  |
-| `PreventSpawnAnimations` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `PreventTribeAlliances` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
+| `PreventMateBoost` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `PreventOfflinePvP` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `PreventOfflinePvPInterval` | GameUserSettings.kt | Float | 0.0f | Yes | **no** |  | Yes |  |
+| `PreventSpawnAnimations` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `PreventTribeAlliances` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
 | `PreventUploadDinos` | GameUserSettings.kt | Boolean | true | Yes | yes |  | Yes |  |
 | `PreventUploadItems` | GameUserSettings.kt | Boolean | true | Yes | yes |  | Yes |  |
 | `PreventUploadSurvivors` | GameUserSettings.kt | Boolean | true | Yes | yes |  | Yes |  |
-| `ProximityChat` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `PvEStructureDecayPeriodMultiplier` | GameUserSettings.kt | Float | 1.0f | Unknown | yes | yes | Yes |  |
-| `PvPStructureDecay` | GameUserSettings.kt | Boolean | false | Unknown | yes | yes | Yes |  |
-| `PvEAllowStructuresAtSupplyDrops` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `PvEDinoDecayPeriodMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `PvPDinoDecay` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `RaidDinoCharacterFoodDrainMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `RandomSupplyCratePoints` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
+| `ProximityChat` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `PvEStructureDecayPeriodMultiplier` | GameUserSettings.kt | Float | 1.0f | Unknown | **no** | yes | Yes |  |
+| `PvPStructureDecay` | GameUserSettings.kt | Boolean | false | Unknown | **no** | yes | Yes |  |
+| `PvEAllowStructuresAtSupplyDrops` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `PvEDinoDecayPeriodMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `PvPDinoDecay` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `RaidDinoCharacterFoodDrainMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `RandomSupplyCratePoints` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
 | `RCONServerGameLogBuffer` | GameUserSettings.kt | Int | 600 | Yes | yes |  | Yes |  |
-| `ResourcesRespawnPeriodMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `ServerCrosshair` | GameUserSettings.kt | Boolean | true | Yes | yes |  | Yes |  |
-| `ServerEnableMeshChecking` | GameUserSettings.kt | Boolean | false | Unknown | yes | yes | Yes |  |
-| `ServerForceNoHUD` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `ServerHardcore` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `serverPVE` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
+| `ResourcesRespawnPeriodMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `ServerCrosshair` | GameUserSettings.kt | Boolean | true | Yes | **no** |  | Yes |  |
+| `ServerEnableMeshChecking` | GameUserSettings.kt | Boolean | false | Unknown | **no** | yes | Yes |  |
+| `ServerForceNoHUD` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `ServerHardcore` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `serverPVE` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
 | `SessionName` | GameUserSettings.kt | String | "Server hosted by JensvandeWiel/ArkAscendedServerManager" | Yes | yes |  | Yes |  |
-| `ShowFloatingDamageText` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `ShowMapPlayerLocation` | GameUserSettings.kt | Boolean | true | Yes | yes |  | Yes |  |
-| `StructurePickupHoldDuration` | GameUserSettings.kt | Float | 0.5f | Yes | yes |  | Yes |  |
-| `StructurePickupTimeAfterPlacement` | GameUserSettings.kt | Float | 30.0f | Yes | yes |  | Yes |  |
-| `StructurePreventResourceRadiusMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `StructureResistanceMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `TamedDinoDamageMultiplier` | GameUserSettings.kt | Float | 1.0f | Unknown | yes | yes | Yes |  |
-| `TamedDinoResistanceMultiplier` | GameUserSettings.kt | Float | 1.0f | Unknown | yes | yes | Yes |  |
-| `TamingSpeedMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | yes |  | Yes |  |
-| `TheMaxStructuresInRange` | GameUserSettings.kt | Int | 10500 | Yes | yes |  | Yes |  |
-| `TribeNameChangeCooldown` | GameUserSettings.kt | Int | 15 | Yes | yes |  | Yes |  |
+| `ShowFloatingDamageText` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `ShowMapPlayerLocation` | GameUserSettings.kt | Boolean | true | Yes | **no** |  | Yes |  |
+| `StructurePickupHoldDuration` | GameUserSettings.kt | Float | 0.5f | Yes | **no** |  | Yes |  |
+| `StructurePickupTimeAfterPlacement` | GameUserSettings.kt | Float | 30.0f | Yes | **no** |  | Yes |  |
+| `StructurePreventResourceRadiusMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `StructureResistanceMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `TamedDinoDamageMultiplier` | GameUserSettings.kt | Float | 1.0f | Unknown | **no** | yes | Yes |  |
+| `TamedDinoResistanceMultiplier` | GameUserSettings.kt | Float | 1.0f | Unknown | **no** | yes | Yes |  |
+| `TamingSpeedMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
+| `TheMaxStructuresInRange` | GameUserSettings.kt | Int | 10500 | Yes | **no** |  | Yes |  |
+| `TribeNameChangeCooldown` | GameUserSettings.kt | Int | 15 | Yes | **no** |  | Yes |  |
 | `TributeCharacterExpirationSeconds` | GameUserSettings.kt | Int? | null | Unknown | yes | yes | Yes |  |
 | `TributeDinoExpirationSeconds` | GameUserSettings.kt | Int? | null | Unknown | yes | yes | Yes |  |
 | `TributeItemExpirationSeconds` | GameUserSettings.kt | Int? | null | Unknown | yes | yes | Yes |  |
-| `UpdateAllowedCheatersInterval` | GameUserSettings.kt | Float | 600.0f | Yes | yes |  | Yes |  |
-| `UseCharacterTracker` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `XPMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | yes |  | Yes |  |
+| `UpdateAllowedCheatersInterval` | GameUserSettings.kt | Float | 600.0f | Yes | **no** |  | Yes |  |
+| `UseCharacterTracker` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `XPMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
 | `ActiveEvent` | Settings.kt | String? | null | Yes | yes |  | Yes |  |
 | `ServerAdminPassword` | Settings.kt | String | getRandomString() | - | yes |  |  | not in wiki table |
-| `AltSaveDirectoryName` | Settings.kt | String? | null | Yes | yes |  | Yes |  |
-| `AlwaysTickDedicatedSkeletalMeshes` | Settings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `AutoDestroyStructures` | Settings.kt | Boolean | false | Yes | yes |  | Yes |  |
+| `AltSaveDirectoryName` | Settings.kt | String? | null | Yes | **no** |  | Yes |  |
+| `AlwaysTickDedicatedSkeletalMeshes` | Settings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `AutoDestroyStructures` | Settings.kt | Boolean | false | Yes | **no** |  | Yes |  |
 | `ClusterDirOverride` | Settings.kt | String? | null | Yes | yes |  | Yes |  |
 | `clusterid` | Settings.kt | String? | null | Yes | yes |  | Yes |  |
-| `converttostore` | Settings.kt | Boolean | false | Yes | yes |  | Yes |  |
+| `converttostore` | Settings.kt | Boolean | false | Yes | **no** |  | Yes |  |
 | `culture` | Settings.kt | String? | null | Yes | yes |  | Yes |  |
-| `CustomNotificationURL` | Settings.kt | String? | null | Yes | yes |  | Yes |  |
+| `CustomNotificationURL` | Settings.kt | String? | null | Yes | **no** |  | Yes |  |
 | `DisableCustomCosmetics` | Settings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `DisableDupeLogDeletes` | Settings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `disabledinonetrangescaling` | Settings.kt | Boolean | false | Yes | yes |  | Yes |  |
+| `DisableDupeLogDeletes` | Settings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `disabledinonetrangescaling` | Settings.kt | Boolean | false | Yes | **no** |  | Yes |  |
 | `EasterColors` | Settings.kt | Boolean | false | Yes | yes |  | Yes |  |
 | `EnableIdlePlayerKick` | Settings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `ForceAllowCaveFlyers` | Settings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `ForceDupeLog` | Settings.kt | Boolean | false | Yes | yes |  | Yes |  |
+| `ForceAllowCaveFlyers` | Settings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `ForceDupeLog` | Settings.kt | Boolean | false | Yes | **no** |  | Yes |  |
 | `ForceRespawnDinos` | Settings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `forceuseperfthreads` | Settings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `GBUsageToForceRestart` | Settings.kt | Float? | null | Yes | yes |  | Yes |  |
-| `ignoredupeditems` | Settings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `ip` | Settings.kt | String? | null | Yes | yes |  | Yes |  |
-| `log` | Settings.kt | Boolean | false | Yes | yes |  | Yes |  |
+| `forceuseperfthreads` | Settings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `GBUsageToForceRestart` | Settings.kt | Float? | null | Yes | **no** |  | Yes |  |
+| `ignoredupeditems` | Settings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `ip` | Settings.kt | String? | null | Yes | **no** |  | Yes |  |
+| `log` | Settings.kt | Boolean | false | Yes | **no** |  | Yes |  |
 | `Map` | Settings.kt | String | "TheIsland_WP" | - | yes |  |  | not in wiki table |
-| `MaxNumOfSaveBackups` | Settings.kt | Int? | null | Unknown | yes | yes | Yes |  |
-| `MULTIHOME` | Settings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `NitradoQueryPort` | Settings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `NoAI` | Settings.kt | Boolean | false | Yes | yes |  | Yes |  |
+| `MaxNumOfSaveBackups` | Settings.kt | Int? | null | Unknown | **no** | yes | Yes |  |
+| `MULTIHOME` | Settings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `NitradoQueryPort` | Settings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `NoAI` | Settings.kt | Boolean | false | Yes | **no** |  | Yes |  |
 | `NoBattlEye` | Settings.kt | Boolean | false | Yes | yes |  | Yes |  |
 | `NoDinos` | Settings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `NoDinosExceptForcedSpawn` | Settings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `NoDinosExceptManualSpawn` | Settings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `NoDinosExceptStreamingSpawn` | Settings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `NoDinosExceptWaterSpawn` | Settings.kt | Boolean | false | Yes | yes |  | Yes |  |
+| `NoDinosExceptForcedSpawn` | Settings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `NoDinosExceptManualSpawn` | Settings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `NoDinosExceptStreamingSpawn` | Settings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `NoDinosExceptWaterSpawn` | Settings.kt | Boolean | false | Yes | **no** |  | Yes |  |
 | `NoGameAnalytics` | Settings.kt | Boolean | true | - | **no** |  |  | not in wiki table |
-| `NoHangDetection` | Settings.kt | Boolean | false | Unknown | yes | yes | Yes |  |
-| `noperfthreads` | Settings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `nosound` | Settings.kt | Boolean | false | Yes | yes |  | Yes |  |
+| `NoHangDetection` | Settings.kt | Boolean | false | Unknown | **no** | yes | Yes |  |
+| `noperfthreads` | Settings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `nosound` | Settings.kt | Boolean | false | Yes | **no** |  | Yes |  |
 | `NoTransferFromFiltering` | Settings.kt | Boolean | true | Yes | yes |  | Yes |  |
-| `noundermeshchecking` | Settings.kt | Boolean | false | Unknown | yes | yes | Yes |  |
-| `noundermeshkilling` | Settings.kt | Boolean | false | Unknown | yes | yes | Yes |  |
-| `NoWildBabies` | Settings.kt | Boolean | false | Yes | yes |  | Yes |  |
+| `noundermeshchecking` | Settings.kt | Boolean | false | Unknown | **no** | yes | Yes |  |
+| `noundermeshkilling` | Settings.kt | Boolean | false | Unknown | **no** | yes | Yes |  |
+| `NoWildBabies` | Settings.kt | Boolean | false | Yes | **no** |  | Yes |  |
 | `OldConsole` | Settings.kt | Boolean | true | - | **no** |  |  | not in wiki table |
-| `onethread` | Settings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `passivemods` | Settings.kt | List<String> | emptyList() | Yes | yes |  | Yes |  |
-| `PreventHibernation` | Settings.kt | Boolean | false | Unknown | yes | yes | Yes |  |
+| `onethread` | Settings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `passivemods` | Settings.kt | List<String> | emptyList() | Yes | **no** |  | Yes |  |
+| `PreventHibernation` | Settings.kt | Boolean | false | Unknown | **no** | yes | Yes |  |
 | `QueryPort` | Settings.kt | Int | 27015 | - | yes | yes |  | not in wiki table |
 | `RCONEnabled` | Settings.kt | Boolean | true | - | yes | yes |  | not in wiki table |
 | `RCONPort` | Settings.kt | Int | 27020 | - | yes |  |  | not in wiki table |
-| `servergamelog` | Settings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `servergamelogincludetribelogs` | Settings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `ServerIP` | Settings.kt | String? | null | Yes | yes |  | Yes |  |
+| `servergamelog` | Settings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `servergamelogincludetribelogs` | Settings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `ServerIP` | Settings.kt | String? | null | Yes | **no** |  | Yes |  |
 | `ServerPassword` | Settings.kt | String? | null | - | yes |  |  | not in wiki table |
-| `ServerPlatform` | Settings.kt | String? | null | Yes | yes |  | Yes |  |
+| `ServerPlatform` | Settings.kt | String? | null | Yes | **no** |  | Yes |  |
 | `Port` | Settings.kt | Int | 7777 | Yes | yes |  | Yes |  |
-| `ServerRCONOutputTribeLogs` | Settings.kt | Boolean | false | Yes | yes |  | Yes |  |
+| `ServerRCONOutputTribeLogs` | Settings.kt | Boolean | false | Yes | **no** |  | Yes |  |
 | `WinLiveMaxPlayers` | Settings.kt | Int | 70 | Yes | yes |  | Yes |  |
-| `StasisKeepControllers` | Settings.kt | Boolean | false | Yes | yes |  | Yes |  |
+| `StasisKeepControllers` | Settings.kt | Boolean | false | Yes | **no** |  | Yes |  |
 | `UseDynamicConfig` | Settings.kt | Boolean | false | Yes | yes |  | Yes |  |
 | `ServerUseEventColors` | Settings.kt | Boolean | false | Yes | yes |  | Yes |  |
-| `UseItemDupeCheck` | Settings.kt | Boolean | false | Unknown | yes | yes | Yes |  |
-| `usestore` | Settings.kt | Boolean | false | Yes | yes |  | Yes |  |
+| `UseItemDupeCheck` | Settings.kt | Boolean | false | Unknown | **no** | yes | Yes |  |
+| `usestore` | Settings.kt | Boolean | false | Yes | **no** |  | Yes |  |
 
 ## Missing, ASA=Yes (scalar)
 

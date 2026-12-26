@@ -28,6 +28,7 @@ class OptionSearchNavigation(
     var targetToken: Int by mutableIntStateOf(0)
         private set
     var viewportTop: Int by mutableIntStateOf(0)
+    var lazyKeyIndex: Map<String, Int> by mutableStateOf(emptyMap())
 
     fun select(
         tabName: String,
