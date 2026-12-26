@@ -95,7 +95,9 @@ def verify(lockfile: Path, root: Path, files: list[str]) -> list[str]:
             continue
         actual = sha256_file(target)
         if actual != expected[rel]:
-            errors.append(f"Guard file modified: {rel} (expected {expected[rel][:12]}, got {actual[:12]})")
+            errors.append(
+                f"Guard file modified: {rel} (expected {expected[rel][:12]}, got {actual[:12]})"
+            )
     return errors
 
 
