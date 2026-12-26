@@ -127,9 +127,7 @@ def parse_ini_file(path: Path, ini_file_name: str) -> list[dict]:
             if not prop or not declaration:
                 continue
             kind = "ARRAY" if "@IniArray" in chunk else "PROPERTY"
-            options.append(
-                option(prop.group(1), ini_file_name, section, chunk, declaration, kind)
-            )
+            options.append(option(prop.group(1), ini_file_name, section, chunk, declaration, kind))
     return options
 
 
