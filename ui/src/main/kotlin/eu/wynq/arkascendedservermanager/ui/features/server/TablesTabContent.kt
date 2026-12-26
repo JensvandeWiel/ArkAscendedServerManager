@@ -5,6 +5,7 @@ package eu.wynq.arkascendedservermanager.ui.features.server
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import arkascendedservermanager.ui.generated.resources.Res
 import arkascendedservermanager.ui.generated.resources.server_details_tables_catalog_info
@@ -35,6 +36,7 @@ import arkascendedservermanager.ui.generated.resources.server_details_tables_wil
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import eu.wynq.arkascendedservermanager.core.catalog.ArkCatalogs
 import eu.wynq.arkascendedservermanager.ui.components.LazyOptionList
+import eu.wynq.arkascendedservermanager.ui.features.server.search.customTabSearchIndex
 import eu.wynq.arkascendedservermanager.ui.features.server.tables.ClassMultiplierTable
 import eu.wynq.arkascendedservermanager.ui.features.server.tables.DinoSpawnWeightTable
 import eu.wynq.arkascendedservermanager.ui.features.server.tables.EngramAutoUnlockTable
@@ -53,12 +55,55 @@ import org.jetbrains.jewel.ui.component.GroupHeader
 import org.jetbrains.jewel.ui.component.InfoText
 import org.jetbrains.jewel.ui.component.Text
 
+/** Item position of each searchable label key in the list below. */
+internal val tablesSearchItems: Map<String, Int> =
+    mapOf(
+        "server_details_tables_harvest_resource_label" to 5,
+        "server_details_tables_engram_overrides_label" to 6,
+        "server_details_tables_prevent_breeding_label" to 7,
+        "server_details_tables_teleports_label" to 8,
+        "server_details_tables_exclude_items_label" to 9,
+        "server_details_tables_wild_damage_label" to 11,
+        "server_details_tables_wild_resistance_label" to 12,
+        "server_details_tables_tamed_damage_label" to 13,
+        "server_details_tables_tamed_resistance_label" to 14,
+        "server_details_tables_tamed_speed_label" to 15,
+        "server_details_tables_tamed_stamina_label" to 16,
+        "server_details_tables_dino_spawns_label" to 17,
+        "server_details_tables_npc_replacements_label" to 18,
+        "server_details_tables_prevent_tame_label" to 19,
+        "server_details_tables_stack_overrides_label" to 20,
+        "server_details_tables_engram_auto_unlocks_label" to 21,
+        "server_details_tables_engram_index_overrides_label" to 22,
+        "server_details_tables_level_engram_points_label" to 23,
+        "server_details_tables_item_stat_clamps_label" to 24,
+        "server_details_tables_enable_item_stat_clamps_label" to 24,
+        "server_details_tables_mutagen_label" to 25,
+        "server_details_tables_enable_mutagen_label" to 25,
+        "server_details_tables_mutagen_bred_label" to 26,
+        "server_details_player_per_level_health_label" to 25,
+        "server_details_player_per_level_stamina_label" to 25,
+        "server_details_player_per_level_torpidity_label" to 25,
+        "server_details_player_per_level_oxygen_label" to 25,
+        "server_details_player_per_level_food_label" to 25,
+        "server_details_player_per_level_water_label" to 25,
+        "server_details_player_per_level_temperature_label" to 25,
+        "server_details_player_per_level_weight_label" to 25,
+        "server_details_player_per_level_melee_damage_label" to 25,
+        "server_details_player_per_level_movement_speed_label" to 25,
+        "server_details_player_per_level_fortitude_label" to 25,
+        "server_details_player_per_level_crafting_speed_label" to 25,
+    )
+
 @Composable
 fun TablesTabContent(component: ServerComponent) {
     val model = component.model.subscribeAsState().value
 
+    val searchIndex =
+        remember { customTabSearchIndex(ServerDetailsTab.TABLES) { tablesSearchItems[it.key] } }
+
     model.server?.run {
-        LazyOptionList {
+        LazyOptionList(searchIndex = searchIndex) {
             item(key = "tables_0") {
                 GroupHeader(stringResource(Res.string.server_details_tables_tab))
             }

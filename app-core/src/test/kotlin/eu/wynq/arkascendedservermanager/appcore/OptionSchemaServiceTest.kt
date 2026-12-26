@@ -31,6 +31,15 @@ class OptionSchemaServiceTest {
         assertTrue(schema.options.any { it.file == "Game.ini" && it.key == "GenericXPMultiplier" })
         assertTrue(schema.options.any { it.file == "LaunchArgs" && it.key == "Port" })
 
+        val types = schema.options.associate { it.field to it.type }
+        assertEquals("Map<Int, Float>?", types["playerBaseStatMultipliers"])
+        assertEquals("Map<Int, Float>?", types["perLevelStatsMultiplierPlayer"])
+        assertEquals("Map<Int, Float>?", types["perLevelStatsMultiplierDinoWild"])
+        assertEquals("Map<Int, Int>?", types["itemStatClamps"])
+        assertEquals("Map<Int, Int>?", types["mutagenLevelBoost"])
+        assertEquals("Map<Int, Int>?", types["mutagenLevelBoostBred"])
+        assertEquals("List<EngramOverride>", types["overrideNamedEngramEntries"])
+
         val encoded = Json.encodeToString(schema)
         assertEquals(schema, Json.decodeFromString(encoded))
     }

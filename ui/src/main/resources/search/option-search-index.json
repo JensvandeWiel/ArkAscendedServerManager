@@ -2,471 +2,659 @@
   {
     "tab": "CONFIG_EDITOR",
     "label": "Game.ini",
-    "hint": null
+    "hint": null,
+    "key": "config_editor_game_ini_label",
+    "source": "ConfigEditorTabContent"
   },
   {
     "tab": "CONFIG_EDITOR",
     "label": "GameUserSettings.ini",
-    "hint": null
+    "hint": null,
+    "key": "config_editor_game_user_settings_ini_label",
+    "source": "ConfigEditorTabContent"
   },
   {
     "tab": "GENERAL",
     "label": "Active mod map ID",
-    "hint": "CurseForge mod ID of the map to load, for modded maps. Leave empty for official maps."
+    "hint": "CurseForge mod ID of the map to load, for modded maps. Leave empty for official maps.",
+    "key": "server_details_active_map_mod_label",
+    "source": "MapAndModsSection"
   },
   {
     "tab": "GENERAL",
     "label": "Admin password:",
-    "hint": "The password users must enter to execute admin/cheat commands on the server. If this is not set, anyone can use cheats."
+    "hint": "The password users must enter to execute admin/cheat commands on the server. If this is not set, anyone can use cheats.",
+    "key": "server_details_admin_password_label",
+    "source": "NameAndPasswordsSection"
   },
   {
     "tab": "GENERAL",
     "label": "Auto save period (minutes)",
-    "hint": "Set how often the server will automatically save the game. Setting it to a very low value may impact performance, setting this to 0 will cause constant saving."
+    "hint": "Set how often the server will automatically save the game. Setting it to a very low value may impact performance, setting this to 0 will cause constant saving.",
+    "key": "server_details_auto_save_period_label",
+    "source": "SavesSection"
   },
   {
     "tab": "GENERAL",
     "label": "Cluster Directory Override",
-    "hint": "The location where cluster data like player and item uploads are stored (This field is used by ark to group servers together)"
+    "hint": "The location where cluster data like player and item uploads are stored (This field is used by ark to group servers together)",
+    "key": "server_details_cluster_dir_override_label",
+    "source": "ClusterSection"
   },
   {
     "tab": "GENERAL",
     "label": "Cluster ID",
-    "hint": "Cluster ID is automatically set based on the selected cluster. (This field is used by ark to group servers together)"
+    "hint": "Cluster ID is automatically set based on the selected cluster. (This field is used by ark to group servers together)",
+    "key": "server_details_cluster_id_label",
+    "source": "ClusterSection"
   },
   {
     "tab": "GENERAL",
     "label": "Cluster:",
-    "hint": null
+    "hint": null,
+    "key": "server_details_cluster_label",
+    "source": "ClusterSection"
   },
   {
     "tab": "GENERAL",
     "label": "Custom Live Tuning URL",
-    "hint": "Direct link to the live tuning file."
+    "hint": "Direct link to the live tuning file.",
+    "key": "server_details_custom_live_tuning_url_label",
+    "source": "ServerOptionsSection"
   },
   {
     "tab": "GENERAL",
     "label": "Difficulty offset",
-    "hint": "Scales wild creature levels. 1.0 is the default; lower values make the world easier. Use Game.ini OverrideOfficialDifficulty when you need an exact level cap."
+    "hint": "Scales wild creature levels. 1.0 is the default; lower values make the world easier. Use Game.ini OverrideOfficialDifficulty when you need an exact level cap.",
+    "key": "server_details_difficulty_offset_label",
+    "source": "MapAndModsSection"
   },
   {
     "tab": "GENERAL",
     "label": "Disable BattlEye",
-    "hint": "Disable BattlEye on the server. This will also disable BattlEye on the client."
+    "hint": "Disable BattlEye on the server. This will also disable BattlEye on the client.",
+    "key": "server_details_disable_battleye_label",
+    "source": "ServerOptionsSection"
   },
   {
     "tab": "GENERAL",
     "label": "Disable Custom Cosmetics",
-    "hint": "Disables the Custom Cosmetic system (allowing players to use and display special mods that should only be skins and will be downloaded automatically by the connected clients)."
+    "hint": "Disables the Custom Cosmetic system (allowing players to use and display special mods that should only be skins and will be downloaded automatically by the connected clients).",
+    "key": "server_details_disable_custom_cosmetics_label",
+    "source": "ServerOptionsSection"
   },
   {
     "tab": "GENERAL",
     "label": "Duration (seconds)",
-    "hint": "Set how long the Message of the Day will be shown to players."
+    "hint": "Set how long the Message of the Day will be shown to players.",
+    "key": "server_details_motd_duration_label",
+    "source": "MotdSection"
   },
   {
     "tab": "GENERAL",
     "label": "Easter Colors",
-    "hint": "Chance for Easter colors when creatures spawn."
+    "hint": "Chance for Easter colors when creatures spawn.",
+    "key": "server_details_easter_colors_label",
+    "source": "ServerOptionsSection"
   },
   {
     "tab": "GENERAL",
     "label": "Enable idle player kick",
-    "hint": "If enabled, idle players will be kicked from the server after a specified amount of time."
+    "hint": "If enabled, idle players will be kicked from the server after a specified amount of time.",
+    "key": "server_details_idle_player_kick_enabled_label",
+    "source": "ServerOptionsSection"
   },
   {
     "tab": "GENERAL",
     "label": "Enable Tribute Downloads",
-    "hint": "If enabled, this will allow downloading external survivors, items, and dinos into your server."
+    "hint": "If enabled, this will allow downloading external survivors, items, and dinos into your server.",
+    "key": "server_details_enable_tribute_downloads_label",
+    "source": "TributeDownloadSection"
   },
   {
     "tab": "GENERAL",
     "label": "Force Respawn Dinos (On server launch)",
-    "hint": "Launch with this command to destroy all wild creatures on server start-up. Note: this will only destroy wild creatures that are not currently tamed."
+    "hint": "Launch with this command to destroy all wild creatures on server start-up. Note: this will only destroy wild creatures that are not currently tamed.",
+    "key": "server_details_force_respawn_dinos_label",
+    "source": "ServerOptionsSection"
   },
   {
     "tab": "GENERAL",
     "label": "Foreign Dino Downloads",
-    "hint": "If enabled, this allows non-native creatures tribute downloads on Aberration."
+    "hint": "If enabled, this allows non-native creatures tribute downloads on Aberration.",
+    "key": "server_details_foreign_dino_downloads_label",
+    "source": "TributeDownloadSection"
   },
   {
     "tab": "GENERAL",
     "label": "Map:",
-    "hint": "The map your server will load. Make sure to use the correct map name, otherwise your server might not start."
+    "hint": "The map your server will load. Make sure to use the correct map name, otherwise your server might not start.",
+    "key": "server_details_map_label",
+    "source": "MapAndModsSection"
   },
   {
     "tab": "GENERAL",
     "label": "Max Tribute Dino Uploads",
-    "hint": "Limits number of dinosaurs that can be uploaded in a tribute. Default is 20. Range is 20-100."
+    "hint": "Limits number of dinosaurs that can be uploaded in a tribute. Default is 20. Range is 20-100.",
+    "key": "server_details_max_tribute_dino_uploads_label",
+    "source": "ClusterTributeSection"
   },
   {
     "tab": "GENERAL",
     "label": "Max Tribute Item Uploads",
-    "hint": "Limits number of items that can be uploaded in a tribute. Default is 50. Range is 50-100."
+    "hint": "Limits number of items that can be uploaded in a tribute. Default is 50. Range is 50-100.",
+    "key": "server_details_max_tribute_item_uploads_label",
+    "source": "ClusterTributeSection"
   },
   {
     "tab": "GENERAL",
     "label": "Message",
-    "hint": "This message will be shown to players as a welcome message when they join the server."
+    "hint": "This message will be shown to players as a welcome message when they join the server.",
+    "key": "server_details_motd_message_label",
+    "source": "MotdSection"
   },
   {
     "tab": "GENERAL",
     "label": "Minimum dino re-upload interval (seconds)",
-    "hint": "Cool-down between allowed creature re-uploads, in seconds. 43200 is 12 hours (official servers). Leave unchecked to use ARK's default."
+    "hint": "Cool-down between allowed creature re-uploads, in seconds. 43200 is 12 hours (official servers). Leave unchecked to use ARK's default.",
+    "key": "server_details_minimum_dino_reupload_interval_label",
+    "source": "ClusterTributeSection"
   },
   {
     "tab": "GENERAL",
     "label": "Mods (CurseForge IDs, comma separated):",
-    "hint": "CurseForge mod project IDs, comma separated with no spaces. The left-most mod has the highest priority. Stored in GameUserSettings.ini as ActiveMods and always mirrored to -mods on the launch line."
+    "hint": "CurseForge mod project IDs, comma separated with no spaces. The left-most mod has the highest priority. Stored in GameUserSettings.ini as ActiveMods and always mirrored to -mods on the launch line.",
+    "key": "server_details_mods_label",
+    "source": "MapAndModsSection"
   },
   {
     "tab": "GENERAL",
     "label": "No Dinos",
-    "hint": "Prevents wild creatures from being spawned. Enabling this option will make the following options unusable: -NoDinosExceptForcedSpawn, -NoDinosExceptStreamingSpawn, -NoDinosExceptManualSpawn and -NoDinosExceptWaterSpawn."
+    "hint": "Prevents wild creatures from being spawned. Enabling this option will make the following options unusable: -NoDinosExceptForcedSpawn, -NoDinosExceptStreamingSpawn, -NoDinosExceptManualSpawn and -NoDinosExceptWaterSpawn.",
+    "key": "server_details_no_dinos_label",
+    "source": "ServerOptionsSection"
   },
   {
     "tab": "GENERAL",
     "label": "No Dinosaur Downloads",
-    "hint": "If enabled, this will prevent downloading dinosaurs from the server."
+    "hint": "If enabled, this will prevent downloading dinosaurs from the server.",
+    "key": "server_details_no_dinosaur_downloads_label",
+    "source": "TributeDownloadSection"
   },
   {
     "tab": "GENERAL",
     "label": "No Dinosaur Uploads",
-    "hint": "If enabled, this will prevent uploading dinosaurs."
+    "hint": "If enabled, this will prevent uploading dinosaurs.",
+    "key": "server_details_no_dinosaur_uploads_label",
+    "source": "TributeUploadSection"
   },
   {
     "tab": "GENERAL",
     "label": "No Item Downloads",
-    "hint": "If enabled, this will prevent downloading items from the server."
+    "hint": "If enabled, this will prevent downloading items from the server.",
+    "key": "server_details_no_item_downloads_label",
+    "source": "TributeDownloadSection"
   },
   {
     "tab": "GENERAL",
     "label": "No Item Uploads",
-    "hint": "If enabled, this will prevent uploading items."
+    "hint": "If enabled, this will prevent uploading items.",
+    "key": "server_details_no_item_uploads_label",
+    "source": "TributeUploadSection"
   },
   {
     "tab": "GENERAL",
     "label": "No Survivor Downloads",
-    "hint": "If enabled, this will prevent downloading survivors from the server."
+    "hint": "If enabled, this will prevent downloading survivors from the server.",
+    "key": "server_details_no_survivor_downloads_label",
+    "source": "TributeDownloadSection"
   },
   {
     "tab": "GENERAL",
     "label": "No Survivor Uploads",
-    "hint": "If enabled, this will prevent uploading survivors."
+    "hint": "If enabled, this will prevent uploading survivors.",
+    "key": "server_details_no_survivor_uploads_label",
+    "source": "TributeUploadSection"
   },
   {
     "tab": "GENERAL",
     "label": "No Transfer From Filtering",
-    "hint": "Prevents ARK Data usage between single player and servers that do not have a cluster ID. Even with a cluster ID set, keep this enabled to fully disable code paths that allow it."
+    "hint": "Prevents ARK Data usage between single player and servers that do not have a cluster ID. Even with a cluster ID set, keep this enabled to fully disable code paths that allow it.",
+    "key": "server_details_no_transfer_from_filtering_label",
+    "source": "ClusterTributeSection"
   },
   {
     "tab": "GENERAL",
     "label": "Official map",
-    "hint": "Pick a stock ASA map, or type a custom/mod map below."
+    "hint": "Pick a stock ASA map, or type a custom/mod map below.",
+    "key": "server_details_official_map_label",
+    "source": "MapAndModsSection"
   },
   {
     "tab": "GENERAL",
     "label": "Override Dino Upload Expiration (minutes)",
-    "hint": "Set, in minutes, the expiration timer for uploaded dinosaurs in ARK Data. If set to 0 or lower, the server will revert to default. Warning: do not set this option to an extremely high value; it can overflow and may cause upload time checks to fail and ARK Data to be deleted."
+    "hint": "Set, in minutes, the expiration timer for uploaded dinosaurs in ARK Data. If set to 0 or lower, the server will revert to default. Warning: do not set this option to an extremely high value; it can overflow and may cause upload time checks to fail and ARK Data to be deleted.",
+    "key": "server_details_override_dino_upload_expiration_label",
+    "source": "ClusterTributeSection"
   },
   {
     "tab": "GENERAL",
     "label": "Override Item Upload Expiration (minutes)",
-    "hint": "Set, in minutes, the expiration timer for uploaded items in ARK Data. If set to 0 or lower, the server will revert to default. Warning: do not set this option to an extremely high value; it can overflow and may cause upload time checks to fail and ARK Data to be deleted."
+    "hint": "Set, in minutes, the expiration timer for uploaded items in ARK Data. If set to 0 or lower, the server will revert to default. Warning: do not set this option to an extremely high value; it can overflow and may cause upload time checks to fail and ARK Data to be deleted.",
+    "key": "server_details_override_item_upload_expiration_label",
+    "source": "ClusterTributeSection"
   },
   {
     "tab": "GENERAL",
     "label": "Override Survivor Upload Expiration (minutes)",
-    "hint": "Enable to write tribute character expiration in minutes. Warning: do not set this option to an extremely high value; it can overflow and may cause upload time checks to fail and ARK Data to be deleted."
+    "hint": "Enable to write tribute character expiration in minutes. Warning: do not set this option to an extremely high value; it can overflow and may cause upload time checks to fail and ARK Data to be deleted.",
+    "key": "server_details_override_survivor_upload_expiration_label",
+    "source": "ClusterTributeSection"
   },
   {
     "tab": "GENERAL",
     "label": "Peer port:",
-    "hint": "Peer port (always Game port +1), used for connecting to the server from the client."
+    "hint": "Peer port (always Game port +1), used for connecting to the server from the client.",
+    "key": "server_details_peer_port_label",
+    "source": "PortsSection"
   },
   {
     "tab": "GENERAL",
     "label": "Query port:",
-    "hint": "The port Steam uses to communicate with your server. Default is 27015. Change this and Server Port if you wish to host multiple servers on one machine."
+    "hint": "The port Steam uses to communicate with your server. Default is 27015. Change this and Server Port if you wish to host multiple servers on one machine.",
+    "key": "server_details_query_port_label",
+    "source": "PortsSection"
   },
   {
     "tab": "GENERAL",
     "label": "RCON",
-    "hint": "Enable RCON (Remote Console) for this server. This allows you to execute admin/cheat commands on the server."
+    "hint": "Enable RCON (Remote Console) for this server. This allows you to execute admin/cheat commands on the server.",
+    "key": "server_details_rcon_label",
+    "source": "PortsSection"
   },
   {
     "tab": "GENERAL",
     "label": "RCON port:",
-    "hint": "The port that RCON will use on your server."
+    "hint": "The port that RCON will use on your server.",
+    "key": "server_details_rcon_port_label",
+    "source": "PortsSection"
   },
   {
     "tab": "GENERAL",
     "label": "RCON Server Game Log Buffer",
-    "hint": "Determines how many lines of game logs are send over the RCON."
+    "hint": "Determines how many lines of game logs are send over the RCON.",
+    "key": "server_details_rcon_server_game_log_buffer_label",
+    "source": "PortsSection"
   },
   {
     "tab": "GENERAL",
     "label": "Server Locale",
-    "hint": "Override the server locale. This does not affect the client locale."
+    "hint": "Override the server locale. This does not affect the client locale.",
+    "key": "server_details_server_locale_label",
+    "source": "ServerOptionsSection"
   },
   {
     "tab": "GENERAL",
     "label": "Server name:",
-    "hint": "Public name of the server"
+    "hint": "Public name of the server",
+    "key": "server_details_server_name_label",
+    "source": "NameAndPasswordsSection"
   },
   {
     "tab": "GENERAL",
     "label": "Server password:",
-    "hint": "The password users must enter in order to access the server. If this is set, only people who know the password can access your server."
+    "hint": "The password users must enter in order to access the server. If this is set, only people who know the password can access your server.",
+    "key": "server_details_server_password_label",
+    "source": "NameAndPasswordsSection"
   },
   {
     "tab": "GENERAL",
     "label": "Server port:",
-    "hint": "The port users will use to connect to your server. Default is 7777. Change this and Query Port if you wish to host multiple servers on one machine."
+    "hint": "The port users will use to connect to your server. Default is 7777. Change this and Query Port if you wish to host multiple servers on one machine.",
+    "key": "server_details_server_port_label",
+    "source": "PortsSection"
   },
   {
     "tab": "GENERAL",
     "label": "Slots:",
-    "hint": "Sets the maximum number of players which can join this server."
+    "hint": "Sets the maximum number of players which can join this server.",
+    "key": "server_details_slots_label",
+    "source": "ServerOptionsSection"
   },
   {
     "tab": "GENERAL",
     "label": "Use dynamic config",
-    "hint": "Enables the use of the dynamic config"
+    "hint": "Enables the use of the dynamic config",
+    "key": "server_details_use_dynamic_config_label",
+    "source": "ServerOptionsSection"
   },
   {
     "tab": "GENERAL",
     "label": "Use event colors",
-    "hint": "Enables event colors."
+    "hint": "Enables event colors.",
+    "key": "server_details_use_event_colors_label",
+    "source": "ServerOptionsSection"
   },
   {
     "tab": "INFO",
     "label": "API Update Status:",
-    "hint": null
+    "hint": null,
+    "key": "server_details_api_update_status_label",
+    "source": "InfoTabContent"
   },
   {
     "tab": "INFO",
     "label": "API Version:",
-    "hint": null
+    "hint": null,
+    "key": "server_details_api_version_label",
+    "source": "InfoTabContent"
   },
   {
     "tab": "INFO",
     "label": "Installation status:",
-    "hint": null
+    "hint": null,
+    "key": "server_details_installation_status_label",
+    "source": "InfoTabContent"
   },
   {
     "tab": "INFO",
     "label": "Overseer Update Status:",
-    "hint": null
+    "hint": null,
+    "key": "server_details_overseer_update_status_label",
+    "source": "InfoTabContent"
   },
   {
     "tab": "INFO",
     "label": "Overseer Version:",
-    "hint": null
+    "hint": null,
+    "key": "server_details_overseer_version_label",
+    "source": "InfoTabContent"
   },
   {
     "tab": "INFO",
     "label": "Status:",
-    "hint": null
+    "hint": null,
+    "key": "server_details_power_state_label",
+    "source": "InfoTabContent"
   },
   {
     "tab": "INFO",
     "label": "Update Status:",
-    "hint": null
+    "hint": null,
+    "key": "server_details_update_status_label",
+    "source": "InfoTabContent"
   },
   {
     "tab": "INFO",
     "label": "Version:",
-    "hint": null
+    "hint": null,
+    "key": "server_details_version_label",
+    "source": "InfoTabContent"
   },
   {
     "tab": "PROFILE",
     "label": "Enable ASA API",
-    "hint": "Enables Ark Ascended Server API, which allows the use of plugins. These are not the same as mods. Requires reinstall."
+    "hint": "Enables Ark Ascended Server API, which allows the use of plugins. These are not the same as mods. Requires reinstall.",
+    "key": "server_details_asa_api_label",
+    "source": "ProfileTabContent"
   },
   {
     "tab": "PROFILE",
     "label": "Installation path:",
-    "hint": "Path to the server installation folder, changing this will not move the existing installation."
+    "hint": "Path to the server installation folder, changing this will not move the existing installation.",
+    "key": "server_details_installation_path_label",
+    "source": "ProfileTabContent"
   },
   {
     "tab": "PROFILE",
     "label": "Profile name:",
-    "hint": null
+    "hint": null,
+    "key": "server_details_profile_name_label",
+    "source": "ProfileTabContent"
   },
   {
     "tab": "TABLES",
     "label": "Bred mutagen level boosts",
-    "hint": "Extra bred levels per stat when a creature uses mutagen. Values are stat IDs 0-11."
+    "hint": "Extra bred levels per stat when a creature uses mutagen. Values are stat IDs 0-11.",
+    "key": "server_details_tables_mutagen_bred_label",
+    "source": "TablesTabContent"
   },
   {
     "tab": "TABLES",
     "label": "Cheat teleport locations",
-    "hint": "Named teleport points for the in-game teleport cheat. Coordinates are map world coordinates."
+    "hint": "Named teleport points for the in-game teleport cheat. Coordinates are map world coordinates.",
+    "key": "server_details_tables_teleports_label",
+    "source": "MiscTables"
   },
   {
     "tab": "TABLES",
     "label": "Crafting Speed",
-    "hint": "Specifies multiplier for crafting speed gained per level. Higher values increase Crafting Speed faster; lower values increase Crafting Speed slower."
+    "hint": "Specifies multiplier for crafting speed gained per level. Higher values increase Crafting Speed faster; lower values increase Crafting Speed slower.",
+    "key": "server_details_player_per_level_crafting_speed_label",
+    "source": "ItemAndStatTables"
   },
   {
     "tab": "TABLES",
     "label": "Dino spawn weight multipliers",
-    "hint": "DinoNameTag from the spawn entries page (for example Rex). Weight and limit percentages are multipliers; 1.0 is the default."
+    "hint": "DinoNameTag from the spawn entries page (for example Rex). Weight and limit percentages are multipliers; 1.0 is the default.",
+    "key": "server_details_tables_dino_spawns_label",
+    "source": "DinoTables"
   },
   {
     "tab": "TABLES",
     "label": "Enable item stat clamps",
-    "hint": null
+    "hint": null,
+    "key": "server_details_tables_enable_item_stat_clamps_label",
+    "source": "ItemAndStatTables"
   },
   {
     "tab": "TABLES",
     "label": "Enable mutagen level boosts",
-    "hint": null
+    "hint": null,
+    "key": "server_details_tables_enable_mutagen_label",
+    "source": "ItemAndStatTables"
   },
   {
     "tab": "TABLES",
     "label": "Engram auto-unlocks",
-    "hint": "Automatically unlock an engram at the given level. Use the EngramEntry_... classname."
+    "hint": "Automatically unlock an engram at the given level. Use the EngramEntry_... classname.",
+    "key": "server_details_tables_engram_auto_unlocks_label",
+    "source": "EngramTables"
   },
   {
     "tab": "TABLES",
     "label": "Engram overrides",
-    "hint": "Override an engram's level, cost, visibility and prerequisite requirements. Use the EngramEntry_... classname."
+    "hint": "Override an engram's level, cost, visibility and prerequisite requirements. Use the EngramEntry_... classname.",
+    "key": "server_details_tables_engram_overrides_label",
+    "source": "EngramTables"
   },
   {
     "tab": "TABLES",
     "label": "Excluded item indices",
-    "hint": "Item IDs excluded from supply crates. One item ID per row."
+    "hint": "Item IDs excluded from supply crates. One item ID per row.",
+    "key": "server_details_tables_exclude_items_label",
+    "source": "TablesTabContent"
   },
   {
     "tab": "TABLES",
     "label": "Food",
-    "hint": "Specifies multiplier for food gained per level. Higher values increase Food faster; lower values increase Food slower."
+    "hint": "Specifies multiplier for food gained per level. Higher values increase Food faster; lower values increase Food slower.",
+    "key": "server_details_player_per_level_food_label",
+    "source": "ItemAndStatTables"
   },
   {
     "tab": "TABLES",
     "label": "Fortitude",
-    "hint": "Specifies multiplier for fortitude gained per level. Higher values increase Fortitude faster; lower values increase Fortitude slower."
+    "hint": "Specifies multiplier for fortitude gained per level. Higher values increase Fortitude faster; lower values increase Fortitude slower.",
+    "key": "server_details_player_per_level_fortitude_label",
+    "source": "ItemAndStatTables"
   },
   {
     "tab": "TABLES",
     "label": "Harvest resource multipliers",
-    "hint": "One row per resource item class (for example PrimalItemResource_Thatch_C)."
+    "hint": "One row per resource item class (for example PrimalItemResource_Thatch_C).",
+    "key": "server_details_tables_harvest_resource_label",
+    "source": "TablesTabContent"
   },
   {
     "tab": "TABLES",
     "label": "Health",
-    "hint": "Specifies multiplier for health gained per level. Higher values increase Health faster; lower values increase Health slower."
+    "hint": "Specifies multiplier for health gained per level. Higher values increase Health faster; lower values increase Health slower.",
+    "key": "server_details_player_per_level_health_label",
+    "source": "ItemAndStatTables"
   },
   {
     "tab": "TABLES",
     "label": "Indexed engram overrides",
-    "hint": "Legacy index-based engram overrides. ASA support is unconfirmed; prefer the named engram overrides above."
+    "hint": "Legacy index-based engram overrides. ASA support is unconfirmed; prefer the named engram overrides above.",
+    "key": "server_details_tables_engram_index_overrides_label",
+    "source": "EngramTables"
   },
   {
     "tab": "TABLES",
     "label": "Item stack overrides",
-    "hint": "Override the maximum stack size for an item. Ignore multiplier skips the server's stack multiplier."
+    "hint": "Override the maximum stack size for an item. Ignore multiplier skips the server's stack multiplier.",
+    "key": "server_details_tables_stack_overrides_label",
+    "source": "ItemAndStatTables"
   },
   {
     "tab": "TABLES",
     "label": "Item stat clamps",
-    "hint": "Caps item stats at a maximum value. Leave disabled to use the game defaults."
+    "hint": "Caps item stats at a maximum value. Leave disabled to use the game defaults.",
+    "key": "server_details_tables_item_stat_clamps_label",
+    "source": "ItemAndStatTables"
   },
   {
     "tab": "TABLES",
     "label": "Melee Damage",
-    "hint": "Specifies multiplier for melee damage gained per level. Higher values increase Melee Damage faster; lower values increase Melee Damage slower."
+    "hint": "Specifies multiplier for melee damage gained per level. Higher values increase Melee Damage faster; lower values increase Melee Damage slower.",
+    "key": "server_details_player_per_level_melee_damage_label",
+    "source": "ItemAndStatTables"
   },
   {
     "tab": "TABLES",
     "label": "Movement Speed",
-    "hint": "Specifies multiplier for movement speed gained per level. Higher values increase Movement Speed faster; lower values increase Movement Speed slower."
+    "hint": "Specifies multiplier for movement speed gained per level. Higher values increase Movement Speed faster; lower values increase Movement Speed slower.",
+    "key": "server_details_player_per_level_movement_speed_label",
+    "source": "ItemAndStatTables"
   },
   {
     "tab": "TABLES",
     "label": "Mutagen level boosts",
-    "hint": "Extra wild levels per stat when a creature uses mutagen. Values are stat IDs 0-11."
+    "hint": "Extra wild levels per stat when a creature uses mutagen. Values are stat IDs 0-11.",
+    "key": "server_details_tables_mutagen_label",
+    "source": "TablesTabContent"
   },
   {
     "tab": "TABLES",
     "label": "NPC replacements",
-    "hint": "Replace a spawn with another classname, or leave the replacement empty to remove it."
+    "hint": "Replace a spawn with another classname, or leave the replacement empty to remove it.",
+    "key": "server_details_tables_npc_replacements_label",
+    "source": "DinoTables"
   },
   {
     "tab": "TABLES",
     "label": "Oxygen",
-    "hint": "Specifies multiplier for oxygen gained per level. Higher values increase Oxygen faster; lower values increase Oxygen slower."
+    "hint": "Specifies multiplier for oxygen gained per level. Higher values increase Oxygen faster; lower values increase Oxygen slower.",
+    "key": "server_details_player_per_level_oxygen_label",
+    "source": "ItemAndStatTables"
   },
   {
     "tab": "TABLES",
     "label": "Player level engram points",
-    "hint": "Engram points awarded per player level. The first row is level 0."
+    "hint": "Engram points awarded per player level. The first row is level 0.",
+    "key": "server_details_tables_level_engram_points_label",
+    "source": "MiscTables"
   },
   {
     "tab": "TABLES",
     "label": "Prevent breeding",
-    "hint": "Classnames that are not allowed to breed."
+    "hint": "Classnames that are not allowed to breed.",
+    "key": "server_details_tables_prevent_breeding_label",
+    "source": "TablesTabContent"
   },
   {
     "tab": "TABLES",
     "label": "Prevent taming",
-    "hint": "Classnames that are not allowed to be tamed."
+    "hint": "Classnames that are not allowed to be tamed.",
+    "key": "server_details_tables_prevent_tame_label",
+    "source": "TablesTabContent"
   },
   {
     "tab": "TABLES",
     "label": "Stamina",
-    "hint": "Specifies multiplier for stamina gained per level. Higher values increase Stamina faster; lower values increase Stamina slower."
+    "hint": "Specifies multiplier for stamina gained per level. Higher values increase Stamina faster; lower values increase Stamina slower.",
+    "key": "server_details_player_per_level_stamina_label",
+    "source": "ItemAndStatTables"
   },
   {
     "tab": "TABLES",
     "label": "Tamed dino damage multipliers",
-    "hint": null
+    "hint": null,
+    "key": "server_details_tables_tamed_damage_label",
+    "source": "TablesTabContent"
   },
   {
     "tab": "TABLES",
     "label": "Tamed dino resistance multipliers",
-    "hint": null
+    "hint": null,
+    "key": "server_details_tables_tamed_resistance_label",
+    "source": "TablesTabContent"
   },
   {
     "tab": "TABLES",
     "label": "Tamed dino speed multipliers",
-    "hint": null
+    "hint": null,
+    "key": "server_details_tables_tamed_speed_label",
+    "source": "TablesTabContent"
   },
   {
     "tab": "TABLES",
     "label": "Tamed dino stamina multipliers",
-    "hint": null
+    "hint": null,
+    "key": "server_details_tables_tamed_stamina_label",
+    "source": "TablesTabContent"
   },
   {
     "tab": "TABLES",
     "label": "Temperature",
-    "hint": "Specifies multiplier for temperature gained per level. Higher values increase Temperature faster; lower values increase Temperature slower."
+    "hint": "Specifies multiplier for temperature gained per level. Higher values increase Temperature faster; lower values increase Temperature slower.",
+    "key": "server_details_player_per_level_temperature_label",
+    "source": "ItemAndStatTables"
   },
   {
     "tab": "TABLES",
     "label": "Torpidity",
-    "hint": "Specifies multiplier for torpidity gained per level. Higher values increase Torpidity faster; lower values increase Torpidity slower."
+    "hint": "Specifies multiplier for torpidity gained per level. Higher values increase Torpidity faster; lower values increase Torpidity slower.",
+    "key": "server_details_player_per_level_torpidity_label",
+    "source": "ItemAndStatTables"
   },
   {
     "tab": "TABLES",
     "label": "Water",
-    "hint": "Specifies multiplier for water gained per level. Higher values increase Water faster; lower values increase Water slower."
+    "hint": "Specifies multiplier for water gained per level. Higher values increase Water faster; lower values increase Water slower.",
+    "key": "server_details_player_per_level_water_label",
+    "source": "ItemAndStatTables"
   },
   {
     "tab": "TABLES",
     "label": "Weight",
-    "hint": "Specifies multiplier for weight gained per level. Higher values increase Weight faster; lower values increase Weight slower."
+    "hint": "Specifies multiplier for weight gained per level. Higher values increase Weight faster; lower values increase Weight slower.",
+    "key": "server_details_player_per_level_weight_label",
+    "source": "ItemAndStatTables"
   },
   {
     "tab": "TABLES",
     "label": "Wild dino damage multipliers",
-    "hint": null
+    "hint": null,
+    "key": "server_details_tables_wild_damage_label",
+    "source": "TablesTabContent"
   },
   {
     "tab": "TABLES",
     "label": "Wild dino resistance multipliers",
-    "hint": null
+    "hint": null,
+    "key": "server_details_tables_wild_resistance_label",
+    "source": "TablesTabContent"
   }
 ]

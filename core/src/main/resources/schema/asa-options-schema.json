@@ -299,7 +299,7 @@
       "type": "List<TeleportEntry>",
       "defaultValue": "emptyList()",
       "unsure": false,
-      "kind": "PROPERTY"
+      "kind": "ARRAY"
     },
     {
       "key": "ConfigOverrideItemMaxQuantity",
@@ -309,7 +309,7 @@
       "type": "List<StackOverride>",
       "defaultValue": "emptyList()",
       "unsure": true,
-      "kind": "PROPERTY"
+      "kind": "ARRAY"
     },
     {
       "key": "CraftingSkillBonusMultiplier",
@@ -389,7 +389,7 @@
       "type": "List<ClassMultiplier>",
       "defaultValue": "emptyList()",
       "unsure": true,
-      "kind": "PROPERTY"
+      "kind": "ARRAY"
     },
     {
       "key": "DinoClassResistanceMultipliers",
@@ -399,7 +399,7 @@
       "type": "List<ClassMultiplier>",
       "defaultValue": "emptyList()",
       "unsure": true,
-      "kind": "PROPERTY"
+      "kind": "ARRAY"
     },
     {
       "key": "DinoHarvestingDamageMultiplier",
@@ -419,7 +419,7 @@
       "type": "List<DinoSpawnWeight>",
       "defaultValue": "emptyList()",
       "unsure": true,
-      "kind": "PROPERTY"
+      "kind": "ARRAY"
     },
     {
       "key": "DinoTurretDamageMultiplier",
@@ -449,7 +449,7 @@
       "type": "List<EngramAutoUnlock>",
       "defaultValue": "emptyList()",
       "unsure": true,
-      "kind": "PROPERTY"
+      "kind": "ARRAY"
     },
     {
       "key": "ExcludeItemIndices",
@@ -459,7 +459,7 @@
       "type": "List<Int>",
       "defaultValue": "emptyList()",
       "unsure": false,
-      "kind": "PROPERTY"
+      "kind": "ARRAY"
     },
     {
       "key": "FishingLootQualityMultiplier",
@@ -549,7 +549,7 @@
       "type": "List<ClassMultiplier>",
       "defaultValue": "emptyList()",
       "unsure": false,
-      "kind": "PROPERTY"
+      "kind": "ARRAY"
     },
     {
       "key": "HarvestXPMultiplier",
@@ -559,6 +559,16 @@
       "type": "Float",
       "defaultValue": "1.0f",
       "unsure": false,
+      "kind": "PROPERTY"
+    },
+    {
+      "key": "ItemStatClamps",
+      "file": "Game.ini",
+      "section": "/Script/ShooterGame.ShooterGameMode",
+      "field": "itemStatClamps",
+      "type": "Map<Int, Int>?",
+      "defaultValue": null,
+      "unsure": true,
       "kind": "PROPERTY"
     },
     {
@@ -682,6 +692,26 @@
       "kind": "PROPERTY"
     },
     {
+      "key": "MutagenLevelBoost",
+      "file": "Game.ini",
+      "section": "/Script/ShooterGame.ShooterGameMode",
+      "field": "mutagenLevelBoost",
+      "type": "Map<Int, Int>?",
+      "defaultValue": null,
+      "unsure": true,
+      "kind": "PROPERTY"
+    },
+    {
+      "key": "MutagenLevelBoost_Bred",
+      "file": "Game.ini",
+      "section": "/Script/ShooterGame.ShooterGameMode",
+      "field": "mutagenLevelBoostBred",
+      "type": "Map<Int, Int>?",
+      "defaultValue": null,
+      "unsure": true,
+      "kind": "PROPERTY"
+    },
+    {
       "key": "NPCReplacements",
       "file": "Game.ini",
       "section": "/Script/ShooterGame.ShooterGameMode",
@@ -689,7 +719,7 @@
       "type": "List<NpcReplacement>",
       "defaultValue": "emptyList()",
       "unsure": true,
-      "kind": "PROPERTY"
+      "kind": "ARRAY"
     },
     {
       "key": "OverrideEngramEntries",
@@ -699,7 +729,7 @@
       "type": "List<EngramIndexOverride>",
       "defaultValue": "emptyList()",
       "unsure": true,
-      "kind": "PROPERTY"
+      "kind": "ARRAY"
     },
     {
       "key": "OverrideNamedEngramEntries",
@@ -709,7 +739,7 @@
       "type": "List<EngramOverride>",
       "defaultValue": "emptyList()",
       "unsure": false,
-      "kind": "PROPERTY"
+      "kind": "ARRAY"
     },
     {
       "key": "OverridePlayerLevelEngramPoints",
@@ -719,7 +749,7 @@
       "type": "List<Int>",
       "defaultValue": "emptyList()",
       "unsure": true,
-      "kind": "PROPERTY"
+      "kind": "ARRAY"
     },
     {
       "key": "PassiveTameIntervalMultiplier",
@@ -732,6 +762,56 @@
       "kind": "PROPERTY"
     },
     {
+      "key": "PerLevelStatsMultiplier_DinoTamed",
+      "file": "Game.ini",
+      "section": "/Script/ShooterGame.ShooterGameMode",
+      "field": "perLevelStatsMultiplierDinoTamed",
+      "type": "Map<Int, Float>?",
+      "defaultValue": null,
+      "unsure": true,
+      "kind": "PROPERTY"
+    },
+    {
+      "key": "PerLevelStatsMultiplier_DinoTamed_Add",
+      "file": "Game.ini",
+      "section": "/Script/ShooterGame.ShooterGameMode",
+      "field": "perLevelStatsMultiplierDinoTamedAdd",
+      "type": "Map<Int, Float>?",
+      "defaultValue": null,
+      "unsure": true,
+      "kind": "PROPERTY"
+    },
+    {
+      "key": "PerLevelStatsMultiplier_DinoTamed_Affinity",
+      "file": "Game.ini",
+      "section": "/Script/ShooterGame.ShooterGameMode",
+      "field": "perLevelStatsMultiplierDinoTamedAffinity",
+      "type": "Map<Int, Float>?",
+      "defaultValue": null,
+      "unsure": true,
+      "kind": "PROPERTY"
+    },
+    {
+      "key": "PerLevelStatsMultiplier_DinoWild",
+      "file": "Game.ini",
+      "section": "/Script/ShooterGame.ShooterGameMode",
+      "field": "perLevelStatsMultiplierDinoWild",
+      "type": "Map<Int, Float>?",
+      "defaultValue": null,
+      "unsure": true,
+      "kind": "PROPERTY"
+    },
+    {
+      "key": "PerLevelStatsMultiplier_Player",
+      "file": "Game.ini",
+      "section": "/Script/ShooterGame.ShooterGameMode",
+      "field": "perLevelStatsMultiplierPlayer",
+      "type": "Map<Int, Float>?",
+      "defaultValue": null,
+      "unsure": false,
+      "kind": "PROPERTY"
+    },
+    {
       "key": "PhotoModeRangeLimit",
       "file": "Game.ini",
       "section": "/Script/ShooterGame.ShooterGameMode",
@@ -739,6 +819,16 @@
       "type": "Int",
       "defaultValue": "3000",
       "unsure": false,
+      "kind": "PROPERTY"
+    },
+    {
+      "key": "PlayerBaseStatMultipliers",
+      "file": "Game.ini",
+      "section": "/Script/ShooterGame.ShooterGameMode",
+      "field": "playerBaseStatMultipliers",
+      "type": "Map<Int, Float>?",
+      "defaultValue": null,
+      "unsure": true,
       "kind": "PROPERTY"
     },
     {
@@ -769,7 +859,7 @@
       "type": "List<String>",
       "defaultValue": "emptyList()",
       "unsure": false,
-      "kind": "PROPERTY"
+      "kind": "ARRAY"
     },
     {
       "key": "PreventDinoTameClassNames",
@@ -779,7 +869,7 @@
       "type": "List<String>",
       "defaultValue": "emptyList()",
       "unsure": true,
-      "kind": "PROPERTY"
+      "kind": "ARRAY"
     },
     {
       "key": "ResourceNoReplenishRadiusPlayers",
@@ -839,7 +929,7 @@
       "type": "List<ClassMultiplier>",
       "defaultValue": "emptyList()",
       "unsure": true,
-      "kind": "PROPERTY"
+      "kind": "ARRAY"
     },
     {
       "key": "TamedDinoClassResistanceMultipliers",
@@ -849,7 +939,7 @@
       "type": "List<ClassMultiplier>",
       "defaultValue": "emptyList()",
       "unsure": true,
-      "kind": "PROPERTY"
+      "kind": "ARRAY"
     },
     {
       "key": "TamedDinoClassSpeedMultipliers",
@@ -859,7 +949,7 @@
       "type": "List<ClassMultiplier>",
       "defaultValue": "emptyList()",
       "unsure": true,
-      "kind": "PROPERTY"
+      "kind": "ARRAY"
     },
     {
       "key": "TamedDinoClassStaminaMultipliers",
@@ -869,7 +959,7 @@
       "type": "List<ClassMultiplier>",
       "defaultValue": "emptyList()",
       "unsure": true,
-      "kind": "PROPERTY"
+      "kind": "ARRAY"
     },
     {
       "key": "TamedDinoTorporDrainMultiplier",
@@ -959,7 +1049,7 @@
       "type": "List<Int>",
       "defaultValue": "emptyList()",
       "unsure": false,
-      "kind": "PROPERTY"
+      "kind": "ARRAY"
     },
     {
       "key": "AdminListURL",

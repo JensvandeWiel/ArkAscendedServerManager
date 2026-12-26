@@ -2,6 +2,8 @@
 
 package eu.wynq.arkascendedservermanager.ui.features.server
 
+import arkascendedservermanager.ui.generated.resources.Res
+import arkascendedservermanager.ui.generated.resources.server_save_startup_script_failed
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
@@ -26,6 +28,8 @@ import eu.wynq.arkascendedservermanager.core.server.Options
 import eu.wynq.arkascendedservermanager.core.server.Settings
 import eu.wynq.arkascendedservermanager.core.support.sameMajorMinorPatch
 import eu.wynq.arkascendedservermanager.ui.helpers.AppBuildInfo
+import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerManager
+import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerType
 import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.z4kn4fein.semver.Version
 import kotlinx.coroutines.CancellationException
@@ -37,6 +41,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.jetbrains.compose.resources.getString
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import java.awt.Desktop
@@ -215,12 +220,18 @@ class ServerComponent(
 
     fun selectAdvancedAndLaunchTab() = selectTab(ServerDetailsTab.ADVANCED_AND_LAUNCH)
 
+    // runCatching around suspend calls must not swallow cancellation.
+    private fun Throwable.rethrowIfCancellation() {
+        if (this is CancellationException) throw this
+    }
+
     suspend fun checkUpdateAvailable() {
         val server = _model.value.server ?: return
 
         val gameUpdateResult = serverInfoService.canUpdateGame(server, settingsService.settings.value?.steamcmdPath)
         val gameUpdateStatus =
             if (gameUpdateResult.isFailure) {
+                gameUpdateResult.exceptionOrNull()?.rethrowIfCancellation()
                 logger.error(gameUpdateResult.exceptionOrNull()) {
                     "Failed to check for update for ${server.profileName} (${server.id})"
                 }
@@ -238,6 +249,7 @@ class ServerComponent(
                     val latestApiVersion = serverInfoService.getLatestApiVersion().getOrThrow()
                     if (currentApiVersion == latestApiVersion) UpdateStatus.UpToDate else UpdateStatus.Available
                 }.getOrElse {
+                    it.rethrowIfCancellation()
                     logger.error(it) { "Failed to check API update for ${server.profileName} (${server.id})" }
                     UpdateStatus.Unknown
                 }
@@ -261,6 +273,7 @@ class ServerComponent(
                         UpdateStatus.Available
                     }
                 }.getOrElse {
+                    it.rethrowIfCancellation()
                     logger.error(it) { "Failed to check Overseer update for ${server.profileName} (${server.id})" }
                     UpdateStatus.Unknown
                 }
@@ -286,17 +299,20 @@ class ServerComponent(
             val saveResult = serversService.updateServer(currentServer)
             if (saveResult.isFailure) return
 
-            serverInfoService.createStartupScript(currentServer).onFailure { throwable ->
-                logger.error(throwable) {
-                    "Failed to create startup script for ${currentServer.profileName} (${currentServer.id})"
-                }
-            }
-
             if (currentServer.cluster != _model.value.initialServer?.cluster) {
                 logger.info {
                     "Server ${currentServer.profileName} (${currentServer.id}) cluster changed, refreshing cluster list"
                 }
                 clustersService.loadClusters()
+            }
+
+            // Stay dirty when the script cannot be written, so Save can be retried.
+            serverInfoService.createStartupScript(currentServer).onFailure { throwable ->
+                logger.error(throwable) {
+                    "Failed to create startup script for ${currentServer.profileName} (${currentServer.id})"
+                }
+                showStartupScriptError(currentServer.profileName, throwable.message.orEmpty())
+                return
             }
 
             _model.update { state -> state.copy(initialServer = currentServer) }
@@ -308,6 +324,18 @@ class ServerComponent(
                 logJob?.cancel()
                 logJob = null
                 _logs.value = emptyList()
+            }
+        }
+    }
+
+    private fun showStartupScriptError(
+        profileName: String,
+        reason: String,
+    ) {
+        appScope.launch {
+            val text = getString(Res.string.server_save_startup_script_failed, profileName, reason)
+            withContext(Dispatchers.Main) {
+                ToastBannerManager.show(type = ToastBannerType.ERROR, text = text, timeoutMillis = null)
             }
         }
     }

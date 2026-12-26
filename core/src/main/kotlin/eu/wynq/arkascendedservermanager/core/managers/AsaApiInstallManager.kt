@@ -16,7 +16,9 @@ import io.ktor.utils.io.jvm.javaio.toInputStream
 import kotlinx.coroutines.CancellationException
 import java.io.File
 import java.io.InputStream
+import java.nio.file.Files
 import java.nio.file.Path
+import java.nio.file.StandardCopyOption
 import java.util.zip.ZipInputStream
 import kotlin.io.path.Path
 import kotlin.io.path.isSymbolicLink
@@ -121,18 +123,28 @@ object AsaApiInstallManager {
 
             val releases: Array<GithubRelease> = request.body()
 
-            val latest =
-                releases.maxByOrNull { parseAsaApiVersion(it.tagName) }
+            val latestPair =
+                releases
+                    .mapNotNull { release ->
+                        val parsed = runCatching { parseAsaApiVersion(release.tagName) }.getOrNull()
+                        parsed?.let { release to it }
+                    }.maxByOrNull { it.second }
                     ?: throw IllegalStateException("No releases found")
+            val (latest, latestVersion) = latestPair
 
+            val expectedAssetName = "AsaApi_${latest.tagName.trim('v', 'V')}.zip"
             val apiAsset =
                 latest.assets.firstOrNull {
-                    it.contentType == "application/x-zip-compressed" &&
-                        it.name == "AsaApi_${latest.tagName.trim('v')}.zip"
+                    it.name.equals(expectedAssetName, ignoreCase = true) &&
+                        (
+                            it.contentType == "application/x-zip-compressed" ||
+                                it.contentType == "application/zip" ||
+                                it.name.endsWith(".zip", ignoreCase = true)
+                        )
                 } ?: throw IllegalStateException("No suitable asset found for latest release")
 
             AsaApiRelease(
-                version = parseAsaApiVersion(latest.tagName),
+                version = latestVersion,
                 displayVersion = displayAsaApiVersion(latest.tagName),
                 downloadUrl = apiAsset.browserDownloadUrl,
             )
@@ -151,6 +163,24 @@ object AsaApiInstallManager {
         maxTotalBytes: Long = MAX_ZIP_TOTAL_BYTES,
     ) {
         val normalizedRoot = installPath.toAbsolutePath().normalize()
+        // createDirectories rejects an existing symlinked directory, which users may set up on purpose.
+        if (!Files.isDirectory(normalizedRoot)) Files.createDirectories(normalizedRoot)
+        val stagingRoot = Files.createTempDirectory(normalizedRoot.parent ?: normalizedRoot, ".asaapi-stage-")
+        try {
+            extractToStaging(inputStream, normalizedRoot, stagingRoot, maxEntries, maxTotalBytes)
+            copyStagedIntoInstall(stagingRoot, normalizedRoot)
+        } finally {
+            stagingRoot.toFile().deleteRecursively()
+        }
+    }
+
+    private fun extractToStaging(
+        inputStream: InputStream,
+        normalizedRoot: Path,
+        stagingRoot: Path,
+        maxEntries: Int,
+        maxTotalBytes: Long,
+    ) {
         var entryCount = 0
         var totalBytesWritten = 0L
         val buffer = ByteArray(COPY_BUFFER_SIZE)
@@ -163,22 +193,21 @@ object AsaApiInstallManager {
                     throw SecurityException("Zip archive exceeds maximum allowed entry count ($maxEntries)")
                 }
 
-                val targetPath = normalizedRoot.resolve(entry.name).normalize()
-                if (!targetPath.startsWith(normalizedRoot)) {
+                val destinationPath = normalizedRoot.resolve(entry.name).normalize()
+                if (!destinationPath.startsWith(normalizedRoot)) {
                     throw SecurityException("Zip entry is outside of the installation directory: ${entry.name}")
                 }
-                if (targetPath.isSymbolicLink()) {
-                    throw SecurityException("Zip entry is a symbolic link, which is not allowed: ${entry.name}")
-                }
+                ensureNoSymlinkComponents(normalizedRoot, destinationPath, entry.name)
 
-                val newFile = targetPath.toFile()
+                val stagedPath = stagingRoot.resolve(normalizedRoot.relativize(destinationPath)).normalize()
+                val stagedFile = stagedPath.toFile()
                 if (entry.isDirectory) {
-                    newFile.mkdirs()
+                    stagedFile.mkdirs()
                 } else {
                     totalBytesWritten =
                         copyZipEntryWithLimit(
                             zipStream = zipStream,
-                            targetFile = newFile,
+                            targetFile = stagedFile,
                             buffer = buffer,
                             currentTotalBytes = totalBytesWritten,
                             maxTotalBytes = maxTotalBytes,
@@ -186,6 +215,43 @@ object AsaApiInstallManager {
                 }
                 zipStream.closeEntry()
                 entry = zipStream.nextEntry
+            }
+        }
+    }
+
+    private fun copyStagedIntoInstall(
+        stagingRoot: Path,
+        normalizedRoot: Path,
+    ) {
+        Files.walk(stagingRoot).use { stream ->
+            stream.forEach { source ->
+                if (source == stagingRoot) return@forEach
+                val relative = stagingRoot.relativize(source)
+                val target = normalizedRoot.resolve(relative).normalize()
+                if (!target.startsWith(normalizedRoot)) {
+                    throw SecurityException("Staged entry escaped installation directory: $relative")
+                }
+                ensureNoSymlinkComponents(normalizedRoot, target, relative.toString())
+                if (Files.isDirectory(source)) {
+                    Files.createDirectories(target)
+                } else {
+                    target.parent?.takeUnless { Files.isDirectory(it) }?.let { Files.createDirectories(it) }
+                    Files.copy(source, target, StandardCopyOption.REPLACE_EXISTING)
+                }
+            }
+        }
+    }
+
+    private fun ensureNoSymlinkComponents(
+        normalizedRoot: Path,
+        targetPath: Path,
+        entryName: String,
+    ) {
+        var current = normalizedRoot
+        for (segment in normalizedRoot.relativize(targetPath)) {
+            current = current.resolve(segment)
+            if (current.isSymbolicLink()) {
+                throw SecurityException("Zip entry traverses a symbolic link, which is not allowed: $entryName")
             }
         }
     }

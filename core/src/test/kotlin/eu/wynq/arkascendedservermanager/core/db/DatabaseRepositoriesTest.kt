@@ -153,6 +153,38 @@ class DatabaseRepositoriesTest {
     }
 
     @Test
+    fun `one corrupt INI does not hide the other servers`() {
+        SettingsRepository
+            .saveSettings(
+                Settings(dataPath = tempDir.toString(), steamcmdPath = tempDir.resolve("steamcmd").toString()),
+            ).getOrThrow()
+        val broken = ServersRepository.createServer().getOrThrow()
+        val healthy = ServersRepository.createServer().getOrThrow()
+        val gusPath = Path.of(broken.installationLocation, Constants.GAME_USER_SETTINGS_PATH)
+        // A directory in place of the INI file makes reading it fail.
+        Files.delete(gusPath)
+        Files.createDirectory(gusPath)
+
+        val servers = ServersRepository.getServers().getOrThrow()
+
+        assertEquals(setOf(broken.id, healthy.id), servers.map { it.id }.toSet())
+        assertTrue(broken.getGusFromInstall().isFailure)
+        assertTrue(gusPath.toFile().isDirectory)
+    }
+
+    @Test
+    fun `importServer ignores Overseer in names and folders when detecting asa api`() {
+        val serverDir = tempDir.resolve("Overseer AsaApiLoader").createDirectories()
+        val scriptPath = serverDir.resolve(Constants.STARTUP_SCRIPT_PATH)
+        scriptPath.parent.createDirectories()
+        scriptPath.writeText(
+            """start "Overseer (Managed)" "C:\Overseer\ArkAscendedServer.exe" TheIsland_WP?Port=7777""",
+        )
+
+        assertFalse(ServersRepository.importServer(serverDir.toString()).getOrThrow().asaApi)
+    }
+
+    @Test
     fun `cloneServer duplicates profile with incremented ports`() {
         SettingsRepository
             .saveSettings(

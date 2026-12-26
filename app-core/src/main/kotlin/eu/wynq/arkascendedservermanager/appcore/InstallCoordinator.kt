@@ -35,25 +35,28 @@ class InstallCoordinatorImpl(
 ) : InstallCoordinator {
     private val logger = KotlinLogging.logger {}
     private val states = ConcurrentHashMap<Uuid, MutableStateFlow<InstallProgressSnapshot>>()
+    private val installLock = Any()
 
     override fun getProgress(serverId: Uuid): StateFlow<InstallProgressSnapshot> =
         states.computeIfAbsent(serverId) { MutableStateFlow(InstallProgressSnapshot.Idle) }.asStateFlow()
 
     override fun startInstall(server: Server) {
         val state = states.computeIfAbsent(server.id) { MutableStateFlow(InstallProgressSnapshot.Idle) }
-        val steamCmdPath =
-            settingsService.settings.value
-                ?.steamcmdPath
-                .orEmpty()
-        if (!backend.hasValidSteamCmd(steamCmdPath)) {
-            logger.warn { "SteamCMD path not configured for ${server.profileName} (${server.id})" }
-            state.value = InstallProgressSnapshot.Failed("SteamCMD path is not configured")
-            eventBus.emit(DomainEvent.InstallSteamCmdNotConfigured(server.id.toString(), server.profileName))
-            return
+        val steamCmdPath: String
+        synchronized(installLock) {
+            if (state.value.isInstalling()) return
+            steamCmdPath =
+                settingsService.settings.value
+                    ?.steamcmdPath
+                    .orEmpty()
+            if (!backend.hasValidSteamCmd(steamCmdPath)) {
+                logger.warn { "SteamCMD path not configured for ${server.profileName} (${server.id})" }
+                state.value = InstallProgressSnapshot.Failed("SteamCMD path is not configured")
+                eventBus.emit(DomainEvent.InstallSteamCmdNotConfigured(server.id.toString(), server.profileName))
+                return
+            }
+            state.value = InstallProgressSnapshot.Preparing
         }
-
-        if (state.value.isInstalling()) return
-        state.value = InstallProgressSnapshot.Preparing
 
         appScope.launch {
             try {
@@ -84,6 +87,11 @@ class InstallCoordinatorImpl(
                         }
                     }
             } catch (e: CancellationException) {
+                synchronized(installLock) {
+                    if (state.value.isInstalling()) {
+                        state.value = InstallProgressSnapshot.Idle
+                    }
+                }
                 throw e
             } catch (t: Throwable) {
                 val reason = t.message ?: t::class.simpleName ?: "Unknown error"

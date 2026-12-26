@@ -46,8 +46,9 @@ import arkascendedservermanager.ui.generated.resources.server_details_structures
 import arkascendedservermanager.ui.generated.resources.server_details_tables_tab
 import eu.wynq.arkascendedservermanager.ui.components.FormTextField
 import eu.wynq.arkascendedservermanager.ui.features.server.search.OptionSearchEntry
+import eu.wynq.arkascendedservermanager.ui.features.server.search.buildOptionSearchEntries
 import eu.wynq.arkascendedservermanager.ui.features.server.search.filterOptionSearchEntries
-import eu.wynq.arkascendedservermanager.ui.features.server.search.optionSearchEntries
+import eu.wynq.arkascendedservermanager.ui.helpers.getPowerStateLabel
 import io.github.kdroidfilter.nucleus.window.jewel.JewelDecoratedDialog
 import io.github.kdroidfilter.nucleus.window.jewel.JewelDialogTitleBar
 import org.jetbrains.compose.resources.stringResource
@@ -87,9 +88,11 @@ fun OptionSearchDialog(
                 ServerDetailsTab.CONFIG_EDITOR -> "Config Editor"
             }
         }
+    val stateLabels = powerEventStates.associateWith { getPowerStateLabel(it) }
+    val entries = remember(stateLabels) { buildOptionSearchEntries(stateLabels) }
     val filtered =
-        remember(query, tabLabels) {
-            filterOptionSearchEntries(query, optionSearchEntries, tabLabels)
+        remember(query, tabLabels, entries) {
+            filterOptionSearchEntries(query, entries, tabLabels)
         }
     val dialogState = rememberDialogState(size = DpSize(760.dp, 620.dp))
 
@@ -117,7 +120,7 @@ fun OptionSearchDialog(
                     stringResource(
                         Res.string.server_details_find_settings_count,
                         filtered.size,
-                        optionSearchEntries.size,
+                        entries.size,
                     ),
                     style = JewelTheme.typography.labelTextStyle,
                 )
@@ -128,7 +131,7 @@ fun OptionSearchDialog(
                     )
                 } else {
                     LazyColumn(Modifier.weight(1f).fillMaxWidth()) {
-                        items(filtered, key = { "${it.tab}:${it.label}" }) { entry ->
+                        items(filtered, key = { "${it.tab}:${it.group}:${it.label}" }) { entry ->
                             val interaction = remember { MutableInteractionSource() }
                             val hovered by interaction.collectIsHoveredAsState()
                             Column(
@@ -148,7 +151,7 @@ fun OptionSearchDialog(
                                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                                     verticalAlignment = Alignment.CenterVertically,
                                 ) {
-                                    Text(entry.label)
+                                    Text(entry.context?.let { "${entry.label} ($it)" } ?: entry.label)
                                     Spacer(Modifier.weight(1f))
                                     Text(
                                         tabLabels[entry.tab] ?: entry.tab.name,

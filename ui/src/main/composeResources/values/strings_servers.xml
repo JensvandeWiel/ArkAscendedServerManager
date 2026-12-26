@@ -932,4 +932,5 @@
     <string name="server_details_tables_catalog_cancel">Cancel</string>
     <string name="server_details_tables_catalog_unverified">Not ASA-verified</string>
     <string name="server_details_tables_catalog_button">Search</string>
+    <string name="server_save_startup_script_failed">Failed to write the startup script for %1$s: %2$s</string>
 </resources>

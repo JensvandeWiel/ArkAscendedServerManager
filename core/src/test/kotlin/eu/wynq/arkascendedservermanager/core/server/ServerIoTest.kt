@@ -107,6 +107,16 @@ class ServerIoTest {
     }
 
     @Test
+    fun `createStartupScript returns failure when the script cannot be written`() {
+        val blocked = server()
+        // A file where the ShooterGame directory belongs makes directory creation fail.
+        Path.of(blocked.installationLocation).toFile().mkdirs()
+        Path.of(blocked.installationLocation, "ShooterGame").toFile().writeText("not a directory")
+
+        assertTrue(InstallManager.createStartupScript(blocked).isFailure)
+    }
+
+    @Test
     fun `createStartupScript writes the batch file`() {
         InstallManager.createStartupScript(server()).getOrThrow()
 

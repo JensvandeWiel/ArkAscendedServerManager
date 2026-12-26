@@ -5,6 +5,7 @@ import eu.wynq.arkascendedservermanager.core.ini.Game
 import eu.wynq.arkascendedservermanager.core.ini.GameUserSettings
 import eu.wynq.arkascendedservermanager.core.server.Settings
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import kotlin.uuid.ExperimentalUuidApi
@@ -22,6 +23,11 @@ class PowerManagerTest {
             gameUserSettings = GameUserSettings(),
             game = Game(),
         )
+
+    @Test
+    fun `kill command terminates the whole process tree`() {
+        assertEquals(listOf("taskkill", "/PID", "42", "/T", "/F"), PowerManager.buildKillCommand(42))
+    }
 
     @Test
     fun `install status reports whether an install is in progress`() {

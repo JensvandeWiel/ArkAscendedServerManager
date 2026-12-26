@@ -17,6 +17,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.uuid.ExperimentalUuidApi
@@ -47,6 +49,7 @@ class PowerCoordinatorImpl(
     private val powerStates = ConcurrentHashMap<Uuid, MutableStateFlow<PowerState>>()
     private val servers = ConcurrentHashMap<Uuid, Server>()
     private val pollingJobs = ConcurrentHashMap<Uuid, Job>()
+    private val operationMutexes = ConcurrentHashMap<Uuid, Mutex>()
     private val bindLock = Any()
 
     override fun getPowerState(server: Server): StateFlow<PowerState> {
@@ -72,6 +75,7 @@ class PowerCoordinatorImpl(
             pollingJobs.remove(serverId)?.cancel()
             servers.remove(serverId)
             powerStates.remove(serverId)
+            operationMutexes.remove(serverId)
         }
     }
 
@@ -138,38 +142,41 @@ class PowerCoordinatorImpl(
         val state = powerStates.computeIfAbsent(server.id) { MutableStateFlow(PowerState.Unknown) }
         bindServer(server, state)
 
+        val mutex = operationMutexes.computeIfAbsent(server.id) { Mutex() }
         appScope.launch {
-            val result = action(server)
+            mutex.withLock {
+                val result = action(server)
 
-            if (result.isSuccess) {
-                val oldState = state.value
-                state.value = successState
-                appScope.launch(ioDispatcher) {
-                    backend.sendWebhook(server, oldState, successState).onFailure { cause ->
-                        logger.error(cause) {
-                            "Failed to send webhook for ${server.profileName} (${server.id}): ${cause.message}"
+                if (result.isSuccess) {
+                    val oldState = state.value
+                    state.value = successState
+                    appScope.launch(ioDispatcher) {
+                        backend.sendWebhook(server, oldState, successState).onFailure { cause ->
+                            logger.error(cause) {
+                                "Failed to send webhook for ${server.profileName} (${server.id}): ${cause.message}"
+                            }
+                            eventBus.emit(
+                                DomainEvent.WebhookFailed(server.id.toString(), server.profileName, cause.message),
+                            )
                         }
-                        eventBus.emit(
-                            DomainEvent.WebhookFailed(server.id.toString(), server.profileName, cause.message),
-                        )
                     }
+                    return@withLock
                 }
-                return@launch
-            }
 
-            state.value = withContext(ioDispatcher) { backend.getPowerState(server, state.value) }
-            val cause = result.exceptionOrNull()
-            logger.error(cause) {
-                "Power operation $operation failed for ${server.profileName} (${server.id})"
+                state.value = withContext(ioDispatcher) { backend.getPowerState(server, state.value) }
+                val cause = result.exceptionOrNull()
+                logger.error(cause) {
+                    "Power operation $operation failed for ${server.profileName} (${server.id})"
+                }
+                eventBus.emit(
+                    DomainEvent.PowerOperationFailed(
+                        serverId = server.id.toString(),
+                        profileName = server.profileName,
+                        operation = operation,
+                        reason = cause?.message,
+                    ),
+                )
             }
-            eventBus.emit(
-                DomainEvent.PowerOperationFailed(
-                    serverId = server.id.toString(),
-                    profileName = server.profileName,
-                    operation = operation,
-                    reason = cause?.message,
-                ),
-            )
         }
     }
 

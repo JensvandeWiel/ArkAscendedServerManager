@@ -1,5 +1,6 @@
 import importlib.util
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -33,6 +34,36 @@ class BuildOptionSchemaTest(unittest.TestCase):
         self.assertIn(("Game.ini", "GenericXPMultiplier"), by_key)
         self.assertIn(("LaunchArgs", "Port"), by_key)
         self.assertTrue(by_key[("LaunchArgs", "QueryPort")]["unsure"])
+
+    def test_maps_and_repeated_structs_are_present(self) -> None:
+        by_field = {o["field"]: o for o in MOD.build_schema()["options"]}
+        for field in ("playerBaseStatMultipliers", "perLevelStatsMultiplierDinoWild"):
+            self.assertEqual("Map<Int, Float>?", by_field[field]["type"])
+        for field in ("itemStatClamps", "mutagenLevelBoost", "mutagenLevelBoostBred"):
+            self.assertEqual("Map<Int, Int>?", by_field[field]["type"])
+        self.assertEqual("List<EngramOverride>", by_field["overrideNamedEngramEntries"]["type"])
+        self.assertEqual("ARRAY", by_field["overrideNamedEngramEntries"]["kind"])
+
+    def test_reordered_and_multiline_declarations(self) -> None:
+        source = """
+data class Options(
+    @field:ArgOption(
+        order = 1,
+        kind = ArgKind.FLAG,
+        name = "Reordered",
+    )
+    val reordered:
+        Map<Int, List<Int>>? =
+        null,
+)
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "Settings.kt"
+            path.write_text(source, encoding="utf-8")
+            (option,) = MOD.parse_cli_file(path)
+        self.assertEqual(("Reordered", "FLAG"), (option["key"], option["kind"]))
+        self.assertEqual("Map<Int, List<Int>>?", option["type"])
+        self.assertIsNone(option["defaultValue"])
 
 
 if __name__ == "__main__":

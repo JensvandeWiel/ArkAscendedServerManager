@@ -27,7 +27,7 @@ internal fun renderText(
         label = field.label,
         hint = field.hint,
         enabled = enabled,
-        error = !ServerOptionAccess.validateOption(server, field.file, field.section, field.validator),
+        error = isFieldInvalid(server, field),
     )
 }
 
@@ -38,9 +38,8 @@ internal fun renderOptionalText(
     field: OptionUiFieldDto,
     enabled: Boolean,
 ) {
-    val defaultVal =
-        ServerOptionAccess.defaultOptionValue(field.file, field.section, field.field) as? String
-            ?: field.defaultValue.orEmpty()
+    val modelDefault = ServerOptionAccess.defaultOptionValue(field.file, field.section, field.field)
+    val defaultVal = optionalTextDefault(field, modelDefault)
     FormOptionalTextField(
         value = ServerOptionAccess.readNullableString(server, field.file, field.section, field.field),
         onValueChange = { next -> writeSchemaField(component, field, next) },
@@ -48,7 +47,7 @@ internal fun renderOptionalText(
         label = field.label,
         hint = field.hint,
         enabled = enabled,
-        error = !ServerOptionAccess.validateOption(server, field.file, field.section, field.validator),
+        error = isFieldInvalid(server, field),
     )
 }
 
@@ -65,7 +64,7 @@ internal fun renderNullableText(
         label = field.label,
         hint = field.hint,
         enabled = enabled,
-        error = !ServerOptionAccess.validateOption(server, field.file, field.section, field.validator),
+        error = isFieldInvalid(server, field),
     )
 }
 
@@ -82,6 +81,7 @@ internal fun renderTextarea(
         label = field.label,
         hint = field.hint,
         enabled = enabled,
+        error = isFieldInvalid(server, field),
     )
 }
 
@@ -92,19 +92,11 @@ internal fun renderStringList(
     field: OptionUiFieldDto,
     enabled: Boolean,
 ) {
-    @Suppress("UNCHECKED_CAST")
-    val current =
-        ServerOptionAccess.readValue(server, field.file, field.section, field.field) as? List<String> ?: emptyList()
+    val raw = ServerOptionAccess.readValue(server, field.file, field.section, field.field)
+    val current = (raw as? List<*>)?.filterIsInstance<String>().orEmpty()
     FormTextField(
         value = current.joinToString(", "),
-        onValueChange = { next ->
-            val parsed =
-                next
-                    .split(',')
-                    .map { it.trim() }
-                    .filter { it.isNotEmpty() && it.all(Char::isDigit) }
-            writeSchemaField(component, field, parsed)
-        },
+        onValueChange = { next -> writeSchemaField(component, field, parseStringList(next)) },
         label = field.label,
         hint = field.hint,
         enabled = enabled,
