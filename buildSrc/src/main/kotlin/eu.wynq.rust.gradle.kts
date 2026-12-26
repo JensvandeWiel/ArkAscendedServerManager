@@ -1,5 +1,6 @@
 import eu.wynq.CargoBuildTask
 import eu.wynq.RustExtension
+import eu.wynq.RustupLockService
 import eu.wynq.RustupSetupTask
 import eu.wynq.hasCargoSection
 import eu.wynq.inferCrateName
@@ -11,7 +12,14 @@ fun operatingSystemFamilyName(): String = OperatingSystem.current().familyName
 
 val rustExtension = extensions.create("rust", RustExtension::class.java)
 
-val rustupSetup = tasks.register("rustupSetup", RustupSetupTask::class.java)
+val rustupLock = gradle.sharedServices.registerIfAbsent("rustupLock", RustupLockService::class.java) {
+    maxParallelUsages.set(1)
+}
+
+val rustupSetup = tasks.register("rustupSetup", RustupSetupTask::class.java) {
+    toolchain.set(rustExtension.toolchain)
+    usesService(rustupLock)
+}
 
 val cargoBuild = tasks.register("cargoBuild", CargoBuildTask::class.java) {
     dependsOn(rustupSetup)

@@ -7,6 +7,8 @@ import org.gradle.api.file.RegularFileProperty
 import org.gradle.api.model.ObjectFactory
 import org.gradle.api.provider.ListProperty
 import org.gradle.api.provider.Property
+import org.gradle.api.services.BuildService
+import org.gradle.api.services.BuildServiceParameters
 import org.gradle.api.tasks.CacheableTask
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.InputDirectory
@@ -37,22 +39,35 @@ abstract class RustExtension @Inject constructor(objects: ObjectFactory) {
     )
 }
 
+abstract class RustupLockService : BuildService<BuildServiceParameters.None>
+
 abstract class RustupSetupTask @Inject constructor(
     private val execOperations: ExecOperations
 ) : DefaultTask() {
+    @get:Input
+    abstract val toolchain: Property<String>
+
     init {
         group = "rust"
-        description = "Ensures the Rust toolchain is available via rustup."
+        description = "Ensures the configured Rust toolchain is available via rustup."
     }
 
     @TaskAction
     fun verifyRustToolchain() {
-        val result = execOperations.exec {
-            commandLine("rustc", "--version")
+        val toolchainArg = "+${toolchain.get()}"
+        val rustcResult = execOperations.exec {
+            commandLine("rustc", toolchainArg, "--version")
             isIgnoreExitValue = true
         }
-        check(result.exitValue == 0) {
-            "Rust toolchain missing or unavailable (exit ${result.exitValue}). Please install rustup."
+        check(rustcResult.exitValue == 0) {
+            "Rust toolchain '${toolchain.get()}' missing or unavailable (exit ${rustcResult.exitValue}). Please install rustup."
+        }
+        val cargoResult = execOperations.exec {
+            commandLine("cargo", toolchainArg, "--version")
+            isIgnoreExitValue = true
+        }
+        check(cargoResult.exitValue == 0) {
+            "Cargo for toolchain '${toolchain.get()}' missing or unavailable (exit ${cargoResult.exitValue}). Please install rustup."
         }
     }
 }
