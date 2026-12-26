@@ -1,4 +1,4 @@
-﻿# Server configuration parity plan (ASA)
+# Server configuration parity plan (ASA)
 
 Status: draft plan, no code changes yet.
 Scope: server-configuration features only (INI + launch arguments + dynamic config). Live
@@ -11,7 +11,7 @@ References used:
   `tools/scrape-ark-options.py`).
 - Legacy manager: `C:\Users\jens\MyProjects\ServerManagers` (C#/WPF, ASE era).
 - ARK wiki `Server configuration` page (checked 2026-09-29).
-- Current code: `core/src/main/kotlin/ini/*`, `core/src/main/kotlin/server/Settings.kt`,
+- Current code: `app-api/src/main/kotlin/eu/wynq/arkascendedservermanager/appapi/ini/*`, `app-api/src/main/kotlin/eu/wynq/arkascendedservermanager/appapi/server/Settings.kt`,
   `ui/src/main/kotlin/features/server/*`.
 
 ---
@@ -104,8 +104,8 @@ Three configuration surfaces are modelled:
 
 | Surface | Model | Serialized to |
 |---|---|---|
-| Launch command | `Settings.Administration` + `Settings.Options` (`core/.../server/Settings.kt`) | `ShooterGame/Binaries/Win64/startup.bat` |
-| `GameUserSettings.ini` | `GameUserSettings` â†’ `SessionSettings`, `MessageOfTheDay`, `ServerSettings` (`core/.../ini/GameUserSettings.kt`) | `ShooterGame/Saved/Config/WindowsServer/GameUserSettings.ini` |
+| Launch command | `Settings.Administration` + `Settings.Options` (`app-api/.../server/Settings.kt`) | `ShooterGame/Binaries/Win64/startup.bat` |
+| `GameUserSettings.ini` | `GameUserSettings` â†’ `SessionSettings`, `MessageOfTheDay`, `ServerSettings` (`app-api/.../ini/GameUserSettings.kt`) | `ShooterGame/Saved/Config/WindowsServer/GameUserSettings.ini` |
 | `Game.ini` | `Game` â†’ `ShooterGameMode` (`core/.../ini/Game.kt`) | `ShooterGame/Saved/Config/WindowsServer/Game.ini` |
 
 UI is organised as tabs in `ui/src/main/kotlin/features/server/ServerScreen.kt`
@@ -1321,10 +1321,10 @@ serializes deterministically.
 ### 12.1 Files touched by this plan
 
 ```
-core/src/main/kotlin/ini/GameUserSettings.kt     # most GUS additions
+app-api/src/main/kotlin/eu/wynq/arkascendedservermanager/appapi/ini/GameUserSettings.kt     # most GUS additions
 core/src/main/kotlin/ini/Game.kt                 # Game.ini scalar additions
 core/src/main/kotlin/ini/tables/                 # new: table models + ArkStructCodec
-core/src/main/kotlin/server/Settings.kt          # launch args, emitter refactor
+app-api/src/main/kotlin/eu/wynq/arkascendedservermanager/appapi/server/Settings.kt          # launch args, emitter refactor
 core/src/main/kotlin/support/Constants.kt        # no change expected
 ui/src/main/kotlin/features/server/ServerScreen.kt        # new tabs
 ui/src/main/kotlin/features/server/ServerComponent.kt     # tab state
@@ -1381,8 +1381,8 @@ arguments modelled. Current tests: 116 core, 32 UI, 14 Rust and 15 Python tests.
 Count modelled options:
 
 ```powershell
-Select-String -Path core/src/main/kotlin/ini/*.kt -Pattern '@IniProperty\("' | Measure-Object
-Select-String -Path core/src/main/kotlin/server/Settings.kt -Pattern '@field:ArgOption' | Measure-Object
+Select-String -Path app-api/src/main/kotlin/eu/wynq/arkascendedservermanager/appapi/ini/*.kt -Pattern '@IniProperty\("' | Measure-Object
+Select-String -Path app-api/src/main/kotlin/eu/wynq/arkascendedservermanager/appapi/server/Settings.kt -Pattern '@field:ArgOption' | Measure-Object
 ```
 
 List ASA options missing from the model (exact location match; `-like` treats `[...]` as a
@@ -1390,7 +1390,7 @@ character class):
 
 ```powershell
 $rows = Import-Csv ArkServerOptions.csv
-$model = (Select-String -Path core/src/main/kotlin/ini/*.kt -Pattern '@IniProperty\("([^"]+)"\)' -AllMatches |
+$model = (Select-String -Path app-api/src/main/kotlin/eu/wynq/arkascendedservermanager/appapi/ini/*.kt -Pattern '@IniProperty\("([^"]+)"\)' -AllMatches |
   ForEach-Object { $_.Matches } | ForEach-Object { $_.Groups[1].Value.ToLowerInvariant() })
 $rows | Where-Object { $_.Location -eq 'Configuration Files > GameUserSettings.ini > [ServerSettings]' -and $_.inASA -eq 'Yes' } |
   Where-Object { $model -notcontains $_.name.ToLowerInvariant() } |
