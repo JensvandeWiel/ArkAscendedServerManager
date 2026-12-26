@@ -17,6 +17,7 @@ dependencies {
     implementation(libs.steamCmd)
     implementation(libs.kotlinx.coroutinesCore)
     implementation(libs.kotlinLogging)
+    implementation(libs.serialization.json)
     implementation(libs.semver)
     testImplementation(libs.kotlin.test)
     testImplementation(libs.konsist)

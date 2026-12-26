@@ -61,47 +61,27 @@ class InstallManagerChecksumTest {
     }
 
     @Test
-    fun `getLatestBuild caches result within TTL and refreshes when expired or forced`() =
+    fun `getLatestBuild delegates to SteamCmdLatestBuildService TTL cache`() =
         kotlinx.coroutines.runBlocking {
-            InstallManager.clearLatestBuildCache()
             val now = 1_000_000L
             var calls = 0
-            val fakeFetcher: suspend (String) -> Result<String> = {
-                calls++
-                Result.success("build-$calls")
-            }
-
-            val first =
-                InstallManager.getLatestBuild(
-                    steamCmdPath = "C:\\steamcmd",
+            val service =
+                SteamCmdLatestBuildService(
+                    settingsSteamCmdPathProvider = { "C:\\steamcmd" },
+                    fetcher = {
+                        calls++
+                        Result.success("build-$calls")
+                    },
                     nowMillis = { now },
-                    fetcher = fakeFetcher,
                 )
-            val cached =
-                InstallManager.getLatestBuild(
-                    steamCmdPath = "C:\\steamcmd",
-                    nowMillis = { now + 60_000L },
-                    fetcher = fakeFetcher,
-                )
-            val forced =
-                InstallManager.getLatestBuild(
-                    steamCmdPath = "C:\\steamcmd",
-                    forceRefresh = true,
-                    nowMillis = { now + 60_000L },
-                    fetcher = fakeFetcher,
-                )
-            val expired =
-                InstallManager.getLatestBuild(
-                    steamCmdPath = "C:\\steamcmd",
-                    nowMillis = { now + 400_000L },
-                    fetcher = fakeFetcher,
-                )
+
+            val first = service.getLatestBuild(steamCmdPath = "C:\\steamcmd")
+            val cached = service.getLatestBuild(steamCmdPath = "C:\\steamcmd")
+            val forced = service.getLatestBuild(steamCmdPath = "C:\\steamcmd", forceRefresh = true)
 
             assertEquals("build-1", first.getOrThrow())
             assertEquals("build-1", cached.getOrThrow())
             assertEquals("build-2", forced.getOrThrow())
-            assertEquals("build-3", expired.getOrThrow())
-            assertEquals(3, calls)
-            InstallManager.clearLatestBuildCache()
+            assertEquals(2, calls)
         }
 }

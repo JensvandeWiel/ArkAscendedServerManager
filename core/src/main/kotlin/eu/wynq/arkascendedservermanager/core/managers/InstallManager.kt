@@ -1,7 +1,6 @@
 package eu.wynq.arkascendedservermanager.core.managers
 
 import eu.wynq.arkascendedservermanager.core.db.models.Server
-import eu.wynq.arkascendedservermanager.core.db.repositories.SettingsRepository
 import eu.wynq.arkascendedservermanager.core.support.Constants
 import eu.wynq.arkascendedservermanager.core.support.getExeVersion
 import eu.wynq.arkascendedservermanager.core.support.sameMajorMinorPatch
@@ -15,8 +14,6 @@ import io.github.z4kn4fein.semver.Version
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
 import java.io.InputStream
 import java.nio.charset.StandardCharsets
 import java.nio.file.AtomicMoveNotSupportedException
@@ -24,8 +21,6 @@ import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.StandardCopyOption
 import java.security.MessageDigest
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.minutes
 
 sealed class InstallStatus {
     fun isInstalling() = !(this is Idle || this is InstallDone || this is InstallError)
@@ -48,16 +43,7 @@ data class InstallingGame(
 ) : InstallStatus()
 
 object InstallManager {
-    private val LATEST_BUILD_CACHE_TTL: Duration = 5.minutes
-    private val latestBuildMutex = Mutex()
-
-    @Volatile
-    private var cachedLatestBuild: CachedBuild? = null
-
-    private data class CachedBuild(
-        val buildId: String,
-        val fetchedAtMillis: Long,
-    )
+    private val defaultLatestBuildService = SteamCmdLatestBuildService()
 
     fun isInstalled(server: Server): Boolean = isInstalled(Path.of(server.installationLocation))
 
@@ -290,39 +276,14 @@ object InstallManager {
     suspend fun getLatestBuild(
         steamCmdPath: String? = null,
         forceRefresh: Boolean = false,
-        nowMillis: () -> Long = System::currentTimeMillis,
-        fetcher: suspend (String) -> Result<String> = { path ->
-            SteamCMD(Path.of(path)).getLatestBuildId(Constants.ARK_APP_ID)
-        },
     ): Result<String> =
-        latestBuildMutex.withLock {
-            val now = nowMillis()
-            val existing = cachedLatestBuild
-            if (!forceRefresh &&
-                existing != null &&
-                now - existing.fetchedAtMillis < LATEST_BUILD_CACHE_TTL.inWholeMilliseconds
-            ) {
-                return@withLock Result.success(existing.buildId)
-            }
-
-            val resolvedPath =
-                steamCmdPath?.takeIf { it.isNotBlank() }
-                    ?: SettingsRepository
-                        .getSettings()
-                        .getOrNull()
-                        ?.steamcmdPath
-                        ?.takeIf { it.isNotBlank() }
-                    ?: return@withLock Result.failure(
-                        IllegalStateException("SteamCMD path is not configured"),
-                    )
-
-            fetcher(resolvedPath).onSuccess { buildId ->
-                cachedLatestBuild = CachedBuild(buildId = buildId, fetchedAtMillis = now)
-            }
-        }
+        defaultLatestBuildService.getLatestBuild(
+            steamCmdPath = steamCmdPath,
+            forceRefresh = forceRefresh,
+        )
 
     internal fun clearLatestBuildCache() {
-        cachedLatestBuild = null
+        defaultLatestBuildService.clearCache()
     }
 
     suspend fun canUpdate(
