@@ -3,8 +3,7 @@
   <ManuallySuppressedIssues/>
   <CurrentIssues>
     <ID>CyclomaticComplexMethod:Ports.kt:fun InstallStatus.toSnapshot: InstallProgressSnapshot</ID>
-    <ID>TooGenericExceptionCaught:InstallCoordinator.kt:InstallCoordinatorImpl$t: Throwable</ID>
-    <ID>TooGenericExceptionCaught:PowerCoordinator.kt:PowerCoordinatorImpl$t: Throwable</ID>
-    <ID>TooManyFunctions:Ports.kt:ServerInfoService</ID>
+    <ID>TooGenericExceptionCaught:InstallCoordinatorImpl.kt:InstallCoordinatorImpl$t: Throwable</ID>
+    <ID>TooGenericExceptionCaught:PowerCoordinatorImpl.kt:PowerCoordinatorImpl$t: Throwable</ID>
   </CurrentIssues>
 </SmellBaseline>

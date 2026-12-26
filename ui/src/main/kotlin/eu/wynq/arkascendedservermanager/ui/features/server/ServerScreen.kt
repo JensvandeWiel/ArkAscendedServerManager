@@ -44,8 +44,8 @@ import arkascendedservermanager.ui.generated.resources.server_details_title
 import arkascendedservermanager.ui.generated.resources.server_details_title_separator
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import eu.wynq.arkascendedservermanager.appapi.ServerConfigUiSchemaDto
+import eu.wynq.arkascendedservermanager.appapi.ServerConfigUiService
 import eu.wynq.arkascendedservermanager.appapi.TabRendererDto
-import eu.wynq.arkascendedservermanager.appcore.ResourceServerConfigUiService
 import eu.wynq.arkascendedservermanager.ui.components.ConfirmationDialog
 import eu.wynq.arkascendedservermanager.ui.components.LocalOptionSearchNavigation
 import eu.wynq.arkascendedservermanager.ui.components.OptionSearchNavigation
@@ -61,6 +61,7 @@ import org.jetbrains.jewel.ui.component.Text
 import org.jetbrains.jewel.ui.icons.AllIconsKeys
 import org.jetbrains.jewel.ui.theme.defaultTabStyle
 import org.jetbrains.jewel.ui.typography
+import org.koin.compose.koinInject
 import kotlin.uuid.ExperimentalUuidApi
 
 private val TOOLTIP_OFFSET_X = 6.dp
@@ -72,7 +73,7 @@ fun ServerScreen(component: ServerComponent) {
     val selectedTab by component.selectedTab.subscribeAsState()
     var optionSearchOpen by remember { mutableStateOf(false) }
     val optionSearchNavigation = remember { OptionSearchNavigation() }
-    val uiSchema = remember { ResourceServerConfigUiService.schema }
+    val uiSchema = koinInject<ServerConfigUiService>().schema
 
     LaunchedEffect(selectedTab) {
         optionSearchNavigation.scrollState.scrollTo(0)

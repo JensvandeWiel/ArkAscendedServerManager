@@ -44,6 +44,7 @@ import arkascendedservermanager.ui.generated.resources.server_details_profile_ta
 import arkascendedservermanager.ui.generated.resources.server_details_rules_tab
 import arkascendedservermanager.ui.generated.resources.server_details_structures_and_items_tab
 import arkascendedservermanager.ui.generated.resources.server_details_tables_tab
+import eu.wynq.arkascendedservermanager.appapi.ServerConfigUiService
 import eu.wynq.arkascendedservermanager.ui.components.FormTextField
 import eu.wynq.arkascendedservermanager.ui.features.server.search.OptionSearchEntry
 import eu.wynq.arkascendedservermanager.ui.features.server.search.buildOptionSearchEntries
@@ -56,6 +57,7 @@ import org.jetbrains.jewel.foundation.theme.JewelTheme
 import org.jetbrains.jewel.ui.component.DefaultButton
 import org.jetbrains.jewel.ui.component.Text
 import org.jetbrains.jewel.ui.typography
+import org.koin.compose.koinInject
 
 @Composable
 fun OptionSearchDialog(
@@ -88,8 +90,9 @@ fun OptionSearchDialog(
                 ServerDetailsTab.CONFIG_EDITOR -> "Config Editor"
             }
         }
+    val uiSchema = koinInject<ServerConfigUiService>().schema
     val stateLabels = powerEventStates.associateWith { getPowerStateLabel(it) }
-    val entries = remember(stateLabels) { buildOptionSearchEntries(stateLabels) }
+    val entries = remember(uiSchema, stateLabels) { buildOptionSearchEntries(uiSchema, stateLabels) }
     val filtered =
         remember(query, tabLabels, entries) {
             filterOptionSearchEntries(query, entries, tabLabels)

@@ -5,11 +5,11 @@ package eu.wynq.arkascendedservermanager.appcore
 import eu.wynq.arkascendedservermanager.appapi.DomainEvent
 import eu.wynq.arkascendedservermanager.appapi.PowerOperation
 import eu.wynq.arkascendedservermanager.appapi.PowerState
-import eu.wynq.arkascendedservermanager.core.db.models.Server
-import eu.wynq.arkascendedservermanager.core.ini.Game
-import eu.wynq.arkascendedservermanager.core.ini.GameUserSettings
-import eu.wynq.arkascendedservermanager.core.server.Administration
-import eu.wynq.arkascendedservermanager.core.server.Settings
+import eu.wynq.arkascendedservermanager.appapi.ini.Game
+import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings
+import eu.wynq.arkascendedservermanager.appapi.model.Server
+import eu.wynq.arkascendedservermanager.appapi.server.Administration
+import eu.wynq.arkascendedservermanager.appapi.server.Settings
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob

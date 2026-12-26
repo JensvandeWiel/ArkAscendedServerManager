@@ -6,6 +6,7 @@ import eu.wynq.arkascendedservermanager.core.db.models.Settings
 import eu.wynq.arkascendedservermanager.core.db.repositories.ClustersRepository
 import eu.wynq.arkascendedservermanager.core.db.repositories.ServersRepository
 import eu.wynq.arkascendedservermanager.core.db.repositories.SettingsRepository
+import eu.wynq.arkascendedservermanager.core.files.getGusFromInstall
 import eu.wynq.arkascendedservermanager.core.support.Constants
 import org.flywaydb.core.Flyway
 import org.jetbrains.exposed.v1.jdbc.Database

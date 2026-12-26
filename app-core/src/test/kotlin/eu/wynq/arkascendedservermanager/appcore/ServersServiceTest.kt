@@ -3,10 +3,10 @@
 package eu.wynq.arkascendedservermanager.appcore
 
 import eu.wynq.arkascendedservermanager.appapi.DomainEvent
-import eu.wynq.arkascendedservermanager.core.db.models.Server
-import eu.wynq.arkascendedservermanager.core.ini.Game
-import eu.wynq.arkascendedservermanager.core.ini.GameUserSettings
-import eu.wynq.arkascendedservermanager.core.server.Settings
+import eu.wynq.arkascendedservermanager.appapi.ini.Game
+import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings
+import eu.wynq.arkascendedservermanager.appapi.model.Server
+import eu.wynq.arkascendedservermanager.appapi.server.Settings
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking

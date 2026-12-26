@@ -4,11 +4,11 @@ package eu.wynq.arkascendedservermanager.ui.features.server
 
 import androidx.compose.runtime.Composable
 import eu.wynq.arkascendedservermanager.appapi.OptionUiFieldDto
-import eu.wynq.arkascendedservermanager.core.db.models.Server
-import eu.wynq.arkascendedservermanager.core.server.ServerOptionAccess
-import eu.wynq.arkascendedservermanager.core.server.readBoolean
-import eu.wynq.arkascendedservermanager.core.server.readInt
-import eu.wynq.arkascendedservermanager.core.server.readNullableInt
+import eu.wynq.arkascendedservermanager.appapi.model.Server
+import eu.wynq.arkascendedservermanager.appapi.server.ServerOptionAccess
+import eu.wynq.arkascendedservermanager.appapi.server.readBoolean
+import eu.wynq.arkascendedservermanager.appapi.server.readInt
+import eu.wynq.arkascendedservermanager.appapi.server.readNullableInt
 import eu.wynq.arkascendedservermanager.ui.components.CheckboxSectionHeader
 import eu.wynq.arkascendedservermanager.ui.components.FormCheckboxField
 import eu.wynq.arkascendedservermanager.ui.components.FormFloatSliderField

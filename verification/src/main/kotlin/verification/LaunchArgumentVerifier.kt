@@ -1,10 +1,10 @@
 package eu.wynq.arkascendedservermanager.verification
 
-import eu.wynq.arkascendedservermanager.core.server.ArgKind
-import eu.wynq.arkascendedservermanager.core.server.ArgOption
-import eu.wynq.arkascendedservermanager.core.server.ParsedStartupScript
-import eu.wynq.arkascendedservermanager.core.server.Settings
-import eu.wynq.arkascendedservermanager.core.server.parseProcessCommandLine
+import eu.wynq.arkascendedservermanager.appapi.server.ArgKind
+import eu.wynq.arkascendedservermanager.appapi.server.ArgOption
+import eu.wynq.arkascendedservermanager.appapi.server.ParsedStartupScript
+import eu.wynq.arkascendedservermanager.appapi.server.Settings
+import eu.wynq.arkascendedservermanager.appapi.server.parseProcessCommandLine
 import java.util.Locale
 import kotlin.math.abs
 

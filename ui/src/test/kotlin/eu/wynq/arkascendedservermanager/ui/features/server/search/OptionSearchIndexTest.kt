@@ -14,7 +14,7 @@ import kotlin.test.assertTrue
 
 class OptionSearchIndexTest {
     private val stateLabels = powerEventStates.associateWith { "State ${it.name}" }
-    private val entries = buildOptionSearchEntries(stateLabels)
+    private val entries = buildOptionSearchEntries(ResourceServerConfigUiService.schema, stateLabels)
 
     @Test
     fun `every stat group keeps its own stat entries`() {

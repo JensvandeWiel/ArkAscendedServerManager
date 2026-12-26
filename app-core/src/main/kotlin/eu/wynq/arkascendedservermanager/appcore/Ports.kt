@@ -4,14 +4,14 @@ package eu.wynq.arkascendedservermanager.appcore
 
 import eu.wynq.arkascendedservermanager.appapi.GameInstallPhase
 import eu.wynq.arkascendedservermanager.appapi.InstallProgressSnapshot
+import eu.wynq.arkascendedservermanager.appapi.LogTailPort
 import eu.wynq.arkascendedservermanager.appapi.PowerState
-import eu.wynq.arkascendedservermanager.core.db.models.Cluster
-import eu.wynq.arkascendedservermanager.core.db.models.Server
+import eu.wynq.arkascendedservermanager.appapi.model.Cluster
+import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.core.db.models.Settings
 import eu.wynq.arkascendedservermanager.core.db.repositories.ClustersRepository
 import eu.wynq.arkascendedservermanager.core.db.repositories.ServersRepository
 import eu.wynq.arkascendedservermanager.core.db.repositories.SettingsRepository
-import eu.wynq.arkascendedservermanager.core.managers.AsaApiInstallManager
 import eu.wynq.arkascendedservermanager.core.managers.Idle
 import eu.wynq.arkascendedservermanager.core.managers.InstallDone
 import eu.wynq.arkascendedservermanager.core.managers.InstallError
@@ -196,108 +196,9 @@ fun InstallStatus.toSnapshot(): InstallProgressSnapshot =
             }
     }
 
-interface LogTailPort {
-    fun tailServerLog(server: Server): Flow<String>
-}
-
 class FileLogTailPort : LogTailPort {
     override fun tailServerLog(server: Server): Flow<String> =
         watchFileContent(File(server.installationLocation, Constants.OVERSEER_SERVER_LOG_PATH))
-}
-
-data class ServerInstallationSnapshot(
-    val isInstalled: Boolean,
-    val apiIsInstalled: Boolean,
-    val apiVersion: String?,
-    val overseerIsInstalled: Boolean,
-    val overseerVersion: String?,
-    val version: String?,
-)
-
-class ServerInfoService {
-    fun isInstalled(server: Server): Boolean = InstallManager.isInstalled(server)
-
-    fun isInstalledAtPath(path: String): Result<Boolean> =
-        runCatching { InstallManager.isInstalled(Path.of(path.trim()).normalize()) }
-
-    fun readInstallationInfo(server: Server): ServerInstallationSnapshot =
-        ServerInstallationSnapshot(
-            isInstalled = InstallManager.isInstalled(server),
-            version = InstallManager.getServerVersion(server),
-            apiVersion = if (server.asaApi) AsaApiInstallManager.getApiVersionAsString(server) else null,
-            apiIsInstalled = if (server.asaApi) AsaApiInstallManager.isInstalled(server) else false,
-            overseerIsInstalled = if (server.asaApi) AsaApiInstallManager.isOverseerInstalled(server) else false,
-            overseerVersion = if (server.asaApi) AsaApiInstallManager.getOverseerVersionAsString(server) else null,
-        )
-
-    suspend fun canUpdateGame(
-        server: Server,
-        steamCmdPath: String? = null,
-    ): Result<Boolean> = InstallManager.canUpdate(server, steamCmdPath)
-
-    suspend fun getLatestApiVersion(): Result<io.github.z4kn4fein.semver.Version> =
-        AsaApiInstallManager.getLatestRelease().map { it.version }
-
-    fun getCurrentApiVersion(server: Server): io.github.z4kn4fein.semver.Version? =
-        AsaApiInstallManager.getApiVersion(server)
-
-    fun getCurrentOverseerVersion(server: Server): io.github.z4kn4fein.semver.Version? =
-        AsaApiInstallManager.getOverseerVersion(server)
-
-    fun createStartupScript(server: Server): Result<Unit> = InstallManager.createStartupScript(server)
-
-    fun isApiInstalled(server: Server): Boolean = AsaApiInstallManager.isInstalled(server)
-
-    fun isOverseerInstalled(server: Server): Boolean = AsaApiInstallManager.isOverseerInstalled(server)
-
-    fun getOverseerVersionString(server: Server): String? = AsaApiInstallManager.getOverseerVersionAsString(server)
-
-    fun canStartServer(
-        server: Server,
-        powerState: PowerState,
-        installStatus: InstallProgressSnapshot,
-        isInstalled: Boolean?,
-        apiIsInstalled: Boolean?,
-        isOverseerInstalled: Boolean?,
-        overseerVersion: String?,
-        currentAppVersion: String,
-    ): Boolean =
-        PowerManager.canStartServer(
-            server = server,
-            powerState = powerState,
-            installStatus = installStatus.toLegacyStatus(),
-            isInstalled = isInstalled,
-            apiIsInstalled = apiIsInstalled,
-            isOverseerInstalled = isOverseerInstalled,
-            overseerVersion = overseerVersion,
-            currentAppVersion = currentAppVersion,
-        )
-
-    fun canStopServer(
-        powerState: PowerState,
-        installStatus: InstallProgressSnapshot,
-    ): Boolean = PowerManager.canStopServer(powerState, installStatus.toLegacyStatus())
-
-    fun canKillServer(
-        powerState: PowerState,
-        installStatus: InstallProgressSnapshot,
-    ): Boolean = PowerManager.canKillServer(powerState, installStatus.toLegacyStatus())
-
-    fun canUpdateOrInstallServer(
-        powerState: PowerState,
-        installStatus: InstallProgressSnapshot,
-    ): Boolean = PowerManager.canUpdateOrInstallServer(powerState, installStatus.toLegacyStatus())
-
-    private fun InstallProgressSnapshot.toLegacyStatus(): InstallStatus =
-        when (this) {
-            InstallProgressSnapshot.Idle -> Idle()
-            InstallProgressSnapshot.Done -> InstallDone()
-            is InstallProgressSnapshot.Failed -> InstallError(reason)
-            InstallProgressSnapshot.Preparing,
-            InstallProgressSnapshot.InstallingApi,
-            is InstallProgressSnapshot.InstallingGame,
-            -> Preparing()
-        }
 }
 
 object AppScopeDefaults {

@@ -3,10 +3,7 @@
   <ManuallySuppressedIssues/>
   <CurrentIssues>
     <ID>CyclomaticComplexMethod:FileWatcher.kt:fun watchFileContent: Flow&lt;String&gt;</ID>
-    <ID>CyclomaticComplexMethod:GameUserSettings.kt:ServerSettings$fun validate</ID>
     <ID>CyclomaticComplexMethod:ServersRepository.kt:ServersRepository$fun importServer: Result&lt;Server&gt;</ID>
-    <ID>CyclomaticComplexMethod:Settings.kt:Administration$fun validate</ID>
-    <ID>FunctionOnlyReturningConstant:Settings.kt:Options$fun validate</ID>
     <ID>LongMethod:IniRoundTripTest.kt:IniRoundTripTest$@Test fun `legacy table config round-trips`</ID>
     <ID>LongMethod:PowerManagerTest.kt:PowerManagerTest$@Test fun `asa api server requires matching api and overseer versions`</ID>
     <ID>LongMethod:ServersRepository.kt:ServersRepository$fun importServer: Result&lt;Server&gt;</ID>
@@ -14,40 +11,13 @@
     <ID>MagicNumber:ArkRconClient.kt:0x7F</ID>
     <ID>MagicNumber:AsaApiInstallManager.kt:AsaApiInstallManager$200</ID>
     <ID>MagicNumber:AsaApiInstallManager.kt:AsaApiInstallManager$299</ID>
-    <ID>MagicNumber:Cluster.kt:Cluster$255</ID>
-    <ID>MagicNumber:Game.kt:ShooterGameMode$11</ID>
-    <ID>MagicNumber:Game.kt:ShooterGameMode$7</ID>
-    <ID>MagicNumber:Game.kt:ShooterGameMode.Companion$0.14f</ID>
-    <ID>MagicNumber:Game.kt:ShooterGameMode.Companion$0.17f</ID>
-    <ID>MagicNumber:Game.kt:ShooterGameMode.Companion$0.2f</ID>
-    <ID>MagicNumber:Game.kt:ShooterGameMode.Companion$0.44f</ID>
-    <ID>MagicNumber:Game.kt:ShooterGameMode.Companion$10</ID>
-    <ID>MagicNumber:Game.kt:ShooterGameMode.Companion$11</ID>
-    <ID>MagicNumber:Game.kt:ShooterGameMode.Companion$3</ID>
-    <ID>MagicNumber:Game.kt:ShooterGameMode.Companion$4</ID>
-    <ID>MagicNumber:Game.kt:ShooterGameMode.Companion$5</ID>
-    <ID>MagicNumber:Game.kt:ShooterGameMode.Companion$6</ID>
-    <ID>MagicNumber:Game.kt:ShooterGameMode.Companion$7</ID>
-    <ID>MagicNumber:Game.kt:ShooterGameMode.Companion$8</ID>
-    <ID>MagicNumber:Game.kt:ShooterGameMode.Companion$9</ID>
-    <ID>MagicNumber:GameUserSettings.kt:ServerSettings$100</ID>
-    <ID>MagicNumber:GameUserSettings.kt:ServerSettings$20</ID>
-    <ID>MagicNumber:GameUserSettings.kt:ServerSettings$50</ID>
-    <ID>MagicNumber:GameUserSettings.kt:ServerSettings$86400</ID>
     <ID>MagicNumber:GetExeVersion.kt:16</ID>
-    <ID>MagicNumber:Settings.kt:4</ID>
-    <ID>MagicNumber:Settings.kt:Administration$65535</ID>
     <ID>MatchingDeclarationName:SteamACF.kt:AcfParser</ID>
-    <ID>MaxLineLength:DinoSpawnWeight.kt:DinoSpawnWeight$*</ID>
-    <ID>MaxLineLength:EngramOverride.kt:EngramIndexOverride$*</ID>
-    <ID>MaxLineLength:EngramOverride.kt:EngramOverride$*</ID>
     <ID>MaxLineLength:IniRoundTripTest.kt:IniRoundTripTest$"ConfigOverrideItemMaxQuantity=(ItemClassString=\"PrimalItemResource_Thatch_C\",Quantity=(MaxItemQuantity=100,bIgnoreMultiplier=True))"</ID>
     <ID>MaxLineLength:IniRoundTripTest.kt:IniRoundTripTest$"OverrideEngramEntries=(EngramIndex=18,EngramHidden=True,EngramPointsCost=3,EngramLevelRequirement=2,RemoveEngramPreReq=True)"</ID>
-    <ID>MaxLineLength:StackOverride.kt:StackOverride$*</ID>
     <ID>ReturnCount:GetExeVersion.kt:fun getExeVersion: io.github.z4kn4fein.semver.Version?</ID>
     <ID>ReturnCount:InstallManager.kt:InstallManager$fun getServerVersion: String?</ID>
     <ID>ReturnCount:PowerManager.kt:PowerManager$fun canStartServer: Boolean</ID>
-    <ID>ReturnCount:URLHelper.kt:fun String.isValidUrl: Boolean</ID>
     <ID>StringShouldBeRawString:AcfParserTest.kt:AcfParserTest$"quote \"inside\" and \\ path"</ID>
     <ID>StringShouldBeRawString:Constants.kt:Constants$"ShooterGame\\Saved\\Config\\WindowsServer"</ID>
     <ID>StringShouldBeRawString:DatabaseRepositoriesTest.kt:DatabaseRepositoriesTest$"start \"Test\" \"C:\\Ark\\Overseer.exe\" TheIsland_WP?Port=7777 -log"</ID>
@@ -68,11 +38,8 @@
     <ID>TooGenericExceptionCaught:PowerManager.kt:PowerManager$e: Exception</ID>
     <ID>TooGenericExceptionCaught:ServersRepository.kt:ServersRepository$e: Exception</ID>
     <ID>TooManyFunctions:AsaApiInstallManager.kt:AsaApiInstallManager</ID>
-    <ID>TooManyFunctions:Game.kt:ShooterGameMode</ID>
-    <ID>TooManyFunctions:GameUserSettings.kt:ServerSettings</ID>
     <ID>TooManyFunctions:InstallManager.kt:InstallManager</ID>
     <ID>TooManyFunctions:PowerManager.kt:PowerManager</ID>
-    <ID>TooManyFunctions:Settings.kt:Administration</ID>
     <ID>VariableNaming:Server.kt:ServerEntity$var asa_api by ServersTable.asa_api</ID>
     <ID>VariableNaming:Server.kt:ServerEntity$var game_user_settings by ServersTable.game_user_settings</ID>
     <ID>VariableNaming:Server.kt:ServerEntity$var installation_location by ServersTable.installation_location</ID>

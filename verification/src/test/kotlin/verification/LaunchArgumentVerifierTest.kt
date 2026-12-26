@@ -1,8 +1,8 @@
 package eu.wynq.arkascendedservermanager.verification
 
-import eu.wynq.arkascendedservermanager.core.server.Administration
-import eu.wynq.arkascendedservermanager.core.server.Options
-import eu.wynq.arkascendedservermanager.core.server.Settings
+import eu.wynq.arkascendedservermanager.appapi.server.Administration
+import eu.wynq.arkascendedservermanager.appapi.server.Options
+import eu.wynq.arkascendedservermanager.appapi.server.Settings
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

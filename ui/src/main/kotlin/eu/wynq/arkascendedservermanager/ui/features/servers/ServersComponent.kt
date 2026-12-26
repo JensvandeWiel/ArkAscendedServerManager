@@ -6,13 +6,14 @@ import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
 import com.arkivanov.decompose.value.update
+import eu.wynq.arkascendedservermanager.appapi.InstallCoordinator
 import eu.wynq.arkascendedservermanager.appapi.InstallProgressSnapshot
+import eu.wynq.arkascendedservermanager.appapi.PowerCoordinator
 import eu.wynq.arkascendedservermanager.appapi.PowerState
-import eu.wynq.arkascendedservermanager.appcore.InstallCoordinator
-import eu.wynq.arkascendedservermanager.appcore.PowerCoordinator
-import eu.wynq.arkascendedservermanager.appcore.ServerInfoService
-import eu.wynq.arkascendedservermanager.appcore.ServersService
-import eu.wynq.arkascendedservermanager.core.db.models.Server
+import eu.wynq.arkascendedservermanager.appapi.ServerActionPolicy
+import eu.wynq.arkascendedservermanager.appapi.ServerInfoService
+import eu.wynq.arkascendedservermanager.appapi.ServersService
+import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.ui.helpers.AppBuildInfo
 import io.github.oshai.kotlinlogging.KotlinLogging
 import kotlinx.coroutines.flow.StateFlow
@@ -31,6 +32,7 @@ class ServersComponent(
     private val powerCoordinator: PowerCoordinator by inject()
     private val installCoordinator: InstallCoordinator by inject()
     private val serverInfoService: ServerInfoService by inject()
+    private val actionPolicy: ServerActionPolicy by inject()
     private val _model: MutableValue<ServersModel> = MutableValue(ServersModel())
     val model: Value<ServersModel> get() = _model
 
@@ -45,7 +47,7 @@ class ServersComponent(
         powerState: PowerState,
         installStatus: InstallProgressSnapshot,
     ): Boolean =
-        serverInfoService.canStartServer(
+        actionPolicy.canStartServer(
             server = server,
             powerState = powerState,
             installStatus = installStatus,
@@ -59,12 +61,12 @@ class ServersComponent(
     fun canStopServer(
         powerState: PowerState,
         installStatus: InstallProgressSnapshot,
-    ): Boolean = serverInfoService.canStopServer(powerState, installStatus)
+    ): Boolean = actionPolicy.canStopServer(powerState, installStatus)
 
     fun canKillServer(
         powerState: PowerState,
         installStatus: InstallProgressSnapshot,
-    ): Boolean = serverInfoService.canKillServer(powerState, installStatus)
+    ): Boolean = actionPolicy.canKillServer(powerState, installStatus)
 
     fun isInstalledAtPath(path: String): Result<Boolean> = serverInfoService.isInstalledAtPath(path)
 

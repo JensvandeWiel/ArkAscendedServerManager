@@ -37,8 +37,8 @@ import arkascendedservermanager.ui.generated.resources.server_details_use_dynami
 import arkascendedservermanager.ui.generated.resources.server_details_use_event_colors_hint
 import arkascendedservermanager.ui.generated.resources.server_details_use_event_colors_label
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
-import eu.wynq.arkascendedservermanager.core.ini.ServerSettings
-import eu.wynq.arkascendedservermanager.core.server.defaultValueString
+import eu.wynq.arkascendedservermanager.appapi.ini.ServerSettings
+import eu.wynq.arkascendedservermanager.appapi.server.defaultValueString
 import eu.wynq.arkascendedservermanager.ui.components.FormCheckboxField
 import eu.wynq.arkascendedservermanager.ui.components.FormNullableTextField
 import eu.wynq.arkascendedservermanager.ui.components.FormOptionalTextField

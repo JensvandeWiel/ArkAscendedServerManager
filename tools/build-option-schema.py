@@ -21,10 +21,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 GUS_FILE = (
-    ROOT / "core/src/main/kotlin/eu/wynq/arkascendedservermanager/core/ini/GameUserSettings.kt"
+    ROOT / "app-api/src/main/kotlin/eu/wynq/arkascendedservermanager/appapi/ini/GameUserSettings.kt"
 )
-GAME_FILE = ROOT / "core/src/main/kotlin/eu/wynq/arkascendedservermanager/core/ini/Game.kt"
-CLI_FILE = ROOT / "core/src/main/kotlin/eu/wynq/arkascendedservermanager/core/server/Settings.kt"
+GAME_FILE = ROOT / "app-api/src/main/kotlin/eu/wynq/arkascendedservermanager/appapi/ini/Game.kt"
+CLI_FILE = (
+    ROOT / "app-api/src/main/kotlin/eu/wynq/arkascendedservermanager/appapi/server/Settings.kt"
+)
 OUT = ROOT / "core/src/main/resources/schema/asa-options-schema.json"
 
 INI_SECTION_RE = re.compile(r'@IniSection\("([^"]+)"\)')

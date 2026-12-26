@@ -10,23 +10,24 @@ import com.arkivanov.decompose.value.Value
 import com.arkivanov.decompose.value.update
 import com.arkivanov.essenty.lifecycle.doOnDestroy
 import eu.wynq.arkascendedservermanager.appapi.ClusterSummaryDto
+import eu.wynq.arkascendedservermanager.appapi.ClustersApi
+import eu.wynq.arkascendedservermanager.appapi.InstallCoordinator
 import eu.wynq.arkascendedservermanager.appapi.InstallProgressSnapshot
+import eu.wynq.arkascendedservermanager.appapi.LogTailPort
+import eu.wynq.arkascendedservermanager.appapi.PowerCoordinator
 import eu.wynq.arkascendedservermanager.appapi.PowerState
+import eu.wynq.arkascendedservermanager.appapi.ServerActionPolicy
+import eu.wynq.arkascendedservermanager.appapi.ServerInfoService
+import eu.wynq.arkascendedservermanager.appapi.ServersService
 import eu.wynq.arkascendedservermanager.appapi.SettingsApi
 import eu.wynq.arkascendedservermanager.appapi.UpdateStatus
-import eu.wynq.arkascendedservermanager.appcore.ClustersService
-import eu.wynq.arkascendedservermanager.appcore.InstallCoordinator
-import eu.wynq.arkascendedservermanager.appcore.LogTailPort
-import eu.wynq.arkascendedservermanager.appcore.PowerCoordinator
-import eu.wynq.arkascendedservermanager.appcore.ServerInfoService
-import eu.wynq.arkascendedservermanager.appcore.ServersService
-import eu.wynq.arkascendedservermanager.core.db.models.Server
-import eu.wynq.arkascendedservermanager.core.ini.Game
-import eu.wynq.arkascendedservermanager.core.ini.GameUserSettings
-import eu.wynq.arkascendedservermanager.core.server.Administration
-import eu.wynq.arkascendedservermanager.core.server.Options
-import eu.wynq.arkascendedservermanager.core.server.Settings
-import eu.wynq.arkascendedservermanager.core.support.sameMajorMinorPatch
+import eu.wynq.arkascendedservermanager.appapi.ini.Game
+import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings
+import eu.wynq.arkascendedservermanager.appapi.model.Server
+import eu.wynq.arkascendedservermanager.appapi.server.Administration
+import eu.wynq.arkascendedservermanager.appapi.server.Options
+import eu.wynq.arkascendedservermanager.appapi.server.Settings
+import eu.wynq.arkascendedservermanager.appapi.support.sameMajorMinorPatch
 import eu.wynq.arkascendedservermanager.ui.helpers.AppBuildInfo
 import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerManager
 import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerType
@@ -77,9 +78,10 @@ class ServerComponent(
     private val serversService: ServersService by inject()
     private val installCoordinator: InstallCoordinator by inject()
     private val powerCoordinator: PowerCoordinator by inject()
-    private val clustersService: ClustersService by inject()
+    private val clustersService: ClustersApi by inject()
     private val settingsService: SettingsApi by inject()
     private val serverInfoService: ServerInfoService by inject()
+    private val actionPolicy: ServerActionPolicy by inject()
     private val logTailPort: LogTailPort by inject()
 
     val installStatus: StateFlow<InstallProgressSnapshot> = installCoordinator.getProgress(serverId)
@@ -120,7 +122,7 @@ class ServerComponent(
         powerState: PowerState,
         installStatus: InstallProgressSnapshot,
     ): Boolean =
-        serverInfoService.canStartServer(
+        actionPolicy.canStartServer(
             server = server,
             powerState = powerState,
             installStatus = installStatus,
@@ -134,17 +136,17 @@ class ServerComponent(
     fun canStopServer(
         powerState: PowerState,
         installStatus: InstallProgressSnapshot,
-    ): Boolean = serverInfoService.canStopServer(powerState, installStatus)
+    ): Boolean = actionPolicy.canStopServer(powerState, installStatus)
 
     fun canKillServer(
         powerState: PowerState,
         installStatus: InstallProgressSnapshot,
-    ): Boolean = serverInfoService.canKillServer(powerState, installStatus)
+    ): Boolean = actionPolicy.canKillServer(powerState, installStatus)
 
     fun canUpdateOrInstallServer(
         powerState: PowerState,
         installStatus: InstallProgressSnapshot,
-    ): Boolean = serverInfoService.canUpdateOrInstallServer(powerState, installStatus)
+    ): Boolean = actionPolicy.canUpdateOrInstallServer(powerState, installStatus)
 
     fun onDeletionDialogDismissed() {
         _model.update { it.copy(deleteDialogOpen = false) }

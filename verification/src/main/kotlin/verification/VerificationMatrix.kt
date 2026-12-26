@@ -1,14 +1,14 @@
 package eu.wynq.arkascendedservermanager.verification
 
 import annotations.IniProperty
-import eu.wynq.arkascendedservermanager.core.ini.MessageOfTheDay
-import eu.wynq.arkascendedservermanager.core.ini.ServerSettings
-import eu.wynq.arkascendedservermanager.core.ini.SessionSettings
-import eu.wynq.arkascendedservermanager.core.ini.ShooterGameMode
-import eu.wynq.arkascendedservermanager.core.server.Administration
-import eu.wynq.arkascendedservermanager.core.server.ArgOption
-import eu.wynq.arkascendedservermanager.core.server.Options
-import eu.wynq.arkascendedservermanager.core.support.Unsure
+import eu.wynq.arkascendedservermanager.appapi.ini.MessageOfTheDay
+import eu.wynq.arkascendedservermanager.appapi.ini.ServerSettings
+import eu.wynq.arkascendedservermanager.appapi.ini.SessionSettings
+import eu.wynq.arkascendedservermanager.appapi.ini.ShooterGameMode
+import eu.wynq.arkascendedservermanager.appapi.server.Administration
+import eu.wynq.arkascendedservermanager.appapi.server.ArgOption
+import eu.wynq.arkascendedservermanager.appapi.server.Options
+import eu.wynq.arkascendedservermanager.appapi.support.Unsure
 import java.nio.charset.StandardCharsets
 import java.nio.file.Files
 import java.nio.file.Path

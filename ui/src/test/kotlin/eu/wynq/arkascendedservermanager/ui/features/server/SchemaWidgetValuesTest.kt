@@ -1,8 +1,8 @@
 package eu.wynq.arkascendedservermanager.ui.features.server
 
 import eu.wynq.arkascendedservermanager.appapi.OptionWidgetDto
+import eu.wynq.arkascendedservermanager.appapi.server.Administration
 import eu.wynq.arkascendedservermanager.appcore.ResourceServerConfigUiService
-import eu.wynq.arkascendedservermanager.core.server.Administration
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
