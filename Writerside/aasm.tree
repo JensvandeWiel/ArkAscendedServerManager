@@ -13,5 +13,9 @@
     </toc-element>
     <toc-element toc-title="Guides">
         <toc-element topic="Server-Clustering.md"/>
+        <toc-element topic="Server-Configuration.md"/>
+        <toc-element topic="Tables-and-Catalogs.md"/>
+        <toc-element topic="Mods-and-ASA-API.md"/>
+        <toc-element topic="Updating-and-Settings.md"/>
     </toc-element>
 </instance-profile>

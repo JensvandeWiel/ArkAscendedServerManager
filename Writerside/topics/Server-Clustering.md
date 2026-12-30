@@ -1,6 +1,5 @@
 # Server Clustering
 
-Provide a short outline for the tutorial.
 In this tutorial, you will learn how to:
 * Setup a server cluster
 * View cluster configuration options

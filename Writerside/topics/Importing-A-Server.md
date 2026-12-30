@@ -2,7 +2,7 @@
 This guide will show you how to import a server to the manager. This is useful if you already have a server set up and want to manage it with the manager, or if you want to move a server from one machine to another.
 
 ## Step 0: Open the manager
-Open the manager by looping it up in the start menu, when it's open, it should look like this:
+Open the manager by looking it up in the start menu, when it's open, it should look like this:
 ![manager_info_page.png](manager_info_page.png)
 
 ## Step 1: Open the servers overview
@@ -27,10 +27,8 @@ Select the server directory you want to import in the dialog by clicking the inp
 ## Step 4: Check configuration
 After you have selected the server directory, the manager will try to read the server configuration and fill in the fields in the configuration page. Make sure to check if all fields are filled in correctly, if not, you can fill in the missing fields manually.
 
-> Missing fields for other options?
-> Don't worry, the manage respects the imported ini values, so if you have custom ini values that are not supported by the manager, they will still be applied to the server and you can manage them by editing the ini files directly in the server directory.
-> Watch out, make sure the manager is not running when you edit the ini files.
-> More options will be added in the future.
+> Missing fields for custom options?
+> Don't worry, the manager preserves imported INI values — unknown and custom keys round-trip untouched and can also be edited directly from the built-in **Config Editor** tab.
 
 ## Step 5: (Re)Install the server
 > While the server may already be installed, the manager expects items to be in the correct location, also the server manager installs specific items to make features in the server manager work.
@@ -44,6 +42,6 @@ During the installation process it will look like this:
 {style="warning"}
 
 
-## Step 5: Start the server
+## Step 6: Start the server
 After you have configured the server, you can start it by clicking on the start button in the top right corner. This will start the server and you can follow the progress on the info page.
 > If you enabled Ark Api during the configuration, make sure to update the server and check if the api shows as installed.
