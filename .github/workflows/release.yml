@@ -183,65 +183,17 @@ jobs:
           name: release-notes-Windows-amd64
           path: release-notes
 
-      - name: Regenerate and commit CHANGELOG.md
+      - name: Check CHANGELOG.md for release notes
         shell: bash
         run: |
           set -euo pipefail
 
           TAG="${{ needs.release_meta.outputs.tag }}"
-          DEFAULT_BRANCH="${{ github.event.repository.default_branch }}"
-
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git config --global user.name "github-actions[bot]"
-
-          git fetch --tags --force
-          git fetch origin "$DEFAULT_BRANCH"
-          git checkout -B "$DEFAULT_BRANCH" "origin/$DEFAULT_BRANCH"
-          git fetch origin "refs/tags/${TAG}:refs/tags/${TAG}"
-
           if grep -q "^## ${TAG}" CHANGELOG.md; then
             echo "CHANGELOG.md already contains ${TAG}; keeping curated release notes."
-            exit 0
-          fi
-
-          HEADER="## ${TAG}"
-          SECTION_FILE="$(mktemp)"
-          EXISTING_FILE="$(mktemp)"
-
-          # Use pre-generated changelog from build step instead of regenerating
-          PREBUILT_NOTES="$(find release-notes -type f -name RELEASE_CHANGELOG.md | head -n 1)"
-          if [[ -n "$PREBUILT_NOTES" && -s "$PREBUILT_NOTES" ]]; then
-            cat "$PREBUILT_NOTES" > "$SECTION_FILE"
           else
-            bash ./changelog.sh "$TAG" > "$SECTION_FILE"
+            echo "::notice::CHANGELOG.md does not contain ${TAG}. Skipping direct push because default branch is protected; release notes will come from the RELEASE_CHANGELOG.md artifact."
           fi
-
-          if [[ -f CHANGELOG.md ]]; then
-            awk -v heading="$HEADER" '
-              $0 == heading { skip=1; next }
-              skip && /^## / { skip=0 }
-              !skip { print }
-            ' CHANGELOG.md > "$EXISTING_FILE"
-          else
-            : > "$EXISTING_FILE"
-          fi
-
-          {
-            cat "$SECTION_FILE"
-            if [[ -s "$EXISTING_FILE" ]]; then
-              echo ""
-              cat "$EXISTING_FILE"
-            fi
-          } > CHANGELOG.md
-
-          if git diff --quiet -- CHANGELOG.md; then
-            echo "No CHANGELOG.md changes to commit."
-            exit 0
-          fi
-
-          git add CHANGELOG.md
-          git commit -m "chore: update changelog for $TAG"
-          git push origin "HEAD:$DEFAULT_BRANCH"
 
       - name: Download release assets artifact
         uses: actions/download-artifact@v8

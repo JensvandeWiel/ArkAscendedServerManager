@@ -1,3 +1,27 @@
+## v0.9.0
+
+### Feature
+
+- drive server tabs and 9 option tabs lazily from server-config-ui.json ([fa2e603](https://github.com/JensvandeWiel/ArkAscendedServerManager/commit/fa2e603))
+- add injectable core services, app-api DTOs, and generated option schema ([6a96ec8](https://github.com/JensvandeWiel/ArkAscendedServerManager/commit/6a96ec8))
+
+### Fix
+
+- address review of the app-api split ([ad5a099](https://github.com/JensvandeWiel/ArkAscendedServerManager/commit/ad5a099))
+- address review findings for install, schema, search and persistence ([1050216](https://github.com/JensvandeWiel/ArkAscendedServerManager/commit/1050216))
+- serialize rustup setup and check configured toolchain ([6f1d908](https://github.com/JensvandeWiel/ArkAscendedServerManager/commit/6f1d908))
+
+### Chore
+
+- remove stale SteamCMDNet entry from core detekt baseline ([89a29a9](https://github.com/JensvandeWiel/ArkAscendedServerManager/commit/89a29a9))
+- harden guardrails, split modules, add tests, and adopt kotlin-steamcmd 0.3.1 ([d306d29](https://github.com/JensvandeWiel/ArkAscendedServerManager/commit/d306d29))
+
+### None
+
+- test(architecture): ratchet remaining ui imports from core ([c1d6ca2](https://github.com/JensvandeWiel/ArkAscendedServerManager/commit/c1d6ca2))
+- style: format guard verifier ([2264860](https://github.com/JensvandeWiel/ArkAscendedServerManager/commit/2264860))
+- style: format option schema builder with ruff ([365bc66](https://github.com/JensvandeWiel/ArkAscendedServerManager/commit/365bc66))
+
 ## v0.8.1
 
 ### Fix
