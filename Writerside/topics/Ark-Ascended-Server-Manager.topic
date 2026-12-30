@@ -18,8 +18,18 @@
         <!--    Add several topics that are most important for this section.    -->
         <primary>
             <title>Get started</title>
-            <card href="Getting-Started.md" summary="Setup AASM"/>
+            <card href="Getting-Started.md" summary="Install prerequisites and set up AASM"/>
+            <card href="Setting-up-your-first-server.md" summary="Create, install, configure, and start your first server"/>
         </primary>
+        <secondary>
+            <title>Guides</title>
+            <card href="Server-Configuration.md" summary="Explore all configuration tabs, Ctrl+F option search, and the Config Editor"/>
+            <card href="Tables-and-Catalogs.md" summary="Use structured table editors and searchable ASA class catalogs"/>
+            <card href="Mods-and-ASA-API.md" summary="Manage CurseForge mods, ASA API plugins, and Overseer logs"/>
+            <card href="Server-Clustering.md" summary="Link multiple servers together in a cluster"/>
+            <card href="Updating-and-Settings.md" summary="Server update checks, RC update channel, and Discord webhooks"/>
+            <card href="Importing-A-Server.md" summary="Import an existing ASA server installation"/>
+        </secondary>
     </section-starting-page>
 
 </topic>
