@@ -357,11 +357,11 @@ with a settings search added later.
 | 15 | Dynamic Config | live tuning URL, dynamic URL, supported keys, colorset | **new tab** (or section of Advanced) |
 | 16 | Config Editor | raw INI | keep, add dynamic config file later |
 
-If 16 tabs feels like too many on the `TabStrip`, two options, in order of preference:
+If 16 tabs feels like too many on the `TabList`, two options, in order of preference:
 
 1. Add a left-hand vertical section list inside the server screen (like the old manager's
    settings tree) and keep only 6 top tabs: Info, Settings, Advanced, Tables, Live, Management.
-2. Keep the flat `TabStrip`; Jewel scrolls it. Ship that first, revisit IA later.
+2. Keep the flat `TabList`; rui scrolls it. Ship that first, revisit IA later.
 
 Recommendation: keep the flat strip for now (lowest churn). Put Dynamic Config inside Advanced
 as a section, and defer the Cluster & Transfers extraction if adding five tabs at once feels like
@@ -794,7 +794,7 @@ repeated scalar `OverridePlayerLevelEngramPoints` (`@Unsure`). A fourth slice ad
 from the CSV), the indexed `OverrideEngramEntries` grid (#10, `@Unsure`) and the verified
 `ExcludeItemIndices` item-ID list (#19).
 The editor now uses a shared `DataTable` component with aligned columns, a header row,
-scrollable body and the Jewel form controls as cells. Class-name cells are free text with a
+scrollable body and the form controls as cells. Class-name cells are free text with a
 searchable catalog picker (`ClassNameCell` + `ClassPickerDialog`), so a class can be found by
 name/name tag/class name or entered manually. Rows now have move-up, move-down, duplicate and
 delete actions; invalid rows (empty, duplicate or negative) get a red outline; and the catalogs'
@@ -881,7 +881,7 @@ intentionally not implemented.
 **Shared editor (`ui/src/main/kotlin/components/`)**
 
 - `DataTable<T>`: aligned header/rows, alternating row background, scrollable body and typed
-  `DataTableColumn<T>` cells. Implemented, using the existing Jewel form controls as cells.
+  `DataTableColumn<T>` cells. Implemented, using the existing form controls as cells.
 - `ClassNameCell` / `ClassPickerDialog`: free-text class name plus a searchable catalog dialog.
   Implemented; catalogs are search aids, custom class names are always accepted.
 - Implemented: add, duplicate, reorder (move up/down), delete, and row validation colouring
@@ -1055,7 +1055,7 @@ Add:
   import/export round-trip, reset-to-defaults, empty state, 10k-row render budget.
 - **Compose UI tests**: add `compose.uiTest` + JUnit to `ui/build.gradle.kts`; cover one simple
   table and one master-detail table (focus, keyboard, validation message, add/delete). Do not
-  attempt screenshot diffing initially (Jewel theme churn makes it brittle).
+  attempt screenshot diffing initially (theme churn makes it brittle).
 - **Manual UI matrix** per phase: Windows 10/11, 100%/150% scaling, light/dark, long labels,
   empty server list, one server, cluster of 3.
 

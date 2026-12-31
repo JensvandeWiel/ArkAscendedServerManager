@@ -121,6 +121,13 @@ This does not block the cut-over. AASM can release from the pinned mirror.
 Keep the `Form*` composables as AASM's own wrappers and replace only their insides. Call sites, the option search
 index and `tools/audit-options.py` (both read UI source) then stay mostly untouched.
 
+## Status
+
+Phases 1 to 6 are done, one PR each: #237 (Nucleus, into `master`), then #238, #239, #241, #242, #243 and the cleanup,
+stacked on `feat/rui`. Nothing is merged. Still open: Phase 7 (Maven Central), the license and CLA track, an update test
+from an installed release, a hands-on pass of the real app, and retaking the Writerside images that are captures of the
+real window.
+
 ## Found while executing
 
 - Nucleus 2.5.18 keeps the installer's app id and GUID (compared with a package of `master`).
