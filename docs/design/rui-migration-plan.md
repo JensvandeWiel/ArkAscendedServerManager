@@ -94,7 +94,7 @@ This does not block the cut-over. AASM can release from the pinned mirror.
 | AASM today | rui | Notes |
 |---|---|---|
 | `Main.kt`: `JewelDecoratedWindow`, title bar, gradient | `RuiWindow` + `AppShell`, whose top bar is the title bar; name in `topbarStart`, logo in `header` | get the AWT window from `LocalAwtWindow`; replaces `LocalAppWindow` |
-| `RootScreen` icon rail | `AppShell` sidebar with `SidebarToggle` in the footer, as in the gallery | Info and Settings are icon buttons in `topbarEnd` |
+| `RootScreen` icon rail | `AppShell` sidebar with `SidebarToggle` in the footer, as in the gallery | Info and Settings are `SidebarItem`s at the bottom, in `footer` |
 | `components/Card` (page frame) | the `AppShell` page panel | delete |
 | `StartupDialogs` (progress, update, download, error) | a small `RuiWindow` per state: `Progress`, `Button`, `Alert` | there is no main window yet |
 | `ConfirmationDialog` | `AlertDialog` (`danger` for deletes) | |

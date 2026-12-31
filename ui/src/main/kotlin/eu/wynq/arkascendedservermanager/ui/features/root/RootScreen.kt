@@ -17,16 +17,11 @@ import arkascendedservermanager.ui.generated.resources.error_unknown_page
 import com.arkivanov.decompose.extensions.compose.stack.Children
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.rotaros.rui.components.AppShell
-import com.rotaros.rui.components.ButtonVariant
-import com.rotaros.rui.components.IconButton
 import com.rotaros.rui.components.SidebarGroup
 import com.rotaros.rui.components.SidebarItem
 import com.rotaros.rui.components.SidebarToggle
 import com.rotaros.rui.components.Text
-import com.rotaros.rui.components.Tooltip
 import com.rotaros.rui.components.rememberSidebarState
-import com.rotaros.rui.foundation.PopupSide
-import com.rotaros.rui.theme.ControlSize
 import com.rotaros.rui.theme.RuiTheme
 import com.rotaros.rui.theme.rem
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerScreen
@@ -49,38 +44,34 @@ fun RootScreen(component: RootComponent) {
             accent = RuiTheme.colors.accent,
             header = { Logo() },
             collapsedHeader = { Logo() },
-            sidebar = {
-                SidebarGroup {
-                    component.topPages.forEach { page ->
-                        SidebarItem(
-                            stringResource(page.title),
-                            page.icon,
-                            { component.navigateTo(page.config) },
-                            current = active == page.config,
-                        )
-                    }
-                }
+            sidebar = { PageItems(component, component.topPages, active) },
+            footer = {
+                PageItems(component, component.bottomPages, active)
+                SidebarGroup { SidebarToggle() }
             },
-            footer = { SidebarGroup { SidebarToggle() } },
             topbarStart = { Text(stringResource(Res.string.app_name)) },
-            topbarEnd = {
-                component.bottomPages.forEach { page ->
-                    val title = stringResource(page.title)
-                    Tooltip(title, side = PopupSide.Bottom) {
-                        IconButton(
-                            icon = page.icon,
-                            label = title,
-                            onClick = { component.navigateTo(page.config) },
-                            variant = if (active == page.config) ButtonVariant.Accent else ButtonVariant.Ghost,
-                            size = ControlSize.Sm,
-                        )
-                    }
-                }
-            },
         ) {
             Box(Modifier.fillMaxWidth().height(pageHeight)) {
                 Children(component.stack) { child -> PageContent(component, child.configuration, child.instance) }
             }
+        }
+    }
+}
+
+@Composable
+private fun PageItems(
+    component: RootComponent,
+    pages: List<Page<out RootComponent.Child>>,
+    active: Any,
+) {
+    SidebarGroup {
+        pages.forEach { page ->
+            SidebarItem(
+                stringResource(page.title),
+                page.icon,
+                { component.navigateTo(page.config) },
+                current = active == page.config,
+            )
         }
     }
 }
