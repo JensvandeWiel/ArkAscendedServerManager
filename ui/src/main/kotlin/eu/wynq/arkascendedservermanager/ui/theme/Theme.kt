@@ -7,9 +7,9 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import arkascendedservermanager.ui.generated.resources.Res
 import arkascendedservermanager.ui.generated.resources.nunito
+import dev.nucleusframework.darkmodedetector.isSystemInDarkMode
 import eu.wynq.arkascendedservermanager.ui.utils.AccentColor
 import eu.wynq.arkascendedservermanager.ui.utils.islandsComponentStyling
-import io.github.kdroidfilter.nucleus.darkmodedetector.isSystemInDarkMode
 import org.jetbrains.compose.resources.Font
 import org.jetbrains.jewel.foundation.BorderColors
 import org.jetbrains.jewel.foundation.DisabledAppearanceValues

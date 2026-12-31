@@ -26,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.awt.ComposeWindow
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.ApplicationScope
 import androidx.compose.ui.window.WindowState
 import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
@@ -37,6 +38,10 @@ import arkascendedservermanager.ui.generated.resources.startup_step_checking_upd
 import arkascendedservermanager.ui.generated.resources.startup_step_preparing
 import com.arkivanov.decompose.extensions.compose.lifecycle.LifecycleController
 import com.arkivanov.essenty.lifecycle.LifecycleRegistry
+import dev.nucleusframework.updater.NucleusUpdater
+import dev.nucleusframework.updater.UpdateResult
+import dev.nucleusframework.window.jewel.JewelDecoratedWindow
+import dev.nucleusframework.window.jewel.JewelTitleBar
 import eu.wynq.arkascendedservermanager.appapi.CatalogApi
 import eu.wynq.arkascendedservermanager.appapi.ClustersApi
 import eu.wynq.arkascendedservermanager.appapi.InstallCoordinator
@@ -81,10 +86,6 @@ import eu.wynq.arkascendedservermanager.ui.startup.startupLogger
 import eu.wynq.arkascendedservermanager.ui.theme.ThemeUtils
 import eu.wynq.arkascendedservermanager.ui.theme.ThemeUtils.buildComponentStyling
 import eu.wynq.arkascendedservermanager.ui.theme.ThemeUtils.buildThemeDefinition
-import io.github.kdroidfilter.nucleus.updater.NucleusUpdater
-import io.github.kdroidfilter.nucleus.updater.UpdateResult
-import io.github.kdroidfilter.nucleus.window.jewel.JewelDecoratedWindow
-import io.github.kdroidfilter.nucleus.window.jewel.JewelTitleBar
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -104,7 +105,7 @@ import org.koin.dsl.module
 val LocalAppWindow = staticCompositionLocalOf<ComposeWindow?> { null }
 
 @Composable
-private fun MainWindow(
+private fun ApplicationScope.MainWindow(
     windowState: WindowState,
     rootComponent: RootComponent,
     exitApplication: () -> Unit,
@@ -186,7 +187,7 @@ private suspend fun resolveInitialStartupState(
 }
 
 @Composable
-private fun ReadyAppContent(
+private fun ApplicationScope.ReadyAppContent(
     lifecycle: LifecycleRegistry,
     windowState: WindowState,
     rootComponent: RootComponent,
