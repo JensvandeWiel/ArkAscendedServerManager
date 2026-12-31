@@ -1,11 +1,6 @@
-@file:OptIn(ExperimentalFoundationApi::class)
-
 package eu.wynq.arkascendedservermanager.ui.features.server
 
-import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.TooltipPlacement
 import androidx.compose.foundation.background
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,26 +8,16 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import arkascendedservermanager.ui.generated.resources.Res
 import arkascendedservermanager.ui.generated.resources.action_install_server
@@ -73,22 +58,26 @@ import arkascendedservermanager.ui.generated.resources.server_details_version_la
 import arkascendedservermanager.ui.generated.resources.server_details_version_placeholder
 import arkascendedservermanager.ui.generated.resources.server_details_version_value_format
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
+import com.rotaros.rui.components.Button
+import com.rotaros.rui.components.ButtonVariant
+import com.rotaros.rui.components.IconButton
+import com.rotaros.rui.components.LogView
+import com.rotaros.rui.components.Progress
+import com.rotaros.rui.components.Text
+import com.rotaros.rui.components.TextVariant
+import com.rotaros.rui.components.Tooltip
+import com.rotaros.rui.terminal.LogBuffer
+import com.rotaros.rui.theme.ControlSize
 import eu.wynq.arkascendedservermanager.appapi.GameInstallPhase
 import eu.wynq.arkascendedservermanager.appapi.InstallProgressSnapshot
 import eu.wynq.arkascendedservermanager.appapi.PowerState
 import eu.wynq.arkascendedservermanager.appapi.UpdateStatus
+import eu.wynq.arkascendedservermanager.ui.components.SectionHeader
 import eu.wynq.arkascendedservermanager.ui.helpers.PowerStatePresentation
 import eu.wynq.arkascendedservermanager.ui.helpers.getPowerStateLabel
+import eu.wynq.arkascendedservermanager.ui.theme.AasmIcons
+import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.jewel.foundation.theme.JewelTheme
-import org.jetbrains.jewel.ui.component.DefaultButton
-import org.jetbrains.jewel.ui.component.GroupHeader
-import org.jetbrains.jewel.ui.component.HorizontalProgressBar
-import org.jetbrains.jewel.ui.component.IconActionButton
-import org.jetbrains.jewel.ui.component.IndeterminateHorizontalProgressBar
-import org.jetbrains.jewel.ui.component.Text
-import org.jetbrains.jewel.ui.icons.AllIconsKeys
-import org.jetbrains.jewel.ui.typography
 
 @Composable
 fun InfoTabContent(component: ServerComponent) {
@@ -99,21 +88,20 @@ fun InfoTabContent(component: ServerComponent) {
     }
 }
 
+private const val PERCENT = 100
+
 @Composable
 fun InstallProgress(
     text: String,
     progress: Float,
     indeterminate: Boolean = false,
     modifier: Modifier = Modifier.Companion,
-) = Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
-    if (indeterminate) {
-        IndeterminateHorizontalProgressBar(Modifier.weight(1f).padding(end = 8.dp))
-    } else {
-        HorizontalProgressBar(progress, Modifier.weight(1f).padding(end = 8.dp))
-    }
-    val progressText = stringResource(Res.string.server_details_progress_format, text, (progress * 100).toInt())
-    Text(progressText)
-}
+) = Progress(
+    label = stringResource(Res.string.server_details_progress_format, text, (progress * PERCENT).toInt()),
+    modifier = modifier,
+    value = progress.takeUnless { indeterminate },
+    valueText = null,
+)
 
 @Composable
 private fun StatCell(
@@ -123,10 +111,10 @@ private fun StatCell(
 ) {
     Column(
         modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(2.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.extraSmall),
         horizontalAlignment = Alignment.Start,
     ) {
-        Text(label, style = JewelTheme.typography.labelTextStyle, color = JewelTheme.globalColors.text.disabled)
+        Text(label, variant = TextVariant.Muted)
         Text(value)
     }
 }
@@ -140,17 +128,15 @@ private fun StatusCell(
 ) {
     Column(
         modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(2.dp),
+        verticalArrangement = Arrangement.spacedBy(Spacing.extraSmall),
         horizontalAlignment = Alignment.Start,
     ) {
-        Text(label, style = JewelTheme.typography.labelTextStyle, color = JewelTheme.globalColors.text.disabled)
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                modifier =
-                    Modifier
-                        .size(8.dp)
-                        .background(color, shape = RoundedCornerShape(50)),
-            )
+        Text(label, variant = TextVariant.Muted)
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(Spacing.small),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(Modifier.size(Spacing.small).background(color, shape = CircleShape))
             Text(value)
         }
     }
@@ -221,9 +207,9 @@ fun InstallationInfo(component: ServerComponent) {
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        GroupHeader(installationInfoGroup)
+        SectionHeader(installationInfoGroup)
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.Top) {
-            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
                 StatusCell(
                     installationStatusLabel,
                     when (model.isInstalled) {
@@ -300,7 +286,7 @@ fun InstallationInfo(component: ServerComponent) {
                 StatCell(powerStateLabel, getPowerStateLabel(powerState))
             }
 
-            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
                 StatCell(
                     apiVersionLabel,
                     if (!isAsaApiEnabled) {
@@ -371,7 +357,7 @@ fun InstallationInfo(component: ServerComponent) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.small),
         ) {
             Box(Modifier.weight(1f)) {
                 when (status) {
@@ -456,21 +442,11 @@ fun InstallationInfo(component: ServerComponent) {
                     component.checkUpdateAvailable()
                 }
             }
-            IconActionButton(
-                AllIconsKeys.General.Refresh,
-                onClick = component::refreshInfo,
-                focusable = false,
-                tooltipPlacement =
-                    TooltipPlacement.ComponentRect(
-                        Alignment.CenterStart,
-                        Alignment.CenterStart,
-                        offset = DpOffset((-6).dp, 0.dp),
-                    ),
-                contentDescription = refreshInfoLabel,
-                tooltip = { Text(refreshInfoLabel) },
-            )
-            DefaultButton(onClick = component::startInstall, enabled = canUpdateServer) {
-                Text(
+            Tooltip(refreshInfoLabel) {
+                IconButton(AasmIcons.Refresh, refreshInfoLabel, component::refreshInfo, size = ControlSize.Sm)
+            }
+            Button(
+                text =
                     PowerStatePresentation.updateButtonText(
                         isInstalled = model.isInstalled,
                         gameUpdateStatus = model.hasUpdateAvailable,
@@ -482,24 +458,39 @@ fun InstallationInfo(component: ServerComponent) {
                         updateLabel = updateLabel,
                         validateLabel = validateLabel,
                     ),
-                )
-            }
+                onClick = component::startInstall,
+                variant = ButtonVariant.Accent,
+                size = ControlSize.Sm,
+                enabled = canUpdateServer,
+            )
         }
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.small),
         ) {
             Spacer(Modifier.weight(1f))
-            DefaultButton(onClick = component::startServer, enabled = canStartServer) {
-                Text(startServerLabel)
-            }
-            DefaultButton(onClick = component::stopServer, enabled = canStopServer) {
-                Text(stopServerLabel)
-            }
-            DefaultButton(onClick = component::killServer, enabled = canKillServer) {
-                Text(killServerLabel)
-            }
+            Button(
+                startServerLabel,
+                component::startServer,
+                variant = ButtonVariant.Accent,
+                size = ControlSize.Sm,
+                enabled = canStartServer,
+            )
+            Button(
+                stopServerLabel,
+                component::stopServer,
+                variant = ButtonVariant.Outline,
+                size = ControlSize.Sm,
+                enabled = canStopServer,
+            )
+            Button(
+                killServerLabel,
+                component::killServer,
+                variant = ButtonVariant.Danger,
+                size = ControlSize.Sm,
+                enabled = canKillServer,
+            )
         }
     }
 }
@@ -509,43 +500,18 @@ fun LogsSection(component: ServerComponent) {
     val logs by component.logs.collectAsState()
     val powerState by component.serverPowerState.collectAsState()
     val logsLabel = stringResource(Res.string.server_details_logs_group)
+    val buffer = remember { LogBuffer() }
 
-    GroupHeader(logsLabel)
-    val listState = rememberLazyListState()
-    var viewportHeightPx by remember { mutableIntStateOf(0) }
-    Column(Modifier.fillMaxSize()) {
-        Box(
-            Modifier
-                .fillMaxSize()
-                .onSizeChanged { viewportHeightPx = it.height }
-                .background(
-                    if (isSystemInDarkTheme()) Color(0xff000000) else Color(0xffffffff),
-                    shape = RoundedCornerShape(8.dp),
-                ).padding(8.dp),
-        ) {
-            LazyColumn(
-                state = listState,
-                userScrollEnabled = false,
-                modifier = Modifier.fillMaxSize(),
-            ) {
-                items(logs) { line ->
-                    Text(
-                        line,
-                        Modifier.fillMaxWidth(),
-                        style = JewelTheme.typography.consoleTextStyle,
-                    )
-                }
-            }
-        }
-        LaunchedEffect(logs.lastOrNull(), viewportHeightPx) {
-            if (logs.isNotEmpty()) {
-                listState.scrollToItem(logs.lastIndex)
-            }
-        }
-        LaunchedEffect(powerState) {
-            if (powerState == PowerState.Stopped) {
-                component.clearLogs()
-            }
+    LaunchedEffect(logs) {
+        buffer.clear()
+        if (logs.isNotEmpty()) buffer.append(*logs.toTypedArray())
+    }
+    LaunchedEffect(powerState) {
+        if (powerState == PowerState.Stopped) {
+            component.clearLogs()
         }
     }
+
+    SectionHeader(logsLabel)
+    LogView(buffer, logsLabel, Modifier.fillMaxSize(), toolbar = false, lineCount = false)
 }

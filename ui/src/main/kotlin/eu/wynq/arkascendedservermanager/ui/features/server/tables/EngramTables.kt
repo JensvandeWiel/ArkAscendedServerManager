@@ -26,6 +26,11 @@ import arkascendedservermanager.ui.generated.resources.server_details_tables_eng
 import arkascendedservermanager.ui.generated.resources.server_details_tables_engram_overrides_hint
 import arkascendedservermanager.ui.generated.resources.server_details_tables_engram_overrides_label
 import arkascendedservermanager.ui.generated.resources.server_details_tables_engram_remove_prereq_column
+import com.rotaros.rui.components.Button
+import com.rotaros.rui.components.ButtonVariant
+import com.rotaros.rui.components.Text
+import com.rotaros.rui.components.TextVariant
+import com.rotaros.rui.theme.ControlSize
 import eu.wynq.arkascendedservermanager.appapi.CatalogApi
 import eu.wynq.arkascendedservermanager.appapi.ini.tables.EngramAutoUnlock
 import eu.wynq.arkascendedservermanager.appapi.ini.tables.EngramIndexOverride
@@ -34,9 +39,6 @@ import eu.wynq.arkascendedservermanager.ui.components.ClassNameCell
 import eu.wynq.arkascendedservermanager.ui.components.DataTable
 import eu.wynq.arkascendedservermanager.ui.components.DataTableColumn
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.jewel.ui.component.DefaultButton
-import org.jetbrains.jewel.ui.component.InfoText
-import org.jetbrains.jewel.ui.component.Text
 import org.koin.compose.koinInject
 
 @Composable
@@ -218,9 +220,9 @@ internal fun EngramIndexOverrideTable(
         },
     )
     Column(Modifier.padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        DefaultButton(onClick = { onChange(rows + EngramIndexOverride()) }) {
-            Text(stringResource(Res.string.server_details_tables_add_row))
-        }
-        InfoText(stringResource(Res.string.server_details_tables_engram_index_overrides_hint))
+        Button(stringResource(Res.string.server_details_tables_add_row), {
+            onChange(rows + EngramIndexOverride())
+        }, variant = ButtonVariant.Accent, size = ControlSize.Sm)
+        Text(stringResource(Res.string.server_details_tables_engram_index_overrides_hint), variant = TextVariant.Muted)
     }
 }

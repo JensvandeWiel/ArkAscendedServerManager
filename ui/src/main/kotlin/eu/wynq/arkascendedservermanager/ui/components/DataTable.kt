@@ -1,32 +1,28 @@
-﻿package eu.wynq.arkascendedservermanager.ui.components
+package eu.wynq.arkascendedservermanager.ui.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.RectangleShape
-import androidx.compose.ui.unit.dp
-import org.jetbrains.jewel.foundation.theme.JewelTheme
-import org.jetbrains.jewel.ui.Orientation
-import org.jetbrains.jewel.ui.component.Divider
-import org.jetbrains.jewel.ui.component.Text
-import org.jetbrains.jewel.ui.typography
+import com.rotaros.rui.components.Column
+import com.rotaros.rui.components.DataTable
+import com.rotaros.rui.components.EmptyState
+import com.rotaros.rui.components.TableMobile
+import com.rotaros.rui.components.rememberTableState
+import com.rotaros.rui.table.TableQuery
+import com.rotaros.rui.theme.RuiTheme
+
+private const val PAGE_SIZE = 25
 
 /**
- * A compact, project-styled table with fixed columns and a scrollable body.
- *
- * The cells are ordinary composables, so callers can use the same Jewel form
- * controls as the rest of the settings tabs without giving up the table layout.
+ * A table with fixed columns, on rui's `DataTable`. The cells are ordinary composables that get the row's place in
+ * [rows], as rows may be equal to each other.
  */
 data class DataTableColumn<T>(
     val title: String,
@@ -40,72 +36,41 @@ fun <T> DataTable(
     rows: List<T>,
     emptyText: String,
     modifier: Modifier = Modifier,
-    maxBodyHeight: Int = 420,
     rowError: ((T) -> Boolean)? = null,
 ) {
-    Column(
-        modifier
-            .fillMaxWidth()
-            .clip(RectangleShape)
-            .background(JewelTheme.globalColors.toolwindowBackground)
-            .border(1.dp, JewelTheme.globalColors.borders.normal, RectangleShape),
-    ) {
-        Row(
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .background(JewelTheme.globalColors.panelBackground)
-                    .padding(horizontal = 8.dp, vertical = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            columns.forEach { column ->
-                Text(
-                    column.title,
-                    modifier = Modifier.weight(column.weight),
-                    style = JewelTheme.typography.labelTextStyle,
-                )
-            }
-        }
-        Divider(Orientation.Horizontal, Modifier.fillMaxWidth())
-        if (rows.isEmpty()) {
-            Box(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 10.dp)) {
-                Text(emptyText, style = JewelTheme.typography.labelTextStyle)
-            }
-        } else {
-            LazyColumn(Modifier.fillMaxWidth().heightIn(max = maxBodyHeight.dp)) {
-                itemsIndexed(rows) { index, row ->
-                    Row(
-                        modifier =
-                            Modifier
-                                .fillMaxWidth()
-                                .background(
-                                    if (index % 2 == 0) {
-                                        JewelTheme.globalColors.toolwindowBackground
-                                    } else {
-                                        JewelTheme.globalColors.panelBackground
-                                    },
-                                ).then(
-                                    if (rowError?.invoke(row) == true) {
-                                        Modifier.border(
-                                            width = 1.dp,
-                                            color = JewelTheme.globalColors.outlines.error,
-                                            shape = RectangleShape,
-                                        )
-                                    } else {
-                                        Modifier
-                                    },
-                                ).padding(horizontal = 8.dp, vertical = 2.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        columns.forEach { column ->
-                            Box(Modifier.weight(column.weight)) {
-                                column.cell(index, row)
-                            }
-                        }
-                    }
-                    Divider(Orientation.Horizontal, Modifier.fillMaxWidth())
-                }
-            }
-        }
+    val state = rememberTableState<Int>(TableQuery(pageSize = PAGE_SIZE))
+
+    // A row that is added goes to the end, which may be on another page.
+    var count by remember { mutableIntStateOf(rows.size) }
+    LaunchedEffect(rows.size) {
+        if (rows.size > count) state.query = state.query.paged(state.query.pages(rows.size))
+        count = rows.size
     }
+
+    val errorTint = RuiTheme.colors.errorTint
+    DataTable(
+        rows = rows.withIndex().toList(),
+        columns =
+            columns.mapIndexed { position, column ->
+                Column<IndexedValue<T>>(
+                    id = position.toString(),
+                    header = column.title,
+                    // Names the row for screen readers.
+                    value = { "${it.index + 1}" },
+                    weight = column.weight,
+                    cell = { (index, row) ->
+                        // rui cannot mark a whole row, so each cell of a bad one is tinted.
+                        val tint = if (rowError?.invoke(row) == true) Modifier.background(errorTint) else Modifier
+                        Box(tint.fillMaxWidth()) { column.cell(index, row) }
+                    },
+                )
+            },
+        key = { it.index },
+        label = columns.firstOrNull()?.title.orEmpty(),
+        modifier = modifier.fillMaxWidth(),
+        state = state,
+        filterRow = false,
+        empty = { EmptyState(emptyText) },
+        mobile = TableMobile.Scroll,
+    )
 }

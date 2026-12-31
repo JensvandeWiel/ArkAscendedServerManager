@@ -819,7 +819,7 @@
     <string name="server_details_tables_tab">Tables</string>
     <string name="server_details_tables_intro">Repeated-struct options are edited as a table: one row per class. Unknown or unconfirmed ASA support is grouped as experimental.</string>
     <string name="server_details_tables_catalog_info">Class catalogs generated %1$s from the ASA wiki and legacy game data. Catalog entries are suggestions; custom classnames can always be typed in.</string>
-    <string name="server_details_tables_invalid_row">Rows with a red outline have an empty, duplicate or negative value.</string>
+    <string name="server_details_tables_invalid_row">Rows highlighted in red have an empty, duplicate or negative value.</string>
     <string name="server_details_tables_experimental_header">Experimental — ASA support not confirmed</string>
     <string name="server_details_tables_verified_header">Verified in ASA</string>
     <string name="server_details_tables_wild_damage_label">Wild dino damage multipliers</string>
@@ -933,4 +933,5 @@
     <string name="server_details_tables_catalog_unverified">Not ASA-verified</string>
     <string name="server_details_tables_catalog_button">Search</string>
     <string name="server_save_startup_script_failed">Failed to write the startup script for %1$s: %2$s</string>
+    <string name="server_details_open_directory">Open server directory</string>
 </resources>
