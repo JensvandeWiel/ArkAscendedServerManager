@@ -2,22 +2,20 @@ package eu.wynq.arkascendedservermanager.ui.startup
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.DialogState
-import androidx.compose.ui.window.rememberDialogState
+import androidx.compose.ui.window.WindowPosition
+import androidx.compose.ui.window.rememberWindowState
 import arkascendedservermanager.ui.generated.resources.Res
+import arkascendedservermanager.ui.generated.resources.aasm
 import arkascendedservermanager.ui.generated.resources.action_skip_for_now
 import arkascendedservermanager.ui.generated.resources.action_update_now
 import arkascendedservermanager.ui.generated.resources.error_startup_title
@@ -28,40 +26,46 @@ import arkascendedservermanager.ui.generated.resources.startup_update_available_
 import arkascendedservermanager.ui.generated.resources.startup_update_available_title
 import arkascendedservermanager.ui.generated.resources.startup_update_downloading_format
 import arkascendedservermanager.ui.generated.resources.startup_update_downloading_title
-import dev.nucleusframework.window.jewel.JewelDecoratedDialog
-import dev.nucleusframework.window.jewel.JewelDialogTitleBar
+import com.rotaros.rui.components.Alert
+import com.rotaros.rui.components.Button
+import com.rotaros.rui.components.ButtonVariant
+import com.rotaros.rui.components.Progress
+import com.rotaros.rui.components.Text
+import com.rotaros.rui.components.Tone
+import com.rotaros.rui.theme.RuiTheme
+import com.rotaros.rui.window.RuiTitleBar
+import com.rotaros.rui.window.RuiWindow
 import eu.wynq.arkascendedservermanager.ui.helpers.AppBuildInfo
+import eu.wynq.arkascendedservermanager.ui.theme.AasmTheme
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.jewel.foundation.theme.JewelTheme
-import org.jetbrains.jewel.ui.component.DefaultButton
-import org.jetbrains.jewel.ui.component.HorizontalProgressBar
-import org.jetbrains.jewel.ui.component.InlineErrorBanner
-import org.jetbrains.jewel.ui.component.Text
-import org.jetbrains.jewel.ui.theme.inlineBannerStyle
 
+/** A small window of its own, as there is no main window during startup. */
 @Composable
-internal fun StartupDialogFrame(
+private fun StartupWindow(
     title: String,
-    state: DialogState,
+    size: DpSize,
     onCloseRequest: () -> Unit,
     content: @Composable () -> Unit,
 ) {
-    JewelDecoratedDialog(
+    RuiWindow(
         onCloseRequest = onCloseRequest,
         title = title,
-        state = state,
-        resizable = false,
+        state = rememberWindowState(position = WindowPosition(Alignment.Center), size = size),
+        icon = painterResource(Res.drawable.aasm),
+        minimumSize = size,
+        notifications = false,
     ) {
-        Column(
-            modifier =
-                Modifier
-                    .fillMaxSize()
-                    .background(JewelTheme.globalColors.panelBackground),
-        ) {
-            JewelDialogTitleBar {
-                Text(title)
+        AasmTheme {
+            Column(Modifier.fillMaxSize().background(RuiTheme.colors.surface)) {
+                RuiTitleBar(title)
+                Column(
+                    Modifier.fillMaxSize().padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    content()
+                }
             }
-            content()
         }
     }
 }
@@ -71,22 +75,13 @@ internal fun StartupProgressDialog(
     state: StartupState.Starting,
     onCloseRequest: () -> Unit,
 ) {
-    val startupDialogState = rememberDialogState(size = DpSize(460.dp, 120.dp))
-    val title = stringResource(Res.string.startup_dialog_title)
-
-    StartupDialogFrame(title = title, state = startupDialogState, onCloseRequest = onCloseRequest) {
-        Box(modifier = Modifier.fillMaxSize().padding(16.dp)) {
-            Column(
-                modifier = Modifier.fillMaxWidth().wrapContentHeight(),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                Text(stringResource(Res.string.startup_progress_format, state.percent, stringResource(state.step)))
-                HorizontalProgressBar(
-                    modifier = Modifier.fillMaxWidth(),
-                    progress = state.percent.toFloat() / 100f,
-                )
-            }
-        }
+    StartupWindow(stringResource(Res.string.startup_dialog_title), DpSize(460.dp, 160.dp), onCloseRequest) {
+        Progress(
+            label = stringResource(Res.string.startup_progress_format, state.percent, stringResource(state.step)),
+            modifier = Modifier.fillMaxWidth(),
+            value = state.percent / 100f,
+            valueText = null,
+        )
     }
 }
 
@@ -96,33 +91,13 @@ internal fun UpdateAvailableDialog(
     onInstall: () -> Unit,
     onSkip: () -> Unit,
 ) {
-    val dialogState = rememberDialogState(size = DpSize(460.dp, 190.dp))
     val title = stringResource(Res.string.startup_update_available_title)
 
-    StartupDialogFrame(title = title, state = dialogState, onCloseRequest = onSkip) {
-        Column(
-            modifier = Modifier.fillMaxSize().padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-        ) {
-            Text(
-                stringResource(
-                    Res.string.startup_update_available_body,
-                    AppBuildInfo.version,
-                    state.latestVersion,
-                ),
-            )
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.End,
-            ) {
-                DefaultButton(onClick = onSkip) {
-                    Text(stringResource(Res.string.action_skip_for_now))
-                }
-                Spacer(Modifier.width(8.dp))
-                DefaultButton(onClick = onInstall) {
-                    Text(stringResource(Res.string.action_update_now))
-                }
-            }
+    StartupWindow(title, DpSize(460.dp, 240.dp), onSkip) {
+        Text(stringResource(Res.string.startup_update_available_body, AppBuildInfo.version, state.latestVersion))
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
+            Button(stringResource(Res.string.action_skip_for_now), onSkip, variant = ButtonVariant.Outline)
+            Button(stringResource(Res.string.action_update_now), onInstall, variant = ButtonVariant.Accent)
         }
     }
 }
@@ -132,20 +107,15 @@ internal fun DownloadingUpdateDialog(
     state: StartupState.DownloadingUpdate,
     onCloseRequest: () -> Unit,
 ) {
-    val dialogState = rememberDialogState(size = DpSize(520.dp, 150.dp))
     val title = stringResource(Res.string.startup_update_downloading_title)
 
-    StartupDialogFrame(title = title, state = dialogState, onCloseRequest = onCloseRequest) {
-        Column(
-            modifier = Modifier.fillMaxSize().padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            Text(stringResource(Res.string.startup_update_downloading_format, state.version, state.percent))
-            HorizontalProgressBar(
-                modifier = Modifier.fillMaxWidth(),
-                progress = state.percent.toFloat() / 100f,
-            )
-        }
+    StartupWindow(title, DpSize(520.dp, 160.dp), onCloseRequest) {
+        Progress(
+            label = stringResource(Res.string.startup_update_downloading_format, state.version, state.percent),
+            modifier = Modifier.fillMaxWidth(),
+            value = state.percent / 100f,
+            valueText = null,
+        )
     }
 }
 
@@ -154,16 +124,13 @@ internal fun StartupErrorDialog(
     throwable: Throwable,
     onCloseRequest: () -> Unit,
 ) {
-    val errorDialogState = rememberDialogState(size = DpSize(620.dp, 180.dp))
     val title = stringResource(Res.string.error_startup_title)
-    val bannerText = throwable.message ?: stringResource(Res.string.error_unknown)
 
-    StartupDialogFrame(title = title, state = errorDialogState, onCloseRequest = onCloseRequest) {
-        InlineErrorBanner(
-            modifier = Modifier.fillMaxSize(),
-            style = JewelTheme.inlineBannerStyle.error,
+    StartupWindow(title, DpSize(620.dp, 240.dp), onCloseRequest) {
+        Alert(
             title = title,
-            text = bannerText,
+            description = throwable.message ?: stringResource(Res.string.error_unknown),
+            tone = Tone.Error,
         )
     }
 }

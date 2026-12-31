@@ -1,5 +1,6 @@
 package eu.wynq.arkascendedservermanager.ui.theme
 
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalInspectionMode
@@ -7,7 +8,6 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import arkascendedservermanager.ui.generated.resources.Res
 import arkascendedservermanager.ui.generated.resources.nunito
-import dev.nucleusframework.darkmodedetector.isSystemInDarkMode
 import eu.wynq.arkascendedservermanager.ui.utils.AccentColor
 import eu.wynq.arkascendedservermanager.ui.utils.islandsComponentStyling
 import org.jetbrains.compose.resources.Font
@@ -48,7 +48,7 @@ object ThemeUtils {
     @Composable
     fun isDarkTheme(): Boolean {
         if (LocalInspectionMode.current) return false
-        return isSystemInDarkMode()
+        return isSystemInDarkTheme()
     }
 
     @Composable

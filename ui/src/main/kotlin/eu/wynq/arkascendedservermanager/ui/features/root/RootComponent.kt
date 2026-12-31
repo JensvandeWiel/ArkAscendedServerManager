@@ -14,6 +14,7 @@ import com.arkivanov.decompose.router.stack.bringToFront
 import com.arkivanov.decompose.router.stack.childStack
 import com.arkivanov.decompose.router.stack.navigate
 import com.arkivanov.decompose.value.Value
+import com.rotaros.rui.icons.RuiIcons
 import eu.wynq.arkascendedservermanager.ui.features.clusters.ClustersComponent
 import eu.wynq.arkascendedservermanager.ui.features.clusters.ClustersScreen
 import eu.wynq.arkascendedservermanager.ui.features.info.InfoComponent
@@ -23,9 +24,9 @@ import eu.wynq.arkascendedservermanager.ui.features.servers.ServersComponent
 import eu.wynq.arkascendedservermanager.ui.features.servers.ServersScreen
 import eu.wynq.arkascendedservermanager.ui.features.settings.SettingsComponent
 import eu.wynq.arkascendedservermanager.ui.features.settings.SettingsScreen
+import eu.wynq.arkascendedservermanager.ui.theme.AasmIcons
 import io.github.oshai.kotlinlogging.KotlinLogging
 import kotlinx.serialization.Serializable
-import org.jetbrains.jewel.ui.icons.AllIconsKeys
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
@@ -81,28 +82,28 @@ class RootComponent(
             Page<Child.Servers>(
                 title = Res.string.page_servers,
                 config = Config.Servers,
-                iconKey = AllIconsKeys.Toolwindows.ToolWindowServer,
+                icon = AasmIcons.Server,
                 section = PageSection.TOP,
                 content = { child -> ServersScreen(child.component) },
             ),
             Page<Child.Clusters>(
                 title = Res.string.page_clusters,
                 config = Config.Clusters,
-                iconKey = AllIconsKeys.Javaee.WebModuleGroup,
+                icon = AasmIcons.Network,
                 section = PageSection.TOP,
                 content = { child -> ClustersScreen(child.component) },
             ),
             Page<Child.Info>(
                 title = Res.string.page_info,
                 config = Config.Info,
-                iconKey = AllIconsKeys.General.ShowInfos,
+                icon = RuiIcons.Info,
                 section = PageSection.BOTTOM,
                 content = { child -> InfoScreen(child.component) },
             ),
             Page<Child.Settings>(
                 title = Res.string.page_settings,
                 config = Config.Settings,
-                iconKey = AllIconsKeys.General.Settings,
+                icon = RuiIcons.Settings,
                 section = PageSection.BOTTOM,
                 content = { child -> SettingsScreen(child.component) },
             ),
