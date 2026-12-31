@@ -1,7 +1,7 @@
 [versions]
 androidx-lifecycle = "2.11.0"
 composeHotReload = "1.3.0"
-composeMultiplatform = "1.13.0"
+composeMultiplatform = "1.14.0-alpha01"
 junit = "4.13.2"
 kotlin = "2.5.0"
 kotlinx-coroutines = "1.11.0"
@@ -19,6 +19,8 @@ h2 = "2.5.252"
 flyway = "13.15.0"
 nomenEstOmen = "2.2.1"
 koin-bom = "4.2.2"
+# Replaced by the included rui build until rui is on Maven Central.
+rui = "0.1.0"
 steamCmd = "0.3.1"
 ktor-version ="3.6.3"
 oshi = "7.9.0"
@@ -26,14 +28,19 @@ inisaur = "0.6.0"
 foundationDesktop = "1.7.0"
 filekit = "0.17.1"
 # Keep in sync with Compose Multiplatform's Skiko version.
-skiko = "0.156.1"
+skiko = "0.158.0"
 ktlintPlugin = "15.0.1"
 detekt = "2.0.0-alpha.8"
 konsist = "1.0.0-beta.1"
 
 [libraries]
+rui = { module = "com.rotaros:rui", version.ref = "rui" }
+rui-window = { module = "com.rotaros:rui-window", version.ref = "rui" }
+rui-markdown = { module = "com.rotaros:rui-markdown", version.ref = "rui" }
 filekit-dialogs-compose = { module = "io.github.vinceglb:filekit-dialogs-compose", version.ref = "filekit" }
 skiko-awt-runtime-windows-x64 = { module = "org.jetbrains.skiko:skiko-awt-runtime-windows-x64", version.ref = "skiko" }
+skiko-ganesh-runtime-windows-x64 = { module = "org.jetbrains.skiko:skiko-ganesh-awt-runtime-windows-x64", version.ref = "skiko" }
+skiko-platform-runtime-windows-x64 = { module = "org.jetbrains.skiko:skiko-platform-awt-runtime-windows-x64", version.ref = "skiko" }
 inisaur = { module = "eu.wynq:inisaur", version.ref = "inisaur" }
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
 kotlin-reflect = { module = "org.jetbrains.kotlin:kotlin-reflect", version.ref = "kotlin" }
