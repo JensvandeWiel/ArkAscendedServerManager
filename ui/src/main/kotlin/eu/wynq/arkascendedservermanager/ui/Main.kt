@@ -3,9 +3,6 @@
 package eu.wynq.arkascendedservermanager.ui
 
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -17,7 +14,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.ExperimentalComposeUiApi
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.awt.ComposeWindow
 import androidx.compose.ui.awt.LocalAwtWindow
 import androidx.compose.ui.unit.DpSize
@@ -32,8 +28,8 @@ import arkascendedservermanager.ui.generated.resources.startup_step_checking_upd
 import arkascendedservermanager.ui.generated.resources.startup_step_preparing
 import com.arkivanov.decompose.extensions.compose.lifecycle.LifecycleController
 import com.arkivanov.essenty.lifecycle.LifecycleRegistry
-import com.rotaros.rui.theme.RuiTheme
-import com.rotaros.rui.window.RuiTitleBar
+import com.rotaros.rui.components.LocalToaster
+import com.rotaros.rui.components.Toaster
 import com.rotaros.rui.window.RuiWindow
 import dev.nucleusframework.updater.NucleusUpdater
 import dev.nucleusframework.updater.UpdateResult
@@ -67,6 +63,7 @@ import eu.wynq.arkascendedservermanager.ui.features.root.RootScreen
 import eu.wynq.arkascendedservermanager.ui.helpers.AppBuildInfo
 import eu.wynq.arkascendedservermanager.ui.helpers.UpdateChannelStore
 import eu.wynq.arkascendedservermanager.ui.notifications.DomainEventUiBridge
+import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerManager
 import eu.wynq.arkascendedservermanager.ui.startup.DownloadingUpdateDialog
 import eu.wynq.arkascendedservermanager.ui.startup.StartupErrorDialog
 import eu.wynq.arkascendedservermanager.ui.startup.StartupProgressDialog
@@ -108,14 +105,16 @@ private fun MainWindow(
         title = stringResource(Res.string.app_name),
         state = windowState,
         icon = painterResource(Res.drawable.aasm),
+        // Below 48rem AppShell turns into its phone layout.
+        minimumSize = DpSize(900.dp, 600.dp),
         notifications = false,
     ) {
         val window = LocalAwtWindow.current as? ComposeWindow
         CompositionLocalProvider(LocalAppWindow provides window) {
             AasmTheme {
-                Column(Modifier.fillMaxSize().background(RuiTheme.colors.background)) {
-                    RuiTitleBar(stringResource(Res.string.app_name))
+                CompositionLocalProvider(LocalToaster provides ToastBannerManager.toaster) {
                     RootScreen(rootComponent)
+                    Toaster(ToastBannerManager.toaster)
                 }
             }
         }
@@ -251,7 +250,7 @@ fun main() {
 
     application {
         val lifecycle = remember { LifecycleRegistry() }
-        val windowState = rememberWindowState(size = DpSize(1000.dp, 800.dp))
+        val windowState = rememberWindowState(size = DpSize(1200.dp, 840.dp))
         val updateChannel = remember { UpdateChannelStore.current() }
         val updater = remember(updateChannel) { buildUpdater(updateChannel) }
         val updaterModeOverride = remember { parseUpdaterModeOverride() }

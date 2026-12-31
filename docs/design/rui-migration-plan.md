@@ -93,8 +93,8 @@ This does not block the cut-over. AASM can release from the pinned mirror.
 
 | AASM today | rui | Notes |
 |---|---|---|
-| `Main.kt`: `JewelDecoratedWindow`, title bar, gradient | `RuiWindow` + `AppShell`, logo and name in `topbarStart` | get the AWT window from `LocalAwtWindow`; replaces `LocalAppWindow` |
-| `RootScreen` icon rail | `AppShell` sidebar, `rememberSidebarState(collapsed = true)`, `SidebarItem` | `AllIconsKeys` to `RuiIcons` |
+| `Main.kt`: `JewelDecoratedWindow`, title bar, gradient | `RuiWindow` + `AppShell`, whose top bar is the title bar; name in `topbarStart`, logo in `header` | get the AWT window from `LocalAwtWindow`; replaces `LocalAppWindow` |
+| `RootScreen` icon rail | `AppShell` sidebar with `SidebarToggle` in the footer, as in the gallery | Info and Settings are icon buttons in `topbarEnd` |
 | `components/Card` (page frame) | the `AppShell` page panel | delete |
 | `StartupDialogs` (progress, update, download, error) | a small `RuiWindow` per state: `Progress`, `Button`, `Alert` | there is no main window yet |
 | `ConfirmationDialog` | `AlertDialog` (`danger` for deletes) | |
@@ -129,6 +129,8 @@ index and `tools/audit-options.py` (both read UI source) then stay mostly untouc
   unpacks the ganesh and platform DLLs and `verifyPackagedSkikoRuntime` requires them.
 - R1 and R2 are done in rui (`58e5e11`, `5a86453`), and R10 did not break the included build.
 
+Follow the gallery for idiom: fields show their own `label`, `hint` and `error` (no tooltips for hints), sizes come from `rem`, and `Wordmark` is not used.
+
 ## Gaps and faults in rui
 
 Nothing here is to be fixed from the AASM work. These are changes for the rui repo.
@@ -147,6 +149,7 @@ Nothing here is to be fixed from the AASM work. These are changes for the rui re
 | R10 | Your checkout's `local.properties` has a macOS `sdk.dir`, which will likely break an included build on this PC (inferred). | before Phase 1 |
 | R11 | README's Release section still describes only the Forgejo registry. | cosmetic |
 | R12 | No screen reader has been tried (README). | risk |
+| R13 | **`AppShell` always scrolls its page.** A screen with a lazy list or a pinned header needs a bounded height. AASM computes it from the shell's metrics (`SHELL_CHROME`), which breaks silently if rui changes them. Add an option for a page that does not scroll. | workaround in AASM |
 
 ## Phases
 
