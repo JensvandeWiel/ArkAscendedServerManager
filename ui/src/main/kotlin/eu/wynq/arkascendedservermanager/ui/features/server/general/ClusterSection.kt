@@ -16,9 +16,9 @@ import arkascendedservermanager.ui.generated.resources.server_details_cluster_la
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import eu.wynq.arkascendedservermanager.ui.components.FormSelectField
 import eu.wynq.arkascendedservermanager.ui.components.FormTextField
+import eu.wynq.arkascendedservermanager.ui.components.SectionHeader
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerComponent
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.jewel.ui.component.GroupHeader
 import kotlin.uuid.ExperimentalUuidApi
 
 @Composable
@@ -34,7 +34,7 @@ fun ClusterSection(component: ServerComponent) {
     val clusters by component.clusters.collectAsState()
 
     model.server?.run {
-        GroupHeader(clustersConfigurationGroup)
+        SectionHeader(clustersConfigurationGroup)
         FormSelectField(
             value = clusters[cluster?.id?.toString()],
             onValueChange = component::updateServerCluster,

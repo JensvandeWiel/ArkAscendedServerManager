@@ -14,6 +14,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
+import com.rotaros.rui.components.Text
 import eu.wynq.arkascendedservermanager.appapi.OptionUiFieldDto
 import eu.wynq.arkascendedservermanager.appapi.OptionWidgetDto
 import eu.wynq.arkascendedservermanager.appapi.PowerState
@@ -31,7 +32,6 @@ import eu.wynq.arkascendedservermanager.ui.components.optionHeaderText
 import eu.wynq.arkascendedservermanager.ui.components.optionRow
 import eu.wynq.arkascendedservermanager.ui.components.searchKey
 import eu.wynq.arkascendedservermanager.ui.helpers.getPowerStateLabel
-import org.jetbrains.jewel.ui.component.Text
 import kotlin.uuid.ExperimentalUuidApi
 
 /**

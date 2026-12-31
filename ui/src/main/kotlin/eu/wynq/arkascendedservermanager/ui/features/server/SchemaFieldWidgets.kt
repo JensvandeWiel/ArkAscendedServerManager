@@ -14,7 +14,6 @@ import eu.wynq.arkascendedservermanager.ui.components.FormCheckboxField
 import eu.wynq.arkascendedservermanager.ui.components.FormFloatSliderField
 import eu.wynq.arkascendedservermanager.ui.components.FormOptionalSliderField
 import eu.wynq.arkascendedservermanager.ui.components.FormSliderField
-import eu.wynq.arkascendedservermanager.ui.components.LabelPosition
 import kotlin.uuid.ExperimentalUuidApi
 
 internal fun writeSchemaField(
@@ -85,7 +84,6 @@ internal fun renderIntSlider(
         steps = field.steps,
         showManualInput = field.showManualInput,
         allowOutsideRange = field.allowOutsideRange,
-        labelPosition = field.toLabelPosition(),
         enabled = enabled,
         error = isFieldInvalid(server, field),
     )
@@ -110,7 +108,6 @@ internal fun renderFloatSlider(
         steps = field.steps,
         showManualInput = field.showManualInput,
         allowOutsideRange = field.allowOutsideRange,
-        labelPosition = field.toLabelPosition(),
         enabled = enabled,
         error = isFieldInvalid(server, field),
     )
@@ -137,7 +134,6 @@ internal fun renderOptionalIntSlider(
         steps = field.steps,
         showManualInput = field.showManualInput,
         allowOutsideRange = field.allowOutsideRange,
-        labelPosition = field.toLabelPosition(),
         enabled = enabled,
         error = isFieldInvalid(server, field),
     )
@@ -147,9 +143,6 @@ internal fun isFieldInvalid(
     server: Server,
     field: OptionUiFieldDto,
 ): Boolean = !ServerOptionAccess.validateOption(server, field.file, field.section, field.validator)
-
-private fun OptionUiFieldDto.toLabelPosition(): LabelPosition =
-    if (labelPosition.equals("Above", ignoreCase = true)) LabelPosition.Above else LabelPosition.Inline
 
 private const val DEFAULT_INT_MIN = 0
 private const val DEFAULT_INT_MAX = 100

@@ -11,9 +11,9 @@ import arkascendedservermanager.ui.generated.resources.server_details_server_pas
 import arkascendedservermanager.ui.generated.resources.server_details_server_password_label
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import eu.wynq.arkascendedservermanager.ui.components.FormTextField
+import eu.wynq.arkascendedservermanager.ui.components.SectionHeader
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerComponent
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.jewel.ui.component.GroupHeader
 
 @Composable
 fun NameAndPasswordsSection(component: ServerComponent) {
@@ -27,7 +27,7 @@ fun NameAndPasswordsSection(component: ServerComponent) {
     val adminPasswordHint = stringResource(Res.string.server_details_admin_password_hint)
 
     model.server?.run {
-        GroupHeader(nameAndPasswordsGroupLabel)
+        SectionHeader(nameAndPasswordsGroupLabel)
         FormTextField(
             value = gameUserSettings.sessionSettings.sessionName,
             onValueChange = { newValue ->

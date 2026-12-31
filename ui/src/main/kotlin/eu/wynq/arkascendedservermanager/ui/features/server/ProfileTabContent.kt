@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import arkascendedservermanager.ui.generated.resources.Res
 import arkascendedservermanager.ui.generated.resources.server_details_asa_api_hint
 import arkascendedservermanager.ui.generated.resources.server_details_asa_api_label
@@ -14,13 +13,13 @@ import arkascendedservermanager.ui.generated.resources.server_details_installati
 import arkascendedservermanager.ui.generated.resources.server_details_installation_path_label
 import arkascendedservermanager.ui.generated.resources.server_details_profile_name_label
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
+import com.rotaros.rui.components.ScrollArea
 import eu.wynq.arkascendedservermanager.ui.components.FormCheckboxField
 import eu.wynq.arkascendedservermanager.ui.components.FormTextField
+import eu.wynq.arkascendedservermanager.ui.components.SectionHeader
 import eu.wynq.arkascendedservermanager.ui.components.optionScrollState
+import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.jewel.ui.component.GroupHeader
-import org.jetbrains.jewel.ui.component.VerticallyScrollableContainer
-import org.jetbrains.jewel.ui.component.scrollbarContentSafePadding
 import kotlin.uuid.ExperimentalUuidApi
 
 @OptIn(ExperimentalUuidApi::class)
@@ -34,13 +33,13 @@ fun ProfileTabContent(component: ServerComponent) {
     val asaApiLabel = stringResource(Res.string.server_details_asa_api_label)
     val asaApiHint = stringResource(Res.string.server_details_asa_api_hint)
 
-    VerticallyScrollableContainer(scrollState = optionScrollState()) {
+    ScrollArea(vertical = optionScrollState()) {
         Column(
-            modifier = Modifier.padding(end = scrollbarContentSafePadding()),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+            modifier = Modifier.padding(end = Spacing.medium),
+            verticalArrangement = Arrangement.spacedBy(Spacing.small),
         ) {
             model.server?.run {
-                GroupHeader(profileGroupLabel)
+                SectionHeader(profileGroupLabel)
                 FormTextField(
                     value = profileName,
                     onValueChange = { newValue ->

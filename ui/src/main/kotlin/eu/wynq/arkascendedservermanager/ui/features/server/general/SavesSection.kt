@@ -7,9 +7,9 @@ import arkascendedservermanager.ui.generated.resources.server_details_auto_save_
 import arkascendedservermanager.ui.generated.resources.server_details_group_saves
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import eu.wynq.arkascendedservermanager.ui.components.FormSliderField
+import eu.wynq.arkascendedservermanager.ui.components.SectionHeader
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerComponent
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.jewel.ui.component.GroupHeader
 
 @Composable
 fun SavesSection(component: ServerComponent) {
@@ -19,7 +19,7 @@ fun SavesSection(component: ServerComponent) {
     val autoSavePeriodHint = stringResource(Res.string.server_details_auto_save_period_hint)
 
     model.server?.run {
-        GroupHeader(savesGroupLabel)
+        SectionHeader(savesGroupLabel)
         FormSliderField(
             value = gameUserSettings.serverSettings.autoSavePeriodMinutes,
             onValueChange = { newValue ->

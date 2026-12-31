@@ -150,6 +150,7 @@ Nothing here is to be fixed from the AASM work. These are changes for the rui re
 | R11 | README's Release section still describes only the Forgejo registry. | cosmetic |
 | R12 | No screen reader has been tried (README). | risk |
 | R13 | **`AppShell` always scrolls its page.** A screen with a lazy list or a pinned header needs a bounded height. AASM computes it from the shell's metrics (`SHELL_CHROME`), which breaks silently if rui changes them. Add an option for a page that does not scroll. | workaround in AASM |
+| R14 | **`CodeEditor` is always 20rem high.** Its doc says the modifier can change that, but the height is set on an inner box. The config editor no longer fills the tab. | accept until fixed |
 
 ## Phases
 
