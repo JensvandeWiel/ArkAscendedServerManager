@@ -5,7 +5,6 @@
     <ID>CyclomaticComplexMethod:FormSliderField.kt:@Composable fun FormSliderField</ID>
     <ID>CyclomaticComplexMethod:InfoTabContent.kt:@Composable fun InstallationInfo</ID>
     <ID>CyclomaticComplexMethod:InlineToastBanners.kt:@Composable private fun ToastInlineBanner</ID>
-    <ID>CyclomaticComplexMethod:IslandsComponentStyling.kt:@OptIn(ExperimentalFoundationApi::class) fun islandsComponentStyling: ComponentStyling</ID>
     <ID>CyclomaticComplexMethod:OptionSearchDialog.kt:@Composable fun OptionSearchDialog</ID>
     <ID>LongMethod:ClassPicker.kt:@Composable fun ClassPickerDialog</ID>
     <ID>LongMethod:ClusterTributeSection.kt:@Composable fun ClusterTributeSection</ID>
@@ -23,7 +22,6 @@
     <ID>LongMethod:FormTextarea.kt:@Composable fun FormTextarea</ID>
     <ID>LongMethod:InfoTabContent.kt:@Composable fun InstallationInfo</ID>
     <ID>LongMethod:InlineToastBanners.kt:@Composable private fun ToastInlineBanner</ID>
-    <ID>LongMethod:IslandsComponentStyling.kt:@OptIn(ExperimentalFoundationApi::class) fun islandsComponentStyling: ComponentStyling</ID>
     <ID>LongMethod:Main.kt:fun main</ID>
     <ID>LongMethod:MapAndModsSection.kt:@Composable fun MapAndModsSection</ID>
     <ID>LongMethod:OptionSearchDialog.kt:@Composable fun OptionSearchDialog</ID>
@@ -36,19 +34,6 @@
     <ID>LongMethod:ServersScreen.kt:@OptIn(ExperimentalFoundationApi::class) @Composable fun ServersScreen</ID>
     <ID>LongMethod:TablesTabContent.kt:@Composable fun TablesTabContent</ID>
     <ID>LongMethod:TributeDownloadSection.kt:@Composable fun TributeDownloadSection</ID>
-    <ID>MagicNumber:AccentButtonColors.kt:0.10f</ID>
-    <ID>MagicNumber:AccentButtonColors.kt:0.15f</ID>
-    <ID>MagicNumber:AccentButtonColors.kt:0.20f</ID>
-    <ID>MagicNumber:AccentColor.kt:AccentColor$0xFF1A998E</ID>
-    <ID>MagicNumber:AccentColor.kt:AccentColor$0xFF2FC2B6</ID>
-    <ID>MagicNumber:AccentColor.kt:AccentColor$0xFF3574F0</ID>
-    <ID>MagicNumber:AccentColor.kt:AccentColor$0xFF3D9A50</ID>
-    <ID>MagicNumber:AccentColor.kt:AccentColor$0xFF4682FA</ID>
-    <ID>MagicNumber:AccentColor.kt:AccentColor$0xFF5AB869</ID>
-    <ID>MagicNumber:AccentColor.kt:AccentColor$0xFFBE9117</ID>
-    <ID>MagicNumber:AccentColor.kt:AccentColor$0xFFD4A843</ID>
-    <ID>MagicNumber:AccentColor.kt:AccentColor$4</ID>
-    <ID>MagicNumber:AccentColor.kt:AccentColor$6</ID>
     <ID>MagicNumber:ClusterTributeSection.kt:60</ID>
     <ID>MagicNumber:ClustersScreen.kt:6</ID>
     <ID>MagicNumber:DomainEventUiBridge.kt:DomainEventUiBridge$5_000L</ID>
@@ -56,11 +41,6 @@
     <ID>MagicNumber:InfoTabContent.kt:0xffffffff</ID>
     <ID>MagicNumber:InfoTabContent.kt:50</ID>
     <ID>MagicNumber:InfoTabContent.kt:6</ID>
-    <ID>MagicNumber:IslandsComponentStyling.kt:0xFF2B2D30</ID>
-    <ID>MagicNumber:IslandsComponentStyling.kt:0xFFF7F8FA</ID>
-    <ID>MagicNumber:IslandsComponentStyling.kt:13</ID>
-    <ID>MagicNumber:IslandsComponentStyling.kt:14</ID>
-    <ID>MagicNumber:IslandsComponentStyling.kt:9</ID>
     <ID>MagicNumber:ItemAndStatTables.kt:11</ID>
     <ID>MagicNumber:ItemAndStatTables.kt:7</ID>
     <ID>MagicNumber:Main.kt:100</ID>
@@ -75,18 +55,8 @@
     <ID>MagicNumber:ServerComponent.kt:ServerComponent$100</ID>
     <ID>MagicNumber:ServersScreen.kt:6</ID>
     <ID>MagicNumber:TableCommon.kt:6</ID>
-    <ID>MagicNumber:Theme.kt:ThemeUtils$0xFF181A1D</ID>
-    <ID>MagicNumber:Theme.kt:ThemeUtils$0xFF1E1F22</ID>
-    <ID>MagicNumber:Theme.kt:ThemeUtils$0xFF2B2D30</ID>
-    <ID>MagicNumber:Theme.kt:ThemeUtils$0xFF3C3F41</ID>
-    <ID>MagicNumber:Theme.kt:ThemeUtils$0xFF7A7E85</ID>
-    <ID>MagicNumber:Theme.kt:ThemeUtils$0xFFBCBEC4</ID>
-    <ID>MagicNumber:Theme.kt:ThemeUtils$0xFFE8A33E</ID>
-    <ID>MagicNumber:Theme.kt:ThemeUtils$0xFFE8E9EB</ID>
-    <ID>MagicNumber:Theme.kt:ThemeUtils$0xFFF75464</ID>
     <ID>MatchingDeclarationName:DataTable.kt:DataTableColumn&lt;T&gt;</ID>
     <ID>MatchingDeclarationName:FormField.kt:LabelPosition</ID>
-    <ID>MatchingDeclarationName:Theme.kt:ThemeUtils</ID>
     <ID>MaxLineLength:ConfigEditorTabContent.kt:"Configs applied successfully, make sure to save the profile as well, otherwise they won't be applied"</ID>
     <ID>MaxLineLength:InfoScreen.kt:"https://github.com/JensvandeWiel/ArkAscendedServerManager/releases/tag/v${AppBuildInfo.version}"</ID>
     <ID>ReturnCount:AppChangelog.kt:AppChangelog$fun forCurrentVersion: String</ID>
