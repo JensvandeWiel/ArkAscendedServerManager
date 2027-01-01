@@ -34,6 +34,7 @@ import eu.wynq.arkascendedservermanager.ui.features.info.InfoComponent
 import eu.wynq.arkascendedservermanager.ui.features.info.InfoScreen
 import eu.wynq.arkascendedservermanager.ui.features.root.RootComponent
 import eu.wynq.arkascendedservermanager.ui.features.root.RootScreen
+import eu.wynq.arkascendedservermanager.ui.features.server.OptionSearchDialog
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerComponent
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerDetailsTab
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerScreen
@@ -86,12 +87,43 @@ class ScreenshotTest {
         }
     }
 
+    @Test
+    fun `render the documentation images`() {
+        val output = System.getenv("AASM_DOCS_IMAGES")?.let(::File) ?: return
+        val server = fixtureServer()
+        startKoin { modules(fakeModule(server)) }
+        try {
+            val context = { DefaultComponentContext(LifecycleRegistry()) }
+            shot(output, "docs_settings", DOCS_HEIGHT) { SettingsScreen(SettingsComponent(context())) }
+            val component = ServerComponent(context(), onServerDeleted = {}, serverId = server.id)
+            listOf(
+                ServerDetailsTab.INFO to "docs_server_info",
+                ServerDetailsTab.GENERAL to "docs_server_general",
+                ServerDetailsTab.TABLES to "docs_server_tables",
+                ServerDetailsTab.ENVIRONMENT to "docs_server_environment",
+                ServerDetailsTab.CONFIG_EDITOR to "docs_server_config_editor",
+            ).forEach { (tab, name) ->
+                component.selectTab(tab)
+                shot(output, name, DOCS_HEIGHT) { ServerScreen(component) }
+            }
+            component.selectTab(ServerDetailsTab.GENERAL)
+            // Offscreen there is no window, so rui draws the dialog over the page.
+            shot(output, "docs_option_search", DOCS_HEIGHT) {
+                ServerScreen(component)
+                OptionSearchDialog(onSelect = {}, onDismiss = {})
+            }
+        } finally {
+            stopKoin()
+        }
+    }
+
     private fun shot(
         output: File,
         name: String,
+        height: Int = 800,
         content: @Composable () -> Unit,
     ) {
-        val scene = ImageComposeScene(width = 1040, height = 800)
+        val scene = ImageComposeScene(width = 1040, height = height)
         try {
             scene.setContent { PreviewWrapper(content) }
             // Resources and component state load on other threads, so give them real time between frames.
@@ -254,6 +286,7 @@ class ScreenshotTest {
     }
 
     private companion object {
+        const val DOCS_HEIGHT = 680
         const val FRAMES = 30
         const val FRAME_NANOS = 16_000_000L
         const val FRAME_MILLIS = 20L

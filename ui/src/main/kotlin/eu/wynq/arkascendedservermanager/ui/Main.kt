@@ -76,8 +76,6 @@ import eu.wynq.arkascendedservermanager.ui.startup.parseUpdaterModeOverride
 import eu.wynq.arkascendedservermanager.ui.startup.runStartupSequence
 import eu.wynq.arkascendedservermanager.ui.startup.startupLogger
 import eu.wynq.arkascendedservermanager.ui.theme.AasmTheme
-import eu.wynq.arkascendedservermanager.ui.theme.ThemeUtils.buildComponentStyling
-import eu.wynq.arkascendedservermanager.ui.theme.ThemeUtils.buildThemeDefinition
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -86,7 +84,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.jewel.intui.standalone.theme.IntUiTheme
 import org.koin.compose.KoinApplication
 import org.koin.dsl.koinConfiguration
 import org.koin.dsl.module
@@ -258,8 +255,6 @@ fun main() {
         var startupState by remember {
             mutableStateOf<StartupState>(StartupState.Starting(step = Res.string.startup_step_preparing, percent = 0))
         }
-        val themeDefinition = buildThemeDefinition()
-        val styling = buildComponentStyling()
 
         LaunchedEffect(Unit) {
             startupState =
@@ -273,64 +268,62 @@ fun main() {
                 }
         }
 
-        IntUiTheme(theme = themeDefinition, styling = styling) {
-            when (val currentState = startupState) {
-                is StartupState.Starting -> StartupProgressDialog(currentState, ::exitApplication)
-                is StartupState.UpdateAvailable ->
-                    UpdateAvailableDialog(
-                        state = currentState,
-                        onInstall = {
-                            scope.launch {
-                                startupState =
-                                    try {
-                                        val updateResult = currentState.update
-                                        if (updateResult == null) {
-                                            startupLogger.info {
-                                                "Install clicked with updater.mode=available; continuing startup"
-                                            }
-                                            runStartupSequence(lifecycle) { startupState = it }
-                                        } else {
-                                            val activeUpdater = currentState.updater ?: updater
-                                            withContext(Dispatchers.IO) {
-                                                var installed = false
-                                                activeUpdater.downloadUpdate(updateResult.info).collect { progress ->
-                                                    startupState =
-                                                        StartupState.DownloadingUpdate(
-                                                            version = currentState.latestVersion,
-                                                            percent = progress.percent.toInt().coerceIn(0, 100),
-                                                        )
-                                                    val downloadedFile = progress.file
-                                                    if (!installed && downloadedFile != null) {
-                                                        installed = true
-                                                        activeUpdater.installAndRestart(downloadedFile)
-                                                    }
+        when (val currentState = startupState) {
+            is StartupState.Starting -> StartupProgressDialog(currentState, ::exitApplication)
+            is StartupState.UpdateAvailable ->
+                UpdateAvailableDialog(
+                    state = currentState,
+                    onInstall = {
+                        scope.launch {
+                            startupState =
+                                try {
+                                    val updateResult = currentState.update
+                                    if (updateResult == null) {
+                                        startupLogger.info {
+                                            "Install clicked with updater.mode=available; continuing startup"
+                                        }
+                                        runStartupSequence(lifecycle) { startupState = it }
+                                    } else {
+                                        val activeUpdater = currentState.updater ?: updater
+                                        withContext(Dispatchers.IO) {
+                                            var installed = false
+                                            activeUpdater.downloadUpdate(updateResult.info).collect { progress ->
+                                                startupState =
+                                                    StartupState.DownloadingUpdate(
+                                                        version = currentState.latestVersion,
+                                                        percent = progress.percent.toInt().coerceIn(0, 100),
+                                                    )
+                                                val downloadedFile = progress.file
+                                                if (!installed && downloadedFile != null) {
+                                                    installed = true
+                                                    activeUpdater.installAndRestart(downloadedFile)
                                                 }
                                             }
-                                            throw IllegalStateException("Update install did not start")
                                         }
-                                    } catch (t: Throwable) {
-                                        startupLogger.error(t) { "Update install failed" }
-                                        StartupState.Failed(t)
+                                        throw IllegalStateException("Update install did not start")
                                     }
-                            }
-                        },
-                        onSkip = {
-                            scope.launch {
-                                startupState =
-                                    try {
-                                        runStartupSequence(lifecycle) { startupState = it }
-                                    } catch (t: Throwable) {
-                                        startupLogger.error(t) { "Startup resume after update skip failed" }
-                                        StartupState.Failed(t)
-                                    }
-                            }
-                        },
-                    )
-                is StartupState.DownloadingUpdate -> DownloadingUpdateDialog(currentState, ::exitApplication)
-                is StartupState.Ready ->
-                    ReadyAppContent(lifecycle, windowState, currentState.rootComponent, ::exitApplication)
-                is StartupState.Failed -> StartupErrorDialog(currentState.throwable, ::exitApplication)
-            }
+                                } catch (t: Throwable) {
+                                    startupLogger.error(t) { "Update install failed" }
+                                    StartupState.Failed(t)
+                                }
+                        }
+                    },
+                    onSkip = {
+                        scope.launch {
+                            startupState =
+                                try {
+                                    runStartupSequence(lifecycle) { startupState = it }
+                                } catch (t: Throwable) {
+                                    startupLogger.error(t) { "Startup resume after update skip failed" }
+                                    StartupState.Failed(t)
+                                }
+                        }
+                    },
+                )
+            is StartupState.DownloadingUpdate -> DownloadingUpdateDialog(currentState, ::exitApplication)
+            is StartupState.Ready ->
+                ReadyAppContent(lifecycle, windowState, currentState.rootComponent, ::exitApplication)
+            is StartupState.Failed -> StartupErrorDialog(currentState.throwable, ::exitApplication)
         }
     }
 }

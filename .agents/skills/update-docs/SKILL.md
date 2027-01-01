@@ -18,30 +18,17 @@ Note: Do **not** modify `AGENTS.md` (it is a protected guardrail file checked by
 
 ## Generating Headless Screenshots (No Screen Takeover)
 
-Use Compose Desktop's offscreen `ImageComposeScene` inside a temporary JUnit test in `ui/src/test/kotlin/` so no window ever opens on the user's screen:
+`ui/src/test/kotlin/.../ui/ScreenshotTest.kt` renders the screens offscreen with `ImageComposeScene` and fake services, so no window ever opens on the user's screen.
 
-1. Start Koin with fakes for the pure `:app-api` interfaces (`ServersService`, `SettingsApi`, `ClustersApi`, `InstallCoordinator`, `PowerCoordinator`, `LogTailPort`, `ServerInfoService`, `ServerActionPolicy`), plus the real `ResourceServerConfigUiService` and `ResourceCatalogApi()`.
-2. Render each screen/tab wrapped in `PreviewWrapper { ... }` (dark Jewel theme):
-   ```kotlin
-   val scene = ImageComposeScene(width = 1040, height = 680)
-   try {
-       scene.setContent { PreviewWrapper { ServerScreen(serverComponent) } }
-       // Render a few frames so LaunchedEffect / async state settles.
-       repeat(5) { scene.render(it * 16_000_000L) }
-       val image = scene.render(100_000_000L)
-       val data = image.encodeToData(EncodedImageFormat.PNG) ?: error("PNG encode failed")
-       output.writeBytes(data.bytes)
-   } finally {
-       scene.close()
-   }
-   ```
-3. Run just the temporary test:
+1. Regenerate the `docs_*.png` images:
    ```powershell
-   .\gradlew.bat :ui:test --tests "eu.wynq.arkascendedservermanager.ui.DocsScreenshotGeneratorTest"
+   $env:AASM_DOCS_IMAGES = "$PWD\Writerside\images"
+   .\gradlew.bat :ui:test --tests "*ScreenshotTest" --rerun
    ```
-4. Inspect the generated PNGs under `Writerside/images/` visually, then **delete the temporary test file** so the test suite stays clean.
+   `AASM_SCREENSHOTS=<folder>` renders every screen and tab instead, to compare a UI change.
+2. Inspect the PNGs visually. To add an image, add a `shot` to `render the documentation images`.
 
-Tip: Native decorated dialogs (`JewelDecoratedDialog`) cannot render inside `ImageComposeScene`. Render modal previews (like the Ctrl+F option search palette) as an inline overlay box inside the same composable tree.
+rui draws a `Dialog` as an overlay when there is no window, so dialogs such as option search render as they are. The other images in `Writerside/images/` are captures of the real window.
 
 ## Generating Animated GIF Tours
 

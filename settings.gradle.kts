@@ -48,7 +48,6 @@ if ((githubUsername.isNullOrBlank()) != (githubToken.isNullOrBlank())) {
 
 dependencyResolutionManagement {
     repositories {
-        maven("https://packages.jetbrains.team/maven/p/kpm/public/")
         google {
             mavenContent {
                 includeGroupAndSubgroups("androidx")
@@ -57,7 +56,6 @@ dependencyResolutionManagement {
             }
         }
         mavenCentral()
-        maven("https://www.jetbrains.com/intellij-repository/releases")
         maven {
             name = "GitHubPackages"
             url = uri("https://maven.pkg.github.com/JensvandeWiel/kotlin-steamcmd")
