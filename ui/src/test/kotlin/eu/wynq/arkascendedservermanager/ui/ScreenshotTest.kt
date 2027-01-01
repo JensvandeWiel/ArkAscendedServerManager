@@ -34,6 +34,9 @@ import eu.wynq.arkascendedservermanager.appcore.ResourceServerConfigUiService
 import eu.wynq.arkascendedservermanager.appcore.ServerActionPolicyImpl
 import eu.wynq.arkascendedservermanager.ui.features.clusters.ClustersComponent
 import eu.wynq.arkascendedservermanager.ui.features.clusters.ClustersScreen
+import eu.wynq.arkascendedservermanager.ui.features.onboarding.Onboarding
+import eu.wynq.arkascendedservermanager.ui.features.onboarding.OnboardingDialog
+import eu.wynq.arkascendedservermanager.ui.features.onboarding.TourPage
 import eu.wynq.arkascendedservermanager.ui.features.root.RootComponent
 import eu.wynq.arkascendedservermanager.ui.features.root.RootScreen
 import eu.wynq.arkascendedservermanager.ui.features.server.OptionSearchDialog
@@ -89,7 +92,7 @@ class ScreenshotTest {
             shot(output, "shell-access-wide", 900, WIDE_WIDTH) { RootScreen(framed) }
             shot(output, "servers") { ServersScreen(ServersComponent(context(), onOpenServer = {})) }
             stopKoin()
-            startKoin { modules(fakeModule(server), serverListModule(server)) }
+            startKoin { modules(fakeModule(server), serverListModule(statesOf(server))) }
             shot(output, "servers-states") { ServersScreen(ServersComponent(context(), onOpenServer = {})) }
             stopKoin()
             startKoin { modules(fakeModule(server)) }
@@ -101,6 +104,11 @@ class ScreenshotTest {
             shot(output, "dialog-import") {
                 ServersScreen(ServersComponent(context(), onOpenServer = {}))
                 ImportServerDialog({}, {})
+            }
+            listOf(0 to "welcome", 1 to "tour", TourPage.entries.size + 1 to "license").forEach { (page, name) ->
+                shot(output, "onboarding-$name", ONBOARDING_HEIGHT, ONBOARDING_WIDTH) {
+                    OnboardingDialog(Onboarding(show = true), page)
+                }
             }
             val dirty = ServerComponent(context(), onServerDeleted = {}, serverId = server.id)
             dirty.updateServer { it.copy(profileName = "The Island PvP") }
@@ -121,6 +129,47 @@ class ScreenshotTest {
                 component.selectTab(tab)
                 shot(output, "server-${tab.name.lowercase()}") { ServerScreen(component) }
             }
+        } finally {
+            stopKoin()
+        }
+    }
+
+    /** The pictures in the onboarding window: `$env:AASM_ONBOARDING_IMAGES` names the drawable folder. */
+    @Test
+    fun `render the onboarding images`() {
+        val output = System.getenv("AASM_ONBOARDING_IMAGES")?.let(::File) ?: return
+        // Without the fixture's half-filled table row, which would block saving.
+        val fixture = fixtureServer().copy(game = Game.createForNewServer())
+        val states =
+            listOf(
+                Triple("The Island", "TheIsland_WP", PowerState.Running),
+                Triple("Scorched Earth", "ScorchedEarth_WP", PowerState.Running),
+                Triple("The Center", "TheCenter_WP", PowerState.Starting),
+                Triple("Aberration", "Aberration_WP", PowerState.Stopped),
+            ).mapIndexed { index, (name, map, state) ->
+                val administration = fixture.settings.administration
+                val own = administration.copy(map = map, serverPort = administration.serverPort + 2 * index)
+                val settings = fixture.settings.copy(administration = own)
+                fixture.copy(id = Uuid.random(), profileName = name, settings = settings) to state
+            }
+        val server = states.first().first
+        startKoin { modules(fakeModule(server), serverListModule(states)) }
+        try {
+            val context = { DefaultComponentContext(LifecycleRegistry()) }
+            val root = RootComponent(context())
+            shot(output, "onboarding_servers") { RootScreen(root) }
+            root.openServer(server.id)
+            val open = root.stack.value.active.instance as RootComponent.Child.Server
+            shot(output, "onboarding_overview") { RootScreen(root) }
+            open.component.selectTab(ServerDetailsTab.MAP_AND_MODS)
+            shot(output, "onboarding_settings") { RootScreen(root) }
+            shot(output, "onboarding_find") {
+                RootScreen(root)
+                OptionSearchDialog(onSelect = {}, onDismiss = {})
+            }
+            open.component.updateServer { it.copy(profileName = "The Island PvP") }
+            open.component.selectTab(ServerDetailsTab.GENERAL)
+            shot(output, "onboarding_unsaved") { RootScreen(root) }
         } finally {
             stopKoin()
         }
@@ -218,20 +267,44 @@ class ScreenshotTest {
         }
 
     /** One server in each power state, for the tints of the list. */
-    private fun serverListModule(server: Server): Module {
-        val states =
-            listOf(PowerState.Running, PowerState.Starting, PowerState.Crashed, PowerState.Stopped)
-                .associateBy { Uuid.random() }
-        val servers = states.map { (id, state) -> id to server.copy(id = id, profileName = "${state.name} server") }
+    private fun statesOf(server: Server) =
+        listOf(PowerState.Running, PowerState.Starting, PowerState.Crashed, PowerState.Stopped)
+            .map { server.copy(id = Uuid.random(), profileName = "${it.name} server") to it }
+
+    private fun serverListModule(states: List<Pair<Server, PowerState>>): Module {
+        val servers = states.associate { (server, _) -> server.id to server }
+        val power = states.associate { (server, state) -> server.id to state }
         return module {
             single<ServersService> {
-                object : ServersService by FakeServers(server) {
-                    override val servers = MutableStateFlow(servers.toMap())
+                object : ServersService by FakeServers(states.first().first) {
+                    override val servers = MutableStateFlow(servers)
+
+                    override fun getServer(serverId: Uuid) = Result.success(servers.getValue(serverId))
                 }
             }
             single<PowerCoordinator> {
                 object : PowerCoordinator by FakePower() {
-                    override fun getPowerState(server: Server) = MutableStateFlow(states.getValue(server.id))
+                    override fun getPowerState(server: Server) = MutableStateFlow(power.getValue(server.id))
+                }
+            }
+            // A server that is not running has nothing to report.
+            single<MetricsCoordinator> {
+                object : MetricsCoordinator by FakeMetrics() {
+                    override fun history(server: Server) =
+                        MutableStateFlow(
+                            if (power.getValue(server.id) != PowerState.Running) {
+                                emptyList()
+                            } else {
+                                // Each server busier or quieter than the next.
+                                val fewer = states.indexOfFirst { it.first.id == server.id } * FEWER_PLAYERS
+                                FakeMetrics().history(server).value.map {
+                                    it.copy(
+                                        players = it.players?.minus(fewer),
+                                        memoryBytes = it.memoryBytes - fewer * (1L shl 28),
+                                    )
+                                }
+                            },
+                        )
                 }
             }
         }
@@ -368,6 +441,9 @@ class ScreenshotTest {
 
     private companion object {
         const val DOCS_HEIGHT = 680
+        const val FEWER_PLAYERS = 5
+        const val ONBOARDING_HEIGHT = 672
+        const val ONBOARDING_WIDTH = 960
         const val TALL_HEIGHT = 2600
         const val NARROW_WIDTH = 760
         const val WIDE_WIDTH = 2000

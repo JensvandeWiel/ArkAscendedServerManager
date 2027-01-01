@@ -17,6 +17,7 @@ import com.arkivanov.decompose.value.Value
 import com.rotaros.rui.icons.RuiIcons
 import eu.wynq.arkascendedservermanager.ui.features.clusters.ClustersComponent
 import eu.wynq.arkascendedservermanager.ui.features.clusters.ClustersScreen
+import eu.wynq.arkascendedservermanager.ui.features.onboarding.Onboarding
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerComponent
 import eu.wynq.arkascendedservermanager.ui.features.servers.ServersComponent
 import eu.wynq.arkascendedservermanager.ui.features.servers.ServersScreen
@@ -30,6 +31,7 @@ import kotlin.uuid.Uuid
 
 class RootComponent(
     context: ComponentContext,
+    val onboarding: Onboarding = Onboarding(),
 ) : ComponentContext by context {
     private val logger = KotlinLogging.logger {}
 

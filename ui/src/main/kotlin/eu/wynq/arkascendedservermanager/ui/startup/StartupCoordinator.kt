@@ -12,8 +12,10 @@ import dev.nucleusframework.updater.NucleusUpdater
 import dev.nucleusframework.updater.UpdateResult
 import dev.nucleusframework.updater.provider.GitHubProvider
 import eu.wynq.arkascendedservermanager.appcore.AppBootstrap
+import eu.wynq.arkascendedservermanager.ui.features.onboarding.Onboarding
 import eu.wynq.arkascendedservermanager.ui.features.root.RootComponent
 import eu.wynq.arkascendedservermanager.ui.helpers.AppBuildInfo
+import eu.wynq.arkascendedservermanager.ui.helpers.OnboardingStore
 import eu.wynq.arkascendedservermanager.ui.helpers.UpdateChannel
 import eu.wynq.arkascendedservermanager.ui.helpers.shouldPreferStable
 import io.github.oshai.kotlinlogging.KotlinLogging
@@ -124,6 +126,9 @@ internal suspend fun runStartupSequence(
     onProgress(StartupState.Starting(step = Res.string.startup_step_configuring_logging, percent = 20))
     val loggingMs = withContext(Dispatchers.IO) { measureTimeMillis { AppBootstrap.configureLogging() } }
 
+    // A new install has nothing that changed under its feet.
+    if (withContext(Dispatchers.IO) { !AppBootstrap.databaseExists() }) OnboardingStore.markSeen()
+
     onProgress(StartupState.Starting(step = Res.string.startup_step_migrating_database, percent = 40))
     val migrateMs = withContext(Dispatchers.IO) { measureTimeMillis { AppBootstrap.migrateDatabase() } }
 
@@ -140,5 +145,6 @@ internal suspend fun runStartupSequence(
     }
 
     onProgress(StartupState.Starting(step = Res.string.startup_step_initializing_ui, percent = 95))
-    return StartupState.Ready(RootComponent(DefaultComponentContext(lifecycle)))
+    val onboarding = Onboarding(!OnboardingStore.seen(), OnboardingStore::markSeen)
+    return StartupState.Ready(RootComponent(DefaultComponentContext(lifecycle), onboarding))
 }

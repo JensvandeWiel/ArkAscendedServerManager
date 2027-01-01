@@ -19,6 +19,7 @@ import com.rotaros.rui.components.Text
 import com.rotaros.rui.components.rememberSidebarState
 import com.rotaros.rui.theme.RuiTheme
 import com.rotaros.rui.theme.rem
+import eu.wynq.arkascendedservermanager.ui.features.onboarding.OnboardingDialog
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerScreen
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -27,6 +28,7 @@ import org.jetbrains.compose.resources.stringResource
 fun RootScreen(component: RootComponent) {
     val stack by component.stack.subscribeAsState()
     val active = stack.active.configuration
+    val onboarding by component.onboarding.visible.subscribeAsState()
 
     AppShell(
         state = rememberSidebarState(collapsed = true),
@@ -44,6 +46,7 @@ fun RootScreen(component: RootComponent) {
     ) {
         Children(component.stack) { child -> PageContent(component, child.configuration, child.instance) }
         LeaveDialog(component)
+        if (onboarding) OnboardingDialog(component.onboarding)
     }
 }
 

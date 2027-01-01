@@ -6,6 +6,7 @@ import eu.wynq.arkascendedservermanager.core.support.AppHttpClient
 import eu.wynq.arkascendedservermanager.core.support.LoggerConfigurator
 import eu.wynq.arkascendedservermanager.core.support.PathHelper
 import eu.wynq.arkascendedservermanager.core.support.SteamCMDHelper
+import java.io.File
 
 /**
  * Headless application bootstrap used by desktop UI (and future daemon/CLI).
@@ -19,6 +20,9 @@ object AppBootstrap {
     fun shutdown() {
         AppHttpClient.close()
     }
+
+    /** False on a first start, before [migrateDatabase] has run. H2 adds the extension itself. */
+    fun databaseExists(): Boolean = File("${PathHelper.getDbFilePath()}.mv.db").exists()
 
     fun migrateDatabase() {
         DatabaseHelper.migrate()

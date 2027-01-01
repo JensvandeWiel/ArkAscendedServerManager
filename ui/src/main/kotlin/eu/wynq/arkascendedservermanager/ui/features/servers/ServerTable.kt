@@ -65,7 +65,7 @@ import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 import com.rotaros.rui.components.Column as TableColumn
 
-private const val NAME_WEIGHT = 2f
+private const val NAME_WEIGHT = 2.5f
 private const val METRIC_WEIGHT = 0.8f
 private const val VERSION_WEIGHT = 1.3f
 private const val ACTION_WEIGHT = 1.6f

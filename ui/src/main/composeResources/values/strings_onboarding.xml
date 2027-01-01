@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_title">What's new</string>
+    <string name="onboarding_steps">Progress</string>
+    <string name="onboarding_step_welcome">Welcome</string>
+    <string name="onboarding_step_tour">What changed</string>
+    <string name="onboarding_step_license">License</string>
+    <string name="onboarding_back">Back</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_done">Done</string>
+    <string name="onboarding_tour_position">%1$d of %2$d</string>
+    <string name="onboarding_welcome_title">The manager has a new look</string>
+    <string name="onboarding_welcome_text">Your servers and settings are as you left them. Here is where things are now.</string>
+    <string name="onboarding_servers_title">Your servers in one list</string>
+    <string name="onboarding_servers_point1">Each row is tinted by the state of the server.</string>
+    <string name="onboarding_servers_point2">Start and stop from the row, without opening the server.</string>
+    <string name="onboarding_servers_point3">Players and memory show while a server runs.</string>
+    <string name="onboarding_server_title">One page per server</string>
+    <string name="onboarding_server_point1">Four tabs: Overview, Settings, Tables and Config files.</string>
+    <string name="onboarding_server_point2">Settings are grouped in the list on the side.</string>
+    <string name="onboarding_server_point3">Hover the info icon for the full description of a setting.</string>
+    <string name="onboarding_find_title">Find any setting</string>
+    <string name="onboarding_find_point1">Find settings sits above the list of groups.</string>
+    <string name="onboarding_find_point2">Search by name, description or group.</string>
+    <string name="onboarding_find_point3">Picking a result takes you to it and focuses it.</string>
+    <string name="onboarding_unsaved_title">Nothing changes until you save</string>
+    <string name="onboarding_unsaved_point1">A warning stays up while you have unsaved changes.</string>
+    <string name="onboarding_unsaved_point2">Review lists them, and each one can be reverted on its own.</string>
+    <string name="onboarding_unsaved_point3">Leaving the page asks whether to save or discard.</string>
+    <string name="onboarding_performance_title">See how a server is doing</string>
+    <string name="onboarding_performance_point1">Players, CPU and memory on the Overview tab.</string>
+    <string name="onboarding_performance_point2">Up to the last hour, kept while the manager is open.</string>
+    <string name="onboarding_performance_point3">Counting players needs RCON to be on.</string>
+    <string name="onboarding_license_title">The license has changed</string>
+    <string name="onboarding_license_you">Running your servers with the manager is no different. You do not need to do anything.</string>
+    <string name="onboarding_license_new_title">Now GPL-3.0-only</string>
+    <string name="onboarding_license_new">Versions after v0.9.0 may be used, studied, changed and shared. A changed version that you share comes with its source, under the same license.</string>
+    <string name="onboarding_license_mit_title">Older versions stay MIT</string>
+    <string name="onboarding_license_mit">v0.9.0 and everything before it keeps the MIT license.</string>
+    <string name="onboarding_license_rui_title">The interface library is not open source</string>
+    <string name="onboarding_license_rui">The new interface is built with rui Compose. It may only be used in this manager, and in forks that still manage ARK: Survival Ascended servers.</string>
+    <string name="onboarding_license_read">Read the license</string>
+    <string name="onboarding_license_read_rui">Read the rui license</string>
+</resources>
