@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -56,6 +57,7 @@ import org.jetbrains.compose.resources.stringResource
 private const val REPOSITORY = "https://github.com/JensvandeWiel/ArkAscendedServerManager"
 private const val DOCS = "https://jensvandewiel.github.io/ArkAscendedServerManager"
 private const val CHANGELOG_WIDTH = 44f
+private const val SETTINGS_WIDTH = 58f
 
 @Composable
 fun SettingsScreen(component: SettingsComponent) {
@@ -64,7 +66,7 @@ fun SettingsScreen(component: SettingsComponent) {
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
         PageHeader(stringResource(Res.string.page_settings))
         ScrollArea(Modifier.weight(1f)) {
-            Column(Modifier.padding(end = Spacing.medium)) {
+            Column(Modifier.widthIn(max = rem(SETTINGS_WIDTH)).padding(end = Spacing.medium)) {
                 Storage(component)
                 Updates(component)
                 About()

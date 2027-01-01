@@ -293,7 +293,7 @@ private fun Setup(component: ServerComponent) {
                 Button(
                     edit,
                     { component.selectTab(ServerDetailsTab.GENERAL) },
-                    variant = ButtonVariant.Ghost,
+                    variant = ButtonVariant.Outline,
                     size = ControlSize.Sm,
                 )
             },
@@ -359,7 +359,7 @@ private fun ServerLog(component: ServerComponent) {
                 Button(
                     stringResource(Res.string.overview_enable_api),
                     { component.selectTab(ServerDetailsTab.PROFILE) },
-                    variant = ButtonVariant.Ghost,
+                    variant = ButtonVariant.Outline,
                     size = ControlSize.Sm,
                 )
             }

@@ -75,6 +75,11 @@ class ScreenshotTest {
         try {
             val context = { DefaultComponentContext(LifecycleRegistry()) }
             shot(output, "shell") { RootScreen(RootComponent(context())) }
+            val framed = RootComponent(context())
+            framed.openServer(server.id)
+            val open = framed.stack.value.active.instance as RootComponent.Child.Server
+            open.component.selectTab(ServerDetailsTab.MAP_AND_MODS)
+            shot(output, "shell-server") { RootScreen(framed) }
             shot(output, "servers") { ServersScreen(ServersComponent(context(), onOpenServer = {})) }
             stopKoin()
             startKoin { modules(fakeModule(server), serverListModule(server)) }

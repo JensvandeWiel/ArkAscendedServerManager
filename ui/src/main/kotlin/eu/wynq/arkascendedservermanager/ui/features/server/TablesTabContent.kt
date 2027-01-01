@@ -565,7 +565,7 @@ fun TablesTabContent(component: ServerComponent) {
         TableNav(server.game.shooterGameMode, selected) { selected = it }
         ScrollArea(Modifier.weight(1f).fillMaxHeight(), vertical = optionScrollState()) {
             Column(
-                Modifier.padding(end = Spacing.medium),
+                Modifier.padding(top = Spacing.medium, end = Spacing.medium),
                 verticalArrangement = Arrangement.spacedBy(Spacing.small),
             ) {
                 tables[selected].content(component, server.game, catalog)

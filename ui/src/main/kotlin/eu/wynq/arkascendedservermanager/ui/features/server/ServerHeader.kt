@@ -80,7 +80,7 @@ private fun ServerTitle(component: ServerComponent) {
     val servers by component.servers.collectAsState()
     val name = model.initialServer?.profileName.orEmpty()
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Heading(name, scale = HeadingScale.Md)
+        Heading(name, scale = HeadingScale.Lg)
         if (servers.size > 1) {
             val switch = stringResource(Res.string.header_switch_server)
             Menu(trigger = { IconButton(RuiIcons.ChevronDown, switch, it::toggle, size = ControlSize.Xs) }) {
@@ -107,6 +107,7 @@ private fun ServerState(component: ServerComponent) {
         StatusDot(powerState.color)
         Text(getPowerStateLabel(powerState), scale = TextScale.Sm, variant = TextVariant.Muted)
         model.version?.let {
+            Text("·", scale = TextScale.Sm, variant = TextVariant.Muted)
             Text(
                 stringResource(Res.string.server_details_version_value_format, it),
                 scale = TextScale.Sm,

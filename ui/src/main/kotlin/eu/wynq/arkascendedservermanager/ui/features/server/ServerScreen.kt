@@ -5,8 +5,11 @@ package eu.wynq.arkascendedservermanager.ui.features.server
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -24,6 +27,7 @@ import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.unit.dp
 import arkascendedservermanager.ui.generated.resources.Res
 import arkascendedservermanager.ui.generated.resources.delete_server_message
 import arkascendedservermanager.ui.generated.resources.delete_server_title
@@ -38,6 +42,7 @@ import eu.wynq.arkascendedservermanager.appapi.ServerConfigUiSchemaDto
 import eu.wynq.arkascendedservermanager.appapi.ServerConfigUiService
 import eu.wynq.arkascendedservermanager.appapi.TabRendererDto
 import eu.wynq.arkascendedservermanager.ui.components.ConfirmationDialog
+import eu.wynq.arkascendedservermanager.ui.components.LocalContentToEdge
 import eu.wynq.arkascendedservermanager.ui.components.LocalOptionSearchNavigation
 import eu.wynq.arkascendedservermanager.ui.components.OptionSearchNavigation
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
@@ -75,9 +80,9 @@ fun ServerScreen(component: ServerComponent) {
                 if (openSearch) optionSearchOpen = true
                 openSearch
             },
-        verticalArrangement = Arrangement.spacedBy(Spacing.small),
     ) {
         ServerHeader(component)
+        Spacer(Modifier.height(Spacing.medium))
         TabList(
             sections,
             selectedTab.section,
@@ -93,20 +98,25 @@ fun ServerScreen(component: ServerComponent) {
             },
             Modifier.fillMaxWidth(),
         )
-        Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(Spacing.medium)) {
-            if (selectedTab.section == ServerSection.SETTINGS) {
-                SettingsNav(selectedTab, component::selectTab) { optionSearchOpen = true }
-            }
-            Column(
-                modifier =
-                    Modifier
-                        .weight(1f)
-                        .onGloballyPositioned {
-                            optionSearchNavigation.viewportTop = it.positionInRoot().y.toInt()
-                        },
-                verticalArrangement = Arrangement.spacedBy(Spacing.small),
-            ) {
-                ServerActiveTabBody(component, model, error, selectedTab, uiSchema, optionSearchNavigation)
+        CompositionLocalProvider(LocalContentToEdge provides !model.isDirty()) {
+            Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(Spacing.medium)) {
+                if (selectedTab.section == ServerSection.SETTINGS) {
+                    SettingsNav(selectedTab, component::selectTab) { optionSearchOpen = true }
+                }
+                // Tables brings its own side list, which has to reach the tab line.
+                val top = if (selectedTab.section == ServerSection.TABLES) 0.dp else Spacing.medium
+                Column(
+                    modifier =
+                        Modifier
+                            .weight(1f)
+                            .padding(top = top)
+                            .onGloballyPositioned {
+                                optionSearchNavigation.viewportTop = it.positionInRoot().y.toInt()
+                            },
+                    verticalArrangement = Arrangement.spacedBy(Spacing.small),
+                ) {
+                    ServerActiveTabBody(component, model, error, selectedTab, uiSchema, optionSearchNavigation)
+                }
             }
         }
         ServerSaveBar(component)
