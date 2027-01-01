@@ -43,13 +43,11 @@ ALLOWED = {
 EXCEPTIONS = {
     "com.rotaros": "rui",
     "org.jetbrains.pty4j:pty4j": "EPL-1.0",
-    "eu.wynq:kotlin-steamcmd": "none stated (same author)",
 }
 # Where there is no POM license to read: our own libraries, and groups whose license is well known.
 KNOWN = {
     "eu.wynq:inisaur": "MIT",
-    # Has no license file yet. It is by AASM's author, who may ship it.
-    "eu.wynq:kotlin-steamcmd": "none stated (same author)",
+    "eu.wynq:kotlin-steamcmd": "MIT",
     "androidx.": "Apache-2.0",
 }
 OWN_CRATES = {"core-native", "overseer"}
