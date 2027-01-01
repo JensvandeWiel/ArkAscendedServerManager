@@ -46,7 +46,8 @@ class ServersComponent(
     private val _model: MutableValue<ServersModel> = MutableValue(ServersModel())
     val model: Value<ServersModel> get() = _model
 
-    val servers = serversService.servers
+    // Not read on construction: the first page is made before the services are.
+    val servers get() = serversService.servers
     private val appScope: CoroutineScope by inject()
     private val settingsService: SettingsApi by inject()
     private val _statuses = MutableStateFlow<Map<Uuid, ServerStatus>>(emptyMap())

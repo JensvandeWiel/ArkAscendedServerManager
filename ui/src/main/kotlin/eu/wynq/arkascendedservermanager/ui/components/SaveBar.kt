@@ -31,7 +31,7 @@ fun SaveBar(
         title = label,
         modifier = modifier,
         description = problem,
-        tone = if (problem == null) Tone.Info else Tone.Error,
+        tone = Tone.Warning,
         actions = {
             Button(save, onSave, variant = ButtonVariant.Accent, size = ControlSize.Sm, enabled = canSave)
             Button(discard, onDiscard, variant = ButtonVariant.Outline, size = ControlSize.Sm)
