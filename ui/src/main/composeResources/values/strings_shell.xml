@@ -8,7 +8,13 @@
     <string name="settings_group_system">System</string>
     <string name="settings_category_server">Server &amp; network</string>
     <string name="settings_category_access">Access &amp; admin</string>
-    <string name="settings_category_management">Automation</string>
+    <string name="settings_category_map">Map &amp; mods</string>
+    <string name="settings_category_transfers">Transfers &amp; cluster</string>
+    <string name="settings_changed_only">Changed only</string>
+    <string name="settings_reset_format">Reset to %1$s</string>
+    <string name="settings_reset_default">Reset to default</string>
+    <string name="settings_on">on</string>
+    <string name="settings_off">off</string>
     <string name="settings_category_world">World</string>
     <string name="settings_category_rules">Rules</string>
     <string name="settings_category_players">Players</string>

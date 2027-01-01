@@ -1,10 +1,6 @@
 package eu.wynq.arkascendedservermanager.ui.features.server.general
 
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import arkascendedservermanager.ui.generated.resources.Res
 import arkascendedservermanager.ui.generated.resources.server_details_group_motd
 import arkascendedservermanager.ui.generated.resources.server_details_motd_duration_hint
@@ -37,7 +33,6 @@ fun MotdSection(component: ServerComponent) {
                 }
             },
             label = motdMessageLabel,
-            modifier = Modifier.fillMaxWidth().height(150.dp),
             hint = motdMessageHint,
             error = !gameUserSettings.messageOfTheDay.validate(),
         )

@@ -1,7 +1,7 @@
 package eu.wynq.arkascendedservermanager.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
@@ -15,8 +15,7 @@ import androidx.compose.ui.Modifier
 import arkascendedservermanager.ui.generated.resources.Res
 import arkascendedservermanager.ui.generated.resources.form_invalid_value
 import com.rotaros.rui.components.Input
-import com.rotaros.rui.components.Text
-import com.rotaros.rui.components.TextScale
+import com.rotaros.rui.components.Switch
 import com.rotaros.rui.theme.ControlSize
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
@@ -49,7 +48,7 @@ fun FormTextField(
     var text by remember { mutableStateOf(value) }
     LaunchedEffect(value) { if (text != value) text = value }
 
-    val input: @Composable (Modifier, Boolean) -> Unit = { inputModifier, hideLabel ->
+    val input: @Composable (Modifier) -> Unit = { inputModifier ->
         Input(
             value = text,
             onValueChange = {
@@ -59,26 +58,18 @@ fun FormTextField(
             label = label ?: hint.orEmpty(),
             modifier = inputModifier,
             size = ControlSize.Sm,
-            hideLabel = hideLabel,
-            hint = hint,
-            error = fieldError(error, hint),
+            hideLabel = true,
+            // Beside a label the hint stands on the left, so the error does not repeat it.
+            error = fieldError(error, hint.takeIf { label == null }),
             enabled = enabled,
             readOnly = readOnly,
         )
     }
 
-    val anchored = modifier.optionSearchAnchor(label)
-    if (label != null && labelPosition == LabelPosition.Inline) {
-        Row(
-            anchored,
-            horizontalArrangement = Arrangement.spacedBy(Spacing.small),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(label, scale = TextScale.Sm)
-            input(Modifier.weight(1f), true)
-        }
+    if (label != null) {
+        SettingRow(label, modifier.optionSearchAnchor(label), hint) { input(Modifier.fillMaxWidth()) }
     } else {
-        input(anchored.fillMaxWidth(), label == null)
+        input(modifier.fillMaxWidth())
     }
 }
 
@@ -120,22 +111,18 @@ fun FormToggleableNullableTextField(
     error: Boolean = false,
     readOnly: Boolean = false,
 ) {
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.extraSmall)) {
-        FormCheckboxField(
-            checked = enabled,
-            onCheckedChange = onEnabledChange,
-            label = label,
-            hint = hint,
-        )
-        FormNullableTextField(
-            value = value,
-            onValueChange = onValueChange,
-            label = null,
-            hint = fieldHint ?: hint,
-            enabled = enabled,
-            error = error,
-            readOnly = readOnly,
-        )
+    SettingRow(label, modifier.optionSearchAnchor(label), hint ?: fieldHint) {
+        SwitchedControl(enabled, onEnabledChange, label) {
+            FormNullableTextField(
+                value = value,
+                onValueChange = onValueChange,
+                label = null,
+                hint = fieldHint ?: hint,
+                enabled = enabled,
+                error = error,
+                readOnly = readOnly,
+            )
+        }
     }
 }
 
@@ -153,22 +140,40 @@ fun FormOptionalTextField(
 ) {
     val isChecked = value != null
 
-    Column(modifier.optionSearchAnchor(label), verticalArrangement = Arrangement.spacedBy(Spacing.extraSmall)) {
-        FormCheckboxField(
-            checked = isChecked,
-            onCheckedChange = { checked -> onValueChange(if (checked) value ?: defaultValue else null) },
-            label = label,
-            error = error,
-            enabled = enabled,
-        )
-        FormTextField(
-            value = value ?: defaultValue,
-            onValueChange = onValueChange,
-            label = null,
-            hint = hint,
-            error = error,
-            enabled = enabled && isChecked,
-            readOnly = readOnly,
-        )
+    SettingRow(label, modifier.optionSearchAnchor(label), hint) {
+        SwitchedControl(
+            isChecked,
+            { checked -> onValueChange(if (checked) value ?: defaultValue else null) },
+            label,
+            enabled,
+        ) {
+            FormTextField(
+                value = value ?: defaultValue,
+                onValueChange = onValueChange,
+                label = null,
+                hint = hint,
+                error = error,
+                enabled = enabled && isChecked,
+                readOnly = readOnly,
+            )
+        }
+    }
+}
+
+/** A control that only counts while the switch before it is on. */
+@Composable
+internal fun SwitchedControl(
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    label: String,
+    enabled: Boolean = true,
+    control: @Composable () -> Unit,
+) {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(Spacing.small),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Switch(checked, onCheckedChange, label, hideLabel = true, enabled = enabled, size = ControlSize.Sm)
+        Box(Modifier.weight(1f)) { control() }
     }
 }

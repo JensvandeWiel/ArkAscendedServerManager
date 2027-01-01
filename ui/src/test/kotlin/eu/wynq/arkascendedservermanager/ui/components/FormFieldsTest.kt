@@ -90,7 +90,7 @@ class FormFieldsTest {
             var checked by mutableStateOf(false)
             show { FormCheckboxField(checked, { checked = it }, LABEL) }
 
-            onNodeWithText(LABEL).performClick()
+            onNodeWithContentDescription(LABEL).performClick()
             waitForIdle()
 
             assertTrue(checked)

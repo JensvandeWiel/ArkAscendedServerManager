@@ -135,8 +135,8 @@ private fun ServerDialogs(
     if (optionSearchOpen) {
         OptionSearchDialog(
             onSelect = { entry ->
-                optionSearchNavigation.select(entry.tab.name, entry.label, entry.group)
-                component.selectTab(entry.tab)
+                optionSearchNavigation.select(entry.tab.shownOn.name, entry.label, entry.group)
+                component.selectTab(entry.tab.shownOn)
                 onDismissSearch()
             },
             onDismiss = onDismissSearch,
@@ -156,18 +156,20 @@ private fun ServerActiveTabBody(
     val loadedServer = model.initialServer
     if (loadedServer != null) {
         CompositionLocalProvider(LocalOptionSearchNavigation provides optionSearchNavigation) {
-            val activeSchema = uiSchema.tabs.firstOrNull { it.id == selectedTab.name }
-            if (activeSchema != null && activeSchema.renderer == TabRendererDto.SCHEMA) {
-                SchemaTabContent(component, activeSchema)
-            } else {
-                when (selectedTab) {
-                    ServerDetailsTab.INFO -> InfoTabContent(component)
-                    ServerDetailsTab.GENERAL -> GeneralTabContent(component)
-                    ServerDetailsTab.PROFILE -> ProfileTabContent(component)
-                    ServerDetailsTab.TABLES -> TablesTabContent(component)
-                    ServerDetailsTab.CONFIG_EDITOR -> ConfigEditorTabContent(component)
-                    else -> Text("Missing tab schema for $selectedTab")
-                }
+            when (selectedTab) {
+                ServerDetailsTab.INFO -> InfoTabContent(component)
+                ServerDetailsTab.PROFILE -> ProfileTabContent(component)
+                ServerDetailsTab.TABLES -> TablesTabContent(component)
+                ServerDetailsTab.CONFIG_EDITOR -> ConfigEditorTabContent(component)
+                else ->
+                    CategoryContent(
+                        component,
+                        selectedTab,
+                        uiSchema.tabs.filter { schema ->
+                            schema.renderer == TabRendererDto.SCHEMA &&
+                                ServerDetailsTab.valueOf(schema.id).shownOn == selectedTab
+                        },
+                    )
             }
         }
     } else if (error != null) {

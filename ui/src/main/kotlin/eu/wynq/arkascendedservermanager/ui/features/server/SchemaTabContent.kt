@@ -9,11 +9,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.key
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.rotaros.rui.components.Text
 import eu.wynq.arkascendedservermanager.appapi.OptionUiFieldDto
 import eu.wynq.arkascendedservermanager.appapi.OptionWidgetDto
@@ -26,42 +23,42 @@ import eu.wynq.arkascendedservermanager.appapi.server.readStatMap
 import eu.wynq.arkascendedservermanager.ui.components.CheckboxSectionHeader
 import eu.wynq.arkascendedservermanager.ui.components.FormCheckboxField
 import eu.wynq.arkascendedservermanager.ui.components.FormFloatSliderField
-import eu.wynq.arkascendedservermanager.ui.components.LazyOptionList
 import eu.wynq.arkascendedservermanager.ui.components.LocalOptionSearchGroup
+import eu.wynq.arkascendedservermanager.ui.components.LocalSettingReset
 import eu.wynq.arkascendedservermanager.ui.components.optionHeaderText
 import eu.wynq.arkascendedservermanager.ui.components.optionRow
 import eu.wynq.arkascendedservermanager.ui.components.searchKey
 import eu.wynq.arkascendedservermanager.ui.helpers.getPowerStateLabel
 import kotlin.uuid.ExperimentalUuidApi
 
-/**
- * Generic, lazy-composed renderer for any server configuration tab described in
- * `core/src/main/resources/schema/server-config-ui.json`.
- */
-@Composable
-fun SchemaTabContent(
+/** The items of a category's options, as described in `core/src/main/resources/schema/server-config-ui.json`. */
+internal fun LazyListScope.schemaItems(
     component: ServerComponent,
+    server: Server,
     tabSchema: ServerTabSchemaDto,
 ) {
-    val modelState = component.model.subscribeAsState()
-    val server = modelState.value.server ?: return
-    val stateLabels = powerEventStates.associateWith { getPowerStateLabel(it) }
-    val searchIndex = remember(tabSchema, stateLabels) { schemaSearchIndex(tabSchema, stateLabels) }
-
-    // A new list per tab keeps the scroll position of one tab from leaking into the next.
-    key(tabSchema.id) {
-        LazyOptionList(searchIndex = searchIndex) {
-            tabSchema.sections.forEach { section ->
-                if (section.header != null) {
-                    optionHeaderText(section.header!!, key = "${tabSchema.id}:${section.id}")
-                }
-                section.fields.forEach { field ->
-                    renderSchemaField(component, server, field)
-                }
-            }
+    tabSchema.sections.forEach { section ->
+        if (section.header != null) {
+            optionHeaderText(section.header!!, key = "${tabSchema.id}:${section.id}")
+        }
+        section.fields.forEach { field ->
+            renderSchemaField(component, server, field)
         }
     }
 }
+
+/** How many items [schemaItems] emits, mirroring [schemaSearchIndex]. */
+internal fun schemaItemCount(tabSchema: ServerTabSchemaDto): Int =
+    tabSchema.sections.sumOf { section ->
+        (if (section.header != null) 1 else 0) +
+            section.fields.sumOf { field ->
+                when (field.widget) {
+                    OptionWidgetDto.POWER_STATE_EVENTS -> powerEventStates.chunked(POWER_STATES_PER_ROW).size
+                    OptionWidgetDto.STAT_GROUP -> 1 + field.stats.size
+                    else -> 1
+                }
+            }
+    }
 
 /** Maps each searchable option to its item position, mirroring the items emitted above. */
 internal fun schemaSearchIndex(
@@ -101,7 +98,9 @@ private fun LazyListScope.renderSchemaField(
         OptionWidgetDto.POWER_STATE_EVENTS -> renderPowerStateEvents(component, server, field)
         else -> {
             optionRow(key = field.id, contentType = field.widget.name) {
-                renderSingleSchemaField(component, server, field, isFieldEnabled(server, field))
+                CompositionLocalProvider(LocalSettingReset provides settingReset(component, server, field)) {
+                    renderSingleSchemaField(component, server, field, isFieldEnabled(server, field))
+                }
             }
         }
     }

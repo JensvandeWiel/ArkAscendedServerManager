@@ -1,17 +1,11 @@
 package eu.wynq.arkascendedservermanager.ui.components
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.rotaros.rui.components.Option
 import com.rotaros.rui.components.Select
-import com.rotaros.rui.components.Text
-import com.rotaros.rui.components.TextScale
 import com.rotaros.rui.theme.ControlSize
-import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 
 @Composable
 fun <T : Any> FormSelectField(
@@ -24,7 +18,6 @@ fun <T : Any> FormSelectField(
     hint: String? = null,
     enabled: Boolean = true,
     error: Boolean = false,
-    labelPosition: LabelPosition = LabelPosition.Above,
     allowNone: Boolean = true,
     compareWith: (current: T?, to: T?) -> Boolean = { current, to -> current == to },
 ) {
@@ -33,7 +26,7 @@ fun <T : Any> FormSelectField(
     // Options go by their position, as none is one of them.
     val choices = values.mapIndexed { index, option -> Option(index, optionLabel(option)) }
 
-    val select: @Composable (Modifier, Boolean) -> Unit = { selectModifier, hideLabel ->
+    val select: @Composable (Modifier) -> Unit = { selectModifier ->
         Select(
             options = choices,
             value = selected,
@@ -41,24 +34,11 @@ fun <T : Any> FormSelectField(
             label = label,
             modifier = selectModifier,
             size = ControlSize.Sm,
-            hideLabel = hideLabel,
-            hint = hint,
-            error = fieldError(error, hint),
+            hideLabel = true,
+            error = fieldError(error, null),
             enabled = enabled,
         )
     }
 
-    val anchored = modifier.optionSearchAnchor(label).fillMaxWidth()
-    if (labelPosition == LabelPosition.Inline) {
-        Row(
-            anchored,
-            horizontalArrangement = Arrangement.spacedBy(Spacing.small),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(label, scale = TextScale.Sm)
-            select(Modifier.weight(1f), true)
-        }
-    } else {
-        select(anchored, false)
-    }
+    SettingRow(label, modifier.optionSearchAnchor(label), hint) { select(Modifier.fillMaxWidth()) }
 }

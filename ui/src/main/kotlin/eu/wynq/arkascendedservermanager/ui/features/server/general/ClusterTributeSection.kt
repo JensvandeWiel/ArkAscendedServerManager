@@ -11,12 +11,6 @@ import arkascendedservermanager.ui.generated.resources.server_details_minimum_di
 import arkascendedservermanager.ui.generated.resources.server_details_minimum_dino_reupload_interval_label
 import arkascendedservermanager.ui.generated.resources.server_details_no_transfer_from_filtering_hint
 import arkascendedservermanager.ui.generated.resources.server_details_no_transfer_from_filtering_label
-import arkascendedservermanager.ui.generated.resources.server_details_override_dino_upload_expiration_hint
-import arkascendedservermanager.ui.generated.resources.server_details_override_dino_upload_expiration_label
-import arkascendedservermanager.ui.generated.resources.server_details_override_item_upload_expiration_hint
-import arkascendedservermanager.ui.generated.resources.server_details_override_item_upload_expiration_label
-import arkascendedservermanager.ui.generated.resources.server_details_override_survivor_upload_expiration_hint
-import arkascendedservermanager.ui.generated.resources.server_details_override_survivor_upload_expiration_label
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import eu.wynq.arkascendedservermanager.appapi.ini.ServerSettings
 import eu.wynq.arkascendedservermanager.appapi.server.defaultValueInt
@@ -37,18 +31,6 @@ fun ClusterTributeSection(component: ServerComponent) {
     val maxTributeDinoUploadsHint = stringResource(Res.string.server_details_max_tribute_dino_uploads_hint)
     val maxTributeItemUploadsLabel = stringResource(Res.string.server_details_max_tribute_item_uploads_label)
     val maxTributeItemUploadsHint = stringResource(Res.string.server_details_max_tribute_item_uploads_hint)
-    val overrideSurvivorUploadExpirationLabel =
-        stringResource(Res.string.server_details_override_survivor_upload_expiration_label)
-    val overrideSurvivorUploadExpirationHint =
-        stringResource(Res.string.server_details_override_survivor_upload_expiration_hint)
-    val overrideDinoUploadExpirationLabel =
-        stringResource(Res.string.server_details_override_dino_upload_expiration_label)
-    val overrideDinoUploadExpirationHint =
-        stringResource(Res.string.server_details_override_dino_upload_expiration_hint)
-    val overrideItemUploadExpirationLabel =
-        stringResource(Res.string.server_details_override_item_upload_expiration_label)
-    val overrideItemUploadExpirationHint =
-        stringResource(Res.string.server_details_override_item_upload_expiration_hint)
     val minimumDinoReuploadIntervalLabel =
         stringResource(Res.string.server_details_minimum_dino_reupload_interval_label)
     val minimumDinoReuploadIntervalHint =
@@ -108,72 +90,6 @@ fun ClusterTributeSection(component: ServerComponent) {
             valueRange = 0..86_400,
             allowOutsideRange = true,
             showManualInput = true,
-        )
-        FormOptionalSliderField(
-            value = gameUserSettings.serverSettings.tributeCharacterExpirationSeconds?.div(60),
-            onValueChange = { newValue ->
-                component.updateServerGameUserSettings {
-                    it.copy(
-                        serverSettings =
-                            it.serverSettings.copy(
-                                tributeCharacterExpirationSeconds = newValue?.times(60),
-                            ),
-                    )
-                }
-            },
-            defaultValue =
-                checkNotNull(ServerSettings::tributeCharacterExpirationSeconds.defaultValueInt) {
-                    "Missing default for tributeCharacterExpirationSeconds"
-                } / 60,
-            label = overrideSurvivorUploadExpirationLabel,
-            valueRange = 0..604_800 / 60,
-            hint = overrideSurvivorUploadExpirationHint,
-            allowOutsideRange = true,
-            showManualInput = true,
-        )
-        FormOptionalSliderField(
-            value = gameUserSettings.serverSettings.tributeDinoExpirationSeconds?.div(60),
-            onValueChange = { newValue ->
-                component.updateServerGameUserSettings {
-                    it.copy(
-                        serverSettings =
-                            it.serverSettings.copy(
-                                tributeDinoExpirationSeconds = newValue?.times(60),
-                            ),
-                    )
-                }
-            },
-            defaultValue =
-                checkNotNull(ServerSettings::tributeDinoExpirationSeconds.defaultValueInt) {
-                    "Missing default for tributeDinoExpirationSeconds"
-                } / 60,
-            hint = overrideDinoUploadExpirationHint,
-            label = overrideDinoUploadExpirationLabel,
-            valueRange = 0..604_800 / 60,
-            allowOutsideRange = true,
-            showManualInput = true,
-        )
-        FormOptionalSliderField(
-            value = gameUserSettings.serverSettings.tributeItemExpirationSeconds?.div(60),
-            onValueChange = { newValue ->
-                component.updateServerGameUserSettings {
-                    it.copy(
-                        serverSettings =
-                            it.serverSettings.copy(
-                                tributeItemExpirationSeconds = newValue?.times(60),
-                            ),
-                    )
-                }
-            },
-            defaultValue =
-                checkNotNull(ServerSettings::tributeItemExpirationSeconds.defaultValueInt) {
-                    "Missing default for tributeItemExpirationSeconds"
-                } / 60,
-            hint = overrideItemUploadExpirationHint,
-            valueRange = 0..604_800 / 60,
-            allowOutsideRange = true,
-            showManualInput = true,
-            label = overrideItemUploadExpirationLabel,
         )
     }
 }

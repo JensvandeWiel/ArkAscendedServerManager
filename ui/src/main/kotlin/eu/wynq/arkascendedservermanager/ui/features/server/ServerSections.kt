@@ -20,12 +20,13 @@ import arkascendedservermanager.ui.generated.resources.settings_category_access
 import arkascendedservermanager.ui.generated.resources.settings_category_chat
 import arkascendedservermanager.ui.generated.resources.settings_category_dinos
 import arkascendedservermanager.ui.generated.resources.settings_category_installation
-import arkascendedservermanager.ui.generated.resources.settings_category_management
+import arkascendedservermanager.ui.generated.resources.settings_category_map
 import arkascendedservermanager.ui.generated.resources.settings_category_performance
 import arkascendedservermanager.ui.generated.resources.settings_category_players
 import arkascendedservermanager.ui.generated.resources.settings_category_rules
 import arkascendedservermanager.ui.generated.resources.settings_category_server
 import arkascendedservermanager.ui.generated.resources.settings_category_structures
+import arkascendedservermanager.ui.generated.resources.settings_category_transfers
 import arkascendedservermanager.ui.generated.resources.settings_category_world
 import arkascendedservermanager.ui.generated.resources.settings_group_gameplay
 import arkascendedservermanager.ui.generated.resources.settings_group_server
@@ -75,7 +76,8 @@ internal val settingsGroups =
             listOf(
                 ServerDetailsTab.GENERAL to Res.string.settings_category_server,
                 ServerDetailsTab.ADMIN_AND_SECURITY to Res.string.settings_category_access,
-                ServerDetailsTab.MANAGEMENT to Res.string.settings_category_management,
+                ServerDetailsTab.MAP_AND_MODS to Res.string.settings_category_map,
+                ServerDetailsTab.TRANSFERS to Res.string.settings_category_transfers,
             ),
         ),
         SettingsGroup(

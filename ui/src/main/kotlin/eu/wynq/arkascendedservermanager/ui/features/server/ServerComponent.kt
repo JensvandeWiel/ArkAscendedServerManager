@@ -66,6 +66,8 @@ enum class ServerDetailsTab {
     ADVANCED_AND_LAUNCH,
     CHAT_AND_HUD,
     CONFIG_EDITOR,
+    MAP_AND_MODS,
+    TRANSFERS,
 }
 
 class ServerComponent(
