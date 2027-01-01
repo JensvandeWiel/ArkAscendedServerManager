@@ -11,12 +11,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
+import com.rotaros.rui.components.ScrollArea
+import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.jewel.ui.component.GroupHeader
-import org.jetbrains.jewel.ui.component.VerticallyScrollableContainer
-import org.jetbrains.jewel.ui.component.scrollbarContentSafePadding
 
 /**
  * Lazy-composed, scrollable option list for server configuration tabs.
@@ -25,8 +23,6 @@ import org.jetbrains.jewel.ui.component.scrollbarContentSafePadding
 @Composable
 fun LazyOptionList(
     modifier: Modifier = Modifier,
-    contentPadding: PaddingValues = PaddingValues(end = scrollbarContentSafePadding(), bottom = 4.dp),
-    verticalArrangement: Arrangement.Vertical = Arrangement.spacedBy(6.dp),
     searchIndex: Map<String, Int> = emptyMap(),
     content: LazyListScope.() -> Unit,
 ) {
@@ -40,15 +36,12 @@ fun LazyOptionList(
         }
     }
 
-    VerticallyScrollableContainer(
-        scrollState = listState,
-        modifier = modifier.fillMaxSize(),
-    ) {
+    ScrollArea(listState, modifier.fillMaxSize()) {
         CompositionLocalProvider(LocalOptionSearchScrollable provides listState) {
             LazyColumn(
                 state = listState,
-                contentPadding = contentPadding,
-                verticalArrangement = verticalArrangement,
+                contentPadding = PaddingValues(end = Spacing.medium, bottom = Spacing.extraSmall),
+                verticalArrangement = Arrangement.spacedBy(Spacing.small),
                 modifier = Modifier.fillMaxSize(),
                 content = content,
             )
@@ -62,7 +55,7 @@ fun LazyListScope.optionHeader(
     key: String = titleRes.key,
 ) {
     item(key = "header:$key", contentType = "header") {
-        GroupHeader(stringResource(titleRes))
+        SectionHeader(stringResource(titleRes))
     }
 }
 
@@ -72,7 +65,7 @@ fun LazyListScope.optionHeaderText(
     key: String = title,
 ) {
     item(key = "header:$key", contentType = "header") {
-        GroupHeader(title)
+        SectionHeader(title)
     }
 }
 

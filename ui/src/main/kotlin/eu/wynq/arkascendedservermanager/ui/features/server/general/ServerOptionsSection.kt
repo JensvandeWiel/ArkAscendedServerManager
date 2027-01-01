@@ -45,9 +45,9 @@ import eu.wynq.arkascendedservermanager.ui.components.FormOptionalTextField
 import eu.wynq.arkascendedservermanager.ui.components.FormSelectField
 import eu.wynq.arkascendedservermanager.ui.components.FormSliderField
 import eu.wynq.arkascendedservermanager.ui.components.FormToggleableNullableTextField
+import eu.wynq.arkascendedservermanager.ui.components.SectionHeader
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerComponent
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.jewel.ui.component.GroupHeader
 
 @Composable
 fun ServerOptionsSection(component: ServerComponent) {
@@ -81,7 +81,7 @@ fun ServerOptionsSection(component: ServerComponent) {
     val activeEventHint = stringResource(Res.string.server_details_active_event_hint)
 
     model.server?.run {
-        GroupHeader(serverOptionsGroupLabel)
+        SectionHeader(serverOptionsGroupLabel)
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),

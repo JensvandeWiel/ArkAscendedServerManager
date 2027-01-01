@@ -14,9 +14,9 @@ import arkascendedservermanager.ui.generated.resources.server_details_motd_messa
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import eu.wynq.arkascendedservermanager.ui.components.FormSliderField
 import eu.wynq.arkascendedservermanager.ui.components.FormTextarea
+import eu.wynq.arkascendedservermanager.ui.components.SectionHeader
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerComponent
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.jewel.ui.component.GroupHeader
 
 @Composable
 fun MotdSection(component: ServerComponent) {
@@ -28,7 +28,7 @@ fun MotdSection(component: ServerComponent) {
     val motdDurationHint = stringResource(Res.string.server_details_motd_duration_hint)
 
     model.server?.run {
-        GroupHeader(motdGroupLabel)
+        SectionHeader(motdGroupLabel)
         FormTextarea(
             value = gameUserSettings.messageOfTheDay.message,
             onValueChange = { newValue ->

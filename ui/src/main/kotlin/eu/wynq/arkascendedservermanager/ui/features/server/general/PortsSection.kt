@@ -23,9 +23,9 @@ import arkascendedservermanager.ui.generated.resources.server_details_server_por
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import eu.wynq.arkascendedservermanager.ui.components.CheckboxSectionHeader
 import eu.wynq.arkascendedservermanager.ui.components.FormTextField
+import eu.wynq.arkascendedservermanager.ui.components.SectionHeader
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerComponent
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.jewel.ui.component.GroupHeader
 
 @Composable
 fun PortsSection(component: ServerComponent) {
@@ -45,7 +45,7 @@ fun PortsSection(component: ServerComponent) {
     val rconServerGameLogBufferHint = stringResource(Res.string.server_details_rcon_server_game_log_buffer_hint)
 
     model.server?.run {
-        GroupHeader(portsGroupLabel)
+        SectionHeader(portsGroupLabel)
         Row(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
