@@ -23,9 +23,9 @@ import eu.wynq.arkascendedservermanager.appapi.server.defaultValueInt
 import eu.wynq.arkascendedservermanager.ui.components.FormCheckboxField
 import eu.wynq.arkascendedservermanager.ui.components.FormOptionalSliderField
 import eu.wynq.arkascendedservermanager.ui.components.FormSliderField
+import eu.wynq.arkascendedservermanager.ui.components.SectionHeader
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerComponent
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.jewel.ui.component.GroupHeader
 
 @Composable
 fun ClusterTributeSection(component: ServerComponent) {
@@ -55,7 +55,7 @@ fun ClusterTributeSection(component: ServerComponent) {
         stringResource(Res.string.server_details_minimum_dino_reupload_interval_hint)
 
     model.server?.run {
-        GroupHeader(clusterTributeOptionsGroupLabel)
+        SectionHeader(clusterTributeOptionsGroupLabel)
         FormCheckboxField(
             settings.options.noTransferFromFiltering,
             onCheckedChange = { newValue ->

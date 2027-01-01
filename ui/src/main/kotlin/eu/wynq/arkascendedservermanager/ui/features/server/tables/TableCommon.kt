@@ -3,7 +3,6 @@
 package eu.wynq.arkascendedservermanager.ui.features.server.tables
 
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.TooltipPlacement
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,7 +16,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import arkascendedservermanager.ui.generated.resources.Res
 import arkascendedservermanager.ui.generated.resources.server_details_tables_add_from_catalog
@@ -27,24 +25,26 @@ import arkascendedservermanager.ui.generated.resources.server_details_tables_dup
 import arkascendedservermanager.ui.generated.resources.server_details_tables_move_down
 import arkascendedservermanager.ui.generated.resources.server_details_tables_move_up
 import arkascendedservermanager.ui.generated.resources.server_details_tables_remove
+import com.rotaros.rui.components.Button
+import com.rotaros.rui.components.ButtonVariant
+import com.rotaros.rui.components.IconButton
+import com.rotaros.rui.components.Text
+import com.rotaros.rui.components.TextVariant
+import com.rotaros.rui.components.Tooltip
+import com.rotaros.rui.icons.RuiIcons
+import com.rotaros.rui.theme.ControlSize
 import eu.wynq.arkascendedservermanager.appapi.catalog.CatalogEntry
 import eu.wynq.arkascendedservermanager.ui.components.ClassPickerDialog
 import eu.wynq.arkascendedservermanager.ui.components.FormCheckboxField
 import eu.wynq.arkascendedservermanager.ui.components.FormTextField
+import eu.wynq.arkascendedservermanager.ui.components.SectionHeader
 import eu.wynq.arkascendedservermanager.ui.components.optionSearchAnchor
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.jewel.ui.component.DefaultButton
-import org.jetbrains.jewel.ui.component.GroupHeader
-import org.jetbrains.jewel.ui.component.IconActionButton
-import org.jetbrains.jewel.ui.component.InfoText
-import org.jetbrains.jewel.ui.component.OutlinedButton
-import org.jetbrains.jewel.ui.component.Text
-import org.jetbrains.jewel.ui.icons.AllIconsKeys
 
 @Composable
 internal fun SearchableGroupHeader(title: String) {
     Box(Modifier.fillMaxWidth().optionSearchAnchor(title)) {
-        GroupHeader(title)
+        SectionHeader(title)
     }
 }
 
@@ -81,7 +81,6 @@ internal fun TableCheckbox(
         checked = checked,
         onCheckedChange = onCheckedChange,
         label = "",
-        smallCheckbox = true,
     )
 }
 
@@ -96,39 +95,30 @@ internal fun <T> RowActions(
             horizontalArrangement = Arrangement.spacedBy(2.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            IconActionButton(
-                key = AllIconsKeys.General.ArrowUp,
-                contentDescription = stringResource(Res.string.server_details_tables_move_up),
+            IconButton(
+                icon = RuiIcons.ArrowUp,
+                label = stringResource(Res.string.server_details_tables_move_up),
                 onClick = { onChange(rows.moving(index, index - 1)) },
-                focusable = false,
+                size = ControlSize.Sm,
                 enabled = index > 0,
             )
-            IconActionButton(
-                key = AllIconsKeys.General.ArrowDown,
-                contentDescription = stringResource(Res.string.server_details_tables_move_down),
+            IconButton(
+                icon = RuiIcons.ArrowDown,
+                label = stringResource(Res.string.server_details_tables_move_down),
                 onClick = { onChange(rows.moving(index, index + 1)) },
-                focusable = false,
+                size = ControlSize.Sm,
                 enabled = index < rows.lastIndex,
             )
-            IconActionButton(
-                key = AllIconsKeys.General.Copy,
-                contentDescription = stringResource(Res.string.server_details_tables_duplicate),
+            IconButton(
+                icon = RuiIcons.Copy,
+                label = stringResource(Res.string.server_details_tables_duplicate),
                 onClick = { onChange(rows.duplicating(index)) },
-                focusable = false,
+                size = ControlSize.Sm,
             )
-            IconActionButton(
-                key = AllIconsKeys.General.Delete,
-                contentDescription = stringResource(Res.string.server_details_tables_remove),
-                onClick = { onChange(rows.removing(index)) },
-                focusable = false,
-                tooltip = { Text(stringResource(Res.string.server_details_tables_remove)) },
-                tooltipPlacement =
-                    TooltipPlacement.ComponentRect(
-                        Alignment.CenterStart,
-                        Alignment.CenterStart,
-                        offset = DpOffset((-6).dp, 0.dp),
-                    ),
-            )
+            val remove = stringResource(Res.string.server_details_tables_remove)
+            Tooltip(remove) {
+                IconButton(RuiIcons.Trash2, remove, { onChange(rows.removing(index)) }, size = ControlSize.Sm)
+            }
         }
     }
 }
@@ -149,14 +139,17 @@ internal fun AddRowButtons(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            DefaultButton(onClick = onAddDefault) {
-                Text(stringResource(Res.string.server_details_tables_add_row))
-            }
-            OutlinedButton(onClick = { pickerOpen = true }) {
-                Text(stringResource(Res.string.server_details_tables_add_from_catalog))
-            }
+            Button(
+                stringResource(Res.string.server_details_tables_add_row),
+                onAddDefault,
+                variant = ButtonVariant.Accent,
+                size = ControlSize.Sm,
+            )
+            Button(stringResource(Res.string.server_details_tables_add_from_catalog), {
+                pickerOpen = true
+            }, variant = ButtonVariant.Outline, size = ControlSize.Sm)
         }
-        InfoText(hint)
+        Text(hint, variant = TextVariant.Muted)
     }
     if (pickerOpen) {
         ClassPickerDialog(

@@ -1,0 +1,30 @@
+rui Compose License
+
+Copyright (c) 2026 Jens van de Wiel. All rights reserved.
+
+"rui" means the software in this repository and the packages built from it.
+"AASM" means ARK: Survival Ascended Server Manager
+(https://github.com/JensvandeWiel/ArkAscendedServerManager), and a fork of it
+whose main purpose is still managing ARK: Survival Ascended servers.
+
+1. Permission. You may use, copy and modify rui only to build, run, test and
+   contribute to AASM.
+
+2. Distribution. You may distribute rui only as part of AASM: compiled into the
+   application, or as far as the source is needed to build it. Keep this license
+   and the NOTICE file with it.
+
+3. Nothing else is permitted without prior written permission of the copyright
+   holder. That includes use in any other application or library, selling rui
+   on its own, and licensing it to others.
+
+4. Trademarks. This license gives no right to the name "Rotaros", its wordmark
+   or its logo. See NOTICE.
+
+5. Contributions. If you submit a change to rui, you allow the copyright holder
+   to use, change, distribute and relicense it without restriction.
+
+6. No warranty. rui is provided "as is", without warranty of any kind. The
+   copyright holder is not liable for any claim or damage arising from its use.
+
+Third-party material keeps its own license; see NOTICE.

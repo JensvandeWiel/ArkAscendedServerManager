@@ -1,24 +1,17 @@
-@file:OptIn(ExperimentalFoundationApi::class)
-
 package eu.wynq.arkascendedservermanager.ui.components
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import org.jetbrains.jewel.foundation.theme.JewelTheme
-import org.jetbrains.jewel.ui.Outline
-import org.jetbrains.jewel.ui.component.ListComboBox
-import org.jetbrains.jewel.ui.component.Text
-import org.jetbrains.jewel.ui.component.Tooltip
-import org.jetbrains.jewel.ui.component.items
-import org.jetbrains.jewel.ui.typography
+import com.rotaros.rui.components.Option
+import com.rotaros.rui.components.Select
+import com.rotaros.rui.components.Text
+import com.rotaros.rui.components.TextScale
+import com.rotaros.rui.theme.ControlSize
+import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 
 @Composable
 fun <T : Any> FormSelectField(
@@ -35,64 +28,37 @@ fun <T : Any> FormSelectField(
     allowNone: Boolean = true,
     compareWith: (current: T?, to: T?) -> Boolean = { current, to -> current == to },
 ) {
-    val displayOptions = if (allowNone) listOf<T?>(null) + options else options
-    val displayLabels = displayOptions.map { optionLabel(it) }
-    val selectedIndex = displayOptions.indexOfFirst { compareWith(value, it) }.takeIf { it >= 0 } ?: 0
+    val values = if (allowNone) listOf<T?>(null) + options else options
+    val selected = values.indexOfFirst { compareWith(value, it) }.coerceAtLeast(0)
+    // Options go by their position, as none is one of them.
+    val choices = values.mapIndexed { index, option -> Option(index, optionLabel(option)) }
 
-    val fullContent = @Composable {
-        when (labelPosition) {
-            LabelPosition.Inline -> {
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Text(label, style = JewelTheme.typography.labelTextStyle)
-                    ListComboBox(
-                        items = displayLabels,
-                        selectedIndex = selectedIndex,
-                        onSelectedItemChange = { index ->
-                            if (index >= 0 && index < displayOptions.size) {
-                                onValueChange(displayOptions[index])
-                            }
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                        enabled = enabled,
-                        itemKeys = { _, item -> item },
-                        outline = if (error) Outline.Error else Outline.None,
-                    )
-                }
-            }
-            LabelPosition.Above -> {
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(label, style = JewelTheme.typography.labelTextStyle)
-                    ListComboBox(
-                        items = displayLabels,
-                        selectedIndex = selectedIndex,
-                        onSelectedItemChange = { index ->
-                            if (index >= 0 && index < displayOptions.size) {
-                                onValueChange(displayOptions[index])
-                            }
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                        enabled = enabled,
-                        itemKeys = { _, item -> item },
-                        outline = if (error) Outline.Error else Outline.None,
-                    )
-                }
-            }
-        }
+    val select: @Composable (Modifier, Boolean) -> Unit = { selectModifier, hideLabel ->
+        Select(
+            options = choices,
+            value = selected,
+            onValueChange = { onValueChange(values[it]) },
+            label = label,
+            modifier = selectModifier,
+            size = ControlSize.Sm,
+            hideLabel = hideLabel,
+            hint = hint,
+            error = fieldError(error, hint),
+            enabled = enabled,
+        )
     }
 
-    Row(modifier.optionSearchAnchor(label)) {
-        if (hint != null) {
-            Tooltip(tooltip = {
-                Text(hint, style = JewelTheme.typography.labelTextStyle)
-            }) {
-                fullContent()
-            }
-        } else {
-            fullContent()
+    val anchored = modifier.optionSearchAnchor(label).fillMaxWidth()
+    if (labelPosition == LabelPosition.Inline) {
+        Row(
+            anchored,
+            horizontalArrangement = Arrangement.spacedBy(Spacing.small),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(label, scale = TextScale.Sm)
+            select(Modifier.weight(1f), true)
         }
+    } else {
+        select(anchored, false)
     }
 }

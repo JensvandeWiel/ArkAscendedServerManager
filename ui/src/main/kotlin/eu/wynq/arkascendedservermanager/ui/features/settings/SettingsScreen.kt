@@ -2,14 +2,10 @@ package eu.wynq.arkascendedservermanager.ui.features.settings
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import arkascendedservermanager.ui.generated.resources.Res
 import arkascendedservermanager.ui.generated.resources.action_save_settings
 import arkascendedservermanager.ui.generated.resources.page_settings
@@ -22,17 +18,17 @@ import arkascendedservermanager.ui.generated.resources.settings_update_channel_h
 import arkascendedservermanager.ui.generated.resources.settings_update_channel_rc
 import arkascendedservermanager.ui.generated.resources.settings_update_channel_stable
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
+import com.rotaros.rui.components.Button
+import com.rotaros.rui.components.ButtonVariant
+import com.rotaros.rui.theme.ControlSize
+import com.rotaros.rui.theme.rem
 import eu.wynq.arkascendedservermanager.ui.components.FormPathField
 import eu.wynq.arkascendedservermanager.ui.components.FormSelectField
 import eu.wynq.arkascendedservermanager.ui.components.FormTextField
+import eu.wynq.arkascendedservermanager.ui.components.PageHeader
 import eu.wynq.arkascendedservermanager.ui.helpers.UpdateChannel
+import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.jewel.foundation.theme.JewelTheme
-import org.jetbrains.jewel.ui.Orientation
-import org.jetbrains.jewel.ui.component.DefaultButton
-import org.jetbrains.jewel.ui.component.Divider
-import org.jetbrains.jewel.ui.component.Text
-import org.jetbrains.jewel.ui.typography
 
 @Composable
 fun SettingsScreen(component: SettingsComponent) {
@@ -40,20 +36,17 @@ fun SettingsScreen(component: SettingsComponent) {
     val stableChannelLabel = stringResource(Res.string.settings_update_channel_stable)
     val rcChannelLabel = stringResource(Res.string.settings_update_channel_rc)
 
-    Column {
-        Row(Modifier.fillMaxWidth().padding(8.dp)) {
-            Text(stringResource(Res.string.page_settings), style = JewelTheme.typography.h2TextStyle)
-            Spacer(Modifier.weight(1f))
-            DefaultButton(onClick = { component.saveSettings() }, enabled = model.isDirty()) {
-                Text(stringResource(Res.string.action_save_settings))
-            }
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.large)) {
+        PageHeader(stringResource(Res.string.page_settings)) {
+            Button(
+                text = stringResource(Res.string.action_save_settings),
+                onClick = { component.saveSettings() },
+                variant = ButtonVariant.Accent,
+                size = ControlSize.Sm,
+                enabled = model.isDirty(),
+            )
         }
-        Divider(
-            Orientation.Horizontal,
-            Modifier
-                .fillMaxWidth(),
-        )
-        Column(Modifier.padding(6.dp, 10.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.widthIn(max = Spacing.formWidth), verticalArrangement = Arrangement.spacedBy(rem(1f))) {
             FormTextField(
                 value = model.dataPath,
                 onValueChange = component::onDataPathChanged,

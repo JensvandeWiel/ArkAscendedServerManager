@@ -17,8 +17,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.unit.dp
+import com.rotaros.rui.theme.RuiTheme
 import kotlinx.coroutines.delay
-import org.jetbrains.jewel.foundation.theme.JewelTheme
 
 class OptionSearchNavigation(
     val scrollState: ScrollState = ScrollState(0),
@@ -102,7 +102,7 @@ fun Modifier.optionSearchAnchor(label: String?): Modifier {
         .onGloballyPositioned { lastY = it.positionInRoot().y.toInt() }
         .border(
             width = 1.5.dp,
-            color = JewelTheme.globalColors.outlines.focused,
+            color = RuiTheme.colors.accent,
             shape = RoundedCornerShape(4.dp),
         )
 }

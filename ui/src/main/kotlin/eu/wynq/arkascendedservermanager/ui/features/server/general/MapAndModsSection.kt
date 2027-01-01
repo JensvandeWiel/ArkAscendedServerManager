@@ -17,9 +17,9 @@ import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import eu.wynq.arkascendedservermanager.ui.components.FormFloatSliderField
 import eu.wynq.arkascendedservermanager.ui.components.FormSelectField
 import eu.wynq.arkascendedservermanager.ui.components.FormTextField
+import eu.wynq.arkascendedservermanager.ui.components.SectionHeader
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerComponent
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.jewel.ui.component.GroupHeader
 
 private val officialAsaMaps =
     listOf(
@@ -52,7 +52,7 @@ fun MapAndModsSection(component: ServerComponent) {
     val difficultyHint = stringResource(Res.string.server_details_difficulty_offset_hint)
 
     model.server?.run {
-        GroupHeader(mapAndModsGroupLabel)
+        SectionHeader(mapAndModsGroupLabel)
         FormSelectField(
             value = settings.administration.map,
             onValueChange = { newValue ->

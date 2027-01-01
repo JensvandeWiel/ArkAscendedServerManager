@@ -1,0 +1,294 @@
+@file:OptIn(ExperimentalUuidApi::class)
+
+package eu.wynq.arkascendedservermanager.ui
+
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.ImageComposeScene
+import com.arkivanov.decompose.DefaultComponentContext
+import com.arkivanov.essenty.lifecycle.LifecycleRegistry
+import eu.wynq.arkascendedservermanager.appapi.CatalogApi
+import eu.wynq.arkascendedservermanager.appapi.ClusterSummaryDto
+import eu.wynq.arkascendedservermanager.appapi.ClustersApi
+import eu.wynq.arkascendedservermanager.appapi.InstallCoordinator
+import eu.wynq.arkascendedservermanager.appapi.InstallProgressSnapshot
+import eu.wynq.arkascendedservermanager.appapi.LogTailPort
+import eu.wynq.arkascendedservermanager.appapi.PowerCoordinator
+import eu.wynq.arkascendedservermanager.appapi.PowerState
+import eu.wynq.arkascendedservermanager.appapi.ServerActionPolicy
+import eu.wynq.arkascendedservermanager.appapi.ServerConfigUiService
+import eu.wynq.arkascendedservermanager.appapi.ServerInfoService
+import eu.wynq.arkascendedservermanager.appapi.ServersService
+import eu.wynq.arkascendedservermanager.appapi.SettingsApi
+import eu.wynq.arkascendedservermanager.appapi.SettingsDto
+import eu.wynq.arkascendedservermanager.appapi.ini.Game
+import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings
+import eu.wynq.arkascendedservermanager.appapi.ini.tables.ClassMultiplier
+import eu.wynq.arkascendedservermanager.appapi.model.Server
+import eu.wynq.arkascendedservermanager.appapi.server.Settings
+import eu.wynq.arkascendedservermanager.appcore.ResourceCatalogApi
+import eu.wynq.arkascendedservermanager.appcore.ResourceServerConfigUiService
+import eu.wynq.arkascendedservermanager.appcore.ServerActionPolicyImpl
+import eu.wynq.arkascendedservermanager.ui.features.clusters.ClustersComponent
+import eu.wynq.arkascendedservermanager.ui.features.clusters.ClustersScreen
+import eu.wynq.arkascendedservermanager.ui.features.info.InfoComponent
+import eu.wynq.arkascendedservermanager.ui.features.info.InfoScreen
+import eu.wynq.arkascendedservermanager.ui.features.root.RootComponent
+import eu.wynq.arkascendedservermanager.ui.features.root.RootScreen
+import eu.wynq.arkascendedservermanager.ui.features.server.OptionSearchDialog
+import eu.wynq.arkascendedservermanager.ui.features.server.ServerComponent
+import eu.wynq.arkascendedservermanager.ui.features.server.ServerDetailsTab
+import eu.wynq.arkascendedservermanager.ui.features.server.ServerScreen
+import eu.wynq.arkascendedservermanager.ui.features.servers.ServersComponent
+import eu.wynq.arkascendedservermanager.ui.features.servers.ServersScreen
+import eu.wynq.arkascendedservermanager.ui.features.settings.SettingsComponent
+import eu.wynq.arkascendedservermanager.ui.features.settings.SettingsScreen
+import eu.wynq.arkascendedservermanager.ui.helpers.PreviewWrapper
+import io.github.z4kn4fein.semver.Version
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.flowOf
+import org.jetbrains.skia.EncodedImageFormat
+import org.koin.core.context.startKoin
+import org.koin.core.context.stopKoin
+import org.koin.dsl.module
+import java.io.File
+import kotlin.test.Test
+import kotlin.uuid.ExperimentalUuidApi
+import kotlin.uuid.Uuid
+
+/**
+ * Renders every screen offscreen with fake services. It does nothing unless `AASM_SCREENSHOTS` names a folder:
+ * `$env:AASM_SCREENSHOTS = "$PWD\build\screenshots"; .\gradlew.bat :ui:test --tests *ScreenshotTest --rerun`
+ */
+class ScreenshotTest {
+    @Test
+    fun `render every screen`() {
+        val output = System.getenv("AASM_SCREENSHOTS")?.let(::File) ?: return
+        output.mkdirs()
+        val server = fixtureServer()
+        startKoin { modules(fakeModule(server)) }
+        try {
+            val context = { DefaultComponentContext(LifecycleRegistry()) }
+            shot(output, "shell") { RootScreen(RootComponent(context())) }
+            shot(output, "servers") { ServersScreen(ServersComponent(context(), onOpenServer = {})) }
+            shot(output, "clusters") { ClustersScreen(ClustersComponent(context())) }
+            shot(output, "settings") { SettingsScreen(SettingsComponent(context())) }
+            shot(output, "info") { InfoScreen(InfoComponent(context())) }
+            val component = ServerComponent(context(), onServerDeleted = {}, serverId = server.id)
+            ServerDetailsTab.entries.forEach { tab ->
+                component.selectTab(tab)
+                shot(output, "server-${tab.name.lowercase()}") { ServerScreen(component) }
+            }
+        } finally {
+            stopKoin()
+        }
+    }
+
+    @Test
+    fun `render the documentation images`() {
+        val output = System.getenv("AASM_DOCS_IMAGES")?.let(::File) ?: return
+        val server = fixtureServer()
+        startKoin { modules(fakeModule(server)) }
+        try {
+            val context = { DefaultComponentContext(LifecycleRegistry()) }
+            shot(output, "docs_settings", DOCS_HEIGHT) { SettingsScreen(SettingsComponent(context())) }
+            val component = ServerComponent(context(), onServerDeleted = {}, serverId = server.id)
+            listOf(
+                ServerDetailsTab.INFO to "docs_server_info",
+                ServerDetailsTab.GENERAL to "docs_server_general",
+                ServerDetailsTab.TABLES to "docs_server_tables",
+                ServerDetailsTab.ENVIRONMENT to "docs_server_environment",
+                ServerDetailsTab.CONFIG_EDITOR to "docs_server_config_editor",
+            ).forEach { (tab, name) ->
+                component.selectTab(tab)
+                shot(output, name, DOCS_HEIGHT) { ServerScreen(component) }
+            }
+            component.selectTab(ServerDetailsTab.GENERAL)
+            // Offscreen there is no window, so rui draws the dialog over the page.
+            shot(output, "docs_option_search", DOCS_HEIGHT) {
+                ServerScreen(component)
+                OptionSearchDialog(onSelect = {}, onDismiss = {})
+            }
+        } finally {
+            stopKoin()
+        }
+    }
+
+    private fun shot(
+        output: File,
+        name: String,
+        height: Int = 800,
+        content: @Composable () -> Unit,
+    ) {
+        val scene = ImageComposeScene(width = 1040, height = height)
+        try {
+            scene.setContent { PreviewWrapper(content) }
+            // Resources and component state load on other threads, so give them real time between frames.
+            repeat(FRAMES) {
+                scene.render(it * FRAME_NANOS)
+                Thread.sleep(FRAME_MILLIS)
+            }
+            val image = scene.render(FRAMES * FRAME_NANOS)
+            val data = checkNotNull(image.encodeToData(EncodedImageFormat.PNG))
+            File(output, "$name.png").writeBytes(data.bytes)
+        } finally {
+            scene.close()
+        }
+    }
+
+    private fun fixtureServer() =
+        Server(
+            id = Uuid.random(),
+            profileName = "The Island",
+            installationLocation = "C:\\ArkServers\\TheIsland",
+            settings = Settings.createForNewServer(),
+            gameUserSettings = GameUserSettings.createForNewServer("The Island"),
+            game = fixtureGame(),
+        )
+
+    private fun fixtureGame(): Game {
+        val game = Game.createForNewServer()
+        val rows =
+            listOf(
+                ClassMultiplier(className = "PrimalItemResource_Wood_C", multiplier = 2f),
+                ClassMultiplier(className = "", multiplier = 1f),
+            )
+        return game.copy(
+            shooterGameMode = game.shooterGameMode.copy(harvestResourceItemAmountClassMultipliers = rows),
+        )
+    }
+
+    private fun fakeModule(server: Server) =
+        module {
+            single { CoroutineScope(SupervisorJob() + Dispatchers.Default) }
+            single<ServersService> { FakeServers(server) }
+            single<ClustersApi> { FakeClusters() }
+            single<SettingsApi> { FakeSettings() }
+            single<InstallCoordinator> { FakeInstalls() }
+            single<PowerCoordinator> { FakePower() }
+            single<ServerInfoService> { FakeServerInfo() }
+            single<ServerActionPolicy> { ServerActionPolicyImpl() }
+            single<LogTailPort> { FakeLogs() }
+            single<CatalogApi> { ResourceCatalogApi() }
+            single<ServerConfigUiService> { ResourceServerConfigUiService }
+        }
+
+    private class FakeServers(
+        private val server: Server,
+    ) : ServersService {
+        override val servers = MutableStateFlow(mapOf(server.id to server))
+        override val error = MutableStateFlow<String?>(null)
+
+        override fun loadServers() = Unit
+
+        override fun createServer(): Server? = null
+
+        override fun getServer(serverId: Uuid) = Result.success(server)
+
+        override fun deleteServer(server: Server) = Result.success(Unit)
+
+        override fun updateServer(server: Server) = Result.success(Unit)
+
+        override fun importServer(path: String) = Result.success(server)
+
+        override fun cloneServer(server: Server) = Result.success(server)
+    }
+
+    private class FakeClusters : ClustersApi {
+        override val clusters =
+            MutableStateFlow(mapOf("aasm" to ClusterSummaryDto(id = "aasm", name = "Weekend cluster")))
+        override val error = MutableStateFlow<String?>(null)
+
+        override fun loadClusters() = Unit
+
+        override fun findCluster(clusterId: String) = null
+
+        override fun createCluster() = Result.success(clusters.value.values.first())
+
+        override fun renameCluster(
+            clusterId: String,
+            name: String,
+        ) = Result.success(Unit)
+
+        override fun deleteCluster(clusterId: String) = Result.success(Unit)
+    }
+
+    private class FakeSettings : SettingsApi {
+        override val settings = MutableStateFlow<SettingsDto?>(SettingsDto("C:\\AASM", "C:\\steamcmd"))
+        override val error = MutableStateFlow<String?>(null)
+
+        override fun loadSettings() = Unit
+
+        override fun updateSettings(settings: SettingsDto) = Result.success(Unit)
+    }
+
+    private class FakeInstalls : InstallCoordinator {
+        override fun getProgress(serverId: Uuid) =
+            MutableStateFlow<InstallProgressSnapshot>(InstallProgressSnapshot.Idle)
+
+        override fun startInstall(server: Server) = Unit
+    }
+
+    private class FakePower : PowerCoordinator {
+        override fun getPowerState(server: Server) = MutableStateFlow(PowerState.Stopped)
+
+        override fun startServer(server: Server) = Unit
+
+        override fun stopServer(server: Server) = Unit
+
+        override fun killServer(server: Server) = Unit
+
+        override fun removeServer(serverId: Uuid) = Unit
+
+        override fun shutdown() = Unit
+    }
+
+    private class FakeServerInfo : ServerInfoService {
+        override fun isInstalled(server: Server) = true
+
+        override fun isInstalledAtPath(path: String) = Result.success(true)
+
+        override fun readInstallationInfo(server: Server) =
+            eu.wynq.arkascendedservermanager.appapi.ServerInstallationSnapshot(
+                isInstalled = true,
+                apiIsInstalled = false,
+                apiVersion = null,
+                overseerIsInstalled = false,
+                overseerVersion = null,
+                version = "64.0",
+            )
+
+        override suspend fun canUpdateGame(
+            server: Server,
+            steamCmdPath: String?,
+        ) = Result.success(false)
+
+        override suspend fun getLatestApiVersion() = Result.success(Version.parse("1.0.0"))
+
+        override fun getCurrentApiVersion(server: Server): Version? = null
+
+        override fun getCurrentOverseerVersion(server: Server): Version? = null
+
+        override fun createStartupScript(server: Server) = Result.success(Unit)
+
+        override fun isApiInstalled(server: Server) = false
+
+        override fun isOverseerInstalled(server: Server) = false
+
+        override fun getOverseerVersionString(server: Server): String? = null
+    }
+
+    private class FakeLogs : LogTailPort {
+        override fun tailServerLog(server: Server): Flow<String> = flowOf("Server started")
+    }
+
+    private companion object {
+        const val DOCS_HEIGHT = 680
+        const val FRAMES = 30
+        const val FRAME_NANOS = 16_000_000L
+        const val FRAME_MILLIS = 20L
+    }
+}

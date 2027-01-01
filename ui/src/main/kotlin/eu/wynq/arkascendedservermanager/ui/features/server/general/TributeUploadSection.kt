@@ -15,9 +15,9 @@ import arkascendedservermanager.ui.generated.resources.server_details_no_survivo
 import arkascendedservermanager.ui.generated.resources.server_details_no_survivor_uploads_label
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import eu.wynq.arkascendedservermanager.ui.components.FormCheckboxField
+import eu.wynq.arkascendedservermanager.ui.components.SectionHeader
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerComponent
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.jewel.ui.component.GroupHeader
 
 @Composable
 fun TributeUploadSection(component: ServerComponent) {
@@ -31,7 +31,7 @@ fun TributeUploadSection(component: ServerComponent) {
     val noDinosaurUploadsHint = stringResource(Res.string.server_details_no_dinosaur_uploads_hint)
 
     model.server?.run {
-        GroupHeader(tributeUploadOptionsGroupLabel)
+        SectionHeader(tributeUploadOptionsGroupLabel)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             FormCheckboxField(
                 gameUserSettings.serverSettings.preventUploadSurvivors,

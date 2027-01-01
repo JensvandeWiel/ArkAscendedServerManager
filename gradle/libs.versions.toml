@@ -1,15 +1,13 @@
 [versions]
 androidx-lifecycle = "2.11.0"
 composeHotReload = "1.3.0"
-composeMultiplatform = "1.13.0"
+composeMultiplatform = "1.14.0-alpha01"
 junit = "4.13.2"
 kotlin = "2.5.0"
 kotlinx-coroutines = "1.11.0"
 serialization = "1.13.0"
 nucleus = "2.5.18"
-jewel = "0.43.0-263.9005.84"
 jna = "5.19.1"
-intellij = "263.9005.100"
 decompose = "3.7.0"
 kotlinLogging = "8.0.7"
 slf4j = "2.0.20"
@@ -19,21 +17,25 @@ h2 = "2.5.252"
 flyway = "13.15.0"
 nomenEstOmen = "2.2.1"
 koin-bom = "4.2.2"
+rui = "0.3.0"
 steamCmd = "0.3.1"
 ktor-version ="3.6.3"
 oshi = "7.9.0"
 inisaur = "0.6.0"
 foundationDesktop = "1.7.0"
-filekit = "0.17.1"
 # Keep in sync with Compose Multiplatform's Skiko version.
-skiko = "0.156.1"
+skiko = "0.158.0"
 ktlintPlugin = "15.0.1"
 detekt = "2.0.0-alpha.8"
 konsist = "1.0.0-beta.1"
 
 [libraries]
-filekit-dialogs-compose = { module = "io.github.vinceglb:filekit-dialogs-compose", version.ref = "filekit" }
+rui = { module = "com.rotaros:rui", version.ref = "rui" }
+rui-window = { module = "com.rotaros:rui-window", version.ref = "rui" }
+rui-markdown = { module = "com.rotaros:rui-markdown", version.ref = "rui" }
 skiko-awt-runtime-windows-x64 = { module = "org.jetbrains.skiko:skiko-awt-runtime-windows-x64", version.ref = "skiko" }
+skiko-ganesh-runtime-windows-x64 = { module = "org.jetbrains.skiko:skiko-ganesh-awt-runtime-windows-x64", version.ref = "skiko" }
+skiko-platform-runtime-windows-x64 = { module = "org.jetbrains.skiko:skiko-platform-awt-runtime-windows-x64", version.ref = "skiko" }
 inisaur = { module = "eu.wynq:inisaur", version.ref = "inisaur" }
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
 kotlin-reflect = { module = "org.jetbrains.kotlin:kotlin-reflect", version.ref = "kotlin" }
@@ -41,6 +43,7 @@ kotlin-testJunit = { module = "org.jetbrains.kotlin:kotlin-test-junit", version.
 junit = { module = "junit:junit", version.ref = "junit" }
 androidx-lifecycle-viewmodelCompose = { module = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "androidx-lifecycle" }
 androidx-lifecycle-runtimeCompose = { module = "org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose", version.ref = "androidx-lifecycle" }
+compose-uiTest = { module = "org.jetbrains.compose.ui:ui-test", version.ref = "composeMultiplatform" }
 compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "composeMultiplatform" }
 compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "composeMultiplatform" }
 compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "composeMultiplatform" }
@@ -48,14 +51,7 @@ compose-components-resources = { module = "org.jetbrains.compose.components:comp
 compose-uiToolingPreview = { module = "org.jetbrains.compose.ui:ui-tooling-preview", version.ref = "composeMultiplatform" }
 kotlinx-coroutinesSwing = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-swing", version.ref = "kotlinx-coroutines" }
 kotlinx-coroutinesCore = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
-jewel-intUiStandalone = { module = "org.jetbrains.jewel:jewel-int-ui-standalone", version.ref = "jewel" }
-jewel-intUiDecoratedWindow = { module = "org.jetbrains.jewel:jewel-int-ui-decorated-window", version.ref = "jewel" }
-jewel-intUiStandaloneMarkdownStyling = { module = "org.jetbrains.jewel:jewel-markdown-int-ui-standalone-styling", version.ref = "jewel" }
-intellij-icons = { module = "com.jetbrains.intellij.platform:icons", version.ref = "intellij" }
-nucleus-jewelDecoratedWindow = { module = "dev.nucleusframework:nucleus.decorated-window-jewel", version.ref = "nucleus" }
 nucleus-decoratedWindowJbr = { module = "dev.nucleusframework:nucleus.decorated-window-jni", version.ref = "nucleus" }
-nucleus-darkModeDetector = { module = "dev.nucleusframework:nucleus.darkmode-detector" , version.ref = "nucleus" }
-nucleus-systemColor = { module = "dev.nucleusframework:nucleus.system-color", version.ref = "nucleus" }
 nucleus-updaterRuntime = { module = "dev.nucleusframework:nucleus.updater-runtime", version.ref = "nucleus" }
 jna-jpms = { module = "net.java.dev.jna:jna-jpms", version.ref = "jna" }
 jna-platform-jpms = { module = "net.java.dev.jna:jna-platform-jpms", version.ref = "jna" }
