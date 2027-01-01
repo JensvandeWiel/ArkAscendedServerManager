@@ -16,6 +16,7 @@ import arkascendedservermanager.ui.generated.resources.info_app_version_format
 import arkascendedservermanager.ui.generated.resources.info_changelog_title
 import arkascendedservermanager.ui.generated.resources.info_docs_link_label
 import arkascendedservermanager.ui.generated.resources.info_github_link_label
+import arkascendedservermanager.ui.generated.resources.info_license_link_label
 import arkascendedservermanager.ui.generated.resources.page_info
 import com.rotaros.rui.components.Card
 import com.rotaros.rui.components.CardVariant
@@ -58,6 +59,10 @@ fun InfoScreen(component: InfoComponent) {
                     Link(
                         stringResource(Res.string.info_docs_link_label),
                         "https://jensvandewiel.github.io/ArkAscendedServerManager",
+                    )
+                    Link(
+                        stringResource(Res.string.info_license_link_label),
+                        "https://github.com/JensvandeWiel/ArkAscendedServerManager#license",
                     )
                 }
             }

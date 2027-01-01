@@ -1,6 +1,9 @@
 import dev.nucleusframework.desktop.application.dsl.ReleaseChannel
 import dev.nucleusframework.desktop.application.dsl.ReleaseType
 import dev.nucleusframework.desktop.application.dsl.TargetFormat
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+import org.gradle.api.artifacts.result.ResolvedComponentResult
+import org.gradle.api.artifacts.result.ResolvedDependencyResult
 import org.gradle.api.attributes.Usage
 import org.gradle.api.tasks.JavaExec
 import org.gradle.api.tasks.Sync
@@ -115,13 +118,45 @@ tasks
                     it.name.startsWith("skiko-platform-awt-runtime-windows")
             }
         val appDirectory = layout.buildDirectory.dir("compose/binaries/main-release/app/ArkAscendedServerManager/app")
+        val repository = rootProject.layout.projectDirectory
+        val licenseFiles = listOf("LICENSE", "LICENSE-EXCEPTION.md", "THIRD-PARTY-NOTICES.md").map(repository::file)
+        val ruiLicenses = repository.dir("licenses")
         doLast {
             services.files.copy {
                 from(nativeJars.map { services.archives.zipTree(it) }) { include("*.dll") }
                 into(appDirectory)
             }
+            services.files.copy {
+                from(licenseFiles)
+                from(ruiLicenses)
+                into(appDirectory.get().dir("licenses"))
+            }
         }
     }
+
+// The names the license check reads: every library on the app's classpath, as group:artifact:version.
+tasks.register("writeRuntimeDependencies") {
+    val root = configurations.runtimeClasspath.flatMap { it.incoming.resolutionResult.rootComponent }
+    val output = layout.buildDirectory.file("reports/runtime-dependencies.txt")
+    outputs.file(output)
+    outputs.upToDateWhen { false }
+    doLast {
+        val seen = mutableSetOf<ResolvedComponentResult>()
+        val queue = ArrayDeque(listOf(root.get()))
+        while (queue.isNotEmpty()) {
+            val component = queue.removeFirst()
+            if (seen.add(component)) {
+                queue.addAll(component.dependencies.filterIsInstance<ResolvedDependencyResult>().map { it.selected })
+            }
+        }
+        val names =
+            seen
+                .mapNotNull { it.id as? ModuleComponentIdentifier }
+                .map { "${it.group}:${it.module}:${it.version}" }
+                .sorted()
+        output.get().asFile.writeText(names.joinToString("\n", postfix = "\n"))
+    }
+}
 
 val verifyPackagedSkikoRuntime =
     tasks.register("verifyPackagedSkikoRuntime") {
@@ -142,6 +177,11 @@ val verifyPackagedSkikoRuntime =
                     "app/skiko-platform-windows-x64.dll",
                     "app/icudtl.dat",
                     "runtime/bin/server/jvm.dll",
+                    "app/licenses/LICENSE",
+                    "app/licenses/LICENSE-EXCEPTION.md",
+                    "app/licenses/THIRD-PARTY-NOTICES.md",
+                    "app/licenses/rui-LICENSE.txt",
+                    "app/licenses/rui-NOTICE.txt",
                 )
             val missing = required.filterNot { File(appRoot, it).isFile }
             check(missing.isEmpty()) {
