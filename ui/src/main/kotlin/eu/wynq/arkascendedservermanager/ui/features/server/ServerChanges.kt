@@ -25,10 +25,24 @@ data class ServerChange(
     val newCount: Int? = null,
 )
 
+private const val MASK = "••••"
 private val json = Json { encodeDefaults = true }
 private val separateKeys = setOf("gameUserSettings", "game", "cluster")
 
 fun serverChanges(
+    old: Server,
+    new: Server,
+): List<ServerChange> = rawChanges(old, new).map { it.masked() }
+
+/** That a password changed is worth showing; what it is, is not. */
+private fun ServerChange.masked(): ServerChange =
+    if (name.contains("password", ignoreCase = true)) {
+        copy(old = old?.let { MASK }, new = new?.let { MASK })
+    } else {
+        this
+    }
+
+private fun rawChanges(
     old: Server,
     new: Server,
 ): List<ServerChange> =

@@ -156,14 +156,13 @@ internal fun ServerTable(
     )
 }
 
-/** Stopped is the resting state, so only the others mark their row. */
-private val PowerState.tone: Tone?
+private val PowerState.tone: Tone
     get() =
         when (this) {
             PowerState.Running -> Tone.Success
-            PowerState.Starting, PowerState.Stopping -> Tone.Warning
+            PowerState.Starting, PowerState.Stopping -> Tone.Info
             PowerState.Crashed -> Tone.Error
-            PowerState.Stopped, PowerState.Unknown -> null
+            PowerState.Stopped, PowerState.Unknown -> Tone.Neutral
         }
 
 @Composable

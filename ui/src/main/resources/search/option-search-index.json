@@ -128,7 +128,7 @@
   {
     "tab": "GENERAL",
     "label": "RCON Server Game Log Buffer",
-    "hint": "Determines how many lines of game logs are send over the RCON.",
+    "hint": "Determines how many lines of game logs are sent over the RCON.",
     "key": "server_details_rcon_server_game_log_buffer_label",
     "source": "PortsSection"
   },
@@ -232,7 +232,7 @@
   },
   {
     "tab": "PROFILE",
-    "label": "Installation path",
+    "label": "Install folder",
     "hint": "Path to the server installation folder, changing this will not move the existing installation.",
     "key": "server_details_installation_path_label",
     "source": "ProfileTabContent"

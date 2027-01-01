@@ -204,11 +204,13 @@ private fun InstallButtons(component: ServerComponent) {
             updateLabel = stringResource(Res.string.action_update_server),
             validateLabel = stringResource(Res.string.action_validate_server),
         )
-    ButtonGroup(actions, variant = ButtonVariant.Accent, size = ControlSize.Sm) {
+    val validateLabel = stringResource(Res.string.action_validate_server)
+    val variant = if (label == validateLabel) ButtonVariant.Outline else ButtonVariant.Accent
+    ButtonGroup(actions, variant = variant, size = ControlSize.Sm) {
         Button(label, component::startInstall, enabled = enabled)
         Menu(
             trigger = {
-                IconButton(RuiIcons.ChevronDown, actions, it::toggle, variant = ButtonVariant.Accent)
+                IconButton(RuiIcons.ChevronDown, actions, it::toggle, variant = variant)
             },
         ) {
             MenuItem(validate, component::startInstall, enabled = enabled)

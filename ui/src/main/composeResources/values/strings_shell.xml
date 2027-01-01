@@ -44,4 +44,6 @@
     <string name="review_app_group">Manager profile</string>
     <string name="leave_title">Save your changes?</string>
     <string name="leave_message_format">%1$s has unsaved changes.</string>
+    <string name="save_bar_invalid_in">Fix the invalid values under %1$s to save</string>
+    <string name="show_passwords">Show passwords</string>
 </resources>

@@ -12,6 +12,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import arkascendedservermanager.ui.generated.resources.Res
 import arkascendedservermanager.ui.generated.resources.form_invalid_value
 import com.rotaros.rui.components.Input
@@ -32,6 +34,11 @@ internal fun fieldError(
     hint: String?,
 ): String? = if (error) hint ?: stringResource(Res.string.form_invalid_value) else null
 
+// rui's Input only takes the old transformation.
+@Suppress("DEPRECATION")
+private fun transformation(secret: Boolean): VisualTransformation =
+    if (secret) PasswordVisualTransformation() else VisualTransformation.None
+
 @Composable
 fun FormTextField(
     value: String,
@@ -43,6 +50,7 @@ fun FormTextField(
     readOnly: Boolean = false,
     enabled: Boolean = true,
     labelPosition: LabelPosition = LabelPosition.Above,
+    secret: Boolean = false,
 ) {
     // The typed text is kept, so that a half-typed or cleared number is not overwritten by the last parsed value.
     var text by remember { mutableStateOf(value) }
@@ -59,6 +67,7 @@ fun FormTextField(
             modifier = inputModifier,
             size = ControlSize.Sm,
             hideLabel = true,
+            transformation = transformation(secret),
             // Beside a label the hint stands on the left, so the error does not repeat it.
             error = fieldError(error, hint.takeIf { label == null }),
             enabled = enabled,

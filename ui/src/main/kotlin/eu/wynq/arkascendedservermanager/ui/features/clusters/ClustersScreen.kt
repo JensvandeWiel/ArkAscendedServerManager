@@ -34,6 +34,7 @@ import arkascendedservermanager.ui.generated.resources.clusters_id
 import arkascendedservermanager.ui.generated.resources.clusters_more
 import arkascendedservermanager.ui.generated.resources.clusters_name_hint
 import arkascendedservermanager.ui.generated.resources.clusters_name_label
+import arkascendedservermanager.ui.generated.resources.clusters_nav_format
 import arkascendedservermanager.ui.generated.resources.clusters_new
 import arkascendedservermanager.ui.generated.resources.clusters_no_servers
 import arkascendedservermanager.ui.generated.resources.clusters_open
@@ -105,7 +106,12 @@ fun ClustersScreen(component: ClustersComponent) {
         } else {
             Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(Spacing.large)) {
                 TabList(
-                    all.map { Option(it.id, "${it.name} · ${it.serverIds.size}") },
+                    all.map {
+                        Option(
+                            it.id,
+                            stringResource(Res.string.clusters_nav_format, it.name, it.serverIds.size),
+                        )
+                    },
                     selected.id,
                     component::select,
                     Modifier.width(rem(NAV_WIDTH)),

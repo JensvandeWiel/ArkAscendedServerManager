@@ -61,4 +61,15 @@ class ServerChangesTest {
         assertEquals(0, change.oldCount)
         assertEquals(2, change.newCount)
     }
+
+    @Test
+    fun `a changed password is listed without its value`() {
+        val administration = server.settings.administration.copy(adminPassword = "secret123")
+        val edited = server.copy(settings = server.settings.copy(administration = administration))
+
+        val change = serverChanges(server, edited).single()
+
+        assertEquals("Admin password", change.name)
+        assertEquals("••••", change.new)
+    }
 }

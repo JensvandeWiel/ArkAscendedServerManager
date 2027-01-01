@@ -23,6 +23,7 @@ import arkascendedservermanager.ui.generated.resources.server_details_override_s
 import arkascendedservermanager.ui.generated.resources.server_details_transfers_allow
 import arkascendedservermanager.ui.generated.resources.server_details_transfers_dinos
 import arkascendedservermanager.ui.generated.resources.server_details_transfers_download
+import arkascendedservermanager.ui.generated.resources.server_details_transfers_downloads_off
 import arkascendedservermanager.ui.generated.resources.server_details_transfers_expiry
 import arkascendedservermanager.ui.generated.resources.server_details_transfers_expiry_default
 import arkascendedservermanager.ui.generated.resources.server_details_transfers_expiry_hint
@@ -34,10 +35,12 @@ import arkascendedservermanager.ui.generated.resources.server_details_upload_ite
 import arkascendedservermanager.ui.generated.resources.server_details_upload_survivors_label
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.rotaros.rui.components.Input
+import com.rotaros.rui.components.Message
 import com.rotaros.rui.components.Switch
 import com.rotaros.rui.components.Text
 import com.rotaros.rui.components.TextScale
 import com.rotaros.rui.components.TextVariant
+import com.rotaros.rui.components.Tone
 import com.rotaros.rui.theme.ControlSize
 import eu.wynq.arkascendedservermanager.appapi.ini.ServerSettings
 import eu.wynq.arkascendedservermanager.ui.components.DataTable
@@ -135,6 +138,9 @@ fun TransferSection(component: ServerComponent) {
         hint = stringResource(Res.string.server_details_foreign_dino_downloads_hint),
         enabled = !settings.noTributeDownloads,
     )
+    if (settings.noTributeDownloads) {
+        Message(stringResource(Res.string.server_details_transfers_downloads_off), tone = Tone.Info)
+    }
     TransferTable(component)
     Text(stringResource(Res.string.server_details_transfers_expiry_hint), variant = TextVariant.Muted)
 }

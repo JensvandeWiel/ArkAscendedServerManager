@@ -51,7 +51,7 @@
     <string name="server_details_group_profile">Profile</string>
     <string name="server_details_group_server">Server</string>
     <string name="server_details_profile_name_label">Profile name</string>
-    <string name="server_details_installation_path_label">Installation path</string>
+    <string name="server_details_installation_path_label">Install folder</string>
     <string name="server_details_installation_path_hint">Path to the server installation folder, changing this will not move the existing installation.</string>
     <string name="server_details_asa_api_label">Enable ASA API</string>
     <string name="server_details_asa_api_hint">Enables Ark Ascended Server API, which allows the use of plugins. These are not the same as mods. Requires reinstall.</string>
@@ -112,7 +112,7 @@
     <string name="server_details_slots_label">Slots</string>
     <string name="server_details_slots_hint">Sets the maximum number of players which can join this server.</string>
     <string name="server_details_rcon_server_game_log_buffer_label">RCON Server Game Log Buffer</string>
-    <string name="server_details_rcon_server_game_log_buffer_hint">Determines how many lines of game logs are send over the RCON.</string>
+    <string name="server_details_rcon_server_game_log_buffer_hint">Determines how many lines of game logs are sent over the RCON.</string>
     <string name="server_details_idle_player_kick_enabled_label">Enable idle player kick</string>
     <string name="server_details_idle_player_kick_enabled_hint">If enabled, idle players will be kicked from the server after a specified amount of time.</string>
     <string name="server_details_idle_player_kick_time_label">Idle player kick time (seconds)</string>
@@ -127,9 +127,9 @@
     <string name="server_details_go_to_server">Go to server</string>
     <string name="server_details_logs_group">Server Logs</string>
 
-    <string name="server_import_dialog_title">Import Server</string>
+    <string name="server_import_dialog_title">Import server</string>
     <string name="server_import_select_root_folder">Select the root folder of the server installation</string>
-    <string name="server_import_installation_path_label">Installation Path</string>
+    <string name="server_import_installation_path_label">Install folder</string>
     <string name="server_import_installation_path_hint">The root folder of the server installation. You can identify the installation path by looking for the 'ShooterGame' and 'Engine' folder in the server installation directory.</string>
     <string name="server_import_invalid_installation_path">The selected path is not a valid server installation.</string>
 
@@ -221,7 +221,7 @@
     <string name="server_details_rules_prevent_building_resource_rich_areas_label">Prevent building in resource rich areas</string>
     <string name="server_details_rules_prevent_building_resource_rich_areas_hint">If enabled, disables building in specific resource-rich areas</string>
     <string name="server_details_rules_disable_supply_drops_label">Disable Supply drops</string>
-    <string name="server_details_rules_disable_supply_drops_hint">If enabled, prevents spawning of Loot crates (artifact creates will still spawn)</string>
+    <string name="server_details_rules_disable_supply_drops_hint">If enabled, prevents spawning of Loot crates (artifact crates will still spawn)</string>
     <string name="server_details_rules_enable_pve_label">Enable PvE</string>
     <string name="server_details_rules_enable_pve_hint">If enabled, disables PVP and enables PvE</string>
     <string name="server_details_rules_enable_pve_cave_building_label">Enable PvE Cave Building</string>
@@ -345,7 +345,7 @@
     <string name="server_details_player_per_level_crafting_speed_hint">Specifies multiplier for crafting speed gained per level. Higher values increase Crafting Speed faster; lower values increase Crafting Speed slower.</string>
 
     <string name="server_details_dino_allow_raid_dino_feeding_label">Allow Raid Dino Feeding</string>
-    <string name="server_details_dino_allow_raid_dino_feeding_hint">If True, allows Titanosaurs to be permanently tamed (namely allow them to be fed). Note: in The Island only spawns a maximum of 3 Titanosaurs, so 3 tamed ones should ultimately block any more ones from spawning.</string>
+    <string name="server_details_dino_allow_raid_dino_feeding_hint">If enabled, allows Titanosaurs to be permanently tamed (namely allow them to be fed). Note: in The Island only spawns a maximum of 3 Titanosaurs, so 3 tamed ones should ultimately block any more ones from spawning.</string>
     <string name="server_details_dino_tame_limits_header">Tame Limits</string>
     <string name="server_details_dino_raid_settings_header">Raid Settings</string>
     <string name="server_details_dino_tamed_header">Tamed Dinos</string>
@@ -926,4 +926,5 @@
     <string name="server_details_tables_selected_delete">Delete</string>
     <string name="server_details_tables_row_actions">Row actions</string>
     <string name="server_details_tables_class_required">Enter a class name</string>
+    <string name="server_details_transfers_downloads_off">Turn on tribute downloads to choose what may be downloaded.</string>
 </resources>
