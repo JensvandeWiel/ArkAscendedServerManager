@@ -33,13 +33,17 @@ import com.rotaros.rui.components.ScrollArea
 import com.rotaros.rui.theme.ControlSize
 import com.rotaros.rui.theme.rem
 import eu.wynq.arkascendedservermanager.appapi.model.Server
+import eu.wynq.arkascendedservermanager.ui.components.ResizableDialogs
 import eu.wynq.arkascendedservermanager.ui.components.SaveBar
+import eu.wynq.arkascendedservermanager.ui.components.dialogListHeight
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
 private const val REVIEW_WIDTH = 44f
-private const val REVIEW_HEIGHT = 24f
+
+// The title and the button around the list, in rem.
+private const val AROUND_REVIEW = 12f
 
 @Composable
 internal fun ServerSaveBar(component: ServerComponent) {
@@ -89,35 +93,37 @@ private fun ReviewDialog(
     val unset = stringResource(Res.string.review_unset)
     val appGroup = stringResource(Res.string.review_app_group)
     val close = stringResource(Res.string.review_close)
-    Dialog(
-        open = true,
-        onClose = onClose,
-        title = stringResource(Res.string.review_title),
-        maxWidth = rem(REVIEW_WIDTH),
-        actions = { Button(close, onClose) },
-    ) {
-        val revert = stringResource(Res.string.review_revert)
-        ScrollArea(Modifier.heightIn(max = rem(REVIEW_HEIGHT))) {
-            Column(Modifier.padding(end = Spacing.medium)) {
-                changes.forEach { change ->
-                    val old =
-                        change.oldCount?.let { stringResource(Res.string.review_entries_format, it) }
-                            ?: shown(change.old, unset)
-                    val new =
-                        change.newCount?.let { stringResource(Res.string.review_entries_format, it) }
-                            ?: shown(change.new, unset)
-                    ListItem(
-                        title = change.name,
-                        description = "${change.file ?: appGroup}: $old → $new",
-                        end = {
-                            Button(
-                                revert,
-                                { onRevert(change) },
-                                variant = ButtonVariant.Outline,
-                                size = ControlSize.Sm,
-                            )
-                        },
-                    )
+    ResizableDialogs {
+        Dialog(
+            open = true,
+            onClose = onClose,
+            title = stringResource(Res.string.review_title),
+            maxWidth = rem(REVIEW_WIDTH),
+            actions = { Button(close, onClose) },
+        ) {
+            val revert = stringResource(Res.string.review_revert)
+            ScrollArea(Modifier.heightIn(max = dialogListHeight(AROUND_REVIEW))) {
+                Column(Modifier.padding(end = Spacing.medium)) {
+                    changes.forEach { change ->
+                        val old =
+                            change.oldCount?.let { stringResource(Res.string.review_entries_format, it) }
+                                ?: shown(change.old, unset)
+                        val new =
+                            change.newCount?.let { stringResource(Res.string.review_entries_format, it) }
+                                ?: shown(change.new, unset)
+                        ListItem(
+                            title = change.name,
+                            description = "${change.file ?: appGroup}: $old → $new",
+                            end = {
+                                Button(
+                                    revert,
+                                    { onRevert(change) },
+                                    variant = ButtonVariant.Outline,
+                                    size = ControlSize.Sm,
+                                )
+                            },
+                        )
+                    }
                 }
             }
         }

@@ -44,6 +44,7 @@ import com.rotaros.rui.theme.ControlSize
 import com.rotaros.rui.theme.rem
 import eu.wynq.arkascendedservermanager.ui.components.FormPathField
 import eu.wynq.arkascendedservermanager.ui.components.PageHeader
+import eu.wynq.arkascendedservermanager.ui.components.ResizableDialogs
 import eu.wynq.arkascendedservermanager.ui.components.SaveBar
 import eu.wynq.arkascendedservermanager.ui.components.SectionHeader
 import eu.wynq.arkascendedservermanager.ui.components.SettingRow
@@ -152,12 +153,14 @@ private fun About() {
         Link(stringResource(Res.string.info_license_link_label), "$REPOSITORY#license")
     }
     // A window of its own, as every dialog is on desktop.
-    Dialog(
-        open = changelogOpen,
-        onClose = { changelogOpen = false },
-        title = whatsNew,
-        maxWidth = rem(CHANGELOG_WIDTH),
-    ) {
-        Markdown(AppChangelog.forCurrentVersion(AppBuildInfo.version), scale = TextScale.Sm)
+    ResizableDialogs {
+        Dialog(
+            open = changelogOpen,
+            onClose = { changelogOpen = false },
+            title = whatsNew,
+            maxWidth = rem(CHANGELOG_WIDTH),
+        ) {
+            Markdown(AppChangelog.forCurrentVersion(AppBuildInfo.version), scale = TextScale.Sm)
+        }
     }
 }
