@@ -80,6 +80,9 @@ class ScreenshotTest {
             val open = framed.stack.value.active.instance as RootComponent.Child.Server
             open.component.selectTab(ServerDetailsTab.MAP_AND_MODS)
             shot(output, "shell-server") { RootScreen(framed) }
+            shot(output, "shell-server-wide", 900, WIDE_WIDTH) { RootScreen(framed) }
+            open.component.selectTab(ServerDetailsTab.ADMIN_AND_SECURITY)
+            shot(output, "shell-access-wide", 900, WIDE_WIDTH) { RootScreen(framed) }
             shot(output, "servers") { ServersScreen(ServersComponent(context(), onOpenServer = {})) }
             stopKoin()
             startKoin { modules(fakeModule(server), serverListModule(server)) }
@@ -342,6 +345,7 @@ class ScreenshotTest {
         const val DOCS_HEIGHT = 680
         const val TALL_HEIGHT = 2600
         const val NARROW_WIDTH = 760
+        const val WIDE_WIDTH = 2000
         const val FRAMES = 30
         const val FRAME_NANOS = 16_000_000L
         const val FRAME_MILLIS = 20L

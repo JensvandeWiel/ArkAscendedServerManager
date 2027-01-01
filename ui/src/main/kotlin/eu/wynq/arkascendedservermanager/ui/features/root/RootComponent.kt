@@ -74,27 +74,21 @@ class RootComponent(
                 title = Res.string.page_servers,
                 config = Config.Servers,
                 icon = AasmIcons.Server,
-                section = PageSection.TOP,
                 content = { child -> ServersScreen(child.component) },
             ),
             Page<Child.Clusters>(
                 title = Res.string.page_clusters,
                 config = Config.Clusters,
                 icon = AasmIcons.Network,
-                section = PageSection.TOP,
                 content = { child -> ClustersScreen(child.component) },
             ),
             Page<Child.Settings>(
                 title = Res.string.page_settings,
                 config = Config.Settings,
                 icon = RuiIcons.Settings,
-                section = PageSection.BOTTOM,
                 content = { child -> SettingsScreen(child.component) },
             ),
         )
-
-    val topPages = pages.filter { it.section == PageSection.TOP }
-    val bottomPages = pages.filter { it.section == PageSection.BOTTOM }
 
     private val pagesByConfig = pages.associateBy { it.config }
 
