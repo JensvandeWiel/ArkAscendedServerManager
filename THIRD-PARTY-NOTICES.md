@@ -112,7 +112,7 @@ one.
 | dev.nucleusframework:nucleus.decorated-window-jni | MIT |
 | dev.nucleusframework:nucleus.updater-runtime | MIT |
 | eu.wynq:inisaur | MIT |
-| eu.wynq:kotlin-steamcmd | none stated (same author) |
+| eu.wynq:kotlin-steamcmd | MIT |
 | io.github.oshai:kotlin-logging-jvm | Apache-2.0 |
 | io.github.vinceglb:filekit-core | MIT |
 | io.github.vinceglb:filekit-core-jvm | MIT |
