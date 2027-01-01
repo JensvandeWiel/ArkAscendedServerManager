@@ -120,6 +120,17 @@ jobs:
           -PreleaseType=${{ needs.release_meta.outputs.release_type }}
           --stacktrace --no-daemon
 
+      # The manager offers an update for an overseer that does not report the version it came with.
+      - name: Check the version of the bundled overseer
+        shell: pwsh
+        env:
+          VERSION: ${{ needs.release_meta.outputs.version }}
+        run: |
+          $info = (Get-Item overseer/build/native/overseer.exe).VersionInfo
+          $found = "$($info.FileMajorPart).$($info.FileMinorPart).$($info.FileBuildPart)"
+          $expected = ($env:VERSION -split '-')[0]
+          if ($found -ne $expected) { throw "overseer.exe reports $found instead of $expected" }
+
       - uses: actions/upload-artifact@v7
         with:
           name: release-assets-${{ runner.os }}-${{ matrix.arch }}
