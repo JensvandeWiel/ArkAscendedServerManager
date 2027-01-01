@@ -317,7 +317,7 @@ reported here, not silently resolved. `ase-only` rows are expected (SOTF/PGM/ASE
 | `GBUsageToForceRestart` | Settings.kt | Float? | null | Yes | **no** |  | Yes |  |
 | `ignoredupeditems` | Settings.kt | Boolean | false | Yes | **no** |  | Yes |  |
 | `ip` | Settings.kt | String? | null | Yes | **no** |  | Yes |  |
-| `log` | Settings.kt | Boolean | false | Yes | **no** |  | Yes |  |
+| `log` | Settings.kt | Boolean | false | Yes | yes |  | Yes |  |
 | `Map` | Settings.kt | String | "TheIsland_WP" | - | yes |  |  | not in wiki table |
 | `MaxNumOfSaveBackups` | Settings.kt | Int? | null | Unknown | **no** | yes | Yes |  |
 | `MULTIHOME` | Settings.kt | Boolean | false | Yes | **no** |  | Yes |  |
