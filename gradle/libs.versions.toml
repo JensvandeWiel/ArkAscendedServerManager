@@ -6,7 +6,7 @@ junit = "4.13.2"
 kotlin = "2.5.0"
 kotlinx-coroutines = "1.11.0"
 serialization = "1.13.0"
-nucleus = "1.15.7"
+nucleus = "2.5.18"
 jewel = "0.43.0-263.9005.84"
 jna = "5.19.1"
 intellij = "263.9005.100"
@@ -52,11 +52,11 @@ jewel-intUiStandalone = { module = "org.jetbrains.jewel:jewel-int-ui-standalone"
 jewel-intUiDecoratedWindow = { module = "org.jetbrains.jewel:jewel-int-ui-decorated-window", version.ref = "jewel" }
 jewel-intUiStandaloneMarkdownStyling = { module = "org.jetbrains.jewel:jewel-markdown-int-ui-standalone-styling", version.ref = "jewel" }
 intellij-icons = { module = "com.jetbrains.intellij.platform:icons", version.ref = "intellij" }
-nucleus-jewelDecoratedWindow = { module = "io.github.kdroidfilter:nucleus.decorated-window-jewel", version.ref = "nucleus" }
-nucleus-decoratedWindowJbr = { module = "io.github.kdroidfilter:nucleus.decorated-window-jni", version.ref = "nucleus" }
-nucleus-darkModeDetector = { module = "io.github.kdroidfilter:nucleus.darkmode-detector" , version.ref = "nucleus" }
-nucleus-systemColor = { module = "io.github.kdroidfilter:nucleus.system-color", version.ref = "nucleus" }
-nucleus-updaterRuntime = { module = "io.github.kdroidfilter:nucleus.updater-runtime", version.ref = "nucleus" }
+nucleus-jewelDecoratedWindow = { module = "dev.nucleusframework:nucleus.decorated-window-jewel", version.ref = "nucleus" }
+nucleus-decoratedWindowJbr = { module = "dev.nucleusframework:nucleus.decorated-window-jni", version.ref = "nucleus" }
+nucleus-darkModeDetector = { module = "dev.nucleusframework:nucleus.darkmode-detector" , version.ref = "nucleus" }
+nucleus-systemColor = { module = "dev.nucleusframework:nucleus.system-color", version.ref = "nucleus" }
+nucleus-updaterRuntime = { module = "dev.nucleusframework:nucleus.updater-runtime", version.ref = "nucleus" }
 jna-jpms = { module = "net.java.dev.jna:jna-jpms", version.ref = "jna" }
 jna-platform-jpms = { module = "net.java.dev.jna:jna-platform-jpms", version.ref = "jna" }
 decompose-core = { module = "com.arkivanov.decompose:decompose", version.ref = "decompose" }
@@ -91,7 +91,7 @@ composeHotReload = { id = "org.jetbrains.compose.hot-reload", version.ref = "com
 composeMultiplatform = { id = "org.jetbrains.compose", version.ref = "composeMultiplatform" }
 composeCompiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlinJvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
-nucleus = { id = "io.github.kdroidfilter.nucleus", version.ref = "nucleus" }
+nucleus = { id = "dev.nucleusframework", version.ref = "nucleus" }
 serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 rust = { id = "eu.wynq.rust" }
 ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlintPlugin" }

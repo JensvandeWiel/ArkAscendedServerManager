@@ -1,6 +1,6 @@
-import io.github.kdroidfilter.nucleus.desktop.application.dsl.ReleaseChannel
-import io.github.kdroidfilter.nucleus.desktop.application.dsl.ReleaseType
-import io.github.kdroidfilter.nucleus.desktop.application.dsl.TargetFormat
+import dev.nucleusframework.desktop.application.dsl.ReleaseChannel
+import dev.nucleusframework.desktop.application.dsl.ReleaseType
+import dev.nucleusframework.desktop.application.dsl.TargetFormat
 import org.gradle.api.attributes.Usage
 import org.gradle.api.tasks.JavaExec
 import org.gradle.api.tasks.Sync
@@ -49,7 +49,7 @@ val nativeRuntimeConfig =
     }
 
 configurations.configureEach {
-    // Compose 1.13 resolves the all-platform Skiko runtime jar, but Nucleus 1.15.7
+    // Compose 1.13 resolves the all-platform Skiko runtime jar, but Nucleus
     // only unpacks the per-platform runtime jar into the packaged app directory.
     exclude(group = "org.jetbrains.skiko", module = "skiko-awt-runtime-all")
 }

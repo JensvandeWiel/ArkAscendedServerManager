@@ -61,6 +61,8 @@ import arkascendedservermanager.ui.generated.resources.server_import_installatio
 import arkascendedservermanager.ui.generated.resources.server_import_invalid_installation_path
 import arkascendedservermanager.ui.generated.resources.server_import_select_root_folder
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
+import dev.nucleusframework.window.jewel.JewelDecoratedDialog
+import dev.nucleusframework.window.jewel.JewelDialogTitleBar
 import eu.wynq.arkascendedservermanager.appapi.PowerState
 import eu.wynq.arkascendedservermanager.appapi.ServerInfoService
 import eu.wynq.arkascendedservermanager.appapi.ini.Game
@@ -72,8 +74,6 @@ import eu.wynq.arkascendedservermanager.ui.helpers.PreviewWrapper
 import eu.wynq.arkascendedservermanager.ui.helpers.getPowerStateLabel
 import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerManager
 import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerType
-import io.github.kdroidfilter.nucleus.window.jewel.JewelDecoratedDialog
-import io.github.kdroidfilter.nucleus.window.jewel.JewelDialogTitleBar
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.jewel.foundation.theme.JewelTheme

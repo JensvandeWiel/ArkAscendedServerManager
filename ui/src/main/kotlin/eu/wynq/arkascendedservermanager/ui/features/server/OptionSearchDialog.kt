@@ -44,14 +44,14 @@ import arkascendedservermanager.ui.generated.resources.server_details_profile_ta
 import arkascendedservermanager.ui.generated.resources.server_details_rules_tab
 import arkascendedservermanager.ui.generated.resources.server_details_structures_and_items_tab
 import arkascendedservermanager.ui.generated.resources.server_details_tables_tab
+import dev.nucleusframework.window.jewel.JewelDecoratedDialog
+import dev.nucleusframework.window.jewel.JewelDialogTitleBar
 import eu.wynq.arkascendedservermanager.appapi.ServerConfigUiService
 import eu.wynq.arkascendedservermanager.ui.components.FormTextField
 import eu.wynq.arkascendedservermanager.ui.features.server.search.OptionSearchEntry
 import eu.wynq.arkascendedservermanager.ui.features.server.search.buildOptionSearchEntries
 import eu.wynq.arkascendedservermanager.ui.features.server.search.filterOptionSearchEntries
 import eu.wynq.arkascendedservermanager.ui.helpers.getPowerStateLabel
-import io.github.kdroidfilter.nucleus.window.jewel.JewelDecoratedDialog
-import io.github.kdroidfilter.nucleus.window.jewel.JewelDialogTitleBar
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.jewel.foundation.theme.JewelTheme
 import org.jetbrains.jewel.ui.component.DefaultButton

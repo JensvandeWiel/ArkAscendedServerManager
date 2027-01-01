@@ -28,9 +28,9 @@ import arkascendedservermanager.ui.generated.resources.startup_update_available_
 import arkascendedservermanager.ui.generated.resources.startup_update_available_title
 import arkascendedservermanager.ui.generated.resources.startup_update_downloading_format
 import arkascendedservermanager.ui.generated.resources.startup_update_downloading_title
+import dev.nucleusframework.window.jewel.JewelDecoratedDialog
+import dev.nucleusframework.window.jewel.JewelDialogTitleBar
 import eu.wynq.arkascendedservermanager.ui.helpers.AppBuildInfo
-import io.github.kdroidfilter.nucleus.window.jewel.JewelDecoratedDialog
-import io.github.kdroidfilter.nucleus.window.jewel.JewelDialogTitleBar
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.jewel.foundation.theme.JewelTheme
 import org.jetbrains.jewel.ui.component.DefaultButton
