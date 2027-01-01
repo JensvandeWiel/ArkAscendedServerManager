@@ -90,62 +90,9 @@ internal fun ServerTable(
                 ServerTableRow(server, powerState, installStatus, statuses[server.id])
             }
         }
-    val noCluster = stringResource(Res.string.servers_no_cluster)
-
     DataTable(
         rows = rows,
-        columns =
-            listOf(
-                TableColumn(
-                    id = "server",
-                    header = stringResource(Res.string.servers_column_server),
-                    value = { it.server.profileName },
-                    weight = NAME_WEIGHT,
-                    sortBy = { it.server.profileName.lowercase() },
-                    cell = { NameCell(it.server) },
-                ),
-                TableColumn(
-                    id = "state",
-                    header = stringResource(Res.string.servers_column_state),
-                    value = { it.powerState.name },
-                    sortBy = { it.powerState.name },
-                    cell = { StateCell(it) },
-                ),
-                TableColumn(
-                    id = "port",
-                    header = stringResource(Res.string.servers_column_port),
-                    value = {
-                        it.server.settings.administration.serverPort
-                            .toString()
-                    },
-                    weight = PORT_WEIGHT,
-                    sortBy = { it.server.settings.administration.serverPort },
-                ),
-                TableColumn(
-                    id = "cluster",
-                    header = stringResource(Res.string.servers_column_cluster),
-                    value = { it.server.cluster?.name ?: noCluster },
-                    sortBy = {
-                        it.server.cluster
-                            ?.name
-                            .orEmpty()
-                    },
-                ),
-                TableColumn(
-                    id = "version",
-                    header = stringResource(Res.string.servers_column_version),
-                    value = { it.status?.version.orEmpty() },
-                    weight = VERSION_WEIGHT,
-                    cell = { VersionCell(it.status) },
-                ),
-                TableColumn(
-                    id = "actions",
-                    header = "",
-                    value = { "" },
-                    weight = ACTION_WEIGHT,
-                    cell = { RowActions(component, it) },
-                ),
-            ),
+        columns = serverColumns(component),
         key = { it.server.id },
         label = stringResource(Res.string.page_servers),
         modifier = modifier.fillMaxWidth(),
@@ -153,6 +100,62 @@ internal fun ServerTable(
         onRowClick = { component.onServerClicked(it.server) },
         mobile = TableMobile.Scroll,
         rowTone = { it.powerState.tone },
+    )
+}
+
+@Composable
+private fun serverColumns(component: ServersComponent): List<TableColumn<ServerTableRow>> {
+    val noCluster = stringResource(Res.string.servers_no_cluster)
+    return listOf(
+        TableColumn(
+            id = "server",
+            header = stringResource(Res.string.servers_column_server),
+            value = { it.server.profileName },
+            weight = NAME_WEIGHT,
+            sortBy = { it.server.profileName.lowercase() },
+            cell = { NameCell(it.server) },
+        ),
+        TableColumn(
+            id = "state",
+            header = stringResource(Res.string.servers_column_state),
+            value = { it.powerState.name },
+            sortBy = { it.powerState.name },
+            cell = { StateCell(it) },
+        ),
+        TableColumn(
+            id = "port",
+            header = stringResource(Res.string.servers_column_port),
+            value = {
+                it.server.settings.administration.serverPort
+                    .toString()
+            },
+            weight = PORT_WEIGHT,
+            sortBy = { it.server.settings.administration.serverPort },
+        ),
+        TableColumn(
+            id = "cluster",
+            header = stringResource(Res.string.servers_column_cluster),
+            value = { it.server.cluster?.name ?: noCluster },
+            sortBy = {
+                it.server.cluster
+                    ?.name
+                    .orEmpty()
+            },
+        ),
+        TableColumn(
+            id = "version",
+            header = stringResource(Res.string.servers_column_version),
+            value = { it.status?.version.orEmpty() },
+            weight = VERSION_WEIGHT,
+            cell = { VersionCell(it.status) },
+        ),
+        TableColumn(
+            id = "actions",
+            header = "",
+            value = { "" },
+            weight = ACTION_WEIGHT,
+            cell = { RowActions(component, it) },
+        ),
     )
 }
 

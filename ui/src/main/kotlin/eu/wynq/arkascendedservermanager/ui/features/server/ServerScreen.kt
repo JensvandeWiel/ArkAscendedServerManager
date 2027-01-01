@@ -68,7 +68,6 @@ fun ServerScreen(component: ServerComponent) {
 
     ServerDialogs(model, uiSchema, component, optionSearchOpen, optionSearchNavigation) { optionSearchOpen = false }
 
-    val sections = ServerSection.entries.map { Option(it, stringResource(it.title)) }
     var settingsTab by remember { mutableStateOf(ServerDetailsTab.GENERAL) }
     if (selectedTab.section == ServerSection.SETTINGS) settingsTab = selectedTab
 
@@ -83,43 +82,69 @@ fun ServerScreen(component: ServerComponent) {
     ) {
         ServerHeader(component)
         Spacer(Modifier.height(Spacing.medium))
-        TabList(
-            sections,
-            selectedTab.section,
-            { section ->
-                component.selectTab(
-                    when (section) {
-                        ServerSection.OVERVIEW -> ServerDetailsTab.INFO
-                        ServerSection.SETTINGS -> settingsTab
-                        ServerSection.TABLES -> ServerDetailsTab.TABLES
-                        ServerSection.CONFIG_FILES -> ServerDetailsTab.CONFIG_EDITOR
-                    },
-                )
-            },
-            Modifier.fillMaxWidth(),
-        )
+        ServerTabs(component, selectedTab, settingsTab)
         CompositionLocalProvider(LocalContentToEdge provides !model.isDirty()) {
-            Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(Spacing.medium)) {
-                if (selectedTab.section == ServerSection.SETTINGS) {
-                    SettingsNav(selectedTab, component::selectTab) { optionSearchOpen = true }
-                }
-                // Tables brings its own side list, which has to reach the tab line.
-                val top = if (selectedTab.section == ServerSection.TABLES) 0.dp else Spacing.medium
-                Column(
-                    modifier =
-                        Modifier
-                            .weight(1f)
-                            .padding(top = top)
-                            .onGloballyPositioned {
-                                optionSearchNavigation.viewportTop = it.positionInRoot().y.toInt()
-                            },
-                    verticalArrangement = Arrangement.spacedBy(Spacing.small),
-                ) {
-                    ServerActiveTabBody(component, model, error, selectedTab, uiSchema, optionSearchNavigation)
-                }
+            ServerBody(component, model, error, selectedTab, uiSchema, optionSearchNavigation, Modifier.weight(1f)) {
+                optionSearchOpen = true
             }
         }
         ServerSaveBar(component)
+    }
+}
+
+@Composable
+private fun ServerTabs(
+    component: ServerComponent,
+    selectedTab: ServerDetailsTab,
+    settingsTab: ServerDetailsTab,
+) {
+    TabList(
+        ServerSection.entries.map { Option(it, stringResource(it.title)) },
+        selectedTab.section,
+        { section ->
+            component.selectTab(
+                when (section) {
+                    ServerSection.OVERVIEW -> ServerDetailsTab.INFO
+                    ServerSection.SETTINGS -> settingsTab
+                    ServerSection.TABLES -> ServerDetailsTab.TABLES
+                    ServerSection.CONFIG_FILES -> ServerDetailsTab.CONFIG_EDITOR
+                },
+            )
+        },
+        Modifier.fillMaxWidth(),
+    )
+}
+
+/** The side list of the settings, and what the chosen tab shows. */
+@Composable
+private fun ServerBody(
+    component: ServerComponent,
+    model: ServerModel,
+    error: String?,
+    selectedTab: ServerDetailsTab,
+    uiSchema: ServerConfigUiSchemaDto,
+    optionSearchNavigation: OptionSearchNavigation,
+    modifier: Modifier,
+    onSearch: () -> Unit,
+) {
+    Row(modifier, horizontalArrangement = Arrangement.spacedBy(Spacing.medium)) {
+        if (selectedTab.section == ServerSection.SETTINGS) {
+            SettingsNav(selectedTab, component::selectTab, onSearch)
+        }
+        // Tables brings its own side list, which has to reach the tab line.
+        val top = if (selectedTab.section == ServerSection.TABLES) 0.dp else Spacing.medium
+        Column(
+            modifier =
+                Modifier
+                    .weight(1f)
+                    .padding(top = top)
+                    .onGloballyPositioned {
+                        optionSearchNavigation.viewportTop = it.positionInRoot().y.toInt()
+                    },
+            verticalArrangement = Arrangement.spacedBy(Spacing.small),
+        ) {
+            ServerActiveTabBody(component, model, error, selectedTab, uiSchema, optionSearchNavigation)
+        }
     }
 }
 

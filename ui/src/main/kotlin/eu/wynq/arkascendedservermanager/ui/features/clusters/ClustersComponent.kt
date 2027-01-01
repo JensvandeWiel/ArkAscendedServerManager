@@ -28,10 +28,6 @@ import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
-import java.awt.Desktop
-import java.awt.Toolkit
-import java.awt.datatransfer.StringSelection
-import java.io.File
 import kotlin.uuid.ExperimentalUuidApi
 
 class ClustersComponent(
@@ -51,6 +47,8 @@ class ClustersComponent(
     val clusters = clustersService.clusters
     val servers = serversService.servers
 
+    val members = ClusterMembers(clustersService, serversService, serverInfoService) { dataPath }
+
     /** Where cluster data is kept: ARK gets the manager's data path. */
     val dataPath: String get() =
         settingsService.settings.value
@@ -65,9 +63,8 @@ class ClustersComponent(
 
     fun select(clusterId: String) = _model.update { it.copy(selected = clusterId) }
 
-    fun onNewClicked() = _model.update { it.copy(naming = ClusterNaming()) }
-
-    fun onRenameClicked(cluster: ClusterSummaryDto) = _model.update { it.copy(naming = ClusterNaming(cluster)) }
+    /** Asks for the name of [cluster], or of a new one. */
+    fun onNameClicked(cluster: ClusterSummaryDto? = null) = _model.update { it.copy(naming = ClusterNaming(cluster)) }
 
     fun onNamingDismissed() = _model.update { it.copy(naming = null) }
 
@@ -89,39 +86,6 @@ class ClustersComponent(
                 clustersService.renameCluster(it.id, name)
                 select(it.id)
             }.onFailure { cause -> showError(cause) { Res.string.clusters_error_create_failed to it } }
-    }
-
-    fun addServer(
-        cluster: ClusterSummaryDto,
-        server: Server,
-    ) {
-        val found = clustersService.findCluster(cluster.id) ?: return
-        val administration = server.settings.administration.copy(clusterId = cluster.id, clusterDirOverride = dataPath)
-        move(server.copy(cluster = found, settings = server.settings.copy(administration = administration)))
-    }
-
-    fun removeServer(server: Server) {
-        val administration = server.settings.administration.copy(clusterId = null, clusterDirOverride = null)
-        move(server.copy(cluster = null, settings = server.settings.copy(administration = administration)))
-    }
-
-    private fun move(server: Server) {
-        if (serversService.updateServer(server).isFailure) return
-        clustersService.loadClusters()
-        serverInfoService.createStartupScript(server).onFailure {
-            logger.error(it) { "Failed to create startup script for ${server.profileName} (${server.id})" }
-            ToastBannerManager.show(ToastBannerType.ERROR, "${server.profileName}: ${it.message}")
-        }
-    }
-
-    fun copy(text: String) {
-        runCatching { Toolkit.getDefaultToolkit().systemClipboard.setContents(StringSelection(text), null) }
-            .onFailure { logger.warn(it) { "Failed to copy to the clipboard" } }
-    }
-
-    fun openDataPath() {
-        runCatching { Desktop.getDesktop().open(File(dataPath)) }
-            .onFailure { logger.warn(it) { "Failed to open $dataPath" } }
     }
 
     fun onDeleteClusterClicked(cluster: ClusterSummaryDto) {

@@ -159,7 +159,7 @@ class RootComponent(
     fun leaveActivePage(leave: () -> Unit) {
         val page: UnsavedChanges? =
             when (val active = stack.value.active.instance) {
-                is Child.Server -> active.component
+                is Child.Server -> active.component.unsaved
                 is Child.Settings -> active.component
                 else -> null
             }

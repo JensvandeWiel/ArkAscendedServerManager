@@ -119,15 +119,18 @@ private const val FOCUS_DELAY_MS = 250L
 /** Gives the control of the setting that was gone to the focus, so it can be changed straight away. */
 @Composable
 fun Modifier.optionSearchFocus(label: String?): Modifier {
-    val navigation = LocalOptionSearchNavigation.current ?: return this
-    if (label == null || navigation.targetLabel != label) return this
-    if (navigation.targetGroup != null && navigation.targetGroup != LocalOptionSearchGroup.current) return this
+    val navigation = LocalOptionSearchNavigation.current
+    val group = LocalOptionSearchGroup.current
+    val target =
+        navigation?.takeIf {
+            label != null && it.targetLabel == label && (it.targetGroup == null || it.targetGroup == group)
+        } ?: return this
 
     val requester = remember { FocusRequester() }
-    LaunchedEffect(navigation.targetToken) {
-        if (navigation.focusedToken != navigation.targetToken) {
+    LaunchedEffect(target.targetToken) {
+        if (target.focusedToken != target.targetToken) {
             delay(FOCUS_DELAY_MS)
-            navigation.focusedToken = navigation.targetToken
+            target.focusedToken = target.targetToken
             requester.requestFocus()
         }
     }

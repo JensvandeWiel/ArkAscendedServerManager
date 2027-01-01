@@ -38,6 +38,7 @@ import com.rotaros.rui.components.Text
 import com.rotaros.rui.components.TextScale
 import com.rotaros.rui.components.TextVariant
 import com.rotaros.rui.theme.ControlSize
+import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.ui.components.DataTable
 import eu.wynq.arkascendedservermanager.ui.components.DataTableColumn
 import eu.wynq.arkascendedservermanager.ui.components.FormFloatSliderField
@@ -138,21 +139,33 @@ private fun MapFields(component: ServerComponent) {
             allowNone = false,
         )
     } else {
-        FormTextField(
-            value = map,
-            onValueChange = setMap,
-            label = stringResource(Res.string.server_details_map_label),
-            hint = stringResource(Res.string.server_details_map_hint),
-            error = !server.settings.administration.validateMap(),
-        )
-        FormTextField(
-            value = mapMod?.toString().orEmpty(),
-            onValueChange = { next -> setMapMod(next.trim().toIntOrNull()?.takeIf { it > 0 }) },
-            label = stringResource(Res.string.server_details_active_map_mod_label),
-            hint = stringResource(Res.string.server_details_active_map_mod_hint),
-            error = !server.gameUserSettings.serverSettings.validateActiveMapMod(),
-        )
+        ModdedMapFields(server, setMap, setMapMod)
     }
+}
+
+@Composable
+private fun ModdedMapFields(
+    server: Server,
+    setMap: (String) -> Unit,
+    setMapMod: (Int?) -> Unit,
+) {
+    FormTextField(
+        value = server.settings.administration.map,
+        onValueChange = setMap,
+        label = stringResource(Res.string.server_details_map_label),
+        hint = stringResource(Res.string.server_details_map_hint),
+        error = !server.settings.administration.validateMap(),
+    )
+    FormTextField(
+        value =
+            server.gameUserSettings.serverSettings.activeMapMod
+                ?.toString()
+                .orEmpty(),
+        onValueChange = { next -> setMapMod(next.trim().toIntOrNull()?.takeIf { it > 0 }) },
+        label = stringResource(Res.string.server_details_active_map_mod_label),
+        hint = stringResource(Res.string.server_details_active_map_mod_hint),
+        error = !server.gameUserSettings.serverSettings.validateActiveMapMod(),
+    )
 }
 
 /** The mods in order of priority; `-mods=` on the launch line follows this list. */
@@ -173,22 +186,30 @@ private fun ModList(component: ServerComponent) {
     Column(Modifier.optionSearchAnchor(label), verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
         SectionHeader(label)
         Text(stringResource(Res.string.server_details_mods_hint), variant = TextVariant.Muted)
-        DataTable(
-            columns =
-                listOf(
-                    DataTableColumn<Int>(stringResource(Res.string.server_details_mods_priority), 1f) { index, _ ->
-                        Text("${index + 1}", variant = TextVariant.Muted)
-                    },
-                    DataTableColumn(stringResource(Res.string.server_details_mods_id), MOD_ID_WEIGHT) { _, mod ->
-                        Text(mod.toString(), scale = TextScale.Sm)
-                    },
-                ),
-            rows = mods,
-            emptyText = stringResource(Res.string.server_details_mods_empty),
-            onRowsChange = setMods,
-        )
+        ModTable(mods, setMods)
         AddMod { added -> setMods((mods + added).distinct()) }
     }
+}
+
+@Composable
+private fun ModTable(
+    mods: List<Int>,
+    setMods: (List<Int>) -> Unit,
+) {
+    DataTable(
+        columns =
+            listOf(
+                DataTableColumn<Int>(stringResource(Res.string.server_details_mods_priority), 1f) { index, _ ->
+                    Text("${index + 1}", variant = TextVariant.Muted)
+                },
+                DataTableColumn(stringResource(Res.string.server_details_mods_id), MOD_ID_WEIGHT) { _, mod ->
+                    Text(mod.toString(), scale = TextScale.Sm)
+                },
+            ),
+        rows = mods,
+        emptyText = stringResource(Res.string.server_details_mods_empty),
+        onRowsChange = setMods,
+    )
 }
 
 @Composable

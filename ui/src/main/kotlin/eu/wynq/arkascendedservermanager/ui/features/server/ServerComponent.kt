@@ -80,8 +80,7 @@ class ServerComponent(
     private val onShowServers: () -> Unit = {},
     private val onShowServer: (Uuid) -> Unit = {},
 ) : ComponentContext by componentContext,
-    KoinComponent,
-    UnsavedChanges {
+    KoinComponent {
     private val logger = KotlinLogging.logger {}
     private val appScope: CoroutineScope by inject()
     private val serversService: ServersService by inject()
@@ -209,17 +208,22 @@ class ServerComponent(
         }
     }
 
-    override val unsavedTitle: String get() =
-        _model.value.initialServer
-            ?.profileName
-            .orEmpty()
-    override val canSaveChanges: Boolean get() = _model.value.canSave()
+    val unsaved: UnsavedChanges =
+        object : UnsavedChanges {
+            override val unsavedTitle: String get() =
+                _model.value.initialServer
+                    ?.profileName
+                    .orEmpty()
+            override val canSaveChanges: Boolean get() = _model.value.canSave()
 
-    override fun hasUnsavedChanges() = _model.value.isDirty()
+            override fun hasUnsavedChanges() = _model.value.isDirty()
 
-    override fun saveChanges() = saveServer()
+            override fun saveChanges() = saveServer()
 
-    override fun discardChanges() {
+            override fun discardChanges() = this@ServerComponent.discardChanges()
+        }
+
+    fun discardChanges() {
         _model.update { it.copy(server = it.initialServer, drafts = emptyMap()) }
     }
 

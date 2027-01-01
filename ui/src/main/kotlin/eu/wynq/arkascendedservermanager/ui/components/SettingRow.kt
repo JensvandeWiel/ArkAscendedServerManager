@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -26,14 +25,6 @@ import com.rotaros.rui.icons.RuiIcons
 import com.rotaros.rui.theme.ControlSize
 import com.rotaros.rui.theme.RuiTheme
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
-
-/** Offered under a setting that differs from its default. */
-data class SettingReset(
-    val label: String,
-    val reset: () -> Unit,
-)
-
-val LocalSettingReset = compositionLocalOf<SettingReset?> { null }
 
 /** One setting: what it is on the left, its control on the right. */
 @Composable

@@ -94,7 +94,7 @@ fun ClustersScreen(component: ClustersComponent) {
 
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
         PageHeader(stringResource(Res.string.clusters_title)) {
-            Button(new, component::onNewClicked, variant = ButtonVariant.Accent, size = ControlSize.Sm)
+            Button(new, { component.onNameClicked() }, variant = ButtonVariant.Accent, size = ControlSize.Sm)
         }
         if (selected == null) {
             Text(stringResource(Res.string.clusters_empty_description), variant = TextVariant.Muted)
@@ -144,7 +144,7 @@ private fun ClusterDetail(
             Heading(cluster.name, Modifier.weight(1f), HeadingScale.Md)
             Button(
                 rename,
-                { component.onRenameClicked(cluster) },
+                { component.onNameClicked(cluster) },
                 variant = ButtonVariant.Outline,
                 size = ControlSize.Sm,
             )
@@ -177,14 +177,21 @@ private fun ClusterFacts(
             title = cluster.id,
             start = { name(id) },
             end = {
-                Button(copy, { component.copy(cluster.id) }, variant = ButtonVariant.Ghost, size = ControlSize.Sm)
+                Button(copy, { copyToClipboard(cluster.id) }, variant = ButtonVariant.Ghost, size = ControlSize.Sm)
             },
         )
         ListItem(
             title = component.dataPath,
             start = { name(data) },
             divider = false,
-            end = { Button(open, component::openDataPath, variant = ButtonVariant.Ghost, size = ControlSize.Sm) },
+            end = {
+                Button(
+                    open,
+                    { openFolder(component.dataPath) },
+                    variant = ButtonVariant.Ghost,
+                    size = ControlSize.Sm,
+                )
+            },
         )
     }
 }
@@ -216,7 +223,7 @@ private fun Members(
                 )
             },
         ) {
-            others.forEach { server -> AddServerItem(server) { component.addServer(cluster, server) } }
+            others.forEach { server -> AddServerItem(server) { component.members.add(cluster, server) } }
         }
     }
     if (members.isEmpty()) {
@@ -258,7 +265,7 @@ private fun MemberRow(
         end = {
             Button(
                 remove,
-                { component.removeServer(server) },
+                { component.members.remove(server) },
                 variant = ButtonVariant.Ghost,
                 size = ControlSize.Sm,
             )
