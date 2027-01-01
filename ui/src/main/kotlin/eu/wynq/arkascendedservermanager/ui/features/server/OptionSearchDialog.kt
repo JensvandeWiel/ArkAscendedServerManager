@@ -12,6 +12,7 @@ import arkascendedservermanager.ui.generated.resources.server_details_find_setti
 import arkascendedservermanager.ui.generated.resources.server_details_find_settings_empty
 import arkascendedservermanager.ui.generated.resources.server_details_find_settings_search_label
 import arkascendedservermanager.ui.generated.resources.server_details_find_settings_title
+import arkascendedservermanager.ui.generated.resources.settings_changed
 import com.rotaros.rui.components.Button
 import com.rotaros.rui.components.ButtonVariant
 import com.rotaros.rui.components.ListItem
@@ -31,6 +32,7 @@ fun OptionSearchDialog(
     onSelect: (OptionSearchEntry) -> Unit,
     onDismiss: () -> Unit,
     currentValue: (OptionSearchEntry) -> String? = { null },
+    isChanged: (OptionSearchEntry) -> Boolean = { false },
 ) {
     var query by remember { mutableStateOf("") }
     val categories = settingsGroups.flatMap { it.categories }.associate { (tab, title) -> tab to stringResource(title) }
@@ -41,9 +43,12 @@ fun OptionSearchDialog(
     val stateLabels = powerEventStates.associateWith { getPowerStateLabel(it) }
     val entries = remember(uiSchema, stateLabels) { buildOptionSearchEntries(uiSchema, stateLabels) }
     val filtered =
-        remember(query, tabLabels, entries) {
-            filterOptionSearchEntries(query, entries, tabLabels)
+        remember(query, tabLabels, entries, isChanged) {
+            // Before anything is typed, the list starts with what this server changed.
+            val ordered = if (query.isBlank()) entries.sortedByDescending(isChanged) else entries
+            filterOptionSearchEntries(query, ordered, tabLabels)
         }
+    val changed = stringResource(Res.string.settings_changed)
     SearchDialog(
         title = stringResource(Res.string.server_details_find_settings_title),
         query = query,
@@ -66,7 +71,11 @@ fun OptionSearchDialog(
                 onClick = { onSelect(entry) },
                 end = {
                     val where = tabLabels[entry.tab] ?: entry.tab.name
-                    Text(listOfNotNull(currentValue(entry), where).joinToString(" · "), variant = TextVariant.Muted)
+                    val mark = changed.takeIf { isChanged(entry) }
+                    Text(
+                        listOfNotNull(mark, currentValue(entry), where).joinToString(" · "),
+                        variant = TextVariant.Muted,
+                    )
                 },
             )
         }

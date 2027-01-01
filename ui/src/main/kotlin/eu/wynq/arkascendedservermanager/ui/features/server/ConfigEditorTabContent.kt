@@ -1,6 +1,7 @@
 package eu.wynq.arkascendedservermanager.ui.features.server
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -59,24 +60,27 @@ fun ConfigEditorTabContent(component: ServerComponent) {
     val draft = model.draft(file)
 
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
-        SegmentedControl(
-            listOf(Option(IniFile.GAME, gameLabel), Option(IniFile.GAME_USER_SETTINGS, userLabel)),
-            file,
-            { file = it },
-            label,
-            hideLabel = true,
-            size = ControlSize.Sm,
-        )
-        CodeEditor(
-            value = draft?.text ?: written,
-            onValueChange = { component.editIni(file, it) },
-            label = label,
-            modifier = Modifier.weight(1f).fillMaxWidth(),
-            hideLabel = true,
-            grammar = IniGrammar,
-            // The editor marks the lines that differ from the saved text.
-            compareTo = original,
-        )
+        // The editor has no room for controls of ours in its top line, so the file switch is laid over its start.
+        Box(Modifier.weight(1f).fillMaxWidth()) {
+            CodeEditor(
+                value = draft?.text ?: written,
+                onValueChange = { component.editIni(file, it) },
+                label = label,
+                modifier = Modifier.fillMaxSize(),
+                hideLabel = true,
+                grammar = IniGrammar,
+                // The editor marks the lines that differ from the saved text.
+                compareTo = original,
+            )
+            SegmentedControl(
+                listOf(Option(IniFile.GAME, gameLabel), Option(IniFile.GAME_USER_SETTINGS, userLabel)),
+                file,
+                { file = it },
+                label,
+                hideLabel = true,
+                size = ControlSize.Xs,
+            )
+        }
         draft?.error?.let { Message(it, tone = Tone.Error) }
         Message(stringResource(Res.string.config_editor_warning_text), tone = Tone.Warning)
     }

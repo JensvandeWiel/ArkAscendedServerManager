@@ -8,8 +8,11 @@ import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.appapi.server.ServerOptionAccess
 import eu.wynq.arkascendedservermanager.appapi.server.Settings
 import eu.wynq.arkascendedservermanager.appcore.ResourceServerConfigUiService
+import eu.wynq.arkascendedservermanager.ui.features.server.search.OptionSearchEntry
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
@@ -46,5 +49,29 @@ class ChangedOptionsTest {
                 .map { it.id },
         )
         assertEquals(emptySet(), changedFieldIds(server, listOf(world)))
+    }
+
+    @Test
+    fun `a search knows which settings were changed`() {
+        val taming =
+            world.sections
+                .first()
+                .fields
+                .first()
+        val edited = ServerOptionAccess.writeValue(server, taming.file, taming.section, taming.field, 3f)
+        val changed = changedSettings(edited, ResourceServerConfigUiService.schema)
+
+        assertTrue(changed(OptionSearchEntry(ServerDetailsTab.ENVIRONMENT, taming.label)))
+        assertFalse(
+            changed(
+                OptionSearchEntry(
+                    ServerDetailsTab.ENVIRONMENT,
+                    world.sections
+                        .first()
+                        .fields[1]
+                        .label,
+                ),
+            ),
+        )
     }
 }

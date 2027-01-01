@@ -46,4 +46,5 @@
     <string name="leave_message_format">%1$s has unsaved changes.</string>
     <string name="save_bar_invalid_in">Fix the invalid values under %1$s to save</string>
     <string name="show_passwords">Show passwords</string>
+    <string name="settings_changed">Changed</string>
 </resources>

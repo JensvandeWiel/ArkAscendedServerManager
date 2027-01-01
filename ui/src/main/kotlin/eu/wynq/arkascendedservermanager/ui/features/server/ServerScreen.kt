@@ -139,6 +139,7 @@ private fun ServerDialogs(
             },
             onDismiss = onDismissSearch,
             currentValue = currentValues(model.server, schema),
+            isChanged = changedSettings(model.server, schema),
         )
     }
 }

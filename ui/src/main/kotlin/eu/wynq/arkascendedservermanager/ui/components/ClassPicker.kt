@@ -54,7 +54,6 @@ fun ClassNameCell(
         label = title,
         modifier = modifier.fillMaxWidth(),
         hideLabel = true,
-        error = if (value.isBlank()) stringResource(Res.string.server_details_tables_class_required) else null,
     ) {
         Input(
             value = text,
@@ -65,6 +64,7 @@ fun ClassNameCell(
             label = title,
             modifier = Modifier.weight(1f),
             hideLabel = true,
+            placeholder = stringResource(Res.string.server_details_tables_class_required),
             size = ControlSize.Sm,
         )
         IconButton(

@@ -8,8 +8,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import arkascendedservermanager.ui.generated.resources.Res
@@ -39,12 +39,14 @@ import com.rotaros.rui.components.Heading
 import com.rotaros.rui.components.HeadingScale
 import com.rotaros.rui.components.Option
 import com.rotaros.rui.components.Orientation
+import com.rotaros.rui.components.ScrollArea
 import com.rotaros.rui.components.TabList
 import com.rotaros.rui.components.TabsVariant
 import com.rotaros.rui.components.Text
 import com.rotaros.rui.components.TextScale
 import com.rotaros.rui.components.TextVariant
 import com.rotaros.rui.theme.ControlSize
+import com.rotaros.rui.theme.ScrollbarVisibility
 import com.rotaros.rui.theme.rem
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 import org.jetbrains.compose.resources.StringResource
@@ -112,12 +114,15 @@ internal fun SettingsNav(
     onSelect: (ServerDetailsTab) -> Unit,
     onSearch: () -> Unit,
 ) {
+    val scroll = rememberScrollState()
+    // The last group is below the fold in a low window.
+    LaunchedEffect(selected) {
+        if (settingsGroups.last().categories.any { it.first == selected }) scroll.animateScrollTo(scroll.maxValue)
+    }
+
     Column(
-        Modifier
-            .width(rem(NAV_WIDTH))
-            .fillMaxHeight()
-            .verticalScroll(rememberScrollState()),
-        verticalArrangement = Arrangement.spacedBy(Spacing.extraSmall),
+        Modifier.width(rem(NAV_WIDTH)).fillMaxHeight(),
+        verticalArrangement = Arrangement.spacedBy(Spacing.small),
     ) {
         Button(
             stringResource(Res.string.server_details_find_settings),
@@ -126,21 +131,28 @@ internal fun SettingsNav(
             size = ControlSize.Sm,
             fullWidth = true,
         )
-        settingsGroups.forEach { group ->
-            Text(
-                stringResource(group.title).uppercase(),
-                Modifier.padding(top = Spacing.small, start = Spacing.small),
-                scale = TextScale.Sm,
-                variant = TextVariant.Muted,
-            )
-            TabList(
-                group.categories.map { (tab, title) -> Option(tab, stringResource(title)) },
-                selected,
-                onSelect,
-                Modifier.fillMaxWidth(),
-                orientation = Orientation.Vertical,
-                variant = TabsVariant.Ghost,
-            )
+        ScrollArea(Modifier.weight(1f), scrollbar = ScrollbarVisibility.Always, vertical = scroll) {
+            Column(
+                Modifier.padding(end = Spacing.medium),
+                verticalArrangement = Arrangement.spacedBy(Spacing.extraSmall),
+            ) {
+                settingsGroups.forEach { group ->
+                    Text(
+                        stringResource(group.title).uppercase(),
+                        Modifier.padding(top = Spacing.small, start = Spacing.small),
+                        scale = TextScale.Sm,
+                        variant = TextVariant.Muted,
+                    )
+                    TabList(
+                        group.categories.map { (tab, title) -> Option(tab, stringResource(title)) },
+                        selected,
+                        onSelect,
+                        Modifier.fillMaxWidth(),
+                        orientation = Orientation.Vertical,
+                        variant = TabsVariant.Ghost,
+                    )
+                }
+            }
         }
     }
 }

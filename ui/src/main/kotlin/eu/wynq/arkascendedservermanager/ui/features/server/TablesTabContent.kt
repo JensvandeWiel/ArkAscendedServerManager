@@ -11,8 +11,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -62,6 +60,7 @@ import com.rotaros.rui.components.TabsVariant
 import com.rotaros.rui.components.Text
 import com.rotaros.rui.components.TextVariant
 import com.rotaros.rui.theme.ControlSize
+import com.rotaros.rui.theme.ScrollbarVisibility
 import com.rotaros.rui.theme.rem
 import eu.wynq.arkascendedservermanager.appapi.CatalogApi
 import eu.wynq.arkascendedservermanager.appapi.ini.Game
@@ -592,7 +591,7 @@ private fun TableNav(
         }
 
     Column(
-        Modifier.width(rem(NAV_WIDTH)).fillMaxHeight().verticalScroll(rememberScrollState()),
+        Modifier.width(rem(NAV_WIDTH)).fillMaxHeight(),
         verticalArrangement = Arrangement.spacedBy(Spacing.small),
     ) {
         Input(
@@ -604,27 +603,35 @@ private fun TableNav(
             placeholder = filterLabel,
             size = ControlSize.Sm,
         )
-        listOf(false, true).forEach { experimental ->
-            val shown =
-                tables.indices.filter {
-                    tables[it].experimental == experimental && options[it].first.contains(filter, ignoreCase = true)
+        ScrollArea(Modifier.weight(1f), scrollbar = ScrollbarVisibility.Always) {
+            Column(
+                Modifier.padding(end = Spacing.medium),
+                verticalArrangement = Arrangement.spacedBy(Spacing.small),
+            ) {
+                listOf(false, true).forEach { experimental ->
+                    val shown =
+                        tables.indices.filter {
+                            tables[it].experimental == experimental &&
+                                options[it].first.contains(filter, ignoreCase = true)
+                        }
+                    if (shown.isEmpty()) return@forEach
+                    if (experimental) {
+                        Text(
+                            stringResource(Res.string.server_details_tables_experimental_header).uppercase(),
+                            Modifier.padding(start = Spacing.small, top = Spacing.small),
+                            variant = TextVariant.Muted,
+                        )
+                    }
+                    TabList(
+                        shown.map { Option(it, options[it].second) },
+                        selected,
+                        onSelect,
+                        Modifier.fillMaxWidth(),
+                        orientation = Orientation.Vertical,
+                        variant = TabsVariant.Ghost,
+                    )
                 }
-            if (shown.isEmpty()) return@forEach
-            if (experimental) {
-                Text(
-                    stringResource(Res.string.server_details_tables_experimental_header).uppercase(),
-                    Modifier.padding(start = Spacing.small, top = Spacing.small),
-                    variant = TextVariant.Muted,
-                )
             }
-            TabList(
-                shown.map { Option(it, options[it].second) },
-                selected,
-                onSelect,
-                Modifier.fillMaxWidth(),
-                orientation = Orientation.Vertical,
-                variant = TabsVariant.Ghost,
-            )
         }
     }
 }

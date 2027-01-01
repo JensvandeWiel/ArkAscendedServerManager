@@ -27,3 +27,18 @@ internal fun currentValues(
         }
     }
 }
+
+/** Whether a search result is set to something other than ARK's default. */
+internal fun changedSettings(
+    server: Server?,
+    schema: ServerConfigUiSchemaDto,
+): (OptionSearchEntry) -> Boolean {
+    val fields =
+        schema.tabs
+            .flatMap { tab -> tab.sections.flatMap { it.fields }.map { (tab.id to it.label) to it } }
+            .toMap()
+    return { entry ->
+        val field = fields[entry.tab.name to entry.label].takeIf { entry.group == null }
+        server != null && field != null && isFieldChanged(server, field)
+    }
+}
