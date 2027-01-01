@@ -81,7 +81,6 @@ internal fun TableCheckbox(
         checked = checked,
         onCheckedChange = onCheckedChange,
         label = "",
-        smallCheckbox = true,
     )
 }
 

@@ -20,4 +20,5 @@
     <string name="action_clone_server">Clone server</string>
     <string name="action_validate_server">Validate</string>
     <string name="action_refresh_info">Refresh info</string>
+    <string name="action_browse">Browse</string>
 </resources>
