@@ -3,14 +3,6 @@
 package eu.wynq.arkascendedservermanager.ui
 
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -21,27 +13,26 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.awt.ComposeWindow
+import androidx.compose.ui.awt.LocalAwtWindow
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.ApplicationScope
 import androidx.compose.ui.window.WindowState
 import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
 import arkascendedservermanager.ui.generated.resources.Res
 import arkascendedservermanager.ui.generated.resources.aasm
 import arkascendedservermanager.ui.generated.resources.app_name
-import arkascendedservermanager.ui.generated.resources.app_short_name
 import arkascendedservermanager.ui.generated.resources.startup_step_checking_updates
 import arkascendedservermanager.ui.generated.resources.startup_step_preparing
 import com.arkivanov.decompose.extensions.compose.lifecycle.LifecycleController
 import com.arkivanov.essenty.lifecycle.LifecycleRegistry
+import com.rotaros.rui.components.LocalToaster
+import com.rotaros.rui.components.Toaster
+import com.rotaros.rui.window.RuiWindow
 import dev.nucleusframework.updater.NucleusUpdater
 import dev.nucleusframework.updater.UpdateResult
-import dev.nucleusframework.window.jewel.JewelDecoratedWindow
-import dev.nucleusframework.window.jewel.JewelTitleBar
 import eu.wynq.arkascendedservermanager.appapi.CatalogApi
 import eu.wynq.arkascendedservermanager.appapi.ClustersApi
 import eu.wynq.arkascendedservermanager.appapi.InstallCoordinator
@@ -72,6 +63,7 @@ import eu.wynq.arkascendedservermanager.ui.features.root.RootScreen
 import eu.wynq.arkascendedservermanager.ui.helpers.AppBuildInfo
 import eu.wynq.arkascendedservermanager.ui.helpers.UpdateChannelStore
 import eu.wynq.arkascendedservermanager.ui.notifications.DomainEventUiBridge
+import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerManager
 import eu.wynq.arkascendedservermanager.ui.startup.DownloadingUpdateDialog
 import eu.wynq.arkascendedservermanager.ui.startup.StartupErrorDialog
 import eu.wynq.arkascendedservermanager.ui.startup.StartupProgressDialog
@@ -83,7 +75,7 @@ import eu.wynq.arkascendedservermanager.ui.startup.checkForUpdates
 import eu.wynq.arkascendedservermanager.ui.startup.parseUpdaterModeOverride
 import eu.wynq.arkascendedservermanager.ui.startup.runStartupSequence
 import eu.wynq.arkascendedservermanager.ui.startup.startupLogger
-import eu.wynq.arkascendedservermanager.ui.theme.ThemeUtils
+import eu.wynq.arkascendedservermanager.ui.theme.AasmTheme
 import eu.wynq.arkascendedservermanager.ui.theme.ThemeUtils.buildComponentStyling
 import eu.wynq.arkascendedservermanager.ui.theme.ThemeUtils.buildThemeDefinition
 import kotlinx.coroutines.CoroutineExceptionHandler
@@ -94,48 +86,36 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.jewel.foundation.theme.JewelTheme
 import org.jetbrains.jewel.intui.standalone.theme.IntUiTheme
-import org.jetbrains.jewel.ui.component.Text
-import org.jetbrains.jewel.window.newFullscreenControls
 import org.koin.compose.KoinApplication
 import org.koin.dsl.koinConfiguration
 import org.koin.dsl.module
 
 val LocalAppWindow = staticCompositionLocalOf<ComposeWindow?> { null }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
-private fun ApplicationScope.MainWindow(
+private fun MainWindow(
     windowState: WindowState,
     rootComponent: RootComponent,
     exitApplication: () -> Unit,
 ) {
-    JewelDecoratedWindow(
-        state = windowState,
+    RuiWindow(
         onCloseRequest = { exitApplication() },
-        title = stringResource(Res.string.app_short_name),
+        title = stringResource(Res.string.app_name),
+        state = windowState,
         icon = painterResource(Res.drawable.aasm),
+        // Below 48rem AppShell turns into its phone layout.
+        minimumSize = DpSize(900.dp, 600.dp),
+        notifications = false,
     ) {
+        val window = LocalAwtWindow.current as? ComposeWindow
         CompositionLocalProvider(LocalAppWindow provides window) {
-            Column(Modifier.fillMaxSize().background(JewelTheme.globalColors.panelBackground)) {
-                JewelTitleBar(
-                    Modifier.newFullscreenControls(),
-                    gradientStartColor = ThemeUtils.titleBarGradientColor(),
-                ) {
-                    Row(
-                        Modifier.align(Alignment.Start).padding(start = 8.dp),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Image(
-                            painterResource(Res.drawable.aasm),
-                            contentDescription = null,
-                            modifier = Modifier.size(30.dp),
-                        )
-                        Text(stringResource(Res.string.app_name))
-                    }
+            AasmTheme {
+                CompositionLocalProvider(LocalToaster provides ToastBannerManager.toaster) {
+                    RootScreen(rootComponent)
+                    Toaster(ToastBannerManager.toaster)
                 }
-                RootScreen(rootComponent)
             }
         }
     }
@@ -187,7 +167,7 @@ private suspend fun resolveInitialStartupState(
 }
 
 @Composable
-private fun ApplicationScope.ReadyAppContent(
+private fun ReadyAppContent(
     lifecycle: LifecycleRegistry,
     windowState: WindowState,
     rootComponent: RootComponent,
@@ -270,7 +250,7 @@ fun main() {
 
     application {
         val lifecycle = remember { LifecycleRegistry() }
-        val windowState = rememberWindowState(size = DpSize(1000.dp, 800.dp))
+        val windowState = rememberWindowState(size = DpSize(1200.dp, 840.dp))
         val updateChannel = remember { UpdateChannelStore.current() }
         val updater = remember(updateChannel) { buildUpdater(updateChannel) }
         val updaterModeOverride = remember { parseUpdaterModeOverride() }
