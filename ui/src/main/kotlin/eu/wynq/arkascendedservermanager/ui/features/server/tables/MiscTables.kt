@@ -26,6 +26,11 @@ import arkascendedservermanager.ui.generated.resources.server_details_tables_lev
 import arkascendedservermanager.ui.generated.resources.server_details_tables_level_engram_points_label
 import arkascendedservermanager.ui.generated.resources.server_details_tables_teleports_hint
 import arkascendedservermanager.ui.generated.resources.server_details_tables_teleports_label
+import com.rotaros.rui.components.Button
+import com.rotaros.rui.components.ButtonVariant
+import com.rotaros.rui.components.Text
+import com.rotaros.rui.components.TextVariant
+import com.rotaros.rui.theme.ControlSize
 import eu.wynq.arkascendedservermanager.appapi.catalog.CatalogEntry
 import eu.wynq.arkascendedservermanager.appapi.ini.tables.TeleportEntry
 import eu.wynq.arkascendedservermanager.ui.components.ClassNameCell
@@ -33,9 +38,6 @@ import eu.wynq.arkascendedservermanager.ui.components.DataTable
 import eu.wynq.arkascendedservermanager.ui.components.DataTableColumn
 import eu.wynq.arkascendedservermanager.ui.components.FormTextField
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.jewel.ui.component.DefaultButton
-import org.jetbrains.jewel.ui.component.InfoText
-import org.jetbrains.jewel.ui.component.Text
 
 @Composable
 internal fun TeleportTable(
@@ -84,10 +86,10 @@ internal fun TeleportTable(
         },
     )
     Column(Modifier.padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        DefaultButton(onClick = { onChange(rows + TeleportEntry()) }) {
-            Text(stringResource(Res.string.server_details_tables_add_row))
-        }
-        InfoText(stringResource(Res.string.server_details_tables_teleports_hint))
+        Button(stringResource(Res.string.server_details_tables_add_row), {
+            onChange(rows + TeleportEntry())
+        }, variant = ButtonVariant.Accent, size = ControlSize.Sm)
+        Text(stringResource(Res.string.server_details_tables_teleports_hint), variant = TextVariant.Muted)
     }
 }
 
@@ -153,10 +155,10 @@ internal fun IntValueTable(
         rowError = { row -> row < 0 || rows.count { it == row } > 1 },
     )
     Column(Modifier.padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        DefaultButton(onClick = { onChange(rows + 0) }) {
-            Text(stringResource(Res.string.server_details_tables_add_row))
-        }
-        InfoText(hint)
+        Button(stringResource(Res.string.server_details_tables_add_row), {
+            onChange(rows + 0)
+        }, variant = ButtonVariant.Accent, size = ControlSize.Sm)
+        Text(hint, variant = TextVariant.Muted)
     }
 }
 
@@ -188,9 +190,9 @@ internal fun IntListTable(
         rowError = { it.points < 0 },
     )
     Column(Modifier.padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        DefaultButton(onClick = { onChange(rows + 0) }) {
-            Text(stringResource(Res.string.server_details_tables_add_row))
-        }
-        InfoText(stringResource(Res.string.server_details_tables_level_engram_points_hint))
+        Button(stringResource(Res.string.server_details_tables_add_row), {
+            onChange(rows + 0)
+        }, variant = ButtonVariant.Accent, size = ControlSize.Sm)
+        Text(stringResource(Res.string.server_details_tables_level_engram_points_hint), variant = TextVariant.Muted)
     }
 }

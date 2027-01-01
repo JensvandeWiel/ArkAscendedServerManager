@@ -34,8 +34,11 @@ import arkascendedservermanager.ui.generated.resources.server_details_tables_ver
 import arkascendedservermanager.ui.generated.resources.server_details_tables_wild_damage_label
 import arkascendedservermanager.ui.generated.resources.server_details_tables_wild_resistance_label
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
+import com.rotaros.rui.components.Text
+import com.rotaros.rui.components.TextVariant
 import eu.wynq.arkascendedservermanager.appapi.CatalogApi
 import eu.wynq.arkascendedservermanager.ui.components.LazyOptionList
+import eu.wynq.arkascendedservermanager.ui.components.SectionHeader
 import eu.wynq.arkascendedservermanager.ui.features.server.search.customTabSearchIndex
 import eu.wynq.arkascendedservermanager.ui.features.server.tables.ClassMultiplierTable
 import eu.wynq.arkascendedservermanager.ui.features.server.tables.DinoSpawnWeightTable
@@ -51,9 +54,6 @@ import eu.wynq.arkascendedservermanager.ui.features.server.tables.StackOverrideT
 import eu.wynq.arkascendedservermanager.ui.features.server.tables.StringListTable
 import eu.wynq.arkascendedservermanager.ui.features.server.tables.TeleportTable
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.jewel.ui.component.GroupHeader
-import org.jetbrains.jewel.ui.component.InfoText
-import org.jetbrains.jewel.ui.component.Text
 import org.koin.compose.koinInject
 
 /** Item position of each searchable label key in the list below. */
@@ -107,19 +107,22 @@ fun TablesTabContent(component: ServerComponent) {
     model.server?.run {
         LazyOptionList(searchIndex = searchIndex) {
             item(key = "tables_0") {
-                GroupHeader(stringResource(Res.string.server_details_tables_tab))
+                SectionHeader(stringResource(Res.string.server_details_tables_tab))
             }
             item(key = "tables_1") {
                 Text(stringResource(Res.string.server_details_tables_intro))
             }
             item(key = "tables_2") {
-                InfoText(stringResource(Res.string.server_details_tables_catalog_info, catalog.generatedAt))
+                Text(
+                    stringResource(Res.string.server_details_tables_catalog_info, catalog.generatedAt),
+                    variant = TextVariant.Muted,
+                )
             }
             item(key = "tables_3") {
-                InfoText(stringResource(Res.string.server_details_tables_invalid_row))
+                Text(stringResource(Res.string.server_details_tables_invalid_row), variant = TextVariant.Muted)
             }
             item(key = "tables_4") {
-                GroupHeader(stringResource(Res.string.server_details_tables_verified_header))
+                SectionHeader(stringResource(Res.string.server_details_tables_verified_header))
             }
             item(key = "tables_5") {
                 ClassMultiplierTable(
@@ -199,7 +202,7 @@ fun TablesTabContent(component: ServerComponent) {
                 )
             }
             item(key = "tables_10") {
-                GroupHeader(stringResource(Res.string.server_details_tables_experimental_header))
+                SectionHeader(stringResource(Res.string.server_details_tables_experimental_header))
             }
             item(key = "tables_11") {
                 ClassMultiplierTable(

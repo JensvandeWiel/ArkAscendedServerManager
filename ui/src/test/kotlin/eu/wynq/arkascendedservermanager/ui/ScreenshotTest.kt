@@ -22,6 +22,7 @@ import eu.wynq.arkascendedservermanager.appapi.SettingsApi
 import eu.wynq.arkascendedservermanager.appapi.SettingsDto
 import eu.wynq.arkascendedservermanager.appapi.ini.Game
 import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings
+import eu.wynq.arkascendedservermanager.appapi.ini.tables.ClassMultiplier
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.appapi.server.Settings
 import eu.wynq.arkascendedservermanager.appcore.ResourceCatalogApi
@@ -113,8 +114,20 @@ class ScreenshotTest {
             installationLocation = "C:\\ArkServers\\TheIsland",
             settings = Settings.createForNewServer(),
             gameUserSettings = GameUserSettings.createForNewServer("The Island"),
-            game = Game.createForNewServer(),
+            game = fixtureGame(),
         )
+
+    private fun fixtureGame(): Game {
+        val game = Game.createForNewServer()
+        val rows =
+            listOf(
+                ClassMultiplier(className = "PrimalItemResource_Wood_C", multiplier = 2f),
+                ClassMultiplier(className = "", multiplier = 1f),
+            )
+        return game.copy(
+            shooterGameMode = game.shooterGameMode.copy(harvestResourceItemAmountClassMultipliers = rows),
+        )
+    }
 
     private fun fakeModule(server: Server) =
         module {

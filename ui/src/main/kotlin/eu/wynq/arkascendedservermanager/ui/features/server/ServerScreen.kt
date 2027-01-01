@@ -1,13 +1,9 @@
-@file:OptIn(ExperimentalUuidApi::class, ExperimentalFoundationApi::class)
+@file:OptIn(ExperimentalUuidApi::class)
 
 package eu.wynq.arkascendedservermanager.ui.features.server
 
-import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.TooltipPlacement
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
@@ -18,17 +14,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.isCtrlPressed
 import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import arkascendedservermanager.ui.generated.resources.Res
 import arkascendedservermanager.ui.generated.resources.action_delete_server
@@ -40,31 +34,30 @@ import arkascendedservermanager.ui.generated.resources.server_details_error
 import arkascendedservermanager.ui.generated.resources.server_details_error_format
 import arkascendedservermanager.ui.generated.resources.server_details_find_settings
 import arkascendedservermanager.ui.generated.resources.server_details_not_found
+import arkascendedservermanager.ui.generated.resources.server_details_open_directory
 import arkascendedservermanager.ui.generated.resources.server_details_title
 import arkascendedservermanager.ui.generated.resources.server_details_title_separator
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
+import com.rotaros.rui.components.Button
+import com.rotaros.rui.components.ButtonVariant
+import com.rotaros.rui.components.IconButton
+import com.rotaros.rui.components.Option
+import com.rotaros.rui.components.TabList
+import com.rotaros.rui.components.Text
+import com.rotaros.rui.components.Tooltip
+import com.rotaros.rui.theme.ControlSize
 import eu.wynq.arkascendedservermanager.appapi.ServerConfigUiSchemaDto
 import eu.wynq.arkascendedservermanager.appapi.ServerConfigUiService
 import eu.wynq.arkascendedservermanager.appapi.TabRendererDto
 import eu.wynq.arkascendedservermanager.ui.components.ConfirmationDialog
 import eu.wynq.arkascendedservermanager.ui.components.LocalOptionSearchNavigation
 import eu.wynq.arkascendedservermanager.ui.components.OptionSearchNavigation
+import eu.wynq.arkascendedservermanager.ui.components.PageHeader
+import eu.wynq.arkascendedservermanager.ui.theme.AasmIcons
+import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.jewel.foundation.theme.JewelTheme
-import org.jetbrains.jewel.ui.component.DefaultButton
-import org.jetbrains.jewel.ui.component.IconActionButton
-import org.jetbrains.jewel.ui.component.OutlinedButton
-import org.jetbrains.jewel.ui.component.SimpleTabContent
-import org.jetbrains.jewel.ui.component.TabData
-import org.jetbrains.jewel.ui.component.TabStrip
-import org.jetbrains.jewel.ui.component.Text
-import org.jetbrains.jewel.ui.icons.AllIconsKeys
-import org.jetbrains.jewel.ui.theme.defaultTabStyle
-import org.jetbrains.jewel.ui.typography
 import org.koin.compose.koinInject
 import kotlin.uuid.ExperimentalUuidApi
-
-private val TOOLTIP_OFFSET_X = 6.dp
 
 @Composable
 fun ServerScreen(component: ServerComponent) {
@@ -83,37 +76,31 @@ fun ServerScreen(component: ServerComponent) {
     }
 
     val tabs =
-        remember(selectedTab, uiSchema) {
-            uiSchema.tabs.mapNotNull { tabSchema ->
-                val tabEnum = ServerDetailsTab.entries.firstOrNull { it.name == tabSchema.id } ?: return@mapNotNull null
-                TabData.Default(
-                    selected = selectedTab == tabEnum,
-                    content = { tabState -> SimpleTabContent(label = tabSchema.label, state = tabState) },
-                    onClick = { component.selectTab(tabEnum) },
-                    closable = false,
-                )
-            }
+        uiSchema.tabs.mapNotNull { tabSchema ->
+            val tab = ServerDetailsTab.entries.firstOrNull { it.name == tabSchema.id } ?: return@mapNotNull null
+            Option(tab, tabSchema.label)
         }
 
     ServerDialogs(model, component, optionSearchOpen, optionSearchNavigation) { optionSearchOpen = false }
 
+    // Not the preview key event: the config editor has a Ctrl+F of its own and gets it first.
     Column(
         modifier =
-            Modifier.onPreviewKeyEvent { event ->
+            Modifier.onKeyEvent { event ->
                 val openSearch = event.type == KeyEventType.KeyDown && event.isCtrlPressed && event.key == Key.F
                 if (openSearch) optionSearchOpen = true
                 openSearch
             },
     ) {
         ServerHeaderBar(component, model, onOpenSearch = { optionSearchOpen = true })
-        TabStrip(tabs = tabs, style = JewelTheme.defaultTabStyle, modifier = Modifier.fillMaxWidth())
+        TabList(tabs, selectedTab, component::selectTab, Modifier.fillMaxWidth())
         Column(
             modifier =
                 Modifier
                     .padding(8.dp)
                     .weight(1f)
                     .onGloballyPositioned { optionSearchNavigation.viewportTop = it.positionInRoot().y.toInt() },
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(Spacing.small),
         ) {
             ServerActiveTabBody(component, model, error, selectedTab, uiSchema, optionSearchNavigation)
         }
@@ -156,35 +143,36 @@ private fun ServerHeaderBar(
     model: ServerModel,
     onOpenSearch: () -> Unit,
 ) {
-    Row(
-        Modifier.fillMaxWidth().padding(8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(2.dp),
-    ) {
-        Text(stringResource(Res.string.server_details_title), style = JewelTheme.typography.h2TextStyle)
-        Text(stringResource(Res.string.server_details_title_separator), style = JewelTheme.typography.h2TextStyle)
-        Text(model.initialServer?.profileName ?: "", style = JewelTheme.typography.h2TextStyle)
-        IconActionButton(
-            AllIconsKeys.Ide.External_link_arrow,
-            null,
-            onClick = component::openServerDir,
-            focusable = false,
-            tooltip = { Text("Open server directory") },
-            tooltipPlacement =
-                TooltipPlacement.ComponentRect(
-                    Alignment.CenterEnd,
-                    Alignment.CenterEnd,
-                    offset = DpOffset(TOOLTIP_OFFSET_X, 0.dp),
-                ),
+    val title =
+        listOf(
+            stringResource(Res.string.server_details_title),
+            stringResource(Res.string.server_details_title_separator),
+            model.initialServer?.profileName.orEmpty(),
+        ).joinToString(" ")
+    PageHeader(title, Modifier.padding(bottom = Spacing.small)) {
+        val openDirectory = stringResource(Res.string.server_details_open_directory)
+        Tooltip(openDirectory) {
+            IconButton(AasmIcons.ExternalLink, openDirectory, component::openServerDir, size = ControlSize.Sm)
+        }
+        Button(
+            stringResource(Res.string.server_details_find_settings),
+            onOpenSearch,
+            variant = ButtonVariant.Outline,
+            size = ControlSize.Sm,
         )
-        Spacer(Modifier.weight(1f))
-        OutlinedButton(onClick = onOpenSearch) { Text(stringResource(Res.string.server_details_find_settings)) }
-        DefaultButton(onClick = component::saveServer, enabled = model.canSave()) {
-            Text(stringResource(Res.string.action_save_server))
-        }
-        DefaultButton(onClick = component::openDeleteDialog) {
-            Text(stringResource(Res.string.action_delete_server))
-        }
+        Button(
+            stringResource(Res.string.action_save_server),
+            component::saveServer,
+            variant = ButtonVariant.Accent,
+            size = ControlSize.Sm,
+            enabled = model.canSave(),
+        )
+        Button(
+            stringResource(Res.string.action_delete_server),
+            component::openDeleteDialog,
+            variant = ButtonVariant.Danger,
+            size = ControlSize.Sm,
+        )
     }
 }
 
