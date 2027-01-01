@@ -49,3 +49,6 @@ __pycache__/
 
 ### Rust build output (overseer crate lacks its own ignore file)
 /overseer/target/
+
+# Written by the release build
+/CHANGELOG.md

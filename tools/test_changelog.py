@@ -17,12 +17,6 @@ class ChangelogTest(unittest.TestCase):
     def test_the_first_version_has_nothing_to_compare_with(self):
         self.assertIsNone(changelog.previous_tag("v0.1.0", TAGS))
 
-    def test_a_section_is_not_found_by_the_start_of_its_name(self):
-        text = "## v0.8.1-rc1\n\ncandidate\n\n## v0.8.0\n\nfinal\n"
-
-        self.assertIsNone(changelog.extract_section(text, "v0.8.1"))
-        self.assertEqual("## v0.8.0\n\nfinal\n", changelog.extract_section(text, "v0.8.0"))
-
     def test_commits_are_grouped_by_what_users_notice(self):
         section = changelog.render_section(
             "v1.0.0",
@@ -60,15 +54,6 @@ class ChangelogTest(unittest.TestCase):
             [("a1", "fix: a crash", ""), ("b2", "feat: a thing", "why")],
             changelog.parse_log(log),
         )
-
-    def test_releases_missing_from_the_file_are_filled_in(self):
-        text = "## v0.8.1\n\nnotes\n"
-
-        self.assertEqual(["v0.10.0", "v0.9.0"], changelog.missing_tags("v0.10.0", text, TAGS))
-        self.assertEqual(
-            ["v0.10.0-rc2", "v0.9.0"], changelog.missing_tags("v0.10.0-rc2", text, TAGS)
-        )
-        self.assertEqual([], changelog.missing_tags("v0.8.1", text, TAGS))
 
     def test_anything_but_a_version_is_refused(self):
         with self.assertRaises(ValueError):

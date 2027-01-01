@@ -58,14 +58,14 @@ everyone forward.
 
 Nothing to write: tag and push. `tools/changelog.py` writes the notes from the commits, for the GitHub
 release and for the changelog in the app. It lists breaking changes, `feat`, `fix` and `perf`, so the
-commit subjects are what users read. Other kinds are left out.
+commit subjects are what users read. Other kinds are left out, and so are commits squashed into one, so
+merge pull requests with a merge commit.
 
 A final version lists everything since the previous final version, and a candidate everything since the
 version before it.
 
-`CHANGELOG.md` holds the history up to `v0.9.0`. The release build adds later versions from the tags to
-the copy in the app, without committing them. To word a version yourself, put a `## vX.Y.Z` section in
-the file before tagging, and it is used as it is.
+There is no `CHANGELOG.md` in the repository; earlier notes are on the GitHub releases page. A build
+outside the release workflow has no changelog to show.
 
 ## Release checklist
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""The changelog, written from the commits. A section already in CHANGELOG.md is kept as it is.
+"""The changelog of a version, written from its commits. Nothing is kept in the repository.
 
-python tools/changelog.py update v1.2.0   # fill CHANGELOG.md up to this version, as the release build does
-python tools/changelog.py notes v1.2.0    # print the section of this version
+python tools/changelog.py notes v1.2.0   # print it
+python tools/changelog.py write v1.2.0   # write CHANGELOG.md, for the release build to put in the app
 """
 
 from __future__ import annotations
@@ -44,20 +44,6 @@ def previous_tag(tag: str, tags: list[str]) -> str | None:
         and (not final or version_key(other)[3] == PRERELEASE_ORDER[None])
     ]
     return max(earlier, key=version_key, default=None)
-
-
-def extract_section(changelog: str, tag: str) -> str | None:
-    """The section under exactly `## <tag>`, heading included."""
-    lines = changelog.splitlines()
-    heading = f"## {tag}"
-    start = next((i for i, line in enumerate(lines) if line.rstrip() == heading), None)
-    if start is None:
-        return None
-    end = next(
-        (i for i in range(start + 1, len(lines)) if lines[i].startswith("## ")),
-        len(lines),
-    )
-    return "\n".join(lines[start:end]).rstrip() + "\n"
 
 
 def render_section(tag: str, commits: list[tuple[str, str, str]], previous: str | None) -> str:
@@ -119,47 +105,20 @@ def generate_section(tag: str) -> str:
     return render_section(tag, commits, previous)
 
 
-def missing_tags(tag: str, changelog: str, tags: list[str]) -> list[str]:
-    """The versions to add, newest first: final releases since the file's last one, and `tag`."""
-    listed = [line[3:].strip() for line in changelog.splitlines() if line.startswith("## ")]
-    newest = max((version_key(name) for name in listed if TAG.match(name)), default=None)
-    missing = [
-        other
-        for other in tags
-        if TAG.match(other)
-        and version_key(other)[3] == PRERELEASE_ORDER[None]
-        and newest is not None
-        and newest < version_key(other) < version_key(tag)
-        and other not in listed
-    ]
-    if tag not in listed:
-        missing.append(tag)
-    return sorted(missing, key=version_key, reverse=True)
-
-
-def section_for(tag: str, changelog: str) -> str:
-    return extract_section(changelog, tag) or generate_section(tag)
-
-
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument("command", choices=["notes", "update"])
+    parser.add_argument("command", choices=["notes", "write"])
     parser.add_argument("tag")
     args = parser.parse_args(argv)
-    version_key(args.tag)
 
-    changelog = CHANGELOG.read_text(encoding="utf-8")
+    section = generate_section(args.tag)
     if args.command == "notes":
         sys.stdout.reconfigure(encoding="utf-8")
-        sys.stdout.write(section_for(args.tag, changelog))
-        return 0
-    missing = missing_tags(args.tag, changelog, git("tag", "--list").split())
-    if missing:
-        sections = "\n".join(generate_section(tag) for tag in missing)
-        CHANGELOG.write_text(f"{sections}\n{changelog}", encoding="utf-8", newline="\n")
-    print(f"Added to CHANGELOG.md: {', '.join(missing) or 'nothing'}")
+        sys.stdout.write(section)
+    else:
+        CHANGELOG.write_text(section, encoding="utf-8", newline="\n")
     return 0
 
 

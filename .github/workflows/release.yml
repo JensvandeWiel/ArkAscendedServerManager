@@ -107,10 +107,10 @@ jobs:
           packaging-tools: 'false'
           setup-gradle: 'true'
 
-      # The app shows CHANGELOG.md, so the version being built has to be in it.
-      - name: Add this version to the bundled changelog
+      # The app shows the changelog of the version it is.
+      - name: Write the changelog for the app
         shell: bash
-        run: python tools/changelog.py update "${{ needs.release_meta.outputs.tag }}"
+        run: python tools/changelog.py write "${{ needs.release_meta.outputs.tag }}"
 
       - name: Build packages
         shell: bash
