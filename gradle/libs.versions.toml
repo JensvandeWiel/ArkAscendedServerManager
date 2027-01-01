@@ -17,14 +17,12 @@ h2 = "2.5.252"
 flyway = "13.15.0"
 nomenEstOmen = "2.2.1"
 koin-bom = "4.2.2"
-# Replaced by the included rui build until rui is on Maven Central.
-rui = "0.1.0"
+rui = "0.3.0"
 steamCmd = "0.3.1"
 ktor-version ="3.6.3"
 oshi = "7.9.0"
 inisaur = "0.6.0"
 foundationDesktop = "1.7.0"
-filekit = "0.17.1"
 # Keep in sync with Compose Multiplatform's Skiko version.
 skiko = "0.158.0"
 ktlintPlugin = "15.0.1"
@@ -35,7 +33,6 @@ konsist = "1.0.0-beta.1"
 rui = { module = "com.rotaros:rui", version.ref = "rui" }
 rui-window = { module = "com.rotaros:rui-window", version.ref = "rui" }
 rui-markdown = { module = "com.rotaros:rui-markdown", version.ref = "rui" }
-filekit-dialogs-compose = { module = "io.github.vinceglb:filekit-dialogs-compose", version.ref = "filekit" }
 skiko-awt-runtime-windows-x64 = { module = "org.jetbrains.skiko:skiko-awt-runtime-windows-x64", version.ref = "skiko" }
 skiko-ganesh-runtime-windows-x64 = { module = "org.jetbrains.skiko:skiko-ganesh-awt-runtime-windows-x64", version.ref = "skiko" }
 skiko-platform-runtime-windows-x64 = { module = "org.jetbrains.skiko:skiko-platform-awt-runtime-windows-x64", version.ref = "skiko" }

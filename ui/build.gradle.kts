@@ -90,7 +90,6 @@ dependencies {
     implementation(libs.koin.core)
     implementation(libs.koin.compose)
     implementation(libs.nucleus.updaterRuntime)
-    implementation(libs.filekit.dialogs.compose)
     implementation(libs.semver)
     implementation(libs.rui)
     implementation(libs.rui.window)

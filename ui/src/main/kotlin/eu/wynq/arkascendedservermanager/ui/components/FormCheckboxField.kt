@@ -8,6 +8,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.rotaros.rui.components.Checkbox
 import com.rotaros.rui.components.Separator
+import com.rotaros.rui.theme.ControlSize
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 
 @Composable
@@ -30,6 +31,7 @@ fun FormCheckboxField(
         hint = hint,
         error = fieldError(error, hint),
         enabled = enabled,
+        size = ControlSize.Sm,
     )
 }
 

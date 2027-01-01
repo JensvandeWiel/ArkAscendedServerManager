@@ -3,6 +3,7 @@ package eu.wynq.arkascendedservermanager.ui.features.server
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
@@ -52,7 +53,7 @@ fun ConfigEditorTabContent(component: ServerComponent) {
                     value = editedGameIni.value,
                     onValueChange = { editedGameIni.value = it },
                     label = stringResource(Res.string.config_editor_game_ini_label),
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).fillMaxHeight(),
                     grammar = IniGrammar,
                     compareTo = originalGameIni,
                 )
@@ -60,7 +61,7 @@ fun ConfigEditorTabContent(component: ServerComponent) {
                     value = editedGameUserSettingsIni.value,
                     onValueChange = { editedGameUserSettingsIni.value = it },
                     label = stringResource(Res.string.config_editor_game_user_settings_ini_label),
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).fillMaxHeight(),
                     grammar = IniGrammar,
                     compareTo = originalGusIni,
                 )
