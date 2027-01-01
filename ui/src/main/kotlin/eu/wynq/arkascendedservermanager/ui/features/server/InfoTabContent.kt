@@ -10,7 +10,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import arkascendedservermanager.ui.generated.resources.Res
@@ -68,11 +67,10 @@ import com.rotaros.rui.components.Menu
 import com.rotaros.rui.components.Message
 import com.rotaros.rui.components.Progress
 import com.rotaros.rui.components.Text
-import com.rotaros.rui.components.TextScale
 import com.rotaros.rui.components.TextVariant
 import com.rotaros.rui.components.Tone
+import com.rotaros.rui.components.rememberLogViewState
 import com.rotaros.rui.icons.RuiIcons
-import com.rotaros.rui.terminal.LogBuffer
 import com.rotaros.rui.theme.ControlSize
 import com.rotaros.rui.theme.rem
 import eu.wynq.arkascendedservermanager.appapi.GameInstallPhase
@@ -342,35 +340,39 @@ private fun Setup(component: ServerComponent) {
 @Composable
 private fun ServerLog(component: ServerComponent) {
     val model by component.model.subscribeAsState()
-    if (model.server?.asaApi != true) {
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(Spacing.small),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(stringResource(Res.string.overview_logs_need_api), scale = TextScale.Sm)
-            Button(
-                stringResource(Res.string.overview_enable_api),
-                { component.selectTab(ServerDetailsTab.PROFILE) },
-                variant = ButtonVariant.Ghost,
-                size = ControlSize.Sm,
-            )
-        }
-        return
-    }
-
-    val logs by component.logs.collectAsState()
     val powerState by component.serverPowerState.collectAsState()
-    val logsLabel = stringResource(Res.string.server_details_logs_group)
-    val buffer = remember { LogBuffer() }
+    val hasApi = model.server?.asaApi == true
+    val label = stringResource(Res.string.server_details_logs_group)
+    val view = rememberLogViewState()
 
-    LaunchedEffect(logs) {
-        buffer.clear()
-        if (logs.isNotEmpty()) buffer.append(*logs.toTypedArray())
-    }
     LaunchedEffect(powerState) {
         if (powerState == PowerState.Stopped) component.clearLogs()
     }
 
-    Heading(logsLabel, scale = HeadingScale.Sm)
-    LogView(buffer, logsLabel, Modifier.fillMaxSize(), toolbar = false, lineCount = false)
+    Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(Spacing.small),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Heading(label, Modifier.weight(1f), HeadingScale.Sm)
+            if (!hasApi) {
+                Button(
+                    stringResource(Res.string.overview_enable_api),
+                    { component.selectTab(ServerDetailsTab.PROFILE) },
+                    variant = ButtonVariant.Ghost,
+                    size = ControlSize.Sm,
+                )
+            }
+        }
+        LogView(
+            buffer = component.log,
+            label = label,
+            query = view.query,
+            onQueryChange = { view.query = it },
+            follow = view.follow,
+            onFollowChange = { view.follow = it },
+            modifier = Modifier.fillMaxSize(),
+            empty = if (hasApi) "" else stringResource(Res.string.overview_logs_need_api),
+        )
+    }
 }

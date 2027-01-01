@@ -1,11 +1,12 @@
 package eu.wynq.arkascendedservermanager.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
@@ -30,6 +31,8 @@ import com.rotaros.rui.theme.rem
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 
 private const val CONTROL_WIDTH = 22f
+private const val LABEL_SHARE = 3f
+private const val CONTROL_SHARE = 2f
 
 /** Offered under a setting that differs from its default. */
 data class SettingReset(
@@ -53,14 +56,16 @@ fun SettingRow(
             horizontalArrangement = Arrangement.spacedBy(Spacing.large),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Column(Modifier.weight(1f)) {
+            Column(Modifier.weight(LABEL_SHARE)) {
                 Text(label, variant = TextVariant.Small)
                 hint?.let { Hint(it) }
                 LocalSettingReset.current?.let {
                     Button(it.label, it.reset, variant = ButtonVariant.Ghost, size = ControlSize.Xs)
                 }
             }
-            Column(Modifier.width(rem(CONTROL_WIDTH))) { control() }
+            Box(Modifier.weight(CONTROL_SHARE, fill = false)) {
+                Column(Modifier.widthIn(max = rem(CONTROL_WIDTH)).fillMaxWidth()) { control() }
+            }
         }
         Separator()
     }

@@ -47,4 +47,8 @@
     <string name="save_bar_invalid_in">Fix the invalid values under %1$s to save</string>
     <string name="show_passwords">Show passwords</string>
     <string name="settings_changed">Changed</string>
+    <string name="review_revert">Revert</string>
+    <string name="power_events_label">Send updates for</string>
+    <string name="power_events_hint">The server states that post to the webhook.</string>
+    <string name="overview_logs_search">Server log</string>
 </resources>

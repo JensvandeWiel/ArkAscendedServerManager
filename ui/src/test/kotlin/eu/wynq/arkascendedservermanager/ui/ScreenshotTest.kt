@@ -98,6 +98,8 @@ class ScreenshotTest {
                 ServerScreen(dirty)
                 OptionSearchDialog(onSelect = {}, onDismiss = {})
             }
+            // A low, narrow window scrolled to its end would hide rows, so this one is tall.
+            shot(output, "server-general-narrow", TALL_HEIGHT, NARROW_WIDTH) { ServerScreen(dirty) }
             val settings = SettingsComponent(context())
             settings.onDataPathChanged("D:\\AASM")
             shot(output, "settings-unsaved") { SettingsScreen(settings) }
@@ -146,9 +148,10 @@ class ScreenshotTest {
         output: File,
         name: String,
         height: Int = 800,
+        width: Int = 1040,
         content: @Composable () -> Unit,
     ) {
-        val scene = ImageComposeScene(width = 1040, height = height)
+        val scene = ImageComposeScene(width = width, height = height)
         try {
             scene.setContent { PreviewWrapper(content) }
             // Resources and component state load on other threads, so give them real time between frames.
@@ -332,6 +335,8 @@ class ScreenshotTest {
 
     private companion object {
         const val DOCS_HEIGHT = 680
+        const val TALL_HEIGHT = 2600
+        const val NARROW_WIDTH = 760
         const val FRAMES = 30
         const val FRAME_NANOS = 16_000_000L
         const val FRAME_MILLIS = 20L

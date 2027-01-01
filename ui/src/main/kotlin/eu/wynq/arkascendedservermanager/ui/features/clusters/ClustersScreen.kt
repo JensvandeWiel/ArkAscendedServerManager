@@ -29,7 +29,6 @@ import arkascendedservermanager.ui.generated.resources.clusters_delete_blocked
 import arkascendedservermanager.ui.generated.resources.clusters_delete_dialog_message
 import arkascendedservermanager.ui.generated.resources.clusters_delete_dialog_title
 import arkascendedservermanager.ui.generated.resources.clusters_empty_description
-import arkascendedservermanager.ui.generated.resources.clusters_empty_title
 import arkascendedservermanager.ui.generated.resources.clusters_id
 import arkascendedservermanager.ui.generated.resources.clusters_more
 import arkascendedservermanager.ui.generated.resources.clusters_name_hint
@@ -48,7 +47,6 @@ import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.rotaros.rui.components.Button
 import com.rotaros.rui.components.ButtonVariant
 import com.rotaros.rui.components.Dialog
-import com.rotaros.rui.components.EmptyState
 import com.rotaros.rui.components.Heading
 import com.rotaros.rui.components.HeadingScale
 import com.rotaros.rui.components.IconButton
@@ -72,6 +70,7 @@ import eu.wynq.arkascendedservermanager.appapi.ClusterSummaryDto
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.ui.components.ConfirmationDialog
 import eu.wynq.arkascendedservermanager.ui.components.PageHeader
+import eu.wynq.arkascendedservermanager.ui.components.SidePanel
 import eu.wynq.arkascendedservermanager.ui.components.StatusDot
 import eu.wynq.arkascendedservermanager.ui.components.color
 import eu.wynq.arkascendedservermanager.ui.helpers.getPowerStateLabel
@@ -98,26 +97,26 @@ fun ClustersScreen(component: ClustersComponent) {
             Button(new, component::onNewClicked, variant = ButtonVariant.Accent, size = ControlSize.Sm)
         }
         if (selected == null) {
-            EmptyState(
-                stringResource(Res.string.clusters_empty_title),
-                description = stringResource(Res.string.clusters_empty_description),
-                actions = { Button(new, component::onNewClicked, variant = ButtonVariant.Accent) },
-            )
+            Text(stringResource(Res.string.clusters_empty_description), variant = TextVariant.Muted)
         } else {
             Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(Spacing.large)) {
-                TabList(
-                    all.map {
-                        Option(
-                            it.id,
-                            stringResource(Res.string.clusters_nav_format, it.name, it.serverIds.size),
+                SidePanel(NAV_WIDTH) {
+                    ScrollArea(Modifier.weight(1f)) {
+                        TabList(
+                            all.map {
+                                Option(
+                                    it.id,
+                                    stringResource(Res.string.clusters_nav_format, it.name, it.serverIds.size),
+                                )
+                            },
+                            selected.id,
+                            component::select,
+                            Modifier.fillMaxWidth(),
+                            orientation = Orientation.Vertical,
+                            variant = TabsVariant.Ghost,
                         )
-                    },
-                    selected.id,
-                    component::select,
-                    Modifier.width(rem(NAV_WIDTH)),
-                    orientation = Orientation.Vertical,
-                    variant = TabsVariant.Ghost,
-                )
+                    }
+                }
                 ScrollArea(Modifier.weight(1f).fillMaxSize()) {
                     ClusterDetail(component, selected)
                 }

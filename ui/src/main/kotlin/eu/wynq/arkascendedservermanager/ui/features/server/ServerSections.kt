@@ -3,10 +3,8 @@ package eu.wynq.arkascendedservermanager.ui.features.server
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -46,8 +44,8 @@ import com.rotaros.rui.components.Text
 import com.rotaros.rui.components.TextScale
 import com.rotaros.rui.components.TextVariant
 import com.rotaros.rui.theme.ControlSize
-import com.rotaros.rui.theme.ScrollbarVisibility
 import com.rotaros.rui.theme.rem
+import eu.wynq.arkascendedservermanager.ui.components.SidePanel
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -120,10 +118,7 @@ internal fun SettingsNav(
         if (settingsGroups.last().categories.any { it.first == selected }) scroll.animateScrollTo(scroll.maxValue)
     }
 
-    Column(
-        Modifier.width(rem(NAV_WIDTH)).fillMaxHeight(),
-        verticalArrangement = Arrangement.spacedBy(Spacing.small),
-    ) {
+    SidePanel(NAV_WIDTH) {
         Button(
             stringResource(Res.string.server_details_find_settings),
             onSearch,
@@ -131,7 +126,7 @@ internal fun SettingsNav(
             size = ControlSize.Sm,
             fullWidth = true,
         )
-        ScrollArea(Modifier.weight(1f), scrollbar = ScrollbarVisibility.Always, vertical = scroll) {
+        ScrollArea(Modifier.weight(1f).padding(top = Spacing.small), vertical = scroll) {
             Column(
                 Modifier.padding(end = Spacing.medium),
                 verticalArrangement = Arrangement.spacedBy(Spacing.extraSmall),

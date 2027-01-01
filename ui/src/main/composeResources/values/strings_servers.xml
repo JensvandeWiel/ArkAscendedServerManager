@@ -916,10 +916,6 @@
     <string name="server_details_map_type_modded">Modded</string>
     <string name="server_details_mods_add">Add</string>
     <string name="server_details_mods_add_label">CurseForge project IDs</string>
-    <string name="server_details_mods_up">Move up</string>
-    <string name="server_details_mods_down">Move down</string>
-    <string name="server_details_mods_remove">Remove mod</string>
-    <string name="server_details_mods_order">Mod order</string>
     <string name="server_details_mods_empty">No mods.</string>
     <string name="server_details_tables_filter">Filter tables</string>
     <string name="server_details_tables_selected_duplicate">Duplicate</string>
@@ -927,4 +923,6 @@
     <string name="server_details_tables_row_actions">Row actions</string>
     <string name="server_details_tables_class_required">Enter a class name</string>
     <string name="server_details_transfers_downloads_off">Turn on tribute downloads to choose what may be downloaded.</string>
+    <string name="server_details_mods_priority">Priority</string>
+    <string name="server_details_mods_id">Mod ID</string>
 </resources>

@@ -2,16 +2,15 @@
 
 package eu.wynq.arkascendedservermanager.ui.features.server
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
+import arkascendedservermanager.ui.generated.resources.Res
+import arkascendedservermanager.ui.generated.resources.power_events_hint
+import arkascendedservermanager.ui.generated.resources.power_events_label
+import com.rotaros.rui.components.Option
 import com.rotaros.rui.components.Text
+import com.rotaros.rui.components.ToggleGroup
 import eu.wynq.arkascendedservermanager.appapi.OptionUiFieldDto
 import eu.wynq.arkascendedservermanager.appapi.OptionWidgetDto
 import eu.wynq.arkascendedservermanager.appapi.PowerState
@@ -21,14 +20,15 @@ import eu.wynq.arkascendedservermanager.appapi.server.ServerOptionAccess
 import eu.wynq.arkascendedservermanager.appapi.server.readPowerEvents
 import eu.wynq.arkascendedservermanager.appapi.server.readStatMap
 import eu.wynq.arkascendedservermanager.ui.components.CheckboxSectionHeader
-import eu.wynq.arkascendedservermanager.ui.components.FormCheckboxField
 import eu.wynq.arkascendedservermanager.ui.components.FormFloatSliderField
 import eu.wynq.arkascendedservermanager.ui.components.LocalOptionSearchGroup
 import eu.wynq.arkascendedservermanager.ui.components.LocalSettingReset
+import eu.wynq.arkascendedservermanager.ui.components.SettingRow
 import eu.wynq.arkascendedservermanager.ui.components.optionHeaderText
 import eu.wynq.arkascendedservermanager.ui.components.optionRow
 import eu.wynq.arkascendedservermanager.ui.components.searchKey
 import eu.wynq.arkascendedservermanager.ui.helpers.getPowerStateLabel
+import org.jetbrains.compose.resources.stringResource
 import kotlin.uuid.ExperimentalUuidApi
 
 /** The items of a category's options, as described in `core/src/main/resources/schema/server-config-ui.json`. */
@@ -53,7 +53,7 @@ internal fun schemaItemCount(tabSchema: ServerTabSchemaDto): Int =
         (if (section.header != null) 1 else 0) +
             section.fields.sumOf { field ->
                 when (field.widget) {
-                    OptionWidgetDto.POWER_STATE_EVENTS -> powerEventStates.chunked(POWER_STATES_PER_ROW).size
+                    OptionWidgetDto.POWER_STATE_EVENTS -> 1
                     OptionWidgetDto.STAT_GROUP -> 1 + field.stats.size
                     else -> 1
                 }
@@ -71,13 +71,11 @@ internal fun schemaSearchIndex(
             if (section.header != null) idx++
             section.fields.forEach { field ->
                 if (field.widget == OptionWidgetDto.POWER_STATE_EVENTS) {
-                    val rows = powerEventStates.chunked(POWER_STATES_PER_ROW)
-                    rows.forEachIndexed { row, states ->
-                        states.forEach { state ->
-                            putIfAbsent(searchKey(field.label.format(stateLabels[state])), idx + row)
-                        }
+                    // One row holds them all; each state can still be searched for.
+                    powerEventStates.forEach { state ->
+                        putIfAbsent(searchKey(field.label.format(stateLabels[state])), idx)
                     }
-                    idx += rows.size
+                    idx++
                 } else {
                     putIfAbsent(searchKey(field.label), idx++)
                     if (field.widget == OptionWidgetDto.STAT_GROUP) {
@@ -198,42 +196,19 @@ private fun LazyListScope.renderPowerStateEvents(
     field: OptionUiFieldDto,
 ) {
     val enabled = isFieldEnabled(server, field)
-    val currentEvents = ServerOptionAccess.readPowerEvents(server, field.file, field.section, field.field)
-    val states = powerEventStates.chunked(POWER_STATES_PER_ROW)
+    val current = ServerOptionAccess.readPowerEvents(server, field.file, field.section, field.field)
 
-    items(
-        count = states.size,
-        key = { idx -> "${field.id}:row:$idx" },
-        contentType = { "power_state_row" },
-    ) { idx ->
-        val rowStates = states[idx]
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            rowStates.forEach { powerState ->
-                val stateLabel = getPowerStateLabel(powerState)
-                FormCheckboxField(
-                    checked = currentEvents.contains(powerState),
-                    onCheckedChange = { checked ->
-                        component.updateServer { current ->
-                            val next =
-                                ServerOptionAccess
-                                    .readPowerEvents(current, field.file, field.section, field.field)
-                                    .toMutableSet()
-                            if (checked) next.add(powerState) else next.remove(powerState)
-                            ServerOptionAccess.writeValue(current, field.file, field.section, field.field, next)
-                        }
-                    },
-                    label = field.label.format(stateLabel),
-                    hint = field.hint?.format(stateLabel),
-                    enabled = enabled,
-                    modifier = Modifier.weight(1f),
-                )
-            }
-            if (rowStates.size < POWER_STATES_PER_ROW) {
-                Spacer(Modifier.weight(1f))
-            }
+    item(key = field.id, contentType = "power_states") {
+        val label = stringResource(Res.string.power_events_label)
+        SettingRow(label, hint = stringResource(Res.string.power_events_hint)) {
+            ToggleGroup(
+                powerEventStates.map { Option(it, getPowerStateLabel(it)) },
+                current,
+                { writeSchemaField(component, field, it) },
+                label,
+                hideLabel = true,
+                enabled = enabled,
+            )
         }
     }
 }

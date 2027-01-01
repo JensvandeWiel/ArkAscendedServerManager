@@ -4,6 +4,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import com.rotaros.rui.theme.RuiTheme
+import com.rotaros.rui.theme.ScrollbarVisibility
 import com.rotaros.rui.theme.darkColors
 import com.rotaros.rui.theme.lightColors
 
@@ -18,6 +19,7 @@ fun AasmTheme(
     val base = if (dark) darkColors() else lightColors()
     RuiTheme(
         colors = base.copy(accent = AASM_BLUE, accentDecor = AASM_BLUE, accentForeground = Color.White),
+        scrollbars = ScrollbarVisibility.Always,
         content = content,
     )
 }

@@ -1,6 +1,7 @@
 package eu.wynq.arkascendedservermanager.ui.components
 
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
@@ -15,15 +16,17 @@ import com.rotaros.rui.components.Button
 import com.rotaros.rui.components.ButtonVariant
 import com.rotaros.rui.components.Column
 import com.rotaros.rui.components.DataTable
-import com.rotaros.rui.components.EmptyState
 import com.rotaros.rui.components.IconButton
 import com.rotaros.rui.components.Menu
 import com.rotaros.rui.components.TableMobile
+import com.rotaros.rui.components.Text
+import com.rotaros.rui.components.TextVariant
 import com.rotaros.rui.components.Tone
 import com.rotaros.rui.components.rememberTableState
 import com.rotaros.rui.icons.RuiIcons
 import com.rotaros.rui.table.TableQuery
 import com.rotaros.rui.theme.ControlSize
+import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
 private val MAX_HEIGHT = 420.dp
@@ -86,6 +89,10 @@ fun <T> DataTable(
         state = state,
         filterRow = false,
         selectable = onRowsChange != null,
+        onReorder =
+            onRowsChange?.let { change ->
+                { from, to -> change(rows.toMutableList().apply { add(to, removeAt(from)) }) }
+            },
         actions =
             onRowsChange?.let { change ->
                 { ticked: Set<Int> ->
@@ -115,7 +122,7 @@ fun <T> DataTable(
                     )
                 }
             },
-        empty = { EmptyState(emptyText) },
+        empty = { Text(emptyText, Modifier.padding(Spacing.medium), variant = TextVariant.Muted) },
         mobile = TableMobile.Scroll,
         rowTone = { (_, row) -> Tone.Error.takeIf { rowError?.invoke(row) == true } },
         maxHeight = MAX_HEIGHT,

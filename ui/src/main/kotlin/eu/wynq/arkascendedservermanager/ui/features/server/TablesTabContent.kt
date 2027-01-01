@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -60,12 +59,12 @@ import com.rotaros.rui.components.TabsVariant
 import com.rotaros.rui.components.Text
 import com.rotaros.rui.components.TextVariant
 import com.rotaros.rui.theme.ControlSize
-import com.rotaros.rui.theme.ScrollbarVisibility
 import com.rotaros.rui.theme.rem
 import eu.wynq.arkascendedservermanager.appapi.CatalogApi
 import eu.wynq.arkascendedservermanager.appapi.ini.Game
 import eu.wynq.arkascendedservermanager.appapi.ini.ShooterGameMode
 import eu.wynq.arkascendedservermanager.ui.components.LocalOptionSearchNavigation
+import eu.wynq.arkascendedservermanager.ui.components.SidePanel
 import eu.wynq.arkascendedservermanager.ui.components.optionScrollState
 import eu.wynq.arkascendedservermanager.ui.components.searchKey
 import eu.wynq.arkascendedservermanager.ui.features.server.search.customTabSearchIndex
@@ -545,7 +544,7 @@ private val tables =
         },
     )
 
-private const val NAV_WIDTH = 19f
+private const val NAV_WIDTH = 17f
 
 @Composable
 fun TablesTabContent(component: ServerComponent) {
@@ -590,10 +589,7 @@ private fun TableNav(
             title to if (count > 0) "$title · $count" else title
         }
 
-    Column(
-        Modifier.width(rem(NAV_WIDTH)).fillMaxHeight(),
-        verticalArrangement = Arrangement.spacedBy(Spacing.small),
-    ) {
+    SidePanel(NAV_WIDTH) {
         Input(
             filter,
             { filter = it },
@@ -603,7 +599,7 @@ private fun TableNav(
             placeholder = filterLabel,
             size = ControlSize.Sm,
         )
-        ScrollArea(Modifier.weight(1f), scrollbar = ScrollbarVisibility.Always) {
+        ScrollArea(Modifier.weight(1f).padding(top = Spacing.small)) {
             Column(
                 Modifier.padding(end = Spacing.medium),
                 verticalArrangement = Arrangement.spacedBy(Spacing.small),

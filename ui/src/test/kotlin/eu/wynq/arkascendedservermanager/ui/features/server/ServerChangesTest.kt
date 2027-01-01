@@ -43,7 +43,9 @@ class ServerChangesTest {
 
         val changes = serverChanges(server, edited)
 
-        assertEquals(ServerChange(null, "Profile name", "The Island", "Renamed"), changes[0])
+        assertEquals("Profile name", changes[0].name)
+        assertEquals("The Island", changes[0].old)
+        assertEquals("Renamed", changes[0].new)
         assertEquals("GameUserSettings.ini", changes[1].file)
         assertEquals("DifficultyOffset", changes[1].name)
         assertEquals("0.5", changes[1].new)
@@ -71,5 +73,32 @@ class ServerChangesTest {
 
         assertEquals("Admin password", change.name)
         assertEquals("••••", change.new)
+    }
+
+    @Test
+    fun `one change can be reverted without losing the others`() {
+        val gameUserSettings = server.gameUserSettings
+        val rows = listOf(ClassMultiplier("A_C", 2f))
+        val mode = server.game.shooterGameMode.copy(harvestResourceItemAmountClassMultipliers = rows)
+        val administration = server.settings.administration.copy(serverPort = 7800)
+        val edited =
+            server.copy(
+                profileName = "Renamed",
+                settings = server.settings.copy(administration = administration),
+                gameUserSettings =
+                    gameUserSettings.copy(
+                        serverSettings = gameUserSettings.serverSettings.copy(difficultyOffset = 0.5f),
+                    ),
+                game = server.game.copy(shooterGameMode = mode),
+            )
+        var current = edited
+
+        serverChanges(server, edited).forEach { change ->
+            val before = serverChanges(server, current).size
+            current = revertChange(server, current, change)
+            assertEquals(before - 1, serverChanges(server, current).size, change.name)
+        }
+
+        assertEquals(server, current)
     }
 }

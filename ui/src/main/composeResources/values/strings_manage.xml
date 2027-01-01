@@ -27,7 +27,6 @@
     <string name="clusters_delete">Delete cluster…</string>
     <string name="clusters_delete_blocked">Delete cluster (remove its servers first)</string>
     <string name="clusters_more">Cluster actions</string>
-    <string name="clusters_empty_title">No clusters yet</string>
     <string name="clusters_empty_description">A cluster lets survivors, items and dinos travel between its servers.</string>
     <string name="settings_storage">Storage</string>
     <string name="settings_updates">Updates</string>

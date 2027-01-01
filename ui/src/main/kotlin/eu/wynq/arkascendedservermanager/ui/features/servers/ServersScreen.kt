@@ -27,7 +27,6 @@ import arkascendedservermanager.ui.generated.resources.server_import_invalid_ins
 import arkascendedservermanager.ui.generated.resources.server_import_select_root_folder
 import arkascendedservermanager.ui.generated.resources.servers_add
 import arkascendedservermanager.ui.generated.resources.servers_empty_description
-import arkascendedservermanager.ui.generated.resources.servers_empty_title
 import arkascendedservermanager.ui.generated.resources.servers_import
 import arkascendedservermanager.ui.generated.resources.servers_more_ways
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
@@ -35,10 +34,11 @@ import com.rotaros.rui.components.Button
 import com.rotaros.rui.components.ButtonGroup
 import com.rotaros.rui.components.ButtonVariant
 import com.rotaros.rui.components.Dialog
-import com.rotaros.rui.components.EmptyState
 import com.rotaros.rui.components.IconButton
 import com.rotaros.rui.components.Menu
 import com.rotaros.rui.components.ScrollArea
+import com.rotaros.rui.components.Text
+import com.rotaros.rui.components.TextVariant
 import com.rotaros.rui.icons.RuiIcons
 import com.rotaros.rui.theme.ControlSize
 import com.rotaros.rui.theme.rem
@@ -87,11 +87,7 @@ fun ServersScreen(component: ServersComponent) {
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(rem(1f))) {
         PageHeader(stringResource(Res.string.page_servers)) { AddServerButton(component) }
         if (servers.isEmpty()) {
-            EmptyState(
-                stringResource(Res.string.servers_empty_title),
-                description = stringResource(Res.string.servers_empty_description),
-                actions = { AddServerButton(component) },
-            )
+            Text(stringResource(Res.string.servers_empty_description), variant = TextVariant.Muted)
         } else {
             ScrollArea(Modifier.weight(1f).fillMaxWidth()) {
                 ServerTable(component, servers.values.toList(), statuses)

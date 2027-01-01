@@ -9,6 +9,7 @@ import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
 import com.arkivanov.decompose.value.update
 import com.arkivanov.essenty.lifecycle.doOnDestroy
+import com.rotaros.rui.terminal.LogBuffer
 import eu.wynq.arkascendedservermanager.appapi.ClusterSummaryDto
 import eu.wynq.arkascendedservermanager.appapi.ClustersApi
 import eu.wynq.arkascendedservermanager.appapi.InstallCoordinator
@@ -102,8 +103,9 @@ class ServerComponent(
     val selectedTab: Value<ServerDetailsTab> get() = _selectedTab
     private var _serverPowerState: StateFlow<PowerState> = MutableStateFlow(PowerState.Unknown)
     val serverPowerState: StateFlow<PowerState> get() = _serverPowerState
-    private val _logs = MutableStateFlow<List<String>>(emptyList())
-    val logs: StateFlow<List<String>> = _logs
+
+    /** The server log as it comes in; the buffer drops its own oldest lines. */
+    val log = LogBuffer()
     private var logJob: Job? = null
 
     init {
@@ -377,7 +379,7 @@ class ServerComponent(
             } else {
                 logJob?.cancel()
                 logJob = null
-                _logs.value = emptyList()
+                log.clear()
             }
         }
     }
@@ -539,9 +541,11 @@ class ServerComponent(
         logJob =
             appScope.launch {
                 try {
+                    // The watcher sends the file from its start.
+                    log.clear()
                     logger.info { "Starting log watcher for ${server.profileName} (${server.id})" }
                     logTailPort.tailServerLog(server).collect { line ->
-                        _logs.update { (it + line).takeLast(100) }
+                        log.append(line)
                     }
                 } catch (e: CancellationException) {
                     throw e
@@ -551,6 +555,19 @@ class ServerComponent(
             }
     }
 
+    /** Puts the one value of [change] back to what is saved. */
+    fun revert(change: ServerChange) {
+        _model.update { state ->
+            val saved = state.initialServer
+            val current = state.server
+            if (saved == null || current == null) {
+                state
+            } else {
+                state.copy(server = revertChange(saved, current, change))
+            }
+        }
+    }
+
     fun editIni(
         file: IniFile,
         text: String,
@@ -558,7 +575,5 @@ class ServerComponent(
         _model.update { it.withIni(file, text) }
     }
 
-    fun clearLogs() {
-        _logs.value = emptyList()
-    }
+    fun clearLogs() = log.clear()
 }

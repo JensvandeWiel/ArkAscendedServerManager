@@ -2,7 +2,6 @@
     <string name="servers_add">Add server</string>
     <string name="servers_more_ways">More ways to add a server</string>
     <string name="servers_import">Import existing install…</string>
-    <string name="servers_empty_title">No servers yet</string>
     <string name="servers_empty_description">Add a new server or import an existing install.</string>
     <string name="servers_not_installed">Not installed</string>
     <string name="servers_update">Update available</string>

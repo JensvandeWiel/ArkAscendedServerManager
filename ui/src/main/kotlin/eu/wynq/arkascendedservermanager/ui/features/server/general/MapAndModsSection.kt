@@ -2,13 +2,11 @@ package eu.wynq.arkascendedservermanager.ui.features.server.general
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import arkascendedservermanager.ui.generated.resources.Res
 import arkascendedservermanager.ui.generated.resources.server_details_active_map_mod_hint
@@ -22,30 +20,26 @@ import arkascendedservermanager.ui.generated.resources.server_details_map_type_m
 import arkascendedservermanager.ui.generated.resources.server_details_map_type_official
 import arkascendedservermanager.ui.generated.resources.server_details_mods_add
 import arkascendedservermanager.ui.generated.resources.server_details_mods_add_label
-import arkascendedservermanager.ui.generated.resources.server_details_mods_down
 import arkascendedservermanager.ui.generated.resources.server_details_mods_empty
 import arkascendedservermanager.ui.generated.resources.server_details_mods_hint
+import arkascendedservermanager.ui.generated.resources.server_details_mods_id
 import arkascendedservermanager.ui.generated.resources.server_details_mods_label
-import arkascendedservermanager.ui.generated.resources.server_details_mods_order
-import arkascendedservermanager.ui.generated.resources.server_details_mods_remove
-import arkascendedservermanager.ui.generated.resources.server_details_mods_up
+import arkascendedservermanager.ui.generated.resources.server_details_mods_priority
 import arkascendedservermanager.ui.generated.resources.server_details_official_map_hint
 import arkascendedservermanager.ui.generated.resources.server_details_official_map_label
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.rotaros.rui.components.Button
-import com.rotaros.rui.components.ButtonGroup
 import com.rotaros.rui.components.ButtonVariant
-import com.rotaros.rui.components.IconButton
 import com.rotaros.rui.components.Input
 import com.rotaros.rui.components.InputGroup
-import com.rotaros.rui.components.ItemList
-import com.rotaros.rui.components.ListItem
 import com.rotaros.rui.components.Option
 import com.rotaros.rui.components.SegmentedControl
 import com.rotaros.rui.components.Text
+import com.rotaros.rui.components.TextScale
 import com.rotaros.rui.components.TextVariant
-import com.rotaros.rui.icons.RuiIcons
 import com.rotaros.rui.theme.ControlSize
+import eu.wynq.arkascendedservermanager.ui.components.DataTable
+import eu.wynq.arkascendedservermanager.ui.components.DataTableColumn
 import eu.wynq.arkascendedservermanager.ui.components.FormFloatSliderField
 import eu.wynq.arkascendedservermanager.ui.components.FormSelectField
 import eu.wynq.arkascendedservermanager.ui.components.FormTextField
@@ -55,6 +49,8 @@ import eu.wynq.arkascendedservermanager.ui.components.optionSearchAnchor
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerComponent
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
+
+private const val MOD_ID_WEIGHT = 4f
 
 internal val officialAsaMaps =
     listOf(
@@ -177,62 +173,22 @@ private fun ModList(component: ServerComponent) {
     Column(Modifier.optionSearchAnchor(label), verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
         SectionHeader(label)
         Text(stringResource(Res.string.server_details_mods_hint), variant = TextVariant.Muted)
-        if (mods.isEmpty()) {
-            Text(stringResource(Res.string.server_details_mods_empty), variant = TextVariant.Muted)
-        } else {
-            ItemList(label) {
-                mods.forEachIndexed { index, mod ->
-                    ModRow(mods, index, mod, setMods)
-                }
-            }
-        }
+        DataTable(
+            columns =
+                listOf(
+                    DataTableColumn<Int>(stringResource(Res.string.server_details_mods_priority), 1f) { index, _ ->
+                        Text("${index + 1}", variant = TextVariant.Muted)
+                    },
+                    DataTableColumn(stringResource(Res.string.server_details_mods_id), MOD_ID_WEIGHT) { _, mod ->
+                        Text(mod.toString(), scale = TextScale.Sm)
+                    },
+                ),
+            rows = mods,
+            emptyText = stringResource(Res.string.server_details_mods_empty),
+            onRowsChange = setMods,
+        )
         AddMod { added -> setMods((mods + added).distinct()) }
     }
-}
-
-@Composable
-private fun ModRow(
-    mods: List<Int>,
-    index: Int,
-    mod: Int,
-    setMods: (List<Int>) -> Unit,
-) {
-    val order = stringResource(Res.string.server_details_mods_order)
-    val up = stringResource(Res.string.server_details_mods_up)
-    val down = stringResource(Res.string.server_details_mods_down)
-    val remove = stringResource(Res.string.server_details_mods_remove)
-
-    fun move(by: Int) = setMods(mods.toMutableList().apply { add(index + by, removeAt(index)) })
-
-    ListItem(
-        title = mod.toString(),
-        divider = index < mods.lastIndex,
-        start = { Text("${index + 1}", variant = TextVariant.Muted) },
-        end = {
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(Spacing.small),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                ButtonGroup(order, variant = ButtonVariant.Outline, size = ControlSize.Sm) {
-                    IconButton(
-                        RuiIcons.ArrowUp,
-                        up,
-                        { move(-1) },
-                        variant = ButtonVariant.Outline,
-                        enabled = index > 0,
-                    )
-                    IconButton(
-                        RuiIcons.ArrowDown,
-                        down,
-                        { move(1) },
-                        variant = ButtonVariant.Outline,
-                        enabled = index < mods.lastIndex,
-                    )
-                }
-                IconButton(RuiIcons.X, remove, { setMods(mods - mod) }, size = ControlSize.Sm)
-            }
-        },
-    )
 }
 
 @Composable
