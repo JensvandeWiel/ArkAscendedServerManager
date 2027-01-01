@@ -8,6 +8,12 @@ Players, CPU, memory and network for each server, recorded whether or not the ma
 - The overseer is extended to collect and keep the data, and the manager reads it.
 - The servers list shows players and memory. The Overview page shows all four.
 
+## Where it stands
+
+Built: live players, CPU and memory, read by the manager with `oshi` and RCON, on the Overview page and in
+the servers list, with up to an hour of history while the manager is open. Network and every overseer change
+below are put off.
+
 ## How it fits together
 
 ```

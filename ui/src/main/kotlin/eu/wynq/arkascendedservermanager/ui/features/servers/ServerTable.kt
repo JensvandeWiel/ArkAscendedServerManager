@@ -11,6 +11,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import arkascendedservermanager.ui.generated.resources.Res
@@ -26,7 +27,8 @@ import arkascendedservermanager.ui.generated.resources.server_details_progress_b
 import arkascendedservermanager.ui.generated.resources.server_details_progress_format
 import arkascendedservermanager.ui.generated.resources.server_details_version_value_format
 import arkascendedservermanager.ui.generated.resources.servers_column_cluster
-import arkascendedservermanager.ui.generated.resources.servers_column_port
+import arkascendedservermanager.ui.generated.resources.servers_column_memory
+import arkascendedservermanager.ui.generated.resources.servers_column_players
 import arkascendedservermanager.ui.generated.resources.servers_column_server
 import arkascendedservermanager.ui.generated.resources.servers_column_state
 import arkascendedservermanager.ui.generated.resources.servers_column_version
@@ -35,6 +37,7 @@ import arkascendedservermanager.ui.generated.resources.servers_install
 import arkascendedservermanager.ui.generated.resources.servers_mods_format
 import arkascendedservermanager.ui.generated.resources.servers_no_cluster
 import arkascendedservermanager.ui.generated.resources.servers_not_installed
+import arkascendedservermanager.ui.generated.resources.servers_players_format
 import arkascendedservermanager.ui.generated.resources.servers_update
 import com.rotaros.rui.components.Button
 import com.rotaros.rui.components.ButtonGroup
@@ -51,8 +54,10 @@ import com.rotaros.rui.components.Tone
 import com.rotaros.rui.icons.RuiIcons
 import com.rotaros.rui.theme.ControlSize
 import eu.wynq.arkascendedservermanager.appapi.InstallProgressSnapshot
+import eu.wynq.arkascendedservermanager.appapi.MetricsSample
 import eu.wynq.arkascendedservermanager.appapi.PowerState
 import eu.wynq.arkascendedservermanager.appapi.model.Server
+import eu.wynq.arkascendedservermanager.ui.helpers.formatGigabytes
 import eu.wynq.arkascendedservermanager.ui.helpers.getPowerStateLabel
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
@@ -61,7 +66,7 @@ import kotlin.uuid.Uuid
 import com.rotaros.rui.components.Column as TableColumn
 
 private const val NAME_WEIGHT = 2f
-private const val PORT_WEIGHT = 0.6f
+private const val METRIC_WEIGHT = 0.8f
 private const val VERSION_WEIGHT = 1.3f
 private const val ACTION_WEIGHT = 1.6f
 
@@ -70,6 +75,7 @@ private data class ServerTableRow(
     val powerState: PowerState,
     val installStatus: InstallProgressSnapshot,
     val status: ServerStatus?,
+    val latest: MetricsSample?,
 )
 
 @Composable
@@ -84,10 +90,11 @@ internal fun ServerTable(
             key(server.id) {
                 val powerState by component.getPowerState(server).collectAsState()
                 val installStatus by component.getInstallStatus(server).collectAsState()
+                val history by remember(server) { component.metrics(server) }.collectAsState()
                 LaunchedEffect(installStatus) {
                     if (installStatus is InstallProgressSnapshot.Done) component.refresh(server)
                 }
-                ServerTableRow(server, powerState, installStatus, statuses[server.id])
+                ServerTableRow(server, powerState, installStatus, statuses[server.id], history.lastOrNull())
             }
         }
     DataTable(
@@ -122,16 +129,7 @@ private fun serverColumns(component: ServersComponent): List<TableColumn<ServerT
             sortBy = { it.powerState.name },
             cell = { StateCell(it) },
         ),
-        TableColumn(
-            id = "port",
-            header = stringResource(Res.string.servers_column_port),
-            value = {
-                it.server.settings.administration.serverPort
-                    .toString()
-            },
-            weight = PORT_WEIGHT,
-            sortBy = { it.server.settings.administration.serverPort },
-        ),
+        *metricColumns().toTypedArray(),
         TableColumn(
             id = "cluster",
             header = stringResource(Res.string.servers_column_cluster),
@@ -159,6 +157,31 @@ private fun serverColumns(component: ServersComponent): List<TableColumn<ServerT
     )
 }
 
+@Composable
+private fun metricColumns(): List<TableColumn<ServerTableRow>> =
+    listOf(
+        TableColumn(
+            id = "players",
+            header = stringResource(Res.string.servers_column_players),
+            value = {
+                it.latest
+                    ?.players
+                    ?.toString()
+                    .orEmpty()
+            },
+            weight = METRIC_WEIGHT,
+            sortBy = { it.latest?.players },
+            cell = { PlayersCell(it) },
+        ),
+        TableColumn(
+            id = "memory",
+            header = stringResource(Res.string.servers_column_memory),
+            value = { it.latest?.let { sample -> formatGigabytes(sample.memoryBytes) } ?: "—" },
+            weight = METRIC_WEIGHT,
+            sortBy = { it.latest?.memoryBytes },
+        ),
+    )
+
 private val PowerState.tone: Tone
     get() =
         when (this) {
@@ -176,11 +199,29 @@ private fun NameCell(server: Server) {
         Text(
             listOfNotNull(
                 server.settings.administration.map,
+                ":${server.settings.administration.serverPort}",
                 if (mods > 0) stringResource(Res.string.servers_mods_format, mods) else null,
             ).joinToString(" · "),
             variant = TextVariant.Muted,
         )
     }
+}
+
+@Composable
+private fun PlayersCell(row: ServerTableRow) {
+    val players = row.latest?.players
+    Text(
+        if (players == null) {
+            "—"
+        } else {
+            stringResource(
+                Res.string.servers_players_format,
+                players.toString(),
+                row.server.settings.administration.slots,
+            )
+        },
+        scale = TextScale.Sm,
+    )
 }
 
 @Composable

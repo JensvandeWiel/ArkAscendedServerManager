@@ -9,9 +9,12 @@ import com.arkivanov.essenty.lifecycle.LifecycleRegistry
 import eu.wynq.arkascendedservermanager.appapi.CatalogApi
 import eu.wynq.arkascendedservermanager.appapi.ClusterSummaryDto
 import eu.wynq.arkascendedservermanager.appapi.ClustersApi
+import eu.wynq.arkascendedservermanager.appapi.HostCapacity
 import eu.wynq.arkascendedservermanager.appapi.InstallCoordinator
 import eu.wynq.arkascendedservermanager.appapi.InstallProgressSnapshot
 import eu.wynq.arkascendedservermanager.appapi.LogTailPort
+import eu.wynq.arkascendedservermanager.appapi.MetricsCoordinator
+import eu.wynq.arkascendedservermanager.appapi.MetricsSample
 import eu.wynq.arkascendedservermanager.appapi.NewServer
 import eu.wynq.arkascendedservermanager.appapi.PowerCoordinator
 import eu.wynq.arkascendedservermanager.appapi.PowerState
@@ -57,6 +60,7 @@ import org.koin.core.context.stopKoin
 import org.koin.core.module.Module
 import org.koin.dsl.module
 import java.io.File
+import kotlin.math.sin
 import kotlin.test.Test
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
@@ -208,6 +212,7 @@ class ScreenshotTest {
             single<ServerInfoService> { FakeServerInfo() }
             single<ServerActionPolicy> { ServerActionPolicyImpl() }
             single<LogTailPort> { FakeLogs() }
+            single<MetricsCoordinator> { FakeMetrics() }
             single<CatalogApi> { ResourceCatalogApi() }
             single<ServerConfigUiService> { ResourceServerConfigUiService }
         }
@@ -335,6 +340,26 @@ class ScreenshotTest {
         override fun isOverseerInstalled(server: Server) = false
 
         override fun getOverseerVersionString(server: Server): String? = null
+    }
+
+    private class FakeMetrics : MetricsCoordinator {
+        override val capacity = HostCapacity(16, 64L shl 30)
+
+        override fun history(server: Server) =
+            MutableStateFlow(
+                List(90) {
+                    MetricsSample(
+                        timeMillis = it * 10_000L,
+                        cpuPercent = 30 + 8 * sin(it / 7.0),
+                        memoryBytes = (9L shl 30) + (it % 30) * (1L shl 24),
+                        players = (9 + 3 * sin(it / 11.0)).toInt(),
+                    )
+                },
+            )
+
+        override fun removeServer(serverId: Uuid) = Unit
+
+        override fun shutdown() = Unit
     }
 
     private class FakeLogs : LogTailPort {

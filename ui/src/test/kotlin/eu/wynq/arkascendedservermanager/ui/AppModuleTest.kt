@@ -4,6 +4,7 @@ import eu.wynq.arkascendedservermanager.appapi.CatalogApi
 import eu.wynq.arkascendedservermanager.appapi.ClustersApi
 import eu.wynq.arkascendedservermanager.appapi.InstallCoordinator
 import eu.wynq.arkascendedservermanager.appapi.LogTailPort
+import eu.wynq.arkascendedservermanager.appapi.MetricsCoordinator
 import eu.wynq.arkascendedservermanager.appapi.PowerCoordinator
 import eu.wynq.arkascendedservermanager.appapi.ServerActionPolicy
 import eu.wynq.arkascendedservermanager.appapi.ServerConfigUiService
@@ -33,6 +34,7 @@ class AppModuleTest {
                 CoroutineScope::class,
                 InstallCoordinator::class,
                 LogTailPort::class,
+                MetricsCoordinator::class,
                 PowerCoordinator::class,
                 ServerActionPolicy::class,
                 ServerConfigUiService::class,

@@ -12,9 +12,12 @@ import com.arkivanov.essenty.lifecycle.doOnDestroy
 import com.rotaros.rui.terminal.LogBuffer
 import eu.wynq.arkascendedservermanager.appapi.ClusterSummaryDto
 import eu.wynq.arkascendedservermanager.appapi.ClustersApi
+import eu.wynq.arkascendedservermanager.appapi.HostCapacity
 import eu.wynq.arkascendedservermanager.appapi.InstallCoordinator
 import eu.wynq.arkascendedservermanager.appapi.InstallProgressSnapshot
 import eu.wynq.arkascendedservermanager.appapi.LogTailPort
+import eu.wynq.arkascendedservermanager.appapi.MetricsCoordinator
+import eu.wynq.arkascendedservermanager.appapi.MetricsSample
 import eu.wynq.arkascendedservermanager.appapi.PowerCoordinator
 import eu.wynq.arkascendedservermanager.appapi.PowerState
 import eu.wynq.arkascendedservermanager.appapi.ServerActionPolicy
@@ -91,6 +94,7 @@ class ServerComponent(
     private val serverInfoService: ServerInfoService by inject()
     private val actionPolicy: ServerActionPolicy by inject()
     private val logTailPort: LogTailPort by inject()
+    private val metricsCoordinator: MetricsCoordinator by inject()
 
     val installStatus: StateFlow<InstallProgressSnapshot> = installCoordinator.getProgress(serverId)
     private val _model = MutableValue(ServerModel())
@@ -141,6 +145,10 @@ class ServerComponent(
                 logger.warn(it) { "Server missing during component init: $serverId" }
             }
     }
+
+    val capacity: HostCapacity get() = metricsCoordinator.capacity
+
+    fun metrics(server: Server): StateFlow<List<MetricsSample>> = metricsCoordinator.history(server)
 
     fun canStartServer(
         server: Server,
