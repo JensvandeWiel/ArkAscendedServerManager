@@ -35,9 +35,11 @@ fun RootScreen(component: RootComponent) {
         scroll = false,
         header = { Logo() },
         collapsedHeader = { Logo() },
-        // rui never clears the marker of a part of the sidebar without a current item, so all pages are in one.
-        sidebar = { PageItems(component, component.pages, active) },
-        footer = { SidebarGroup { SidebarToggle() } },
+        sidebar = { PageItems(component, component.topPages, active) },
+        footer = {
+            PageItems(component, component.bottomPages, active)
+            SidebarGroup { SidebarToggle() }
+        },
         topbarStart = { Text(stringResource(Res.string.app_name)) },
     ) {
         Children(component.stack) { child -> PageContent(component, child.configuration, child.instance) }

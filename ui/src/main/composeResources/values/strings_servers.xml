@@ -795,8 +795,6 @@
     <string name="server_details_tables_multiplier_label">Multiplier</string>
     <string name="server_details_tables_add_row">Add row</string>
     <string name="server_details_tables_remove">Remove</string>
-    <string name="server_details_tables_move_up">Move up</string>
-    <string name="server_details_tables_move_down">Move down</string>
     <string name="server_details_tables_duplicate">Duplicate</string>
     <string name="server_details_tables_empty">No rows yet.</string>
     <string name="server_details_find_settings">Find settings</string>

@@ -7,8 +7,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import arkascendedservermanager.ui.generated.resources.Res
-import arkascendedservermanager.ui.generated.resources.server_details_tables_move_down
-import arkascendedservermanager.ui.generated.resources.server_details_tables_move_up
 import arkascendedservermanager.ui.generated.resources.server_details_tables_row_actions
 import arkascendedservermanager.ui.generated.resources.server_details_tables_selected_delete
 import arkascendedservermanager.ui.generated.resources.server_details_tables_selected_duplicate
@@ -136,16 +134,12 @@ private fun <T> RowMenu(
     onChange: (List<T>) -> Unit,
 ) {
     val actions = stringResource(Res.string.server_details_tables_row_actions)
-    val up = stringResource(Res.string.server_details_tables_move_up)
-    val down = stringResource(Res.string.server_details_tables_move_down)
     val duplicate = stringResource(Res.string.server_details_tables_selected_duplicate)
     val delete = stringResource(Res.string.server_details_tables_selected_delete)
 
     fun edit(change: MutableList<T>.() -> Unit) = onChange(rows.toMutableList().apply(change))
 
     Menu(trigger = { IconButton(RuiIcons.Ellipsis, actions, it::toggle, size = ControlSize.Sm) }) {
-        MenuItem(up, { edit { add(index - 1, removeAt(index)) } }, enabled = index > 0)
-        MenuItem(down, { edit { add(index + 1, removeAt(index)) } }, enabled = index < rows.lastIndex)
         MenuItem(duplicate, { edit { add(index + 1, get(index)) } })
         MenuSeparator()
         MenuItem(delete, { edit { removeAt(index) } }, tone = Tone.Error)

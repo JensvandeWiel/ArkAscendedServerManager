@@ -40,9 +40,6 @@ import com.rotaros.rui.components.Orientation
 import com.rotaros.rui.components.ScrollArea
 import com.rotaros.rui.components.TabList
 import com.rotaros.rui.components.TabsVariant
-import com.rotaros.rui.components.Text
-import com.rotaros.rui.components.TextScale
-import com.rotaros.rui.components.TextVariant
 import com.rotaros.rui.theme.ControlSize
 import com.rotaros.rui.theme.rem
 import eu.wynq.arkascendedservermanager.ui.components.SidePanel
@@ -131,22 +128,17 @@ internal fun SettingsNav(
                 Modifier.padding(end = Spacing.medium),
                 verticalArrangement = Arrangement.spacedBy(Spacing.extraSmall),
             ) {
-                settingsGroups.forEach { group ->
-                    Text(
-                        stringResource(group.title).uppercase(),
-                        Modifier.padding(top = Spacing.small, start = Spacing.small),
-                        scale = TextScale.Sm,
-                        variant = TextVariant.Muted,
-                    )
-                    TabList(
-                        group.categories.map { (tab, title) -> Option(tab, stringResource(title)) },
-                        selected,
-                        onSelect,
-                        Modifier.fillMaxWidth(),
-                        orientation = Orientation.Vertical,
-                        variant = TabsVariant.Ghost,
-                    )
-                }
+                TabList(
+                    settingsGroups.flatMap { group ->
+                        val heading = stringResource(group.title)
+                        group.categories.map { (tab, title) -> Option(tab, stringResource(title), group = heading) }
+                    },
+                    selected,
+                    onSelect,
+                    Modifier.fillMaxWidth(),
+                    orientation = Orientation.Vertical,
+                    variant = TabsVariant.Ghost,
+                )
             }
         }
     }

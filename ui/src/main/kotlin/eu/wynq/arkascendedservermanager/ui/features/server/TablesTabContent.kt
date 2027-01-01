@@ -56,8 +56,6 @@ import com.rotaros.rui.components.Orientation
 import com.rotaros.rui.components.ScrollArea
 import com.rotaros.rui.components.TabList
 import com.rotaros.rui.components.TabsVariant
-import com.rotaros.rui.components.Text
-import com.rotaros.rui.components.TextVariant
 import com.rotaros.rui.theme.ControlSize
 import com.rotaros.rui.theme.rem
 import eu.wynq.arkascendedservermanager.appapi.CatalogApi
@@ -604,29 +602,25 @@ private fun TableNav(
                 Modifier.padding(end = Spacing.medium),
                 verticalArrangement = Arrangement.spacedBy(Spacing.small),
             ) {
-                listOf(false, true).forEach { experimental ->
-                    val shown =
-                        tables.indices.filter {
-                            tables[it].experimental == experimental &&
-                                options[it].first.contains(filter, ignoreCase = true)
-                        }
-                    if (shown.isEmpty()) return@forEach
-                    if (experimental) {
-                        Text(
-                            stringResource(Res.string.server_details_tables_experimental_header).uppercase(),
-                            Modifier.padding(start = Spacing.small, top = Spacing.small),
-                            variant = TextVariant.Muted,
+                val experimental = stringResource(Res.string.server_details_tables_experimental_header)
+                val shown = tables.indices.filter { options[it].first.contains(filter, ignoreCase = true) }
+                TabList(
+                    shown.map {
+                        Option(
+                            it,
+                            options[it].second,
+                            group =
+                                experimental.takeIf { _ ->
+                                    tables[it].experimental
+                                },
                         )
-                    }
-                    TabList(
-                        shown.map { Option(it, options[it].second) },
-                        selected,
-                        onSelect,
-                        Modifier.fillMaxWidth(),
-                        orientation = Orientation.Vertical,
-                        variant = TabsVariant.Ghost,
-                    )
-                }
+                    },
+                    selected,
+                    onSelect,
+                    Modifier.fillMaxWidth(),
+                    orientation = Orientation.Vertical,
+                    variant = TabsVariant.Ghost,
+                )
             }
         }
     }
