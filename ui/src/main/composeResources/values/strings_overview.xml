@@ -8,7 +8,6 @@
     <string name="servers_install">Install</string>
     <string name="servers_column_server">Server</string>
     <string name="servers_column_state">State</string>
-    <string name="servers_column_port">Port</string>
     <string name="servers_column_cluster">Cluster</string>
     <string name="servers_column_version">Version</string>
     <string name="servers_mods_format">%1$d mods</string>
@@ -36,4 +35,18 @@
     <string name="overview_edit">Edit</string>
     <string name="overview_logs_need_api">The server log needs the ASA API.</string>
     <string name="overview_enable_api">Enable under Installation</string>
+    <string name="performance_title">Performance</string>
+    <string name="performance_range">Time range</string>
+    <string name="performance_quarter">15 min</string>
+    <string name="performance_hour">1 h</string>
+    <string name="performance_players">Players</string>
+    <string name="performance_cpu">CPU</string>
+    <string name="performance_memory">Memory</string>
+    <string name="performance_of">of %1$s</string>
+    <string name="performance_cores">of %1$d cores</string>
+    <string name="performance_rcon_off">RCON is off</string>
+    <string name="performance_stopped">Shown while the server runs.</string>
+    <string name="servers_column_players">Players</string>
+    <string name="servers_column_memory">Memory</string>
+    <string name="servers_players_format">%1$s / %2$d</string>
 </resources>

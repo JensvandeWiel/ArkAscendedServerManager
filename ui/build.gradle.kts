@@ -240,13 +240,19 @@ val generateAppChangelog =
         val changelogFile = rootProject.layout.projectDirectory.file("CHANGELOG.md")
         val outputFile = generatedChangelogDir.map { it.file("app-changelog.md") }
 
-        inputs.file(changelogFile)
+        // Only a release build writes it.
+        inputs.files(changelogFile)
         outputs.file(outputFile)
 
         doLast {
             val file = outputFile.get().asFile
             file.parentFile.mkdirs()
-            file.writeText(changelogFile.asFile.readText())
+            file.writeText(
+                changelogFile.asFile
+                    .takeIf { it.exists() }
+                    ?.readText()
+                    .orEmpty(),
+            )
         }
     }
 

@@ -6,7 +6,7 @@ Ark Ascended Server Manager is a work-in-progress desktop app for managing ARK: 
 
 For contributor setup and local development prerequisites, see [`docs/developer-setup.md`](docs/developer-setup.md).
 
-Latest release notes are in [`CHANGELOG.md`](CHANGELOG.md); downloads are published on the
+Release notes are written from the commits and shown with each release; downloads are published on the
 [GitHub releases page](https://github.com/JensvandeWiel/ArkAscendedServerManager/releases).
 
 ## License

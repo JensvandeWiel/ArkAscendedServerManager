@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Tag to release (e.g. v1.2.3 or v1.2.3-rc1). Defaults to latest tag when empty.'
+        description: 'Existing tag to release again (e.g. v1.2.3). Defaults to the newest tag.'
         required: false
         type: string
 
@@ -14,7 +14,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: release-${{ inputs.tag || github.ref_name }}
   cancel-in-progress: false
 
 jobs:
@@ -36,54 +36,44 @@ jobs:
       - name: Resolve tag, version, channel and release type
         id: resolve
         shell: bash
+        env:
+          # Through the environment, so that what is typed is never run as script.
+          TAG_INPUT: ${{ inputs.tag }}
         run: |
           set -euo pipefail
 
           if [[ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" ]]; then
-            TAG_INPUT="${{ github.event.inputs.tag }}"
-            if [[ -n "$TAG_INPUT" ]]; then
-              TAG="$TAG_INPUT"
-            else
-              TAG="$(git describe --tags --abbrev=0)"
-            fi
+            TAG="${TAG_INPUT:-$(git tag --list 'v*' --sort=-creatordate | head -n 1)}"
           else
             TAG="${GITHUB_REF_NAME}"
           fi
+          TAG="v${TAG#v}"
 
-          if [[ -z "$TAG" ]]; then
-            echo "::error::Unable to determine release tag"
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-(alpha|beta|rc)\.?[0-9]*)?$ ]]; then
+            echo "::error::'$TAG' is not a version tag such as v1.2.3 or v1.2.3-rc1"
+            exit 1
+          fi
+          if ! git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
+            echo "::error::Tag $TAG does not exist"
             exit 1
           fi
 
-          if [[ "$TAG" != v* ]]; then
-            TAG="v$TAG"
-          fi
-
           VERSION="${TAG#v}"
+          RELEASE_TYPE="prerelease"
+          case "$VERSION" in
+            *-rc*)    CHANNEL="rc";     BUILD_CHANNEL="beta" ;;
+            *-alpha*) CHANNEL="alpha";  BUILD_CHANNEL="alpha" ;;
+            *-beta*)  CHANNEL="beta";   BUILD_CHANNEL="beta" ;;
+            *)        CHANNEL="latest"; BUILD_CHANNEL="latest"; RELEASE_TYPE="release" ;;
+          esac
 
-          if [[ "$VERSION" == *"-rc"* ]]; then
-            CHANNEL="rc"
-            BUILD_CHANNEL="beta"
-            RELEASE_TYPE="prerelease"
-          elif [[ "$VERSION" == *"-alpha"* ]]; then
-            CHANNEL="alpha"
-            BUILD_CHANNEL="alpha"
-            RELEASE_TYPE="prerelease"
-          elif [[ "$VERSION" == *"-beta"* ]]; then
-            CHANNEL="beta"
-            BUILD_CHANNEL="beta"
-            RELEASE_TYPE="prerelease"
-          else
-            CHANNEL="latest"
-            BUILD_CHANNEL="latest"
-            RELEASE_TYPE="release"
-          fi
-
-          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
-          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-          echo "channel=$CHANNEL" >> "$GITHUB_OUTPUT"
-          echo "build_channel=$BUILD_CHANNEL" >> "$GITHUB_OUTPUT"
-          echo "release_type=$RELEASE_TYPE" >> "$GITHUB_OUTPUT"
+          {
+            echo "tag=$TAG"
+            echo "version=$VERSION"
+            echo "channel=$CHANNEL"
+            echo "build_channel=$BUILD_CHANNEL"
+            echo "release_type=$RELEASE_TYPE"
+          } >> "$GITHUB_OUTPUT"
 
   build:
     needs: [release_meta]
@@ -107,35 +97,20 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: ${{ needs.release_meta.outputs.tag }}
           fetch-depth: 0
 
       - name: Setup Nucleus
-        uses: kdroidFilter/Nucleus/.github/actions/setup-nucleus@main
+        uses: kdroidFilter/Nucleus/.github/actions/setup-nucleus@f7e8136366c7525ac7954208eedd34220667fbf4
         with:
           java-version: '25'
           packaging-tools: 'false'
           setup-gradle: 'true'
 
-      - name: Generate changelog and release notes
+      # The app shows the changelog of the version it is.
+      - name: Write the changelog for the app
         shell: bash
-        run: |
-          set -euo pipefail
-
-          TAG="${{ needs.release_meta.outputs.tag }}"
-          if grep -q "^## ${TAG}" CHANGELOG.md; then
-            awk -v heading="## ${TAG}" '
-              {
-                line = $0
-                sub(/\r$/, "", line)
-              }
-              line == heading { printing=1 }
-              printing && /^## / && line != heading { exit }
-              printing { print line }
-            ' CHANGELOG.md > RELEASE_CHANGELOG.md
-          else
-            bash ./changelog.sh "$TAG" > RELEASE_CHANGELOG.md
-            cp RELEASE_CHANGELOG.md CHANGELOG.md
-          fi
+        run: python tools/changelog.py write "${{ needs.release_meta.outputs.tag }}"
 
       - name: Build packages
         shell: bash
@@ -155,57 +130,36 @@ jobs:
             ui/build/compose/binaries/main-release/nsis/packaging-metadata.json
           if-no-files-found: error
 
-      - uses: actions/upload-artifact@v7
-        with:
-          name: release-notes-${{ runner.os }}-${{ matrix.arch }}
-          path: RELEASE_CHANGELOG.md
-          if-no-files-found: error
-
   publish:
     name: Publish Release
     needs: [release_meta, build]
-    if: ${{ !cancelled() && needs.release_meta.result == 'success' && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      GITHUB_USERNAME: ${{ github.actor }}
+      TAG: ${{ needs.release_meta.outputs.tag }}
 
     steps:
       - uses: actions/checkout@v7
-
-      - name: Download release notes artifact
-        uses: actions/download-artifact@v8
         with:
-          # Keep in sync with the build matrix (currently Windows / amd64).
-          name: release-notes-Windows-amd64
-          path: release-notes
+          ref: ${{ needs.release_meta.outputs.tag }}
+          fetch-depth: 0
 
-      - name: Check CHANGELOG.md for release notes
+      - name: Write release notes
         shell: bash
-        run: |
-          set -euo pipefail
-
-          TAG="${{ needs.release_meta.outputs.tag }}"
-          if grep -q "^## ${TAG}" CHANGELOG.md; then
-            echo "CHANGELOG.md already contains ${TAG}; keeping curated release notes."
-          else
-            echo "::notice::CHANGELOG.md does not contain ${TAG}. Skipping direct push because default branch is protected; release notes will come from the RELEASE_CHANGELOG.md artifact."
-          fi
+        run: python3 tools/changelog.py notes "$TAG" > "$RUNNER_TEMP/notes.md"
 
       - name: Download release assets artifact
         uses: actions/download-artifact@v8
         with:
-          # Download-artifact v8 extracts directly to `path`; Nucleus expects the
-          # per-platform artifact directory under `artifacts/`.
+          # Keep in sync with the build matrix (currently Windows / amd64). Nucleus
+          # expects the per-platform artifact directory under `artifacts/`.
           name: release-assets-Windows-amd64
           path: artifacts/release-assets-Windows-amd64
 
-
       - name: Generate update YML files
-        uses: kdroidFilter/Nucleus/.github/actions/generate-update-yml@main
+        uses: kdroidFilter/Nucleus/.github/actions/generate-update-yml@f7e8136366c7525ac7954208eedd34220667fbf4
         with:
           artifacts-path: artifacts
           version: ${{ needs.release_meta.outputs.version }}
@@ -228,24 +182,28 @@ jobs:
             echo "Renamed $name to rc${name#latest}"
           done
 
+      # A draft until notes and files are all there, so that no updater sees half a release.
+      # Running it again replaces both.
       - name: Publish release
-        uses: kdroidFilter/Nucleus/.github/actions/publish-release@main
-        with:
-          artifacts-path: artifacts
-          tag: ${{ needs.release_meta.outputs.tag }}
-          release-type: ${{ needs.release_meta.outputs.release_type }}
-
-      - name: Update release notes from changelog
         shell: bash
+        env:
+          PRERELEASE: ${{ needs.release_meta.outputs.release_type == 'prerelease' }}
         run: |
           set -euo pipefail
+          shopt -s nullglob
 
-          NOTES_FILE="$(find release-notes -type f -name RELEASE_CHANGELOG.md | head -n 1)"
-          if [[ -z "$NOTES_FILE" ]]; then
-            echo "::error::RELEASE_CHANGELOG.md artifact not found"
+          installers=(artifacts/release-assets-*/*.exe)
+          metadata=(artifacts/update-yml/*.yml)
+          if (( ${#installers[@]} == 0 || ${#metadata[@]} == 0 )); then
+            echo "::error::The installer or the update metadata is missing"
             exit 1
           fi
 
-          gh release edit "${{ needs.release_meta.outputs.tag }}" \
-            --title "${{ needs.release_meta.outputs.tag }}" \
-            --notes-file "$NOTES_FILE"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md"
+          else
+            gh release create "$TAG" --draft --verify-tag --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md"
+          fi
+
+          gh release upload "$TAG" "${installers[@]}" artifacts/release-assets-*/*.blockmap "${metadata[@]}" --clobber
+          gh release edit "$TAG" --draft=false --prerelease="$PRERELEASE"

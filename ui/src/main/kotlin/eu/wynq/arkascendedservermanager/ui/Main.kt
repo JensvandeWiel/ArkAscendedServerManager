@@ -33,6 +33,7 @@ import eu.wynq.arkascendedservermanager.appapi.CatalogApi
 import eu.wynq.arkascendedservermanager.appapi.ClustersApi
 import eu.wynq.arkascendedservermanager.appapi.InstallCoordinator
 import eu.wynq.arkascendedservermanager.appapi.LogTailPort
+import eu.wynq.arkascendedservermanager.appapi.MetricsCoordinator
 import eu.wynq.arkascendedservermanager.appapi.PowerCoordinator
 import eu.wynq.arkascendedservermanager.appapi.ServerActionPolicy
 import eu.wynq.arkascendedservermanager.appapi.ServerConfigUiService
@@ -47,6 +48,7 @@ import eu.wynq.arkascendedservermanager.appcore.ExposedServerRepositoryPort
 import eu.wynq.arkascendedservermanager.appcore.ExposedSettingsRepositoryPort
 import eu.wynq.arkascendedservermanager.appcore.FileLogTailPort
 import eu.wynq.arkascendedservermanager.appcore.InstallCoordinatorImpl
+import eu.wynq.arkascendedservermanager.appcore.MetricsCoordinatorImpl
 import eu.wynq.arkascendedservermanager.appcore.PowerCoordinatorImpl
 import eu.wynq.arkascendedservermanager.appcore.ResourceCatalogApi
 import eu.wynq.arkascendedservermanager.appcore.ResourceServerConfigUiService
@@ -173,17 +175,19 @@ private fun ReadyAppContent(
         remember(appScope, eventBus) {
             PowerCoordinatorImpl(appScope = appScope, eventBus = eventBus)
         }
+    val metricsCoordinator = remember(appScope) { MetricsCoordinatorImpl(appScope) }
     DisposableEffect(eventBus, appScope, powerCoordinator) {
         val bridgeJob = DomainEventUiBridge.bind(eventBus, appScope)
         onDispose {
             bridgeJob.cancel()
             powerCoordinator.shutdown()
+            metricsCoordinator.shutdown()
             AppBootstrap.shutdown()
         }
     }
     val appModule =
         remember(appScope, eventBus, powerCoordinator) {
-            buildAppModule(appScope, eventBus, powerCoordinator)
+            buildAppModule(appScope, eventBus, powerCoordinator, metricsCoordinator)
         }
 
     KoinApplication(configuration = koinConfiguration { modules(appModule) }) {
@@ -196,7 +200,9 @@ internal fun buildAppModule(
     appScope: CoroutineScope,
     eventBus: DomainEventBus,
     powerCoordinator: PowerCoordinator,
+    metricsCoordinator: MetricsCoordinator = MetricsCoordinatorImpl(appScope),
 ) = module {
+    single { metricsCoordinator }
     single { appScope }
     single { eventBus }
     single<PowerCoordinator> { powerCoordinator }
@@ -204,7 +210,10 @@ internal fun buildAppModule(
         ServersServiceImpl(
             repository = ExposedServerRepositoryPort(),
             eventBus = eventBus,
-            onServerDeleted = powerCoordinator::removeServer,
+            onServerDeleted = { id ->
+                powerCoordinator.removeServer(id)
+                metricsCoordinator.removeServer(id)
+            },
         )
     }
     single<SettingsApi> {

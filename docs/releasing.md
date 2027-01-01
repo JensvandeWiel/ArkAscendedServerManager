@@ -54,6 +54,19 @@ everyone forward.
 - RC users need the prerelease metadata to be reachable; the updater resolves the newest matching
   prerelease tag through the GitHub API.
 
+## Release notes
+
+Nothing to write: tag and push. `tools/changelog.py` writes the notes from the commits, for the GitHub
+release and for the changelog in the app. It lists breaking changes, `feat`, `fix` and `perf`, so the
+commit subjects are what users read. Other kinds are left out, and so are commits squashed into one, so
+merge pull requests with a merge commit.
+
+A final version lists everything since the previous final version, and a candidate everything since the
+version before it.
+
+There is no `CHANGELOG.md` in the repository; earlier notes are on the GitHub releases page. A build
+outside the release workflow has no changelog to show.
+
 ## Release checklist
 
 ```powershell

@@ -12,14 +12,17 @@ object AppChangelog {
             ?: "## Changelog unavailable\n\nNo embedded changelog found in application resources."
     }
 
-    fun forCurrentVersion(version: String): String {
+    fun forCurrentVersion(
+        version: String,
+        source: String = markdown,
+    ): String {
         val normalizedVersion = version.trim().removePrefix("v")
         if (normalizedVersion.isBlank()) {
             return "No changelog entries found for this version."
         }
 
         val headingCandidates = listOf("## v$normalizedVersion", "## $normalizedVersion")
-        val lines = markdown.lines()
+        val lines = source.lines()
         val startIndex = lines.indexOfFirst { line -> headingCandidates.any { it == line.trim() } }
         if (startIndex == -1) {
             return "No changelog entries found for v$normalizedVersion."

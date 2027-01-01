@@ -8,6 +8,8 @@ import com.arkivanov.decompose.value.Value
 import com.arkivanov.decompose.value.update
 import eu.wynq.arkascendedservermanager.appapi.InstallCoordinator
 import eu.wynq.arkascendedservermanager.appapi.InstallProgressSnapshot
+import eu.wynq.arkascendedservermanager.appapi.MetricsCoordinator
+import eu.wynq.arkascendedservermanager.appapi.MetricsSample
 import eu.wynq.arkascendedservermanager.appapi.NewServer
 import eu.wynq.arkascendedservermanager.appapi.PowerCoordinator
 import eu.wynq.arkascendedservermanager.appapi.PowerState
@@ -50,6 +52,7 @@ class ServersComponent(
     val servers get() = serversService.servers
     private val appScope: CoroutineScope by inject()
     private val settingsService: SettingsApi by inject()
+    private val metricsCoordinator: MetricsCoordinator by inject()
     private val _statuses = MutableStateFlow<Map<Uuid, ServerStatus>>(emptyMap())
     val statuses: StateFlow<Map<Uuid, ServerStatus>> get() = _statuses
 
@@ -85,6 +88,8 @@ class ServersComponent(
             )
         _statuses.updateFlow { it + (server.id to status) }
     }
+
+    fun metrics(server: Server): StateFlow<List<MetricsSample>> = metricsCoordinator.history(server)
 
     fun canInstall(
         powerState: PowerState,

@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -70,6 +71,7 @@ import com.rotaros.rui.components.LogView
 import com.rotaros.rui.components.Menu
 import com.rotaros.rui.components.Message
 import com.rotaros.rui.components.Progress
+import com.rotaros.rui.components.ScrollArea
 import com.rotaros.rui.components.Text
 import com.rotaros.rui.components.TextVariant
 import com.rotaros.rui.components.Tone
@@ -104,11 +106,17 @@ fun InfoTabContent(component: ServerComponent) {
         }
     }
 
-    Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(Spacing.large)) {
-        Components(component)
-        InstallState(status)
-        Setup(component)
-        ServerLog(component)
+    ScrollArea(Modifier.fillMaxSize()) {
+        Column(
+            Modifier.padding(end = Spacing.medium),
+            verticalArrangement = Arrangement.spacedBy(Spacing.large),
+        ) {
+            Performance(component)
+            Components(component)
+            InstallState(status)
+            Setup(component)
+            ServerLog(component)
+        }
     }
 }
 
@@ -368,7 +376,7 @@ private fun ServerLog(component: ServerComponent) {
         if (powerState == PowerState.Stopped) component.clearLogs()
     }
 
-    Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
         Row(
             horizontalArrangement = Arrangement.spacedBy(Spacing.small),
             verticalAlignment = Alignment.CenterVertically,
@@ -390,7 +398,7 @@ private fun ServerLog(component: ServerComponent) {
             onQueryChange = { view.query = it },
             follow = view.follow,
             onFollowChange = { view.follow = it },
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxWidth(),
             empty = if (hasApi) "" else stringResource(Res.string.overview_logs_need_api),
         )
     }

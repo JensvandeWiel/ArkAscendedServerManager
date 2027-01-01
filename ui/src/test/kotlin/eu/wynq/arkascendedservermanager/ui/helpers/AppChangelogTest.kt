@@ -2,8 +2,6 @@ package eu.wynq.arkascendedservermanager.ui.helpers
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFalse
-import kotlin.test.assertTrue
 
 class AppChangelogTest {
     @Test
@@ -32,12 +30,22 @@ class AppChangelogTest {
 
     @Test
     fun `sections stop at the next release heading`() {
-        val withPrefix = AppChangelog.forCurrentVersion("v0.8.1-rc1")
-        val withoutPrefix = AppChangelog.forCurrentVersion("0.8.1-rc1")
+        val source =
+            """
+            |## v1.1.0
+            |
+            |### Fixed
+            |
+            |- A crash
+            |
+            |## v1.0.0
+            |
+            |First.
+            """.trimMargin()
 
-        assertEquals(withPrefix, withoutPrefix)
-        assertFalse(withPrefix.startsWith("No changelog entries"))
-        assertTrue(withPrefix.contains("Fix"))
-        assertFalse(withPrefix.contains("## v0.8.0-rc6"))
+        val withPrefix = AppChangelog.forCurrentVersion("v1.1.0", source)
+
+        assertEquals(withPrefix, AppChangelog.forCurrentVersion("1.1.0", source))
+        assertEquals(listOf("### Fixed", "", "- A crash"), withPrefix.lines())
     }
 }
