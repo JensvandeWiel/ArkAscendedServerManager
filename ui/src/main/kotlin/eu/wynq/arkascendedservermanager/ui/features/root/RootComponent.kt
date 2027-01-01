@@ -4,7 +4,6 @@ package eu.wynq.arkascendedservermanager.ui.features.root
 
 import arkascendedservermanager.ui.generated.resources.Res
 import arkascendedservermanager.ui.generated.resources.page_clusters
-import arkascendedservermanager.ui.generated.resources.page_info
 import arkascendedservermanager.ui.generated.resources.page_servers
 import arkascendedservermanager.ui.generated.resources.page_settings
 import com.arkivanov.decompose.ComponentContext
@@ -18,8 +17,6 @@ import com.arkivanov.decompose.value.Value
 import com.rotaros.rui.icons.RuiIcons
 import eu.wynq.arkascendedservermanager.ui.features.clusters.ClustersComponent
 import eu.wynq.arkascendedservermanager.ui.features.clusters.ClustersScreen
-import eu.wynq.arkascendedservermanager.ui.features.info.InfoComponent
-import eu.wynq.arkascendedservermanager.ui.features.info.InfoScreen
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerComponent
 import eu.wynq.arkascendedservermanager.ui.features.servers.ServersComponent
 import eu.wynq.arkascendedservermanager.ui.features.servers.ServersScreen
@@ -45,10 +42,6 @@ class RootComponent(
             val component: SettingsComponent,
         ) : Child()
 
-        class Info(
-            val component: InfoComponent,
-        ) : Child()
-
         class Server(
             val component: ServerComponent,
         ) : Child()
@@ -66,9 +59,6 @@ class RootComponent(
 
         @Serializable
         object Settings : Config()
-
-        @Serializable
-        object Info : Config()
 
         @Serializable
         data class Server(
@@ -94,13 +84,6 @@ class RootComponent(
                 section = PageSection.TOP,
                 content = { child -> ClustersScreen(child.component) },
             ),
-            Page<Child.Info>(
-                title = Res.string.page_info,
-                config = Config.Info,
-                icon = RuiIcons.Info,
-                section = PageSection.BOTTOM,
-                content = { child -> InfoScreen(child.component) },
-            ),
             Page<Child.Settings>(
                 title = Res.string.page_settings,
                 config = Config.Settings,
@@ -121,7 +104,7 @@ class RootComponent(
         childStack(
             source = navigation,
             serializer = Config.serializer(),
-            initialConfiguration = Config.Info,
+            initialConfiguration = Config.Servers,
             childFactory = ::createChild,
         )
 
@@ -142,17 +125,13 @@ class RootComponent(
                 Child.Settings(
                     component = SettingsComponent(context),
                 )
-            is Config.Info ->
-                Child.Info(
-                    component = InfoComponent(context),
-                )
             is Config.Server -> {
                 val parsedServerId =
                     try {
                         Uuid.parse(config.serverId)
                     } catch (_: IllegalArgumentException) {
                         logger.warn { "Invalid server UUID in navigation config: ${config.serverId}" }
-                        return Child.Info(component = InfoComponent(context))
+                        return createChild(Config.Servers, context)
                     }
 
                 Child.Server(
@@ -184,7 +163,12 @@ class RootComponent(
 
     /** Runs [leave] at once, or after the user decided what to do with the active page's changes. */
     fun leaveActivePage(leave: () -> Unit) {
-        val page = (stack.value.active.instance as? Child.Server)?.component as? UnsavedChanges
+        val page: UnsavedChanges? =
+            when (val active = stack.value.active.instance) {
+                is Child.Server -> active.component
+                is Child.Settings -> active.component
+                else -> null
+            }
         if (page?.hasUnsavedChanges() == true) {
             _leaveRequest.value = LeaveRequest(page, leave)
         } else {

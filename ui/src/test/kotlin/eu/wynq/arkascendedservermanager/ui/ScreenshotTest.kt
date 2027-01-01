@@ -12,6 +12,7 @@ import eu.wynq.arkascendedservermanager.appapi.ClustersApi
 import eu.wynq.arkascendedservermanager.appapi.InstallCoordinator
 import eu.wynq.arkascendedservermanager.appapi.InstallProgressSnapshot
 import eu.wynq.arkascendedservermanager.appapi.LogTailPort
+import eu.wynq.arkascendedservermanager.appapi.NewServer
 import eu.wynq.arkascendedservermanager.appapi.PowerCoordinator
 import eu.wynq.arkascendedservermanager.appapi.PowerState
 import eu.wynq.arkascendedservermanager.appapi.ServerActionPolicy
@@ -30,14 +31,14 @@ import eu.wynq.arkascendedservermanager.appcore.ResourceServerConfigUiService
 import eu.wynq.arkascendedservermanager.appcore.ServerActionPolicyImpl
 import eu.wynq.arkascendedservermanager.ui.features.clusters.ClustersComponent
 import eu.wynq.arkascendedservermanager.ui.features.clusters.ClustersScreen
-import eu.wynq.arkascendedservermanager.ui.features.info.InfoComponent
-import eu.wynq.arkascendedservermanager.ui.features.info.InfoScreen
 import eu.wynq.arkascendedservermanager.ui.features.root.RootComponent
 import eu.wynq.arkascendedservermanager.ui.features.root.RootScreen
 import eu.wynq.arkascendedservermanager.ui.features.server.OptionSearchDialog
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerComponent
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerDetailsTab
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerScreen
+import eu.wynq.arkascendedservermanager.ui.features.servers.ImportServerDialog
+import eu.wynq.arkascendedservermanager.ui.features.servers.NewServerDialog
 import eu.wynq.arkascendedservermanager.ui.features.servers.ServersComponent
 import eu.wynq.arkascendedservermanager.ui.features.servers.ServersScreen
 import eu.wynq.arkascendedservermanager.ui.features.settings.SettingsComponent
@@ -81,8 +82,26 @@ class ScreenshotTest {
             stopKoin()
             startKoin { modules(fakeModule(server)) }
             shot(output, "clusters") { ClustersScreen(ClustersComponent(context())) }
+            shot(output, "dialog-new-server") {
+                ServersScreen(ServersComponent(context(), onOpenServer = {}))
+                NewServerDialog("C:\\AASM", { false }, {}, {})
+            }
+            shot(output, "dialog-import") {
+                ServersScreen(ServersComponent(context(), onOpenServer = {}))
+                ImportServerDialog({}, {})
+            }
+            val dirty = ServerComponent(context(), onServerDeleted = {}, serverId = server.id)
+            dirty.updateServer { it.copy(profileName = "The Island PvP") }
+            dirty.selectTab(ServerDetailsTab.GENERAL)
+            shot(output, "server-unsaved") { ServerScreen(dirty) }
+            shot(output, "dialog-find-settings") {
+                ServerScreen(dirty)
+                OptionSearchDialog(onSelect = {}, onDismiss = {})
+            }
+            val settings = SettingsComponent(context())
+            settings.onDataPathChanged("D:\\AASM")
+            shot(output, "settings-unsaved") { SettingsScreen(settings) }
             shot(output, "settings") { SettingsScreen(SettingsComponent(context())) }
-            shot(output, "info") { InfoScreen(InfoComponent(context())) }
             val component = ServerComponent(context(), onServerDeleted = {}, serverId = server.id)
             ServerDetailsTab.entries.forEach { tab ->
                 component.selectTab(tab)
@@ -210,7 +229,7 @@ class ScreenshotTest {
 
         override fun loadServers() = Unit
 
-        override fun createServer(): Server? = null
+        override fun createServer(new: NewServer): Server? = null
 
         override fun getServer(serverId: Uuid) = Result.success(server)
 

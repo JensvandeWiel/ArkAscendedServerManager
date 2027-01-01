@@ -13,7 +13,7 @@ interface ServersService {
 
     fun loadServers()
 
-    fun createServer(): Server?
+    fun createServer(new: NewServer = NewServer()): Server?
 
     fun getServer(serverId: Uuid): Result<Server>
 

@@ -3,6 +3,7 @@
 package eu.wynq.arkascendedservermanager.core.db.repositories
 
 import com.oblac.nomen.Nomen
+import eu.wynq.arkascendedservermanager.appapi.NewServer
 import eu.wynq.arkascendedservermanager.appapi.ini.Game
 import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings
 import eu.wynq.arkascendedservermanager.appapi.model.Server
@@ -30,7 +31,7 @@ import kotlin.uuid.Uuid
 object ServersRepository {
     private val logger = KotlinLogging.logger {}
 
-    fun createServer(): Result<Server> {
+    fun createServer(new: NewServer = NewServer()): Result<Server> {
         val snakeCaseName =
             Nomen
                 .est()
@@ -38,16 +39,24 @@ object ServersRepository {
                 .color()
                 .get()
         val name =
-            snakeCaseName
-                .split('_')
-                .joinToString(" ") { it.replaceFirstChar(Char::uppercaseChar) }
+            new.name
+                ?: snakeCaseName
+                    .split('_')
+                    .joinToString(" ") { it.replaceFirstChar(Char::uppercaseChar) }
 
         val dataPath =
             SettingsRepository.getDataPath().getOrElse {
                 return Result.failure(it)
             }
 
-        val installLocation = Path.of(dataPath, "servers", snakeCaseName).normalize().toString()
+        val installLocation =
+            Path
+                .of(new.installationLocation ?: Path.of(dataPath, "servers", snakeCaseName).toString())
+                .normalize()
+                .toString()
+        val defaults = Settings.createForNewServer()
+        val newSettings =
+            new.map?.let { defaults.copy(administration = defaults.administration.copy(map = it)) } ?: defaults
 
         return runCatching {
             val created =
@@ -55,7 +64,7 @@ object ServersRepository {
                     ServerEntity
                         .new {
                             profile_name = name
-                            settings = Settings.createForNewServer()
+                            settings = newSettings
                             installation_location = installLocation
                             asa_api = false
                             game_user_settings = GameUserSettings.createForNewServer(name)

@@ -23,11 +23,13 @@ fun FormPathField(
     hint: String? = null,
     error: Boolean = false,
     enabled: Boolean = true,
+    hideLabel: Boolean = false,
 ) {
     val pick = rememberFolderPicker(onValueChange)
 
     InputGroup(
         label = label,
+        hideLabel = hideLabel,
         modifier = modifier.optionSearchAnchor(label).fillMaxWidth(),
         hint = hint,
         error = fieldError(error, hint),
@@ -36,6 +38,7 @@ fun FormPathField(
             value = value,
             onValueChange = {},
             label = label,
+            hideLabel = hideLabel,
             modifier = Modifier.weight(1f),
             enabled = enabled,
             readOnly = true,

@@ -1,0 +1,37 @@
+<resources>
+    <string name="new_server_title">New server</string>
+    <string name="new_server_name">Name</string>
+    <string name="new_server_map">Map</string>
+    <string name="new_server_folder">Install folder</string>
+    <string name="new_server_folder_hint">The server is installed here.</string>
+    <string name="new_server_folder_taken">This folder already holds a server. Import it instead.</string>
+    <string name="new_server_folder_invalid">Choose a full folder path.</string>
+    <string name="new_server_create">Create</string>
+    <string name="delete_server_title">Delete %1$s?</string>
+    <string name="delete_server_message">This removes it from the manager. The server files stay in %1$s.</string>
+    <string name="delete_server_confirm">Delete</string>
+    <string name="clusters_new">New cluster</string>
+    <string name="clusters_rename">Rename</string>
+    <string name="clusters_rename_title">Rename cluster</string>
+    <string name="clusters_create">Create</string>
+    <string name="clusters_save_name">Save</string>
+    <string name="clusters_id">ID</string>
+    <string name="clusters_data">Data folder</string>
+    <string name="clusters_copy">Copy</string>
+    <string name="clusters_open">Open</string>
+    <string name="clusters_servers">Servers</string>
+    <string name="clusters_add_server">Add server</string>
+    <string name="clusters_remove_server">Remove</string>
+    <string name="clusters_no_servers">No servers in this cluster.</string>
+    <string name="clusters_delete">Delete cluster…</string>
+    <string name="clusters_delete_blocked">Delete cluster (remove its servers first)</string>
+    <string name="clusters_more">Cluster actions</string>
+    <string name="clusters_empty_title">No clusters yet</string>
+    <string name="clusters_empty_description">A cluster lets survivors, items and dinos travel between its servers.</string>
+    <string name="settings_storage">Storage</string>
+    <string name="settings_updates">Updates</string>
+    <string name="settings_about">About</string>
+    <string name="settings_version">Version %1$s</string>
+    <string name="settings_whats_new">What's new</string>
+    <string name="settings_unsaved_title">Settings</string>
+</resources>

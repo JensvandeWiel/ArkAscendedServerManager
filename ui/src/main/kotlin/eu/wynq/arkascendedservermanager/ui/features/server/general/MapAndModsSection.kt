@@ -56,7 +56,7 @@ import eu.wynq.arkascendedservermanager.ui.features.server.ServerComponent
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
-private val officialAsaMaps =
+internal val officialAsaMaps =
     listOf(
         "TheIsland_WP",
         "ScorchedEarth_WP",

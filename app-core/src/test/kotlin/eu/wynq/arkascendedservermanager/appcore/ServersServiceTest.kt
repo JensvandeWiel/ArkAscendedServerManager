@@ -3,6 +3,7 @@
 package eu.wynq.arkascendedservermanager.appcore
 
 import eu.wynq.arkascendedservermanager.appapi.DomainEvent
+import eu.wynq.arkascendedservermanager.appapi.NewServer
 import eu.wynq.arkascendedservermanager.appapi.ini.Game
 import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings
 import eu.wynq.arkascendedservermanager.appapi.model.Server
@@ -35,7 +36,7 @@ class ServersServiceTest {
         override fun getServers(): Result<List<Server>> =
             failWith?.let { Result.failure(it) } ?: Result.success(items.toList())
 
-        override fun createServer(): Result<Server> =
+        override fun createServer(new: NewServer): Result<Server> =
             failWith?.let { Result.failure(it) } ?: Result.success(
                 Server(Uuid.random(), "Created", "C:\\Ark\\Created", false, Settings(), GameUserSettings(), Game())
                     .also { items.add(it) },

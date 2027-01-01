@@ -25,9 +25,8 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import arkascendedservermanager.ui.generated.resources.Res
-import arkascendedservermanager.ui.generated.resources.server_details_delete_dialog_message
-import arkascendedservermanager.ui.generated.resources.server_details_delete_dialog_target_default
-import arkascendedservermanager.ui.generated.resources.server_details_delete_dialog_title_format
+import arkascendedservermanager.ui.generated.resources.delete_server_message
+import arkascendedservermanager.ui.generated.resources.delete_server_title
 import arkascendedservermanager.ui.generated.resources.server_details_error
 import arkascendedservermanager.ui.generated.resources.server_details_error_format
 import arkascendedservermanager.ui.generated.resources.server_details_not_found
@@ -62,7 +61,7 @@ fun ServerScreen(component: ServerComponent) {
         }
     }
 
-    ServerDialogs(model, component, optionSearchOpen, optionSearchNavigation) { optionSearchOpen = false }
+    ServerDialogs(model, uiSchema, component, optionSearchOpen, optionSearchNavigation) { optionSearchOpen = false }
 
     val sections = ServerSection.entries.map { Option(it, stringResource(it.title)) }
     var settingsTab by remember { mutableStateOf(ServerDetailsTab.GENERAL) }
@@ -117,19 +116,18 @@ fun ServerScreen(component: ServerComponent) {
 @Composable
 private fun ServerDialogs(
     model: ServerModel,
+    schema: ServerConfigUiSchemaDto,
     component: ServerComponent,
     optionSearchOpen: Boolean,
     optionSearchNavigation: OptionSearchNavigation,
     onDismissSearch: () -> Unit,
 ) {
     if (model.deleteDialogOpen) {
-        val defaultTarget = stringResource(Res.string.server_details_delete_dialog_target_default)
         ConfirmationDialog(
             onConfirm = component::onDeletionDialogConfirmed,
             onDismiss = component::onDeletionDialogDismissed,
-            stringResource(Res.string.server_details_delete_dialog_title_format)
-                .format(model.initialServer?.profileName ?: defaultTarget),
-            stringResource(Res.string.server_details_delete_dialog_message),
+            stringResource(Res.string.delete_server_title, model.initialServer?.profileName.orEmpty()),
+            stringResource(Res.string.delete_server_message, model.initialServer?.installationLocation.orEmpty()),
         )
     }
     if (optionSearchOpen) {
@@ -140,6 +138,7 @@ private fun ServerDialogs(
                 onDismissSearch()
             },
             onDismiss = onDismissSearch,
+            currentValue = currentValues(model.server, schema),
         )
     }
 }

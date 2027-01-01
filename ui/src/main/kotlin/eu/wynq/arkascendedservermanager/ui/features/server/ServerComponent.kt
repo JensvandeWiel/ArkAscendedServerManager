@@ -40,6 +40,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -109,6 +111,21 @@ class ServerComponent(
             logJob?.cancel()
             logJob = null
         }
+
+        // Another page can change this server, such as by moving it into a cluster.
+        val follow =
+            appScope.launch {
+                serversService.servers.map { it[serverId] }.distinctUntilChanged().collect { stored ->
+                    _model.update { state ->
+                        if (stored != null && !state.isDirty() && state.initialServer != null) {
+                            state.copy(server = stored, initialServer = stored)
+                        } else {
+                            state
+                        }
+                    }
+                }
+            }
+        lifecycle.doOnDestroy { follow.cancel() }
 
         serversService
             .getServer(serverId)

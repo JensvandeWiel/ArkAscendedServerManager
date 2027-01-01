@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -18,9 +17,9 @@ import androidx.compose.ui.Modifier
 import arkascendedservermanager.ui.generated.resources.Res
 import arkascendedservermanager.ui.generated.resources.action_cancel
 import arkascendedservermanager.ui.generated.resources.action_import
+import arkascendedservermanager.ui.generated.resources.delete_server_message
+import arkascendedservermanager.ui.generated.resources.delete_server_title
 import arkascendedservermanager.ui.generated.resources.page_servers
-import arkascendedservermanager.ui.generated.resources.server_details_delete_dialog_message
-import arkascendedservermanager.ui.generated.resources.server_details_delete_dialog_title_format
 import arkascendedservermanager.ui.generated.resources.server_import_dialog_title
 import arkascendedservermanager.ui.generated.resources.server_import_installation_path_hint
 import arkascendedservermanager.ui.generated.resources.server_import_installation_path_label
@@ -47,8 +46,6 @@ import eu.wynq.arkascendedservermanager.appapi.ServerInfoService
 import eu.wynq.arkascendedservermanager.ui.components.ConfirmationDialog
 import eu.wynq.arkascendedservermanager.ui.components.FormPathField
 import eu.wynq.arkascendedservermanager.ui.components.PageHeader
-import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerManager
-import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerType
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
@@ -68,12 +65,20 @@ fun ServersScreen(component: ServersComponent) {
             onDismiss = component::onImportServersDialogDismissed,
         )
     }
+    if (model.newServerDialogOpen) {
+        NewServerDialog(
+            dataPath = component.dataPath,
+            isTaken = component::isFolderTaken,
+            onCreate = component::createServer,
+            onDismiss = component::onNewServerDialogDismissed,
+        )
+    }
     model.serverToDelete?.let { server ->
         ConfirmationDialog(
             onConfirm = component::onDeleteConfirmed,
             onDismiss = component::onDeleteDismissed,
-            stringResource(Res.string.server_details_delete_dialog_title_format).format(server.profileName),
-            stringResource(Res.string.server_details_delete_dialog_message),
+            stringResource(Res.string.delete_server_title, server.profileName),
+            stringResource(Res.string.delete_server_message, server.installationLocation),
         )
     }
 
@@ -124,9 +129,10 @@ fun ImportServerDialog(
     onDismiss: () -> Unit,
 ) {
     val invalidInstallationPath = stringResource(Res.string.server_import_invalid_installation_path)
-    var path by remember { mutableStateOf<String?>(null) }
+    var path by remember { mutableStateOf("") }
     val serverInfoService = koinInject<ServerInfoService>()
-    val pathIsInvalid by remember { derivedStateOf { !isInstalledPath(serverInfoService, path) } }
+    val valid = remember(path) { isInstalledPath(serverInfoService, path) }
+    val invalid = path.isNotEmpty() && !valid
 
     Dialog(
         open = true,
@@ -137,25 +143,26 @@ fun ImportServerDialog(
             Button(stringResource(Res.string.action_cancel), onDismiss, variant = ButtonVariant.Outline)
             Button(
                 stringResource(Res.string.action_import),
-                { path?.let(onImport) },
+                { onImport(path) },
                 variant = ButtonVariant.Accent,
-                enabled = path != null && !pathIsInvalid,
+                enabled = valid,
             )
         },
     ) {
         FormPathField(
-            value = path ?: "",
-            onValueChange = {
-                if (!isInstalledPath(serverInfoService, it)) {
-                    ToastBannerManager.show(ToastBannerType.ERROR, invalidInstallationPath)
-                } else {
-                    path = it
-                    onImport(it)
-                }
-            },
+            value = path,
+            onValueChange = { path = it },
             label = stringResource(Res.string.server_import_installation_path_label),
-            hint = stringResource(Res.string.server_import_installation_path_hint),
-            error = path != null && pathIsInvalid,
+            // The error stands where the hint was.
+            hint =
+                if (invalid) {
+                    invalidInstallationPath
+                } else {
+                    stringResource(
+                        Res.string.server_import_installation_path_hint,
+                    )
+                },
+            error = invalid,
         )
     }
 }

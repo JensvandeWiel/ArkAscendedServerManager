@@ -4,6 +4,7 @@ import eu.wynq.arkascendedservermanager.appapi.model.Server
 
 data class ServersModel(
     val importServersDialogOpen: Boolean = false,
+    val newServerDialogOpen: Boolean = false,
     val serverToDelete: Server? = null,
 )
 

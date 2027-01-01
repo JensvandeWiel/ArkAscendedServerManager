@@ -8,6 +8,7 @@ import com.arkivanov.decompose.value.Value
 import com.arkivanov.decompose.value.update
 import eu.wynq.arkascendedservermanager.appapi.InstallCoordinator
 import eu.wynq.arkascendedservermanager.appapi.InstallProgressSnapshot
+import eu.wynq.arkascendedservermanager.appapi.NewServer
 import eu.wynq.arkascendedservermanager.appapi.PowerCoordinator
 import eu.wynq.arkascendedservermanager.appapi.PowerState
 import eu.wynq.arkascendedservermanager.appapi.ServerActionPolicy
@@ -154,11 +155,25 @@ class ServersComponent(
         }
     }
 
-    fun onServerAddClicked() {
-        val server = serversService.createServer()
-        if (server != null) {
+    val dataPath: String get() =
+        settingsService.settings.value
+            ?.dataPath
+            .orEmpty()
+
+    fun onServerAddClicked() = _model.update { it.copy(newServerDialogOpen = true) }
+
+    fun onNewServerDialogDismissed() = _model.update { it.copy(newServerDialogOpen = false) }
+
+    /** A folder another server uses, or that already has one in it, cannot take a new one. */
+    fun isFolderTaken(folder: String): Boolean =
+        servers.value.values.any { it.installationLocation.equals(folder, ignoreCase = true) } ||
+            serverInfoService.isInstalledAtPath(folder).getOrDefault(false)
+
+    fun createServer(new: NewServer) {
+        onNewServerDialogDismissed()
+        serversService.createServer(new)?.let { server ->
+            logger.info { "Created server: ${server.profileName} (${server.id})" }
             onOpenServer(server.id)
-            logger.info { "Created server and opened page: ${server.profileName} (${server.id})" }
         }
     }
 

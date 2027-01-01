@@ -7,6 +7,11 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.unit.Dp
 import com.rotaros.rui.components.Dialog
 import com.rotaros.rui.components.Input
@@ -32,10 +37,21 @@ fun SearchDialog(
     count: String,
     onClose: () -> Unit,
     actions: @Composable RowScope.() -> Unit,
+    onSubmit: () -> Unit = {},
     results: LazyListScope.() -> Unit,
 ) {
     Dialog(open = true, onClose = onClose, title = title, actions = actions, maxWidth = rem(WIDTH)) {
-        Input(query, onQueryChange, searchLabel, size = ControlSize.Sm)
+        Input(
+            query,
+            onQueryChange,
+            searchLabel,
+            Modifier.onPreviewKeyEvent {
+                val submit = it.type == KeyEventType.KeyDown && it.key == Key.Enter
+                if (submit) onSubmit()
+                submit
+            },
+            size = ControlSize.Sm,
+        )
         Text(count, variant = TextVariant.Muted)
         val listState = rememberLazyListState()
         ScrollArea(listState, Modifier.height(listHeight)) {

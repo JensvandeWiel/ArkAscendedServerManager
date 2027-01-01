@@ -9,6 +9,7 @@ import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
 import eu.wynq.arkascendedservermanager.appapi.SettingsApi
 import eu.wynq.arkascendedservermanager.appapi.SettingsDto
+import eu.wynq.arkascendedservermanager.ui.features.root.UnsavedChanges
 import eu.wynq.arkascendedservermanager.ui.helpers.UpdateChannel
 import eu.wynq.arkascendedservermanager.ui.helpers.UpdateChannelStore
 import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerManager
@@ -22,7 +23,8 @@ import org.koin.core.component.inject
 class SettingsComponent(
     componentContext: ComponentContext,
 ) : ComponentContext by componentContext,
-    KoinComponent {
+    KoinComponent,
+    UnsavedChanges {
     val settingsService: SettingsApi by inject()
     private val appScope: CoroutineScope by inject()
     private val _model: MutableValue<SettingsModel>
@@ -56,6 +58,28 @@ class SettingsComponent(
 
     fun onUpdateChannelChanged(value: UpdateChannel) {
         _model.value = _model.value.copy(updateChannel = value)
+    }
+
+    override val unsavedTitle: String get() = "Settings"
+    override val canSaveChanges: Boolean
+        get() = _model.value.run { isDirty() && isDataPathValid() && isSteamCmdPathValid() }
+
+    override fun hasUnsavedChanges() = _model.value.isDirty()
+
+    override fun saveChanges() = saveSettings()
+
+    override fun discardChanges() {
+        _model.value =
+            _model.value.run {
+                SettingsModel(
+                    dataPath = initialDataPath,
+                    initialDataPath = initialDataPath,
+                    steamCmdPath = initialSteamCmdPath,
+                    initialSteamCmdPath = initialSteamCmdPath,
+                    updateChannel = initialUpdateChannel,
+                    initialUpdateChannel = initialUpdateChannel,
+                )
+            }
     }
 
     fun saveSettings() {

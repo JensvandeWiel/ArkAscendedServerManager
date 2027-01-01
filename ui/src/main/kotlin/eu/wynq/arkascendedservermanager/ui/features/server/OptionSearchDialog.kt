@@ -30,6 +30,7 @@ import org.koin.compose.koinInject
 fun OptionSearchDialog(
     onSelect: (OptionSearchEntry) -> Unit,
     onDismiss: () -> Unit,
+    currentValue: (OptionSearchEntry) -> String? = { null },
 ) {
     var query by remember { mutableStateOf("") }
     val categories = settingsGroups.flatMap { it.categories }.associate { (tab, title) -> tab to stringResource(title) }
@@ -56,13 +57,17 @@ fun OptionSearchDialog(
             },
         onClose = onDismiss,
         actions = { Button(stringResource(Res.string.action_cancel), onDismiss, variant = ButtonVariant.Outline) },
+        onSubmit = { filtered.firstOrNull()?.let(onSelect) },
     ) {
         items(filtered, key = { "${it.tab}:${it.group}:${it.label}" }) { entry ->
             ListItem(
                 title = entry.context?.let { "${entry.label} ($it)" } ?: entry.label,
                 description = entry.hint,
                 onClick = { onSelect(entry) },
-                end = { Text(tabLabels[entry.tab] ?: entry.tab.name, variant = TextVariant.Muted) },
+                end = {
+                    val where = tabLabels[entry.tab] ?: entry.tab.name
+                    Text(listOfNotNull(currentValue(entry), where).joinToString(" · "), variant = TextVariant.Muted)
+                },
             )
         }
     }

@@ -3,6 +3,7 @@
 package eu.wynq.arkascendedservermanager.appcore
 
 import eu.wynq.arkascendedservermanager.appapi.DomainEvent
+import eu.wynq.arkascendedservermanager.appapi.NewServer
 import eu.wynq.arkascendedservermanager.appapi.ServersService
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import io.github.oshai.kotlinlogging.KotlinLogging
@@ -43,8 +44,8 @@ class ServersServiceImpl(
             }
     }
 
-    override fun createServer(): Server? =
-        repository.createServer().fold(
+    override fun createServer(new: NewServer): Server? =
+        repository.createServer(new).fold(
             onSuccess = { created ->
                 _servers.value = _servers.value + (created.id to created)
                 _error.value = null
