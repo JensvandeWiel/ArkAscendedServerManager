@@ -13,4 +13,5 @@
 
     <string name="info_toast_persistent_error_title">Persistent error</string>
     <string name="info_toast_persistent_error_text">This one does not auto-dismiss. Use the close button.</string>
+    <string name="info_license_link_label">License and third-party notices</string>
 </resources>

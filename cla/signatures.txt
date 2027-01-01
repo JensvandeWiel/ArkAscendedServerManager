@@ -1,0 +1,1 @@
+# One GitHub login per line, with the date it accepted CLA.md. Logins listed here are not asked again.
