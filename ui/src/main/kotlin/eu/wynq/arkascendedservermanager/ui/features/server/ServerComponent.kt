@@ -28,6 +28,7 @@ import eu.wynq.arkascendedservermanager.appapi.server.Administration
 import eu.wynq.arkascendedservermanager.appapi.server.Options
 import eu.wynq.arkascendedservermanager.appapi.server.Settings
 import eu.wynq.arkascendedservermanager.appapi.support.sameMajorMinorPatch
+import eu.wynq.arkascendedservermanager.ui.features.root.UnsavedChanges
 import eu.wynq.arkascendedservermanager.ui.helpers.AppBuildInfo
 import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerManager
 import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerType
@@ -71,8 +72,11 @@ class ServerComponent(
     componentContext: ComponentContext,
     private val onServerDeleted: (uuid: Uuid) -> Unit,
     private val serverId: Uuid,
+    private val onShowServers: () -> Unit = {},
+    private val onShowServer: (Uuid) -> Unit = {},
 ) : ComponentContext by componentContext,
-    KoinComponent {
+    KoinComponent,
+    UnsavedChanges {
     private val logger = KotlinLogging.logger {}
     private val appScope: CoroutineScope by inject()
     private val serversService: ServersService by inject()
@@ -89,6 +93,7 @@ class ServerComponent(
     val model: Value<ServerModel> get() = _model
     val error: StateFlow<String?> = serversService.error
     val clusters = clustersService.clusters
+    val servers = serversService.servers
     private val _selectedTab = MutableValue(ServerDetailsTab.INFO)
     val selectedTab: Value<ServerDetailsTab> get() = _selectedTab
     private var _serverPowerState: StateFlow<PowerState> = MutableStateFlow(PowerState.Unknown)
@@ -180,6 +185,33 @@ class ServerComponent(
             logJob?.cancel()
             logJob = null
             onServerDeleted(serverId)
+        }
+    }
+
+    override val unsavedTitle: String get() =
+        _model.value.initialServer
+            ?.profileName
+            .orEmpty()
+    override val canSaveChanges: Boolean get() = _model.value.canSave()
+
+    override fun hasUnsavedChanges() = _model.value.isDirty()
+
+    override fun saveChanges() = saveServer()
+
+    override fun discardChanges() {
+        _model.update { it.copy(server = it.initialServer) }
+    }
+
+    fun showServers() = onShowServers()
+
+    fun showServer(id: Uuid) = onShowServer(id)
+
+    fun cloneServer() {
+        _model.value.initialServer?.let { server ->
+            serversService.cloneServer(server).onSuccess {
+                logger.info { "Cloned server: ${server.profileName} (${server.id})" }
+                onShowServers()
+            }
         }
     }
 

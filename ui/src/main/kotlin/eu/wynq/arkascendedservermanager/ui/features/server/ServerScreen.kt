@@ -4,8 +4,9 @@ package eu.wynq.arkascendedservermanager.ui.features.server
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -23,37 +24,23 @@ import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
-import androidx.compose.ui.unit.dp
 import arkascendedservermanager.ui.generated.resources.Res
-import arkascendedservermanager.ui.generated.resources.action_delete_server
-import arkascendedservermanager.ui.generated.resources.action_save_server
 import arkascendedservermanager.ui.generated.resources.server_details_delete_dialog_message
 import arkascendedservermanager.ui.generated.resources.server_details_delete_dialog_target_default
 import arkascendedservermanager.ui.generated.resources.server_details_delete_dialog_title_format
 import arkascendedservermanager.ui.generated.resources.server_details_error
 import arkascendedservermanager.ui.generated.resources.server_details_error_format
-import arkascendedservermanager.ui.generated.resources.server_details_find_settings
 import arkascendedservermanager.ui.generated.resources.server_details_not_found
-import arkascendedservermanager.ui.generated.resources.server_details_open_directory
-import arkascendedservermanager.ui.generated.resources.server_details_title
-import arkascendedservermanager.ui.generated.resources.server_details_title_separator
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
-import com.rotaros.rui.components.Button
-import com.rotaros.rui.components.ButtonVariant
-import com.rotaros.rui.components.IconButton
 import com.rotaros.rui.components.Option
 import com.rotaros.rui.components.TabList
 import com.rotaros.rui.components.Text
-import com.rotaros.rui.components.Tooltip
-import com.rotaros.rui.theme.ControlSize
 import eu.wynq.arkascendedservermanager.appapi.ServerConfigUiSchemaDto
 import eu.wynq.arkascendedservermanager.appapi.ServerConfigUiService
 import eu.wynq.arkascendedservermanager.appapi.TabRendererDto
 import eu.wynq.arkascendedservermanager.ui.components.ConfirmationDialog
 import eu.wynq.arkascendedservermanager.ui.components.LocalOptionSearchNavigation
 import eu.wynq.arkascendedservermanager.ui.components.OptionSearchNavigation
-import eu.wynq.arkascendedservermanager.ui.components.PageHeader
-import eu.wynq.arkascendedservermanager.ui.theme.AasmIcons
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
@@ -75,35 +62,55 @@ fun ServerScreen(component: ServerComponent) {
         }
     }
 
-    val tabs =
-        uiSchema.tabs.mapNotNull { tabSchema ->
-            val tab = ServerDetailsTab.entries.firstOrNull { it.name == tabSchema.id } ?: return@mapNotNull null
-            Option(tab, tabSchema.label)
-        }
-
     ServerDialogs(model, component, optionSearchOpen, optionSearchNavigation) { optionSearchOpen = false }
+
+    val sections = ServerSection.entries.map { Option(it, stringResource(it.title)) }
+    var settingsTab by remember { mutableStateOf(ServerDetailsTab.GENERAL) }
+    if (selectedTab.section == ServerSection.SETTINGS) settingsTab = selectedTab
 
     // Not the preview key event: the config editor has a Ctrl+F of its own and gets it first.
     Column(
         modifier =
-            Modifier.onKeyEvent { event ->
+            Modifier.fillMaxSize().onKeyEvent { event ->
                 val openSearch = event.type == KeyEventType.KeyDown && event.isCtrlPressed && event.key == Key.F
                 if (openSearch) optionSearchOpen = true
                 openSearch
             },
+        verticalArrangement = Arrangement.spacedBy(Spacing.small),
     ) {
-        ServerHeaderBar(component, model, onOpenSearch = { optionSearchOpen = true })
-        TabList(tabs, selectedTab, component::selectTab, Modifier.fillMaxWidth())
-        Column(
-            modifier =
-                Modifier
-                    .padding(8.dp)
-                    .weight(1f)
-                    .onGloballyPositioned { optionSearchNavigation.viewportTop = it.positionInRoot().y.toInt() },
-            verticalArrangement = Arrangement.spacedBy(Spacing.small),
-        ) {
-            ServerActiveTabBody(component, model, error, selectedTab, uiSchema, optionSearchNavigation)
+        ServerHeader(component)
+        TabList(
+            sections,
+            selectedTab.section,
+            { section ->
+                component.selectTab(
+                    when (section) {
+                        ServerSection.OVERVIEW -> ServerDetailsTab.INFO
+                        ServerSection.SETTINGS -> settingsTab
+                        ServerSection.TABLES -> ServerDetailsTab.TABLES
+                        ServerSection.CONFIG_FILES -> ServerDetailsTab.CONFIG_EDITOR
+                    },
+                )
+            },
+            Modifier.fillMaxWidth(),
+        )
+        Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(Spacing.medium)) {
+            if (selectedTab.section == ServerSection.SETTINGS) {
+                SettingsNav(selectedTab, component::selectTab) { optionSearchOpen = true }
+            }
+            Column(
+                modifier =
+                    Modifier
+                        .weight(1f)
+                        .onGloballyPositioned {
+                            optionSearchNavigation.viewportTop = it.positionInRoot().y.toInt()
+                        },
+                verticalArrangement = Arrangement.spacedBy(Spacing.small),
+            ) {
+                ServerActiveTabBody(component, model, error, selectedTab, uiSchema, optionSearchNavigation)
+            }
         }
+        ServerSaveBar(component)
     }
 }
 
@@ -133,45 +140,6 @@ private fun ServerDialogs(
                 onDismissSearch()
             },
             onDismiss = onDismissSearch,
-        )
-    }
-}
-
-@Composable
-private fun ServerHeaderBar(
-    component: ServerComponent,
-    model: ServerModel,
-    onOpenSearch: () -> Unit,
-) {
-    val title =
-        listOf(
-            stringResource(Res.string.server_details_title),
-            stringResource(Res.string.server_details_title_separator),
-            model.initialServer?.profileName.orEmpty(),
-        ).joinToString(" ")
-    PageHeader(title, Modifier.padding(bottom = Spacing.small)) {
-        val openDirectory = stringResource(Res.string.server_details_open_directory)
-        Tooltip(openDirectory) {
-            IconButton(AasmIcons.ExternalLink, openDirectory, component::openServerDir, size = ControlSize.Sm)
-        }
-        Button(
-            stringResource(Res.string.server_details_find_settings),
-            onOpenSearch,
-            variant = ButtonVariant.Outline,
-            size = ControlSize.Sm,
-        )
-        Button(
-            stringResource(Res.string.action_save_server),
-            component::saveServer,
-            variant = ButtonVariant.Accent,
-            size = ControlSize.Sm,
-            enabled = model.canSave(),
-        )
-        Button(
-            stringResource(Res.string.action_delete_server),
-            component::openDeleteDialog,
-            variant = ButtonVariant.Danger,
-            size = ControlSize.Sm,
         )
     }
 }

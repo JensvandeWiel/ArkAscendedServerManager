@@ -43,6 +43,7 @@ fun RootScreen(component: RootComponent) {
         topbarStart = { Text(stringResource(Res.string.app_name)) },
     ) {
         Children(component.stack) { child -> PageContent(component, child.configuration, child.instance) }
+        LeaveDialog(component)
     }
 }
 
