@@ -49,13 +49,17 @@ val nativeRuntimeConfig =
     }
 
 configurations.configureEach {
-    // Compose 1.13 resolves the all-platform Skiko runtime jar, but Nucleus
+    // Compose resolves the all-platform Skiko runtime jar, but Nucleus
     // only unpacks the per-platform runtime jar into the packaged app directory.
     exclude(group = "org.jetbrains.skiko", module = "skiko-awt-runtime-all")
+    exclude(group = "org.jetbrains.skiko", module = "skiko-ganesh-awt-runtime-all")
+    exclude(group = "org.jetbrains.skiko", module = "skiko-platform-awt-runtime-all")
 }
 
 dependencies {
     implementation(libs.skiko.awt.runtime.windows.x64)
+    implementation(libs.skiko.ganesh.runtime.windows.x64)
+    implementation(libs.skiko.platform.runtime.windows.x64)
     implementation(libs.compose.runtime)
     implementation(libs.compose.foundation)
     implementation(libs.compose.ui)
@@ -94,7 +98,37 @@ dependencies {
     implementation(libs.filekit.dialogs.compose)
     implementation(libs.jewel.intUiStandaloneMarkdownStyling)
     implementation(libs.semver)
+    implementation(libs.rui)
+    implementation(libs.rui.window)
+    implementation(libs.rui.markdown)
 }
+
+interface ArchiveServices {
+    @get:javax.inject.Inject
+    val files: FileSystemOperations
+
+    @get:javax.inject.Inject
+    val archives: ArchiveOperations
+}
+
+// Nucleus unpacks only skiko-windows-x64.dll, but the packaged launcher loads every Skiko native from the app folder.
+tasks
+    .matching { it.name == "createReleaseDistributable" }
+    .configureEach {
+        val services = objects.newInstance<ArchiveServices>()
+        val nativeJars =
+            configurations.runtimeClasspath.get().filter {
+                it.name.startsWith("skiko-ganesh-awt-runtime-windows") ||
+                    it.name.startsWith("skiko-platform-awt-runtime-windows")
+            }
+        val appDirectory = layout.buildDirectory.dir("compose/binaries/main-release/app/ArkAscendedServerManager/app")
+        doLast {
+            services.files.copy {
+                from(nativeJars.map { services.archives.zipTree(it) }) { include("*.dll") }
+                into(appDirectory)
+            }
+        }
+    }
 
 val verifyPackagedSkikoRuntime =
     tasks.register("verifyPackagedSkikoRuntime") {
@@ -111,6 +145,8 @@ val verifyPackagedSkikoRuntime =
             val required =
                 listOf(
                     "app/skiko-windows-x64.dll",
+                    "app/skiko-ganesh-windows-x64.dll",
+                    "app/skiko-platform-windows-x64.dll",
                     "app/icudtl.dat",
                     "runtime/bin/server/jvm.dll",
                 )
