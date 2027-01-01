@@ -336,62 +336,6 @@
     "source": "ServerOptionsSection"
   },
   {
-    "tab": "INFO",
-    "label": "API Update Status:",
-    "hint": null,
-    "key": "server_details_api_update_status_label",
-    "source": "InfoTabContent"
-  },
-  {
-    "tab": "INFO",
-    "label": "API Version:",
-    "hint": null,
-    "key": "server_details_api_version_label",
-    "source": "InfoTabContent"
-  },
-  {
-    "tab": "INFO",
-    "label": "Installation status:",
-    "hint": null,
-    "key": "server_details_installation_status_label",
-    "source": "InfoTabContent"
-  },
-  {
-    "tab": "INFO",
-    "label": "Overseer Update Status:",
-    "hint": null,
-    "key": "server_details_overseer_update_status_label",
-    "source": "InfoTabContent"
-  },
-  {
-    "tab": "INFO",
-    "label": "Overseer Version:",
-    "hint": null,
-    "key": "server_details_overseer_version_label",
-    "source": "InfoTabContent"
-  },
-  {
-    "tab": "INFO",
-    "label": "Status:",
-    "hint": null,
-    "key": "server_details_power_state_label",
-    "source": "InfoTabContent"
-  },
-  {
-    "tab": "INFO",
-    "label": "Update Status:",
-    "hint": null,
-    "key": "server_details_update_status_label",
-    "source": "InfoTabContent"
-  },
-  {
-    "tab": "INFO",
-    "label": "Version:",
-    "hint": null,
-    "key": "server_details_version_label",
-    "source": "InfoTabContent"
-  },
-  {
     "tab": "PROFILE",
     "label": "Enable ASA API",
     "hint": "Enables Ark Ascended Server API, which allows the use of plugins. These are not the same as mods. Requires reinstall.",

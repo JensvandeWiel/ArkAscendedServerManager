@@ -1,6 +1,5 @@
 package eu.wynq.arkascendedservermanager.ui.features.server
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -8,12 +7,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import arkascendedservermanager.ui.generated.resources.Res
 import arkascendedservermanager.ui.generated.resources.server_details_find_settings
 import arkascendedservermanager.ui.generated.resources.server_section_config_files
@@ -36,12 +32,14 @@ import arkascendedservermanager.ui.generated.resources.settings_group_server
 import arkascendedservermanager.ui.generated.resources.settings_group_system
 import com.rotaros.rui.components.Button
 import com.rotaros.rui.components.ButtonVariant
+import com.rotaros.rui.components.Option
+import com.rotaros.rui.components.Orientation
+import com.rotaros.rui.components.TabList
+import com.rotaros.rui.components.TabsVariant
 import com.rotaros.rui.components.Text
 import com.rotaros.rui.components.TextScale
 import com.rotaros.rui.components.TextVariant
 import com.rotaros.rui.theme.ControlSize
-import com.rotaros.rui.theme.Radius
-import com.rotaros.rui.theme.RuiTheme
 import com.rotaros.rui.theme.rem
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 import org.jetbrains.compose.resources.StringResource
@@ -101,7 +99,6 @@ internal val settingsGroups =
     )
 
 private const val NAV_WIDTH = 12f
-private const val SELECTED_TINT = 0.22f
 
 @Composable
 internal fun SettingsNav(
@@ -130,20 +127,14 @@ internal fun SettingsNav(
                 scale = TextScale.Sm,
                 variant = TextVariant.Muted,
             )
-            group.categories.forEach { (tab, title) ->
-                val on = tab == selected
-                Text(
-                    stringResource(title),
-                    Modifier
-                        .fillMaxWidth()
-                        .clip(Radius.md)
-                        .background(
-                            if (on) RuiTheme.colors.accent.copy(alpha = SELECTED_TINT) else Color.Transparent,
-                        ).selectable(selected = on) { onSelect(tab) }
-                        .padding(horizontal = Spacing.small, vertical = Spacing.extraSmall),
-                    scale = TextScale.Sm,
-                )
-            }
+            TabList(
+                group.categories.map { (tab, title) -> Option(tab, stringResource(title)) },
+                selected,
+                onSelect,
+                Modifier.fillMaxWidth(),
+                orientation = Orientation.Vertical,
+                variant = TabsVariant.Ghost,
+            )
         }
     }
 }

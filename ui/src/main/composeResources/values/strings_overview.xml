@@ -1,0 +1,36 @@
+<resources>
+    <string name="servers_add">Add server</string>
+    <string name="servers_more_ways">More ways to add a server</string>
+    <string name="servers_import">Import existing install…</string>
+    <string name="servers_empty_title">No servers yet</string>
+    <string name="servers_empty_description">Add a new server or import an existing install.</string>
+    <string name="servers_not_installed">Not installed</string>
+    <string name="servers_update">Update available</string>
+    <string name="servers_install">Install</string>
+    <string name="servers_port_format">:%1$d</string>
+    <string name="servers_mods_format">%1$d mods</string>
+    <string name="servers_no_cluster">no cluster</string>
+    <string name="servers_delete">Delete…</string>
+    <string name="overview_components">Components</string>
+    <string name="overview_game">Game server</string>
+    <string name="overview_api">ASA API</string>
+    <string name="overview_overseer">Overseer</string>
+    <string name="overview_not_installed">Not installed</string>
+    <string name="overview_up_to_date">Up to date</string>
+    <string name="overview_newer">Newer version available</string>
+    <string name="overview_unchecked">Not checked</string>
+    <string name="overview_component_actions">Install and update actions</string>
+    <string name="overview_check_again">Check again</string>
+    <string name="overview_validate">Validate files</string>
+    <string name="overview_install_failed">Installation failed</string>
+    <string name="overview_setup">Setup</string>
+    <string name="overview_map">Map</string>
+    <string name="overview_ports">Ports</string>
+    <string name="overview_cluster">Cluster</string>
+    <string name="overview_map_format">%1$s · %2$d mods</string>
+    <string name="overview_ports_format">Game %1$d · Query %2$d</string>
+    <string name="overview_ports_rcon_format">Game %1$d · Query %2$d · RCON %3$d</string>
+    <string name="overview_edit">Edit</string>
+    <string name="overview_logs_need_api">The server log needs the ASA API.</string>
+    <string name="overview_enable_api">Enable under Installation</string>
+</resources>
