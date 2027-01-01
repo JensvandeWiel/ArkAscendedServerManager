@@ -2,9 +2,7 @@ package eu.wynq.arkascendedservermanager.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -12,7 +10,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import com.rotaros.rui.components.Input
@@ -25,10 +22,8 @@ import kotlin.math.round
 
 private const val MANUAL_INPUT_WIDTH = 7f
 private const val DECIMAL_BASE = 10f
-private const val LABEL_ROW = 1.5f
 
 private val manualInputWidth: Dp @Composable get() = rem(MANUAL_INPUT_WIDTH)
-private val labelRow: Dp @Composable get() = rem(LABEL_ROW)
 
 @Composable
 fun FormSliderField(
@@ -181,43 +176,38 @@ private fun SliderRow(
     var text by remember { mutableStateOf(shown) }
     LaunchedEffect(shown) { if (!matches(text)) text = shown }
 
-    Row(
-        modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(Spacing.medium),
-        verticalAlignment = Alignment.Top,
-    ) {
-        Slider(
-            value = position,
-            onValueChange = onPositionChange,
-            label = name,
-            modifier = Modifier.weight(1f),
-            hideLabel = label.isNullOrEmpty(),
-            hint = hint,
-            error = fieldError(error, hint),
-            enabled = enabled,
-            min = min,
-            max = max,
-            step = step,
-            format = { shown },
-        )
-        if (showManualInput) {
-            Input(
-                value = text,
-                onValueChange = {
-                    text = it
-                    parse(it)
-                },
-                label = name,
-                // Level with the track, whatever the length of the hint under it.
-                modifier =
-                    Modifier
-                        .padding(
-                            top = if (label.isNullOrEmpty()) Spacing.extraSmall else labelRow,
-                        ).width(manualInputWidth),
-                size = ControlSize.Sm,
-                hideLabel = true,
-                enabled = enabled,
-            )
-        }
-    }
+    Slider(
+        value = position,
+        onValueChange = onPositionChange,
+        label = name,
+        modifier = modifier.fillMaxWidth(),
+        hideLabel = label.isNullOrEmpty(),
+        hint = hint,
+        error = fieldError(error, hint),
+        enabled = enabled,
+        min = min,
+        max = max,
+        step = step,
+        format = { shown },
+        size = ControlSize.Sm,
+        end =
+            if (showManualInput) {
+                {
+                    Input(
+                        value = text,
+                        onValueChange = {
+                            text = it
+                            parse(it)
+                        },
+                        label = name,
+                        modifier = Modifier.width(manualInputWidth),
+                        size = ControlSize.Sm,
+                        hideLabel = true,
+                        enabled = enabled,
+                    )
+                }
+            } else {
+                null
+            },
+    )
 }

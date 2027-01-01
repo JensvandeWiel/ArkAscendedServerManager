@@ -97,21 +97,14 @@ class FormFieldsTest {
         }
 
     @Test
-    fun `a row added past the first page is shown`() =
+    fun `a long table only composes the rows in view`() =
         runComposeUiTest {
-            var rows by mutableStateOf(List(25) { "row $it" })
-            val columns =
-                listOf(
-                    DataTableColumn<String>("Name", 1f) { _, row ->
-                        Text(row)
-                    },
-                )
+            val rows = List(500) { "row $it" }
+            val columns = listOf(DataTableColumn<String>("Name", 1f) { _, row -> Text(row) })
             show { DataTable(columns, rows, "empty") }
             waitForIdle()
 
-            rows = rows + "added"
-            waitForIdle()
-
-            onNodeWithText("added").assertExists()
+            onNodeWithText("row 0").assertExists()
+            onNodeWithText("row 499").assertDoesNotExist()
         }
 }

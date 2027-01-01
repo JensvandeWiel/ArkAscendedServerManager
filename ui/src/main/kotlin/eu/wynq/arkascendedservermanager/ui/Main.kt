@@ -12,10 +12,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.staticCompositionLocalOf
-import androidx.compose.ui.ExperimentalComposeUiApi
-import androidx.compose.ui.awt.ComposeWindow
-import androidx.compose.ui.awt.LocalAwtWindow
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.WindowState
@@ -88,9 +84,6 @@ import org.koin.compose.KoinApplication
 import org.koin.dsl.koinConfiguration
 import org.koin.dsl.module
 
-val LocalAppWindow = staticCompositionLocalOf<ComposeWindow?> { null }
-
-@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun MainWindow(
     windowState: WindowState,
@@ -106,13 +99,10 @@ private fun MainWindow(
         minimumSize = DpSize(900.dp, 600.dp),
         notifications = false,
     ) {
-        val window = LocalAwtWindow.current as? ComposeWindow
-        CompositionLocalProvider(LocalAppWindow provides window) {
-            AasmTheme {
-                CompositionLocalProvider(LocalToaster provides ToastBannerManager.toaster) {
-                    RootScreen(rootComponent)
-                    Toaster(ToastBannerManager.toaster)
-                }
+        AasmTheme {
+            CompositionLocalProvider(LocalToaster provides ToastBannerManager.toaster) {
+                RootScreen(rootComponent)
+                Toaster(ToastBannerManager.toaster)
             }
         }
     }

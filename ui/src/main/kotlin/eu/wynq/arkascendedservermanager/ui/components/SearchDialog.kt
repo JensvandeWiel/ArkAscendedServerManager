@@ -17,6 +17,7 @@ import com.rotaros.rui.theme.ControlSize
 import com.rotaros.rui.theme.rem
 
 private const val LIST_HEIGHT = 22f
+private const val WIDTH = 47.5f
 
 // rui's dialog scrolls its whole body, so a lazy list in it needs a height of its own.
 private val listHeight: Dp @Composable get() = rem(LIST_HEIGHT)
@@ -33,7 +34,7 @@ fun SearchDialog(
     actions: @Composable RowScope.() -> Unit,
     results: LazyListScope.() -> Unit,
 ) {
-    Dialog(open = true, onClose = onClose, title = title, actions = actions) {
+    Dialog(open = true, onClose = onClose, title = title, actions = actions, maxWidth = rem(WIDTH)) {
         Input(query, onQueryChange, searchLabel, size = ControlSize.Sm)
         Text(count, variant = TextVariant.Muted)
         val listState = rememberLazyListState()

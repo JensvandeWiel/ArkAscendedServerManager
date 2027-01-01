@@ -1,11 +1,6 @@
 package eu.wynq.arkascendedservermanager.ui.features.root
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -28,33 +23,26 @@ import eu.wynq.arkascendedservermanager.ui.features.server.ServerScreen
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
-// AppShell always scrolls its page, and these screens need a height for their lazy lists and pinned headers.
-// Around a page rui's shell puts a 3rem top bar, 1rem under the panel and 2rem above and below the page.
-private const val SHELL_CHROME = 8f
-
 @Composable
 fun RootScreen(component: RootComponent) {
     val stack by component.stack.subscribeAsState()
     val active = stack.active.configuration
 
-    BoxWithConstraints(Modifier.fillMaxSize()) {
-        val pageHeight = maxHeight - rem(SHELL_CHROME)
-        AppShell(
-            state = rememberSidebarState(collapsed = true),
-            accent = RuiTheme.colors.accent,
-            header = { Logo() },
-            collapsedHeader = { Logo() },
-            sidebar = { PageItems(component, component.topPages, active) },
-            footer = {
-                PageItems(component, component.bottomPages, active)
-                SidebarGroup { SidebarToggle() }
-            },
-            topbarStart = { Text(stringResource(Res.string.app_name)) },
-        ) {
-            Box(Modifier.fillMaxWidth().height(pageHeight)) {
-                Children(component.stack) { child -> PageContent(component, child.configuration, child.instance) }
-            }
-        }
+    AppShell(
+        state = rememberSidebarState(collapsed = true),
+        accent = RuiTheme.colors.accent,
+        // The screens lay out their own lazy lists and pinned headers.
+        scroll = false,
+        header = { Logo() },
+        collapsedHeader = { Logo() },
+        sidebar = { PageItems(component, component.topPages, active) },
+        footer = {
+            PageItems(component, component.bottomPages, active)
+            SidebarGroup { SidebarToggle() }
+        },
+        topbarStart = { Text(stringResource(Res.string.app_name)) },
+    ) {
+        Children(component.stack) { child -> PageContent(component, child.configuration, child.instance) }
     }
 }
 

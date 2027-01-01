@@ -57,37 +57,9 @@ The UI is Jewel (49 of 87 `ui` Kotlin files import it) with a Nucleus Jewel wind
 
 ## Getting rui into the build
 
-### Until Maven Central has it
-
-`settings.gradle.kts` picks the source, in this order:
-
-1. `-PusePublishedRui`: no included build.
-2. `-PruiDir=<path>`: that folder.
-3. `../rui/packages/compose`, if present and `-PruiFromMirror` is not set.
-4. Otherwise clone `https://github.com/JensvandeWiel/rui-compose.git` into `.gradle/rui-compose/<sha>` and check out
-   `ruiMirrorRef`, a full 40-character SHA in `gradle.properties`.
-
-The fetch runs in a Gradle `ValueSource` (configuration-cache safe), fetches exactly the pinned SHA into a temporary
-folder that is renamed when complete. `tests.yml` and `release.yml` need no change. The mirror is public, so no secret
-is needed.
-
-- The mirror only appends commits (`.woodpecker/mirror-compose.sh`), so a pinned SHA stays reachable.
-- A local checkout can be ahead of the pin, and the mirror's SHAs differ from rui's, so nothing detects that. Run
-  `-PruiFromMirror` before each PR.
-- A rui change reaches AASM's CI only after it is pushed to rui `master` and mirrored. Then bump the pin.
-
-### Switching to the published version
-
-Declare `rui = "<version>"` in `libs.versions.toml` from the first day and use `libs.rui`, `libs.rui.window` and
-`libs.rui.markdown`. The included build replaces them by coordinates.
-
-1. Tag rui `v<x>+compose` at or after the pinned commit. Publish the upload by hand in the Central portal (the mirror
-   uploads as `USER_MANAGED`).
-2. Set `rui = "<x>"`. Delete the included-build block and `ruiMirrorRef`.
-3. Verify on a clean CI run with `--refresh-dependencies`: `:ui:dependencies` shows `com.rotaros:*` from Maven Central,
-   then tests and a packaged smoke test.
-
-This does not block the cut-over. AASM can release from the pinned mirror.
+From Maven Central: `rui = "0.3.0"` in `gradle/libs.versions.toml`. Until 0.3.0 was published, AASM built rui from the
+sibling checkout or a pinned commit of the public mirror; that wiring is gone. To try an unpublished rui change, add
+`includeBuild("../rui/packages/compose")` to `settings.gradle.kts` for the session.
 
 ## Screen map
 
@@ -108,10 +80,10 @@ This does not block the cut-over. AASM can release from the pinned mirror.
 | 14-tab `TabStrip` | `TabList` | scrolls sideways |
 | Info tab status, install, power | own status cells with `Badge`, `Progress`, `Button` | |
 | Info tab log tail | `LogView` over a `LogBuffer` fed from `component.logs` | `toolbar = false`; still cleared on stop |
-| Schema tabs: 105 checkbox, 81 float + 17 int + 1 optional slider, 72 stat rows | `Checkbox`, new `Slider` + `NumberInput`, `Input`, `Textarea`, `Heading` in the lazy list | |
+| Schema tabs: 105 checkbox, 81 float + 17 int + 1 optional slider, 72 stat rows | `Checkbox`, `Slider` with an `Input` in its `end` slot, `Input`, `Textarea`, `Heading` in the lazy list | |
 | General, Profile | `Input` (password transformation), `Select`, `Textarea`, `Slider` | |
-| `FormPathField` | `Input` + "Browse" button, FileKit directory picker kept | rui's picker takes files only |
-| Tables tab (`DataTable`, `RowActions`) | `DataTable` with custom `cell`s, `mobile = TableMobile.Scroll`, `pageSize` | rows need stable unique keys; duplicated rows are equal today |
+| `FormPathField` | `InputGroup`, `Input`, "Browse" button and `rememberFolderPicker` | |
+| Tables tab (`DataTable`, `RowActions`) | `DataTable` with custom `cell`s, `mobile = TableMobile.Scroll`, `rowTone`, `maxHeight` | rows need stable unique keys; duplicated rows are equal today |
 | `ClassPickerDialog` | `Dialog` + `Input` + lazy list of `ListRow` | free text stays allowed |
 | `OptionSearchDialog` (Ctrl+F) | same pattern as the class picker | |
 | `optionSearchAnchor` highlight | same modifier, `RuiTheme.colors.accent` | |
@@ -123,10 +95,9 @@ index and `tools/audit-options.py` (both read UI source) then stay mostly untouc
 
 ## Status
 
-Phases 1 to 6 are done, one PR each: #237 (Nucleus, into `master`), then #238, #239, #241, #242, #243 and the cleanup,
-stacked on `feat/rui`. Nothing is merged. Still open: Phase 7 (Maven Central), the license and CLA track, an update test
-from an installed release, a hands-on pass of the real app, and retaking the Writerside images that are captures of the
-real window.
+Phases 1 to 7 are done, one PR each, stacked on `feat/rui` (#237, the Nucleus upgrade, targets `master`). Nothing is
+merged. Still open: the license and CLA track, an update test from an installed release, a hands-on pass of the real
+app, and retaking the Writerside images that are captures of the real window.
 
 ## Found while executing
 
@@ -140,24 +111,15 @@ Follow the gallery for idiom: fields show their own `label`, `hint` and `error` 
 
 ## Gaps and faults in rui
 
-Nothing here is to be fixed from the AASM work. These are changes for the rui repo.
+rui 0.3.0 closed the gaps AASM had worked around: a slider with an `end` slot, a lazy-list scrollbar,
+`AppShell(scroll = false)`, dialog width, row tones and virtualised tables, a `CodeEditor` that takes its height, small
+checkboxes and sliders, a folder picker, a readable accent foreground and a `Wordmark` that requires a name.
 
-| # | Gap | Needed by |
-|---|---|---|
-| R1 | **No `Slider`.** Needs: float and integer values, range, steps, drag-finished, disabled, label, keyboard and screen-reader support, and room for a number field beside it that may hold values outside the range. | Phase 4, blocker |
-| R2 | **No scrollbar for a lazy list.** `ScrollArea` takes only `ScrollState`; `LazyListState.position()` is internal. | Phase 4, blocker |
-| R3 | **`Dialog` has no size or resizable option**, and its body scrolls as a whole, so a lazy list needs a fixed height. The pickers are 760 x 600 and resizable today. | Phase 5 |
-| R4 | **`withAccent` keeps the old `accentForeground`**, so another accent can lose contrast. AASM can `copy()` both as a workaround. | Phase 2 |
-| R5 | **Large controls, no compact density.** A `Md` control is 2.75rem and base text 16sp; `Sm` and `Xs` must be passed one by one. AASM shows about 230 options. | Phase 4, decide from screenshots |
-| R6 | No folder picker. | workaround in AASM |
-| R7 | `RuiTheme` takes no typography, so AASM's Nunito gives way to Inter. | accept or add |
-| R8 | **`Wordmark` defaults to "rotaros"**, a trap for an app that may not use the name. Make `name` required. | avoid `Wordmark` |
-| R9 | A source consumer configures the Android, iOS and gallery modules. Offer a desktop-only switch. | if Phase 1 CI shows it |
-| R10 | Your checkout's `local.properties` has a macOS `sdk.dir`, which will likely break an included build on this PC (inferred). | before Phase 1 |
-| R11 | README's Release section still describes only the Forgejo registry. | cosmetic |
-| R12 | No screen reader has been tried (README). | risk |
-| R13 | **`AppShell` always scrolls its page.** A screen with a lazy list or a pinned header needs a bounded height. AASM computes it from the shell's metrics (`SHELL_CHROME`), which breaks silently if rui changes them. Add an option for a page that does not scroll. | workaround in AASM |
-| R14 | **`CodeEditor` is always 20rem high.** Its doc says the modifier can change that, but the height is set on an inner box. The config editor no longer fills the tab. | accept until fixed |
+Still true:
+
+- `RuiTheme` takes no typography, so AASM uses Inter.
+- Dialogs cannot be resized.
+- No screen reader has been tried.
 
 ## Phases
 
@@ -223,9 +185,7 @@ release that contains rui.
 | Compose alpha and rui are young (unreleased, 9 desktop test files) | pin exactly; full manual pass; keep the last Jewel release downloadable |
 | Option tabs become much taller or slower | judge at the start of Phase 4 with one real tab; R5 |
 | `feat/rui` drifts from `master` | merge `master` in at least after every `master` PR that touches `ui/` |
-| `DataTable` is not virtualised | paging; test the largest tables early in Phase 5 |
 | `CodeEditor` is slow on large files | test a real large ini before porting the tab |
-| R1 or R2 late | Phases 1 to 3 do not need them |
 
 **Port only carries the known bugs over.** `docs/improvements.md` lists P0 data loss and unsafe stop. They are mostly
 below the UI. Fix them on `master` on their own schedule; do not mix them into port PRs.

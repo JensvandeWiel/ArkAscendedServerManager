@@ -9,7 +9,7 @@ import com.rotaros.rui.theme.lightColors
 
 private val AASM_BLUE = Color(0xFF3574F0)
 
-/** rui's colors with AASM's blue accent. rui keeps its own text color on a new accent, so both are set. */
+/** rui's colors with AASM's blue accent, and white on it as AASM has always had. */
 @Composable
 fun AasmTheme(
     dark: Boolean = isSystemInDarkTheme(),
