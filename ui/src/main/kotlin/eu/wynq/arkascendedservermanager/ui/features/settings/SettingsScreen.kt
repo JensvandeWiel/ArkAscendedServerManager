@@ -33,7 +33,7 @@ import arkascendedservermanager.ui.generated.resources.settings_whats_new
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.rotaros.rui.components.Button
 import com.rotaros.rui.components.ButtonVariant
-import com.rotaros.rui.components.Drawer
+import com.rotaros.rui.components.Dialog
 import com.rotaros.rui.components.Link
 import com.rotaros.rui.components.Option
 import com.rotaros.rui.components.ScrollArea
@@ -41,6 +41,7 @@ import com.rotaros.rui.components.SegmentedControl
 import com.rotaros.rui.components.TextScale
 import com.rotaros.rui.markdown.Markdown
 import com.rotaros.rui.theme.ControlSize
+import com.rotaros.rui.theme.rem
 import eu.wynq.arkascendedservermanager.ui.components.FormPathField
 import eu.wynq.arkascendedservermanager.ui.components.PageHeader
 import eu.wynq.arkascendedservermanager.ui.components.SaveBar
@@ -54,6 +55,7 @@ import org.jetbrains.compose.resources.stringResource
 
 private const val REPOSITORY = "https://github.com/JensvandeWiel/ArkAscendedServerManager"
 private const val DOCS = "https://jensvandewiel.github.io/ArkAscendedServerManager"
+private const val CHANGELOG_WIDTH = 44f
 
 @Composable
 fun SettingsScreen(component: SettingsComponent) {
@@ -149,7 +151,13 @@ private fun About() {
         Link(stringResource(Res.string.info_docs_link_label), DOCS)
         Link(stringResource(Res.string.info_license_link_label), "$REPOSITORY#license")
     }
-    Drawer(open = changelogOpen, onClose = { changelogOpen = false }, title = whatsNew) {
+    // A window of its own, as every dialog is on desktop.
+    Dialog(
+        open = changelogOpen,
+        onClose = { changelogOpen = false },
+        title = whatsNew,
+        maxWidth = rem(CHANGELOG_WIDTH),
+    ) {
         Markdown(AppChangelog.forCurrentVersion(AppBuildInfo.version), scale = TextScale.Sm)
     }
 }
