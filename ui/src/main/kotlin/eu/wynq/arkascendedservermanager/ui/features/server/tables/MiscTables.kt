@@ -3,16 +3,10 @@
 package eu.wynq.arkascendedservermanager.ui.features.server.tables
 
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import arkascendedservermanager.ui.generated.resources.Res
-import arkascendedservermanager.ui.generated.resources.server_details_tables_add_row
 import arkascendedservermanager.ui.generated.resources.server_details_tables_col_class
 import arkascendedservermanager.ui.generated.resources.server_details_tables_col_item_id
 import arkascendedservermanager.ui.generated.resources.server_details_tables_col_level
@@ -26,11 +20,7 @@ import arkascendedservermanager.ui.generated.resources.server_details_tables_lev
 import arkascendedservermanager.ui.generated.resources.server_details_tables_level_engram_points_label
 import arkascendedservermanager.ui.generated.resources.server_details_tables_teleports_hint
 import arkascendedservermanager.ui.generated.resources.server_details_tables_teleports_label
-import com.rotaros.rui.components.Button
-import com.rotaros.rui.components.ButtonVariant
 import com.rotaros.rui.components.Text
-import com.rotaros.rui.components.TextVariant
-import com.rotaros.rui.theme.ControlSize
 import eu.wynq.arkascendedservermanager.appapi.catalog.CatalogEntry
 import eu.wynq.arkascendedservermanager.appapi.ini.tables.TeleportEntry
 import eu.wynq.arkascendedservermanager.ui.components.ClassNameCell
@@ -45,6 +35,10 @@ internal fun TeleportTable(
     onChange: (List<TeleportEntry>) -> Unit,
 ) {
     SearchableGroupHeader(stringResource(Res.string.server_details_tables_teleports_label))
+    AddRowButtons(
+        hint = stringResource(Res.string.server_details_tables_teleports_hint),
+        onAddDefault = { onChange(rows + TeleportEntry()) },
+    )
     val columns =
         listOf(
             DataTableColumn<TeleportEntry>(
@@ -72,9 +66,6 @@ internal fun TeleportTable(
                     onChange(rows.replacing(index, row.copy(teleportLocation = row.teleportLocation.copy(z = it))))
                 }
             },
-            DataTableColumn<TeleportEntry>("", 2.2f) { index, _ ->
-                RowActions(rows, index, onChange)
-            },
         )
     DataTable(
         columns,
@@ -84,13 +75,8 @@ internal fun TeleportTable(
             row.teleportName.isBlank() ||
                 rows.count { it.teleportName.equals(row.teleportName, ignoreCase = true) } > 1
         },
+        onRowsChange = onChange,
     )
-    Column(Modifier.padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Button(stringResource(Res.string.server_details_tables_add_row), {
-            onChange(rows + TeleportEntry())
-        }, variant = ButtonVariant.Accent, size = ControlSize.Sm)
-        Text(stringResource(Res.string.server_details_tables_teleports_hint), variant = TextVariant.Muted)
-    }
 }
 
 @Composable
@@ -102,6 +88,12 @@ internal fun StringListTable(
     onChange: (List<String>) -> Unit,
 ) {
     SearchableGroupHeader(title)
+    AddRowButtons(
+        entries = entries,
+        hint = hint,
+        onAddDefault = { onChange(rows + "") },
+        onAddFromCatalog = { entry -> onChange(rows + entry.className) },
+    )
     val columns =
         listOf(
             DataTableColumn<String>(stringResource(Res.string.server_details_tables_col_class), 4f) { index, row ->
@@ -111,9 +103,6 @@ internal fun StringListTable(
                     entries = entries,
                 )
             },
-            DataTableColumn<String>("", 2.2f) { index, _ ->
-                RowActions(rows, index, onChange)
-            },
         )
     DataTable(
         columns,
@@ -122,12 +111,7 @@ internal fun StringListTable(
         rowError = { row ->
             row.isBlank() || rows.count { it.equals(row, ignoreCase = true) } > 1
         },
-    )
-    AddRowButtons(
-        entries = entries,
-        hint = hint,
-        onAddDefault = { onChange(rows + "") },
-        onAddFromCatalog = { entry -> onChange(rows + entry.className) },
+        onRowsChange = onChange,
     )
 }
 
@@ -139,13 +123,14 @@ internal fun IntValueTable(
     onChange: (List<Int>) -> Unit,
 ) {
     SearchableGroupHeader(title)
+    AddRowButtons(
+        hint = hint,
+        onAddDefault = { onChange(rows + 0) },
+    )
     val columns =
         listOf(
             DataTableColumn<Int>(stringResource(Res.string.server_details_tables_col_item_id), 4f) { index, row ->
                 TableIntField(row) { onChange(rows.replacing(index, it)) }
-            },
-            DataTableColumn<Int>("", 2.2f) { index, _ ->
-                RowActions(rows, index, onChange)
             },
         )
     DataTable(
@@ -153,13 +138,8 @@ internal fun IntValueTable(
         rows,
         stringResource(Res.string.server_details_tables_empty),
         rowError = { row -> row < 0 || rows.count { it == row } > 1 },
+        onRowsChange = onChange,
     )
-    Column(Modifier.padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Button(stringResource(Res.string.server_details_tables_add_row), {
-            onChange(rows + 0)
-        }, variant = ButtonVariant.Accent, size = ControlSize.Sm)
-        Text(hint, variant = TextVariant.Muted)
-    }
 }
 
 @Composable
@@ -169,6 +149,10 @@ internal fun IntListTable(
 ) {
     SearchableGroupHeader(stringResource(Res.string.server_details_tables_level_engram_points_label))
     val levelRows = rows.mapIndexed { index, points -> LevelRow(index, points) }
+    AddRowButtons(
+        hint = stringResource(Res.string.server_details_tables_level_engram_points_hint),
+        onAddDefault = { onChange(rows + 0) },
+    )
     val columns =
         listOf(
             DataTableColumn<LevelRow>(stringResource(Res.string.server_details_tables_col_level), 1f) { _, row ->
@@ -179,20 +163,12 @@ internal fun IntListTable(
                     onChange(rows.replacing(row.index, newValue))
                 }
             },
-            DataTableColumn<LevelRow>("", 2.2f) { index, _ ->
-                RowActions(rows, index, onChange)
-            },
         )
     DataTable(
         columns,
         levelRows,
         stringResource(Res.string.server_details_tables_empty),
         rowError = { it.points < 0 },
+        onRowsChange = { next -> onChange(next.map { it.points }) },
     )
-    Column(Modifier.padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Button(stringResource(Res.string.server_details_tables_add_row), {
-            onChange(rows + 0)
-        }, variant = ButtonVariant.Accent, size = ControlSize.Sm)
-        Text(stringResource(Res.string.server_details_tables_level_engram_points_hint), variant = TextVariant.Muted)
-    }
 }

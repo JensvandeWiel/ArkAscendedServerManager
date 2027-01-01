@@ -33,6 +33,7 @@ fun ProfileTabContent(component: ServerComponent) {
     val asaApiLabel = stringResource(Res.string.server_details_asa_api_label)
     val asaApiHint = stringResource(Res.string.server_details_asa_api_hint)
 
+    CategoryTitle(ServerDetailsTab.PROFILE)
     ScrollArea(vertical = optionScrollState()) {
         Column(
             modifier = Modifier.padding(end = Spacing.medium),

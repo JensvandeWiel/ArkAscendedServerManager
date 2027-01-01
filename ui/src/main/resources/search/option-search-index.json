@@ -1,5 +1,19 @@
 [
   {
+    "tab": "ADMIN_AND_SECURITY",
+    "label": "Admin password",
+    "hint": "The password users must enter to execute admin/cheat commands on the server. If this is not set, anyone can use cheats.",
+    "key": "server_details_admin_password_label",
+    "source": "PasswordsSection"
+  },
+  {
+    "tab": "ADMIN_AND_SECURITY",
+    "label": "Server password",
+    "hint": "The password users must enter in order to access the server. If this is set, only people who know the password can access your server.",
+    "key": "server_details_server_password_label",
+    "source": "PasswordsSection"
+  },
+  {
     "tab": "CONFIG_EDITOR",
     "label": "Game.ini",
     "hint": null,
@@ -15,20 +29,6 @@
   },
   {
     "tab": "GENERAL",
-    "label": "Active mod map ID",
-    "hint": "CurseForge mod ID of the map to load, for modded maps. Leave empty for official maps.",
-    "key": "server_details_active_map_mod_label",
-    "source": "MapAndModsSection"
-  },
-  {
-    "tab": "GENERAL",
-    "label": "Admin password:",
-    "hint": "The password users must enter to execute admin/cheat commands on the server. If this is not set, anyone can use cheats.",
-    "key": "server_details_admin_password_label",
-    "source": "NameAndPasswordsSection"
-  },
-  {
-    "tab": "GENERAL",
     "label": "Auto save period (minutes)",
     "hint": "Set how often the server will automatically save the game. Setting it to a very low value may impact performance, setting this to 0 will cause constant saving.",
     "key": "server_details_auto_save_period_label",
@@ -36,38 +36,10 @@
   },
   {
     "tab": "GENERAL",
-    "label": "Cluster Directory Override",
-    "hint": "The location where cluster data like player and item uploads are stored (This field is used by ark to group servers together)",
-    "key": "server_details_cluster_dir_override_label",
-    "source": "ClusterSection"
-  },
-  {
-    "tab": "GENERAL",
-    "label": "Cluster ID",
-    "hint": "Cluster ID is automatically set based on the selected cluster. (This field is used by ark to group servers together)",
-    "key": "server_details_cluster_id_label",
-    "source": "ClusterSection"
-  },
-  {
-    "tab": "GENERAL",
-    "label": "Cluster:",
-    "hint": null,
-    "key": "server_details_cluster_label",
-    "source": "ClusterSection"
-  },
-  {
-    "tab": "GENERAL",
     "label": "Custom Live Tuning URL",
     "hint": "Direct link to the live tuning file.",
     "key": "server_details_custom_live_tuning_url_label",
     "source": "ServerOptionsSection"
-  },
-  {
-    "tab": "GENERAL",
-    "label": "Difficulty offset",
-    "hint": "Scales wild creature levels. 1.0 is the default; lower values make the world easier. Use Game.ini OverrideOfficialDifficulty when you need an exact level cap.",
-    "key": "server_details_difficulty_offset_label",
-    "source": "MapAndModsSection"
   },
   {
     "tab": "GENERAL",
@@ -106,13 +78,6 @@
   },
   {
     "tab": "GENERAL",
-    "label": "Enable Tribute Downloads",
-    "hint": "If enabled, this will allow downloading external survivors, items, and dinos into your server.",
-    "key": "server_details_enable_tribute_downloads_label",
-    "source": "TributeDownloadSection"
-  },
-  {
-    "tab": "GENERAL",
     "label": "Force Respawn Dinos (On server launch)",
     "hint": "Launch with this command to destroy all wild creatures on server start-up. Note: this will only destroy wild creatures that are not currently tamed.",
     "key": "server_details_force_respawn_dinos_label",
@@ -120,31 +85,10 @@
   },
   {
     "tab": "GENERAL",
-    "label": "Foreign Dino Downloads",
-    "hint": "If enabled, this allows non-native creatures tribute downloads on Aberration.",
-    "key": "server_details_foreign_dino_downloads_label",
-    "source": "TributeDownloadSection"
-  },
-  {
-    "tab": "GENERAL",
-    "label": "Map:",
-    "hint": "The map your server will load. Make sure to use the correct map name, otherwise your server might not start.",
-    "key": "server_details_map_label",
-    "source": "MapAndModsSection"
-  },
-  {
-    "tab": "GENERAL",
-    "label": "Max Tribute Dino Uploads",
-    "hint": "Limits number of dinosaurs that can be uploaded in a tribute. Default is 20. Range is 20-100.",
-    "key": "server_details_max_tribute_dino_uploads_label",
-    "source": "ClusterTributeSection"
-  },
-  {
-    "tab": "GENERAL",
-    "label": "Max Tribute Item Uploads",
-    "hint": "Limits number of items that can be uploaded in a tribute. Default is 50. Range is 50-100.",
-    "key": "server_details_max_tribute_item_uploads_label",
-    "source": "ClusterTributeSection"
+    "label": "Idle player kick time (seconds)",
+    "hint": "The amount of time (in seconds) after which idle players will be kicked from the server. This option is only relevant if idle player kick is enabled. (3600 seconds is one hour)",
+    "key": "server_details_idle_player_kick_time_label",
+    "source": "ServerOptionsSection"
   },
   {
     "tab": "GENERAL",
@@ -155,20 +99,6 @@
   },
   {
     "tab": "GENERAL",
-    "label": "Minimum dino re-upload interval (seconds)",
-    "hint": "Cool-down between allowed creature re-uploads, in seconds. 43200 is 12 hours (official servers). Leave unchecked to use ARK's default.",
-    "key": "server_details_minimum_dino_reupload_interval_label",
-    "source": "ClusterTributeSection"
-  },
-  {
-    "tab": "GENERAL",
-    "label": "Mods (CurseForge IDs, comma separated):",
-    "hint": "CurseForge mod project IDs, comma separated with no spaces. The left-most mod has the highest priority. Stored in GameUserSettings.ini as ActiveMods and always mirrored to -mods on the launch line.",
-    "key": "server_details_mods_label",
-    "source": "MapAndModsSection"
-  },
-  {
-    "tab": "GENERAL",
     "label": "No Dinos",
     "hint": "Prevents wild creatures from being spawned. Enabling this option will make the following options unusable: -NoDinosExceptForcedSpawn, -NoDinosExceptStreamingSpawn, -NoDinosExceptManualSpawn and -NoDinosExceptWaterSpawn.",
     "key": "server_details_no_dinos_label",
@@ -176,91 +106,7 @@
   },
   {
     "tab": "GENERAL",
-    "label": "No Dinosaur Downloads",
-    "hint": "If enabled, this will prevent downloading dinosaurs from the server.",
-    "key": "server_details_no_dinosaur_downloads_label",
-    "source": "TributeDownloadSection"
-  },
-  {
-    "tab": "GENERAL",
-    "label": "No Dinosaur Uploads",
-    "hint": "If enabled, this will prevent uploading dinosaurs.",
-    "key": "server_details_no_dinosaur_uploads_label",
-    "source": "TributeUploadSection"
-  },
-  {
-    "tab": "GENERAL",
-    "label": "No Item Downloads",
-    "hint": "If enabled, this will prevent downloading items from the server.",
-    "key": "server_details_no_item_downloads_label",
-    "source": "TributeDownloadSection"
-  },
-  {
-    "tab": "GENERAL",
-    "label": "No Item Uploads",
-    "hint": "If enabled, this will prevent uploading items.",
-    "key": "server_details_no_item_uploads_label",
-    "source": "TributeUploadSection"
-  },
-  {
-    "tab": "GENERAL",
-    "label": "No Survivor Downloads",
-    "hint": "If enabled, this will prevent downloading survivors from the server.",
-    "key": "server_details_no_survivor_downloads_label",
-    "source": "TributeDownloadSection"
-  },
-  {
-    "tab": "GENERAL",
-    "label": "No Survivor Uploads",
-    "hint": "If enabled, this will prevent uploading survivors.",
-    "key": "server_details_no_survivor_uploads_label",
-    "source": "TributeUploadSection"
-  },
-  {
-    "tab": "GENERAL",
-    "label": "No Transfer From Filtering",
-    "hint": "Prevents ARK Data usage between single player and servers that do not have a cluster ID. Even with a cluster ID set, keep this enabled to fully disable code paths that allow it.",
-    "key": "server_details_no_transfer_from_filtering_label",
-    "source": "ClusterTributeSection"
-  },
-  {
-    "tab": "GENERAL",
-    "label": "Official map",
-    "hint": "Pick a stock ASA map, or type a custom/mod map below.",
-    "key": "server_details_official_map_label",
-    "source": "MapAndModsSection"
-  },
-  {
-    "tab": "GENERAL",
-    "label": "Override Dino Upload Expiration (minutes)",
-    "hint": "Set, in minutes, the expiration timer for uploaded dinosaurs in ARK Data. If set to 0 or lower, the server will revert to default. Warning: do not set this option to an extremely high value; it can overflow and may cause upload time checks to fail and ARK Data to be deleted.",
-    "key": "server_details_override_dino_upload_expiration_label",
-    "source": "ClusterTributeSection"
-  },
-  {
-    "tab": "GENERAL",
-    "label": "Override Item Upload Expiration (minutes)",
-    "hint": "Set, in minutes, the expiration timer for uploaded items in ARK Data. If set to 0 or lower, the server will revert to default. Warning: do not set this option to an extremely high value; it can overflow and may cause upload time checks to fail and ARK Data to be deleted.",
-    "key": "server_details_override_item_upload_expiration_label",
-    "source": "ClusterTributeSection"
-  },
-  {
-    "tab": "GENERAL",
-    "label": "Override Survivor Upload Expiration (minutes)",
-    "hint": "Enable to write tribute character expiration in minutes. Warning: do not set this option to an extremely high value; it can overflow and may cause upload time checks to fail and ARK Data to be deleted.",
-    "key": "server_details_override_survivor_upload_expiration_label",
-    "source": "ClusterTributeSection"
-  },
-  {
-    "tab": "GENERAL",
-    "label": "Peer port:",
-    "hint": "Peer port (always Game port +1), used for connecting to the server from the client.",
-    "key": "server_details_peer_port_label",
-    "source": "PortsSection"
-  },
-  {
-    "tab": "GENERAL",
-    "label": "Query port:",
+    "label": "Query port",
     "hint": "The port Steam uses to communicate with your server. Default is 27015. Change this and Server Port if you wish to host multiple servers on one machine.",
     "key": "server_details_query_port_label",
     "source": "PortsSection"
@@ -274,7 +120,7 @@
   },
   {
     "tab": "GENERAL",
-    "label": "RCON port:",
+    "label": "RCON port",
     "hint": "The port that RCON will use on your server.",
     "key": "server_details_rcon_port_label",
     "source": "PortsSection"
@@ -282,7 +128,7 @@
   {
     "tab": "GENERAL",
     "label": "RCON Server Game Log Buffer",
-    "hint": "Determines how many lines of game logs are send over the RCON.",
+    "hint": "Determines how many lines of game logs are sent over the RCON.",
     "key": "server_details_rcon_server_game_log_buffer_label",
     "source": "PortsSection"
   },
@@ -295,28 +141,21 @@
   },
   {
     "tab": "GENERAL",
-    "label": "Server name:",
+    "label": "Server name",
     "hint": "Public name of the server",
     "key": "server_details_server_name_label",
-    "source": "NameAndPasswordsSection"
+    "source": "NameSection"
   },
   {
     "tab": "GENERAL",
-    "label": "Server password:",
-    "hint": "The password users must enter in order to access the server. If this is set, only people who know the password can access your server.",
-    "key": "server_details_server_password_label",
-    "source": "NameAndPasswordsSection"
-  },
-  {
-    "tab": "GENERAL",
-    "label": "Server port:",
-    "hint": "The port users will use to connect to your server. Default is 7777. Change this and Query Port if you wish to host multiple servers on one machine.",
+    "label": "Server port",
+    "hint": null,
     "key": "server_details_server_port_label",
     "source": "PortsSection"
   },
   {
     "tab": "GENERAL",
-    "label": "Slots:",
+    "label": "Slots",
     "hint": "Sets the maximum number of players which can join this server.",
     "key": "server_details_slots_label",
     "source": "ServerOptionsSection"
@@ -337,59 +176,80 @@
   },
   {
     "tab": "INFO",
-    "label": "API Update Status:",
+    "label": "Cluster",
     "hint": null,
-    "key": "server_details_api_update_status_label",
+    "key": "server_details_cluster_label",
     "source": "InfoTabContent"
   },
   {
     "tab": "INFO",
-    "label": "API Version:",
-    "hint": null,
-    "key": "server_details_api_version_label",
+    "label": "Enable ASA API",
+    "hint": "Enables Ark Ascended Server API, which allows the use of plugins. These are not the same as mods. Requires reinstall.",
+    "key": "server_details_asa_api_label",
     "source": "InfoTabContent"
   },
   {
     "tab": "INFO",
-    "label": "Installation status:",
-    "hint": null,
-    "key": "server_details_installation_status_label",
+    "label": "Official map",
+    "hint": "A stock ASA map. Choose Modded above for any other.",
+    "key": "server_details_official_map_label",
     "source": "InfoTabContent"
   },
   {
     "tab": "INFO",
-    "label": "Overseer Update Status:",
+    "label": "Server port",
     "hint": null,
-    "key": "server_details_overseer_update_status_label",
+    "key": "server_details_server_port_label",
     "source": "InfoTabContent"
   },
   {
-    "tab": "INFO",
-    "label": "Overseer Version:",
-    "hint": null,
-    "key": "server_details_overseer_version_label",
-    "source": "InfoTabContent"
+    "tab": "MAP_AND_MODS",
+    "label": "Active mod map ID",
+    "hint": "CurseForge mod ID of the map to load, for modded maps. Leave empty for official maps.",
+    "key": "server_details_active_map_mod_label",
+    "source": "MapAndModsSection"
   },
   {
-    "tab": "INFO",
-    "label": "Status:",
+    "tab": "MAP_AND_MODS",
+    "label": "CurseForge project IDs",
     "hint": null,
-    "key": "server_details_power_state_label",
-    "source": "InfoTabContent"
+    "key": "server_details_mods_add_label",
+    "source": "MapAndModsSection"
   },
   {
-    "tab": "INFO",
-    "label": "Update Status:",
-    "hint": null,
-    "key": "server_details_update_status_label",
-    "source": "InfoTabContent"
+    "tab": "MAP_AND_MODS",
+    "label": "Difficulty offset",
+    "hint": "Scales wild creature levels. 1.0 is the default; lower values make the world easier. Use Game.ini OverrideOfficialDifficulty when you need an exact level cap.",
+    "key": "server_details_difficulty_offset_label",
+    "source": "MapAndModsSection"
   },
   {
-    "tab": "INFO",
-    "label": "Version:",
+    "tab": "MAP_AND_MODS",
+    "label": "Map",
+    "hint": "The map's name as the server expects it, such as TheIsland_WP.",
+    "key": "server_details_map_label",
+    "source": "MapAndModsSection"
+  },
+  {
+    "tab": "MAP_AND_MODS",
+    "label": "Map type",
     "hint": null,
-    "key": "server_details_version_label",
-    "source": "InfoTabContent"
+    "key": "server_details_map_type_label",
+    "source": "MapAndModsSection"
+  },
+  {
+    "tab": "MAP_AND_MODS",
+    "label": "Mods",
+    "hint": "The mod at the top has the highest priority. Saved as ActiveMods and passed as -mods on the launch line.",
+    "key": "server_details_mods_label",
+    "source": "MapAndModsSection"
+  },
+  {
+    "tab": "MAP_AND_MODS",
+    "label": "Official map",
+    "hint": "A stock ASA map. Choose Modded above for any other.",
+    "key": "server_details_official_map_label",
+    "source": "MapAndModsSection"
   },
   {
     "tab": "PROFILE",
@@ -400,14 +260,14 @@
   },
   {
     "tab": "PROFILE",
-    "label": "Installation path:",
+    "label": "Install folder",
     "hint": "Path to the server installation folder, changing this will not move the existing installation.",
     "key": "server_details_installation_path_label",
     "source": "ProfileTabContent"
   },
   {
     "tab": "PROFILE",
-    "label": "Profile name:",
+    "label": "Profile name",
     "hint": null,
     "key": "server_details_profile_name_label",
     "source": "ProfileTabContent"
@@ -656,5 +516,131 @@
     "hint": null,
     "key": "server_details_tables_wild_resistance_label",
     "source": "TablesTabContent"
+  },
+  {
+    "tab": "TRANSFERS",
+    "label": "Cluster",
+    "hint": null,
+    "key": "server_details_cluster_label",
+    "source": "ClusterSection"
+  },
+  {
+    "tab": "TRANSFERS",
+    "label": "Cluster Directory Override",
+    "hint": "The location where cluster data like player and item uploads are stored (This field is used by ark to group servers together)",
+    "key": "server_details_cluster_dir_override_label",
+    "source": "ClusterSection"
+  },
+  {
+    "tab": "TRANSFERS",
+    "label": "Cluster ID",
+    "hint": "Cluster ID is automatically set based on the selected cluster. (This field is used by ark to group servers together)",
+    "key": "server_details_cluster_id_label",
+    "source": "ClusterSection"
+  },
+  {
+    "tab": "TRANSFERS",
+    "label": "Download dinos",
+    "hint": null,
+    "key": "server_details_download_dinos_label",
+    "source": "TransferSection"
+  },
+  {
+    "tab": "TRANSFERS",
+    "label": "Download items",
+    "hint": null,
+    "key": "server_details_download_items_label",
+    "source": "TransferSection"
+  },
+  {
+    "tab": "TRANSFERS",
+    "label": "Download survivors",
+    "hint": null,
+    "key": "server_details_download_survivors_label",
+    "source": "TransferSection"
+  },
+  {
+    "tab": "TRANSFERS",
+    "label": "Enable Tribute Downloads",
+    "hint": "If enabled, this will allow downloading external survivors, items, and dinos into your server.",
+    "key": "server_details_enable_tribute_downloads_label",
+    "source": "TransferSection"
+  },
+  {
+    "tab": "TRANSFERS",
+    "label": "Foreign Dino Downloads",
+    "hint": "If enabled, this allows non-native creatures tribute downloads on Aberration.",
+    "key": "server_details_foreign_dino_downloads_label",
+    "source": "TransferSection"
+  },
+  {
+    "tab": "TRANSFERS",
+    "label": "Max Tribute Dino Uploads",
+    "hint": "Limits number of dinosaurs that can be uploaded in a tribute. Default is 20. Range is 20-100.",
+    "key": "server_details_max_tribute_dino_uploads_label",
+    "source": "ClusterTributeSection"
+  },
+  {
+    "tab": "TRANSFERS",
+    "label": "Max Tribute Item Uploads",
+    "hint": "Limits number of items that can be uploaded in a tribute. Default is 50. Range is 50-100.",
+    "key": "server_details_max_tribute_item_uploads_label",
+    "source": "ClusterTributeSection"
+  },
+  {
+    "tab": "TRANSFERS",
+    "label": "Minimum dino re-upload interval (seconds)",
+    "hint": "Cool-down between allowed creature re-uploads, in seconds. 43200 is 12 hours (official servers). Leave unchecked to use ARK's default.",
+    "key": "server_details_minimum_dino_reupload_interval_label",
+    "source": "ClusterTributeSection"
+  },
+  {
+    "tab": "TRANSFERS",
+    "label": "No Transfer From Filtering",
+    "hint": "Prevents ARK Data usage between single player and servers that do not have a cluster ID. Even with a cluster ID set, keep this enabled to fully disable code paths that allow it.",
+    "key": "server_details_no_transfer_from_filtering_label",
+    "source": "ClusterTributeSection"
+  },
+  {
+    "tab": "TRANSFERS",
+    "label": "Override Dino Upload Expiration (minutes)",
+    "hint": "Set, in minutes, the expiration timer for uploaded dinosaurs in ARK Data. If set to 0 or lower, the server will revert to default. Warning: do not set this option to an extremely high value; it can overflow and may cause upload time checks to fail and ARK Data to be deleted.",
+    "key": "server_details_override_dino_upload_expiration_label",
+    "source": "TransferSection"
+  },
+  {
+    "tab": "TRANSFERS",
+    "label": "Override Item Upload Expiration (minutes)",
+    "hint": "Set, in minutes, the expiration timer for uploaded items in ARK Data. If set to 0 or lower, the server will revert to default. Warning: do not set this option to an extremely high value; it can overflow and may cause upload time checks to fail and ARK Data to be deleted.",
+    "key": "server_details_override_item_upload_expiration_label",
+    "source": "TransferSection"
+  },
+  {
+    "tab": "TRANSFERS",
+    "label": "Override Survivor Upload Expiration (minutes)",
+    "hint": "Enable to write tribute character expiration in minutes. Warning: do not set this option to an extremely high value; it can overflow and may cause upload time checks to fail and ARK Data to be deleted.",
+    "key": "server_details_override_survivor_upload_expiration_label",
+    "source": "TransferSection"
+  },
+  {
+    "tab": "TRANSFERS",
+    "label": "Upload dinos",
+    "hint": null,
+    "key": "server_details_upload_dinos_label",
+    "source": "TransferSection"
+  },
+  {
+    "tab": "TRANSFERS",
+    "label": "Upload items",
+    "hint": null,
+    "key": "server_details_upload_items_label",
+    "source": "TransferSection"
+  },
+  {
+    "tab": "TRANSFERS",
+    "label": "Upload survivors",
+    "hint": null,
+    "key": "server_details_upload_survivors_label",
+    "source": "TransferSection"
   }
 ]

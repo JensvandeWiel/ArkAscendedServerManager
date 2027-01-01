@@ -5,6 +5,7 @@ package eu.wynq.arkascendedservermanager.appcore
 import eu.wynq.arkascendedservermanager.appapi.GameInstallPhase
 import eu.wynq.arkascendedservermanager.appapi.InstallProgressSnapshot
 import eu.wynq.arkascendedservermanager.appapi.LogTailPort
+import eu.wynq.arkascendedservermanager.appapi.NewServer
 import eu.wynq.arkascendedservermanager.appapi.PowerState
 import eu.wynq.arkascendedservermanager.appapi.model.Cluster
 import eu.wynq.arkascendedservermanager.appapi.model.Server
@@ -41,7 +42,7 @@ import kotlin.uuid.Uuid
 interface ServerRepositoryPort {
     fun getServers(): Result<List<Server>>
 
-    fun createServer(): Result<Server>
+    fun createServer(new: NewServer = NewServer()): Result<Server>
 
     fun importServer(path: String): Result<Server>
 
@@ -55,7 +56,7 @@ interface ServerRepositoryPort {
 class ExposedServerRepositoryPort : ServerRepositoryPort {
     override fun getServers(): Result<List<Server>> = ServersRepository.getServers()
 
-    override fun createServer(): Result<Server> = ServersRepository.createServer()
+    override fun createServer(new: NewServer): Result<Server> = ServersRepository.createServer(new)
 
     override fun importServer(path: String): Result<Server> = ServersRepository.importServer(path)
 

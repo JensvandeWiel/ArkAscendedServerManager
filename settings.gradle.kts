@@ -95,6 +95,67 @@ if (!usePublishedInisaur && localInisaur.resolve("build.gradle.kts").exists()) {
     }
 }
 
+/** Checks out the pinned commit of the public rui mirror; safe to run again. */
+abstract class RuiMirrorCheckout : ValueSource<String, RuiMirrorCheckout.Parameters> {
+    interface Parameters : ValueSourceParameters {
+        val cache: Property<File>
+        val ref: Property<String>
+    }
+
+    @get:javax.inject.Inject
+    abstract val exec: ExecOperations
+
+    override fun obtain(): String {
+        val ref = parameters.ref.get()
+        require(ref.matches(Regex("[0-9a-f]{40}"))) { "ruiMirrorRef must be a full commit SHA, not '$ref'" }
+        val target = parameters.cache.get().resolve(ref)
+        if (target.resolve("settings.gradle.kts").exists()) return target.absolutePath
+
+        val partial = parameters.cache.get().resolve("$ref.partial")
+        partial.deleteRecursively()
+        partial.mkdirs()
+        git(partial, "init", "--quiet")
+        git(partial, "fetch", "--quiet", "--depth", "1", "https://github.com/JensvandeWiel/rui-compose.git", ref)
+        git(partial, "checkout", "--quiet", "--detach", "FETCH_HEAD")
+        check(partial.renameTo(target)) { "Could not move $partial to $target" }
+        return target.absolutePath
+    }
+
+    private fun git(
+        directory: File,
+        vararg arguments: String,
+    ) {
+        exec.exec {
+            workingDir = directory
+            commandLine(listOf("git") + arguments)
+        }
+    }
+}
+
+// rui is, in order: the published artifact (-PusePublishedRui), -PruiDir=<path>, the sibling checkout,
+// or the public mirror at ruiMirrorRef. -PruiFromMirror skips the sibling checkout, as CI would.
+if (!providers.gradleProperty("usePublishedRui").isPresent) {
+    val explicitRui = providers.gradleProperty("ruiDir").orNull
+    val localRui = file("../rui/packages/compose")
+    val ruiDirectory =
+        when {
+            explicitRui != null -> file(explicitRui)
+            !providers.gradleProperty("ruiFromMirror").isPresent &&
+                localRui.resolve("settings.gradle.kts").exists() -> localRui
+            else ->
+                file(
+                    providers
+                        .of(RuiMirrorCheckout::class) {
+                            parameters.cache.set(file(".gradle/rui-compose"))
+                            parameters.ref.set(providers.gradleProperty("ruiMirrorRef"))
+                        }.get(),
+                )
+        }
+    includeBuild(ruiDirectory) {
+        name = "rui-compose"
+    }
+}
+
 // Use the sibling kotlin-steamcmd checkout for local development when present.
 // Pass -PusePublishedSteamCmd to force the published artifact locally.
 val localSteamCmd = file("../kotlin-steamcmd")

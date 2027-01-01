@@ -1,7 +1,5 @@
 package eu.wynq.arkascendedservermanager.ui.components
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
@@ -16,7 +14,6 @@ import com.rotaros.rui.components.Input
 import com.rotaros.rui.components.Slider
 import com.rotaros.rui.theme.ControlSize
 import com.rotaros.rui.theme.rem
-import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 import kotlin.math.pow
 import kotlin.math.round
 
@@ -38,9 +35,27 @@ fun FormSliderField(
     showManualInput: Boolean = false,
     allowOutsideRange: Boolean = false,
     steps: Int = 0,
+    name: String = hint.orEmpty(),
 ) {
     require(!valueRange.isEmpty()) { "valueRange must not be empty" }
     val shown = if (allowOutsideRange) value else value.coerceIn(valueRange)
+    if (label != null) {
+        SettingRow(label, modifier.optionSearchAnchor(label), hint) {
+            FormSliderField(
+                value = value,
+                onValueChange = onValueChange,
+                label = null,
+                valueRange = valueRange,
+                error = error,
+                enabled = enabled,
+                showManualInput = showManualInput,
+                allowOutsideRange = allowOutsideRange,
+                steps = steps,
+                name = label,
+            )
+        }
+        return
+    }
 
     SliderRow(
         position = value.coerceIn(valueRange).toDouble(),
@@ -55,7 +70,7 @@ fun FormSliderField(
             }
         },
         matches = { text -> text.toIntOrNull() == shown },
-        label = label,
+        name = name,
         hint = hint,
         error = error,
         enabled = enabled,
@@ -63,7 +78,7 @@ fun FormSliderField(
         min = valueRange.first.toDouble(),
         max = valueRange.last.toDouble(),
         step = if (steps > 0) (valueRange.last - valueRange.first).toDouble() / (steps + 1) else 1.0,
-        modifier = modifier.optionSearchAnchor(label),
+        modifier = modifier,
     )
 }
 
@@ -87,29 +102,31 @@ fun FormFloatSliderField(
     val factor = DECIMAL_BASE.pow(decimals)
     val span = valueRange.endInclusive - valueRange.start
 
-    SliderRow(
-        position = value.coerceIn(valueRange).toDouble(),
-        onPositionChange = { next ->
-            val rounded = (round(next.toFloat() * factor) / factor).coerceIn(valueRange)
-            if (rounded != shown) onValueChange(rounded)
-        },
-        shown = shown.toString(),
-        parse = { text ->
-            text.toFloatOrNull()?.let { if (allowOutsideRange) it else it.coerceIn(valueRange) }?.let {
-                if (it != shown) onValueChange(it)
-            }
-        },
-        matches = { text -> text.toFloatOrNull() == shown },
-        label = label,
-        hint = hint,
-        error = error,
-        enabled = enabled,
-        showManualInput = showManualInput,
-        min = valueRange.start.toDouble(),
-        max = valueRange.endInclusive.toDouble(),
-        step = if (steps > 0) span.toDouble() / (steps + 1) else 1.0 / factor,
-        modifier = modifier.optionSearchAnchor(label),
-    )
+    SettingRow(label, modifier.optionSearchAnchor(label), hint) {
+        SliderRow(
+            position = value.coerceIn(valueRange).toDouble(),
+            onPositionChange = { next ->
+                val rounded = (round(next.toFloat() * factor) / factor).coerceIn(valueRange)
+                if (rounded != shown) onValueChange(rounded)
+            },
+            shown = shown.toString(),
+            parse = { text ->
+                text.toFloatOrNull()?.let { if (allowOutsideRange) it else it.coerceIn(valueRange) }?.let {
+                    if (it != shown) onValueChange(it)
+                }
+            },
+            matches = { text -> text.toFloatOrNull() == shown },
+            name = label,
+            hint = null,
+            error = error,
+            enabled = enabled,
+            showManualInput = showManualInput,
+            min = valueRange.start.toDouble(),
+            max = valueRange.endInclusive.toDouble(),
+            step = if (steps > 0) span.toDouble() / (steps + 1) else 1.0 / factor,
+            modifier = Modifier,
+        )
+    }
 }
 
 @Composable
@@ -130,26 +147,26 @@ fun FormOptionalSliderField(
     require(!valueRange.isEmpty()) { "valueRange must not be empty" }
     val fallback = if (allowOutsideRange) defaultValue else defaultValue.coerceIn(valueRange)
 
-    Column(modifier.optionSearchAnchor(label), verticalArrangement = Arrangement.spacedBy(Spacing.extraSmall)) {
-        FormCheckboxField(
-            checked = value != null,
-            onCheckedChange = { checked -> onValueChange(if (checked) value ?: fallback else null) },
-            label = label,
-            error = error,
-            enabled = enabled,
-        )
-        FormSliderField(
-            value = value ?: fallback,
-            onValueChange = onValueChange,
-            label = null,
-            valueRange = valueRange,
-            hint = hint,
-            error = error,
-            enabled = enabled && value != null,
-            showManualInput = showManualInput,
-            allowOutsideRange = allowOutsideRange,
-            steps = steps,
-        )
+    SettingRow(label, modifier.optionSearchAnchor(label), hint) {
+        SwitchedControl(
+            value != null,
+            { checked -> onValueChange(if (checked) value ?: fallback else null) },
+            label,
+            enabled,
+        ) {
+            FormSliderField(
+                value = value ?: fallback,
+                onValueChange = onValueChange,
+                label = null,
+                valueRange = valueRange,
+                error = error,
+                enabled = enabled && value != null,
+                showManualInput = showManualInput,
+                allowOutsideRange = allowOutsideRange,
+                steps = steps,
+                name = label,
+            )
+        }
     }
 }
 
@@ -161,7 +178,7 @@ private fun SliderRow(
     shown: String,
     parse: (String) -> Unit,
     matches: (String) -> Boolean,
-    label: String?,
+    name: String,
     hint: String?,
     error: Boolean,
     enabled: Boolean,
@@ -171,7 +188,6 @@ private fun SliderRow(
     step: Double,
     modifier: Modifier,
 ) {
-    val name = label ?: hint.orEmpty()
     // The typed text is kept, so that a half-typed number is not overwritten by the last parsed value.
     var text by remember { mutableStateOf(shown) }
     LaunchedEffect(shown) { if (!matches(text)) text = shown }
@@ -181,14 +197,14 @@ private fun SliderRow(
         onValueChange = onPositionChange,
         label = name,
         modifier = modifier.fillMaxWidth(),
-        hideLabel = label.isNullOrEmpty(),
-        hint = hint,
+        hideLabel = true,
         error = fieldError(error, hint),
         enabled = enabled,
         min = min,
         max = max,
         step = step,
-        format = { shown },
+        // rui always shows a readout; the field beside the slider is it.
+        format = { if (showManualInput) "" else shown },
         size = ControlSize.Sm,
         end =
             if (showManualInput) {

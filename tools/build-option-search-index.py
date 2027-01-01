@@ -39,6 +39,13 @@ TAB_BY_FILE = {
     "ChatAndHudTabContent.kt": "CHAT_AND_HUD",
     "ConfigEditorTabContent.kt": "CONFIG_EDITOR",
 }
+TAB_BY_SECTION = {
+    "PasswordsSection.kt": "ADMIN_AND_SECURITY",
+    "MapAndModsSection.kt": "MAP_AND_MODS",
+    "ClusterSection.kt": "TRANSFERS",
+    "TransferSection.kt": "TRANSFERS",
+    "ClusterTributeSection.kt": "TRANSFERS",
+}
 STRING_REF = re.compile(r"Res\.string\.([A-Za-z0-9_]+)")
 LABEL_KEY = re.compile(r"^(.+)_label$")
 
@@ -55,7 +62,7 @@ def load_strings() -> dict[str, str]:
 
 def tab_for(path: Path) -> str | None:
     if path.parent.name == "general":
-        return "GENERAL"
+        return TAB_BY_SECTION.get(path.name, "GENERAL")
     if path.parent.name == "dino":
         return "DINO_SETTINGS"
     if path.parent.name == "tables":

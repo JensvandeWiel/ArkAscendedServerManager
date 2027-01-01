@@ -5,6 +5,7 @@ import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.appapi.server.Settings
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import kotlin.uuid.ExperimentalUuidApi
@@ -70,5 +71,29 @@ class ServerModelTest {
         assertTrue(relativeLocation.isDirty())
         assertFalse(relativeLocation.isValid())
         assertFalse(relativeLocation.canSave())
+    }
+
+    @Test
+    fun `hand edits go into the server and an unreadable file blocks saving`() {
+        val original = server()
+        val clean = ServerModel(server = original, initialServer = original)
+
+        val edited = clean.withIni(IniFile.GAME_USER_SETTINGS, "[ServerSettings]\nDifficultyOffset=0.5\n")
+        assertEquals(
+            0.5f,
+            edited.server
+                ?.gameUserSettings
+                ?.serverSettings
+                ?.difficultyOffset,
+        )
+        assertTrue(edited.canSave())
+
+        val broken = edited.withIni(IniFile.GAME_USER_SETTINGS, "[ServerSettings]\nDifficultyOffset=abc\n")
+        assertTrue(broken.isDirty())
+        assertFalse(broken.canSave())
+        assertEquals("GameUserSettings.ini: line 2: DifficultyOffset must be a number", broken.iniError())
+
+        val unterminated = edited.withIni(IniFile.GAME_USER_SETTINGS, "[ServerSettings\n")
+        assertFalse(unterminated.canSave())
     }
 }

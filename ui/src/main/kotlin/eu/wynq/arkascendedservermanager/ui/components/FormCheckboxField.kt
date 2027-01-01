@@ -1,15 +1,10 @@
 package eu.wynq.arkascendedservermanager.ui.components
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.rotaros.rui.components.Checkbox
-import com.rotaros.rui.components.Separator
+import com.rotaros.rui.components.Switch
 import com.rotaros.rui.theme.ControlSize
-import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 
 @Composable
 fun FormCheckboxField(
@@ -21,20 +16,35 @@ fun FormCheckboxField(
     enabled: Boolean = true,
     modifier: Modifier = Modifier,
 ) {
-    Checkbox(
-        checked = checked,
-        onCheckedChange = onCheckedChange,
-        label = label,
-        modifier = modifier.optionSearchAnchor(label),
-        // A table cell has its name in the column header.
-        hideLabel = label.isEmpty(),
-        hint = hint,
-        error = fieldError(error, hint),
-        enabled = enabled,
-        size = ControlSize.Sm,
-    )
+    // A table cell has its name in the column header.
+    if (label.isEmpty()) {
+        Checkbox(
+            checked = checked,
+            onCheckedChange = onCheckedChange,
+            label = label,
+            modifier = modifier,
+            hideLabel = true,
+            hint = hint,
+            error = fieldError(error, hint),
+            enabled = enabled,
+            size = ControlSize.Sm,
+        )
+        return
+    }
+    SettingRow(label, modifier.optionSearchAnchor(label), hint) {
+        Switch(
+            checked = checked,
+            onCheckedChange = onCheckedChange,
+            label = label,
+            hideLabel = true,
+            error = fieldError(error, null),
+            enabled = enabled,
+            size = ControlSize.Sm,
+        )
+    }
 }
 
+/** The switch that turns a group of settings on. */
 @Composable
 fun CheckboxSectionHeader(
     checked: Boolean,
@@ -44,18 +54,5 @@ fun CheckboxSectionHeader(
     hint: String? = null,
     error: Boolean = false,
 ) {
-    Row(
-        modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(Spacing.medium),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        FormCheckboxField(
-            checked = checked,
-            onCheckedChange = onCheckedChange,
-            label = label,
-            hint = hint,
-            error = error,
-        )
-        Separator(Modifier.weight(1f))
-    }
+    FormCheckboxField(checked, onCheckedChange, label, hint, error, modifier = modifier)
 }

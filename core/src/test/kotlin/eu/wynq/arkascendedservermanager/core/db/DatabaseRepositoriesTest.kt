@@ -2,6 +2,7 @@
 
 package eu.wynq.arkascendedservermanager.core.db
 
+import eu.wynq.arkascendedservermanager.appapi.NewServer
 import eu.wynq.arkascendedservermanager.core.db.models.Settings
 import eu.wynq.arkascendedservermanager.core.db.repositories.ClustersRepository
 import eu.wynq.arkascendedservermanager.core.db.repositories.ServersRepository
@@ -130,6 +131,18 @@ class DatabaseRepositoriesTest {
             .saveSettings(
                 Settings(dataPath = tempDir.toString(), steamcmdPath = tempDir.resolve("steamcmd").toString()),
             ).getOrThrow()
+        val chosen =
+            NewServer(
+                name = "Chosen",
+                map = "Ragnarok_WP",
+                installationLocation = Files.createTempDirectory("aasm-new").toString(),
+            )
+        val named = ServersRepository.createServer(chosen).getOrThrow()
+        assertEquals(chosen.name, named.profileName)
+        assertEquals(chosen.map, named.settings.administration.map)
+        assertEquals(chosen.installationLocation, named.installationLocation)
+        ServersRepository.deleteServer(named).getOrThrow()
+
         val created = ServersRepository.createServer().getOrThrow()
 
         val gusPath = Path.of(created.installationLocation, Constants.GAME_USER_SETTINGS_PATH)

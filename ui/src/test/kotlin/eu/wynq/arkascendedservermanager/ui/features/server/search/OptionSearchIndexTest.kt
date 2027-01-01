@@ -3,7 +3,7 @@ package eu.wynq.arkascendedservermanager.ui.features.server.search
 import eu.wynq.arkascendedservermanager.appcore.ResourceServerConfigUiService
 import eu.wynq.arkascendedservermanager.ui.components.searchKey
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerDetailsTab
-import eu.wynq.arkascendedservermanager.ui.features.server.generalSections
+import eu.wynq.arkascendedservermanager.ui.features.server.customSections
 import eu.wynq.arkascendedservermanager.ui.features.server.powerEventStates
 import eu.wynq.arkascendedservermanager.ui.features.server.schemaSearchIndex
 import eu.wynq.arkascendedservermanager.ui.features.server.tablesSearchItems
@@ -45,10 +45,12 @@ class OptionSearchIndexTest {
     }
 
     @Test
-    fun `every general and tables entry has a lazy item position`() {
-        val sections = generalSections.map { it.first }
-        entries.filter { it.tab == ServerDetailsTab.GENERAL }.forEach { entry ->
-            assertTrue(entry.source in sections, "unmapped general entry ${entry.label}")
+    fun `every hand written entry has a lazy item position`() {
+        customSections.forEach { (tab, sections) ->
+            val names = sections.map { it.first }
+            entries.filter { it.tab == tab && it.source != null }.forEach { entry ->
+                assertTrue(entry.source in names, "unmapped ${tab.name} entry ${entry.label}")
+            }
         }
         entries.filter { it.tab == ServerDetailsTab.TABLES }.forEach { entry ->
             assertTrue(entry.key in tablesSearchItems, "unmapped tables entry ${entry.key}")

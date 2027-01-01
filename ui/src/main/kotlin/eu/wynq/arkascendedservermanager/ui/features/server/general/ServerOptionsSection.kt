@@ -1,13 +1,6 @@
 package eu.wynq.arkascendedservermanager.ui.features.server.general
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import arkascendedservermanager.ui.generated.resources.Res
 import arkascendedservermanager.ui.generated.resources.server_details_active_event_hint
 import arkascendedservermanager.ui.generated.resources.server_details_active_event_label
@@ -26,6 +19,7 @@ import arkascendedservermanager.ui.generated.resources.server_details_group_serv
 import arkascendedservermanager.ui.generated.resources.server_details_idle_player_kick_enabled_hint
 import arkascendedservermanager.ui.generated.resources.server_details_idle_player_kick_enabled_label
 import arkascendedservermanager.ui.generated.resources.server_details_idle_player_kick_time_hint
+import arkascendedservermanager.ui.generated.resources.server_details_idle_player_kick_time_label
 import arkascendedservermanager.ui.generated.resources.server_details_no_dinos_hint
 import arkascendedservermanager.ui.generated.resources.server_details_no_dinos_label
 import arkascendedservermanager.ui.generated.resources.server_details_server_locale_hint
@@ -82,42 +76,37 @@ fun ServerOptionsSection(component: ServerComponent) {
 
     model.server?.run {
         SectionHeader(serverOptionsGroupLabel)
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            FormCheckboxField(
-                settings.options.enableIdlePlayerKick,
-                onCheckedChange = { newValue ->
-                    component.updateServerOptions {
-                        it.copy(enableIdlePlayerKick = newValue)
-                    }
+        FormCheckboxField(
+            settings.options.enableIdlePlayerKick,
+            onCheckedChange = { newValue ->
+                component.updateServerOptions {
+                    it.copy(enableIdlePlayerKick = newValue)
+                }
+            },
+            label = idlePlayerKickEnabledLabel,
+            hint = idlePlayerKickEnabledHint,
+        )
+        FormSliderField(
+            value = gameUserSettings.serverSettings.kickIdlePlayersPeriod,
+            onValueChange = { newValue ->
+                component.updateServerGameUserSettings {
+                    it.copy(serverSettings = it.serverSettings.copy(kickIdlePlayersPeriod = newValue))
+                }
+            },
+            label = stringResource(Res.string.server_details_idle_player_kick_time_label),
+            valueRange = 0..7200,
+            hint = idlePlayerKickTimeHint,
+            allowOutsideRange = true,
+            showManualInput = true,
+            enabled = settings.options.enableIdlePlayerKick,
+            error =
+                if (settings.options.enableIdlePlayerKick) {
+                    !gameUserSettings.serverSettings
+                        .validateKickIdlePlayersPeriod()
+                } else {
+                    false
                 },
-                label = idlePlayerKickEnabledLabel,
-                hint = idlePlayerKickEnabledHint,
-            )
-            FormSliderField(
-                value = gameUserSettings.serverSettings.kickIdlePlayersPeriod,
-                onValueChange = { newValue ->
-                    component.updateServerGameUserSettings {
-                        it.copy(serverSettings = it.serverSettings.copy(kickIdlePlayersPeriod = newValue))
-                    }
-                },
-                label = null,
-                valueRange = 0..7200,
-                hint = idlePlayerKickTimeHint,
-                allowOutsideRange = true,
-                showManualInput = true,
-                enabled = settings.options.enableIdlePlayerKick,
-                error =
-                    if (settings.options.enableIdlePlayerKick) {
-                        !gameUserSettings.serverSettings
-                            .validateKickIdlePlayersPeriod()
-                    } else {
-                        false
-                    },
-            )
-        }
+        )
         FormToggleableNullableTextField(
             value = gameUserSettings.serverSettings.customDynamicConfigUrl,
             onValueChange = { newValue: String? ->
@@ -178,72 +167,66 @@ fun ServerOptionsSection(component: ServerComponent) {
             label = serverLocaleLabel,
             hint = serverLocaleHint,
         )
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Column(Modifier.fillMaxWidth().weight(1f)) {
-                FormCheckboxField(
-                    settings.options.noBattlEye,
-                    onCheckedChange = { newValue ->
-                        component.updateServerOptions {
-                            it.copy(noBattlEye = newValue)
-                        }
-                    },
-                    label = disableBattlEyeLabel,
-                    hint = disableBattlEyeHint,
-                )
-                FormCheckboxField(
-                    settings.options.disableCustomCosmetics,
-                    onCheckedChange = { newValue ->
-                        component.updateServerOptions {
-                            it.copy(disableCustomCosmetics = newValue)
-                        }
-                    },
-                    label = disableCustomCosmeticsLabel,
-                    hint = disableCustomCosmeticsHint,
-                )
-                FormCheckboxField(
-                    settings.options.forceRespawnDinos,
-                    onCheckedChange = { newValue ->
-                        component.updateServerOptions {
-                            it.copy(forceRespawnDinos = newValue)
-                        }
-                    },
-                    label = forceRespawnDinosLabel,
-                    hint = forceRespawnDinosHint,
-                )
-            }
-            Column(Modifier.fillMaxWidth().weight(1f)) {
-                FormCheckboxField(
-                    settings.options.noDinos,
-                    onCheckedChange = { newValue ->
-                        component.updateServerOptions {
-                            it.copy(noDinos = newValue)
-                        }
-                    },
-                    label = noDinosLabel,
-                    hint = noDinosHint,
-                )
-                FormCheckboxField(
-                    settings.options.easterColors,
-                    onCheckedChange = { newValue ->
-                        component.updateServerOptions {
-                            it.copy(easterColors = newValue)
-                        }
-                    },
-                    label = easterColorsLabel,
-                    hint = easterColorsHint,
-                )
-                FormCheckboxField(
-                    settings.options.useEventColors,
-                    onCheckedChange = { newValue ->
-                        component.updateServerOptions {
-                            it.copy(useEventColors = newValue)
-                        }
-                    },
-                    label = useEventColorsLabel,
-                    hint = useEventColorsHint,
-                )
-            }
-        }
+        FormCheckboxField(
+            settings.options.noBattlEye,
+            onCheckedChange = { newValue ->
+                component.updateServerOptions {
+                    it.copy(noBattlEye = newValue)
+                }
+            },
+            label = disableBattlEyeLabel,
+            hint = disableBattlEyeHint,
+        )
+        FormCheckboxField(
+            settings.options.disableCustomCosmetics,
+            onCheckedChange = { newValue ->
+                component.updateServerOptions {
+                    it.copy(disableCustomCosmetics = newValue)
+                }
+            },
+            label = disableCustomCosmeticsLabel,
+            hint = disableCustomCosmeticsHint,
+        )
+        FormCheckboxField(
+            settings.options.forceRespawnDinos,
+            onCheckedChange = { newValue ->
+                component.updateServerOptions {
+                    it.copy(forceRespawnDinos = newValue)
+                }
+            },
+            label = forceRespawnDinosLabel,
+            hint = forceRespawnDinosHint,
+        )
+        FormCheckboxField(
+            settings.options.noDinos,
+            onCheckedChange = { newValue ->
+                component.updateServerOptions {
+                    it.copy(noDinos = newValue)
+                }
+            },
+            label = noDinosLabel,
+            hint = noDinosHint,
+        )
+        FormCheckboxField(
+            settings.options.easterColors,
+            onCheckedChange = { newValue ->
+                component.updateServerOptions {
+                    it.copy(easterColors = newValue)
+                }
+            },
+            label = easterColorsLabel,
+            hint = easterColorsHint,
+        )
+        FormCheckboxField(
+            settings.options.useEventColors,
+            onCheckedChange = { newValue ->
+                component.updateServerOptions {
+                    it.copy(useEventColors = newValue)
+                }
+            },
+            label = useEventColorsLabel,
+            hint = useEventColorsHint,
+        )
         FormNullableTextField(
             value = settings.administration.activeEvent,
             onValueChange = { newValue ->

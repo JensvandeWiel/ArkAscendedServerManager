@@ -14,9 +14,11 @@ import arkascendedservermanager.ui.generated.resources.server_details_cluster_id
 import arkascendedservermanager.ui.generated.resources.server_details_cluster_id_label
 import arkascendedservermanager.ui.generated.resources.server_details_cluster_label
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
+import com.rotaros.rui.components.Text
+import com.rotaros.rui.components.TextScale
 import eu.wynq.arkascendedservermanager.ui.components.FormSelectField
-import eu.wynq.arkascendedservermanager.ui.components.FormTextField
 import eu.wynq.arkascendedservermanager.ui.components.SectionHeader
+import eu.wynq.arkascendedservermanager.ui.components.SettingRow
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerComponent
 import org.jetbrains.compose.resources.stringResource
 import kotlin.uuid.ExperimentalUuidApi
@@ -43,19 +45,13 @@ fun ClusterSection(component: ServerComponent) {
             label = clusterLabel,
             compareWith = { a, b -> a?.id == b?.id },
         )
-        FormTextField(
-            value = settings.administration.clusterId ?: "",
-            onValueChange = {},
-            label = clusterIdLabel,
-            readOnly = true,
-            hint = clusterIdHint,
-        )
-        FormTextField(
-            value = settings.administration.clusterDirOverride ?: "",
-            onValueChange = {},
-            label = clusterDirOverrideLabel,
-            readOnly = true,
-            hint = clusterDirOverrideHint,
-        )
+        if (cluster != null) {
+            SettingRow(clusterIdLabel, hint = clusterIdHint) {
+                Text(settings.administration.clusterId.orEmpty(), scale = TextScale.Sm)
+            }
+            SettingRow(clusterDirOverrideLabel, hint = clusterDirOverrideHint) {
+                Text(settings.administration.clusterDirOverride.orEmpty(), scale = TextScale.Sm)
+            }
+        }
     }
 }

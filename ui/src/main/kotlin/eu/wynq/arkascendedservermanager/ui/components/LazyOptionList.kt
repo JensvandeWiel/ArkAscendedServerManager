@@ -1,6 +1,5 @@
 package eu.wynq.arkascendedservermanager.ui.components
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
@@ -41,7 +40,6 @@ fun LazyOptionList(
             LazyColumn(
                 state = listState,
                 contentPadding = PaddingValues(end = Spacing.medium, bottom = Spacing.extraSmall),
-                verticalArrangement = Arrangement.spacedBy(Spacing.small),
                 modifier = Modifier.fillMaxSize(),
                 content = content,
             )

@@ -43,6 +43,7 @@ fun RootScreen(component: RootComponent) {
         topbarStart = { Text(stringResource(Res.string.app_name)) },
     ) {
         Children(component.stack) { child -> PageContent(component, child.configuration, child.instance) }
+        LeaveDialog(component)
     }
 }
 
@@ -58,7 +59,9 @@ private fun PageItems(
                 stringResource(page.title),
                 page.icon,
                 { component.navigateTo(page.config) },
-                current = active == page.config,
+                current =
+                    active == page.config ||
+                        (page.config == RootComponent.Config.Servers && active is RootComponent.Config.Server),
             )
         }
     }

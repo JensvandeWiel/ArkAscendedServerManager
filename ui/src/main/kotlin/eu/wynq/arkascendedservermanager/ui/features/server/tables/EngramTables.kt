@@ -3,16 +3,10 @@
 package eu.wynq.arkascendedservermanager.ui.features.server.tables
 
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import arkascendedservermanager.ui.generated.resources.Res
-import arkascendedservermanager.ui.generated.resources.server_details_tables_add_row
 import arkascendedservermanager.ui.generated.resources.server_details_tables_col_engram
 import arkascendedservermanager.ui.generated.resources.server_details_tables_col_hidden
 import arkascendedservermanager.ui.generated.resources.server_details_tables_col_index
@@ -26,11 +20,6 @@ import arkascendedservermanager.ui.generated.resources.server_details_tables_eng
 import arkascendedservermanager.ui.generated.resources.server_details_tables_engram_overrides_hint
 import arkascendedservermanager.ui.generated.resources.server_details_tables_engram_overrides_label
 import arkascendedservermanager.ui.generated.resources.server_details_tables_engram_remove_prereq_column
-import com.rotaros.rui.components.Button
-import com.rotaros.rui.components.ButtonVariant
-import com.rotaros.rui.components.Text
-import com.rotaros.rui.components.TextVariant
-import com.rotaros.rui.theme.ControlSize
 import eu.wynq.arkascendedservermanager.appapi.CatalogApi
 import eu.wynq.arkascendedservermanager.appapi.ini.tables.EngramAutoUnlock
 import eu.wynq.arkascendedservermanager.appapi.ini.tables.EngramIndexOverride
@@ -48,6 +37,12 @@ internal fun EngramOverrideTable(
 ) {
     SearchableGroupHeader(stringResource(Res.string.server_details_tables_engram_overrides_label))
     val entries = koinInject<CatalogApi>().engrams
+    AddRowButtons(
+        entries = entries,
+        hint = stringResource(Res.string.server_details_tables_engram_overrides_hint),
+        onAddDefault = { onChange(rows + EngramOverride()) },
+        onAddFromCatalog = { entry -> onChange(rows + EngramOverride(engramClassName = entry.className)) },
+    )
     val columns =
         listOf(
             DataTableColumn<EngramOverride>(
@@ -84,9 +79,6 @@ internal fun EngramOverrideTable(
                     onChange(rows.replacing(index, row.copy(engramLevelRequirement = it)))
                 }
             },
-            DataTableColumn<EngramOverride>("", 2.2f) { index, _ ->
-                RowActions(rows, index, onChange)
-            },
         )
     DataTable(
         columns,
@@ -98,12 +90,7 @@ internal fun EngramOverrideTable(
                 row.engramLevelRequirement < 0 ||
                 rows.count { it.engramClassName.equals(row.engramClassName, ignoreCase = true) } > 1
         },
-    )
-    AddRowButtons(
-        entries = entries,
-        hint = stringResource(Res.string.server_details_tables_engram_overrides_hint),
-        onAddDefault = { onChange(rows + EngramOverride()) },
-        onAddFromCatalog = { entry -> onChange(rows + EngramOverride(engramClassName = entry.className)) },
+        onRowsChange = onChange,
     )
 }
 
@@ -114,6 +101,12 @@ internal fun EngramAutoUnlockTable(
 ) {
     SearchableGroupHeader(stringResource(Res.string.server_details_tables_engram_auto_unlocks_label))
     val entries = koinInject<CatalogApi>().engrams
+    AddRowButtons(
+        entries = entries,
+        hint = stringResource(Res.string.server_details_tables_engram_auto_unlocks_hint),
+        onAddDefault = { onChange(rows + EngramAutoUnlock()) },
+        onAddFromCatalog = { entry -> onChange(rows + EngramAutoUnlock(engramClassName = entry.className)) },
+    )
     val columns =
         listOf(
             DataTableColumn<EngramAutoUnlock>(
@@ -134,9 +127,6 @@ internal fun EngramAutoUnlockTable(
                     onChange(rows.replacing(index, row.copy(levelToAutoUnlock = it)))
                 }
             },
-            DataTableColumn<EngramAutoUnlock>("", 2.2f) { index, _ ->
-                RowActions(rows, index, onChange)
-            },
         )
     DataTable(
         columns,
@@ -147,12 +137,7 @@ internal fun EngramAutoUnlockTable(
                 row.levelToAutoUnlock < 0 ||
                 rows.count { it.engramClassName.equals(row.engramClassName, ignoreCase = true) } > 1
         },
-    )
-    AddRowButtons(
-        entries = entries,
-        hint = stringResource(Res.string.server_details_tables_engram_auto_unlocks_hint),
-        onAddDefault = { onChange(rows + EngramAutoUnlock()) },
-        onAddFromCatalog = { entry -> onChange(rows + EngramAutoUnlock(engramClassName = entry.className)) },
+        onRowsChange = onChange,
     )
 }
 
@@ -162,6 +147,10 @@ internal fun EngramIndexOverrideTable(
     onChange: (List<EngramIndexOverride>) -> Unit,
 ) {
     SearchableGroupHeader(stringResource(Res.string.server_details_tables_engram_index_overrides_label))
+    AddRowButtons(
+        hint = stringResource(Res.string.server_details_tables_engram_index_overrides_hint),
+        onAddDefault = { onChange(rows + EngramIndexOverride()) },
+    )
     val columns =
         listOf(
             DataTableColumn<EngramIndexOverride>(
@@ -204,9 +193,6 @@ internal fun EngramIndexOverrideTable(
                     onChange(rows.replacing(index, row.copy(removeEngramPreReq = it)))
                 }
             },
-            DataTableColumn<EngramIndexOverride>("", 2.2f) { index, _ ->
-                RowActions(rows, index, onChange)
-            },
         )
     DataTable(
         columns,
@@ -218,11 +204,6 @@ internal fun EngramIndexOverrideTable(
                 row.engramLevelRequirement < 0 ||
                 rows.count { it.engramIndex == row.engramIndex } > 1
         },
+        onRowsChange = onChange,
     )
-    Column(Modifier.padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Button(stringResource(Res.string.server_details_tables_add_row), {
-            onChange(rows + EngramIndexOverride())
-        }, variant = ButtonVariant.Accent, size = ControlSize.Sm)
-        Text(stringResource(Res.string.server_details_tables_engram_index_overrides_hint), variant = TextVariant.Muted)
-    }
 }

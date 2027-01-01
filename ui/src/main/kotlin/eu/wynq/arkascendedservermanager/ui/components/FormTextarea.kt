@@ -19,17 +19,19 @@ fun FormTextarea(
     readOnly: Boolean = false,
     enabled: Boolean = true,
 ) {
-    Textarea(
-        value = value,
-        onValueChange = onValueChange,
-        label = label,
-        modifier = modifier.optionSearchAnchor(label).fillMaxWidth(),
-        hint = hint,
-        error = fieldError(error, hint),
-        enabled = enabled,
-        readOnly = readOnly,
-        minLines = MIN_LINES,
-        maxLines = MAX_LINES,
-        resizable = false,
-    )
+    SettingRow(label, modifier.optionSearchAnchor(label), hint) {
+        Textarea(
+            value = value,
+            onValueChange = onValueChange,
+            label = label,
+            modifier = Modifier.fillMaxWidth(),
+            hideLabel = true,
+            error = fieldError(error, null),
+            enabled = enabled,
+            readOnly = readOnly,
+            minLines = MIN_LINES,
+            maxLines = MAX_LINES,
+            resizable = false,
+        )
+    }
 }

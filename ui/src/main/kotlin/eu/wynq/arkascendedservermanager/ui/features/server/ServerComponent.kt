@@ -9,6 +9,7 @@ import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
 import com.arkivanov.decompose.value.update
 import com.arkivanov.essenty.lifecycle.doOnDestroy
+import com.rotaros.rui.terminal.LogBuffer
 import eu.wynq.arkascendedservermanager.appapi.ClusterSummaryDto
 import eu.wynq.arkascendedservermanager.appapi.ClustersApi
 import eu.wynq.arkascendedservermanager.appapi.InstallCoordinator
@@ -28,6 +29,7 @@ import eu.wynq.arkascendedservermanager.appapi.server.Administration
 import eu.wynq.arkascendedservermanager.appapi.server.Options
 import eu.wynq.arkascendedservermanager.appapi.server.Settings
 import eu.wynq.arkascendedservermanager.appapi.support.sameMajorMinorPatch
+import eu.wynq.arkascendedservermanager.ui.features.root.UnsavedChanges
 import eu.wynq.arkascendedservermanager.ui.helpers.AppBuildInfo
 import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerManager
 import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerType
@@ -39,6 +41,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -65,12 +69,16 @@ enum class ServerDetailsTab {
     ADVANCED_AND_LAUNCH,
     CHAT_AND_HUD,
     CONFIG_EDITOR,
+    MAP_AND_MODS,
+    TRANSFERS,
 }
 
 class ServerComponent(
     componentContext: ComponentContext,
     private val onServerDeleted: (uuid: Uuid) -> Unit,
     private val serverId: Uuid,
+    private val onShowServers: () -> Unit = {},
+    private val onShowServer: (Uuid) -> Unit = {},
 ) : ComponentContext by componentContext,
     KoinComponent {
     private val logger = KotlinLogging.logger {}
@@ -89,12 +97,14 @@ class ServerComponent(
     val model: Value<ServerModel> get() = _model
     val error: StateFlow<String?> = serversService.error
     val clusters = clustersService.clusters
+    val servers = serversService.servers
     private val _selectedTab = MutableValue(ServerDetailsTab.INFO)
     val selectedTab: Value<ServerDetailsTab> get() = _selectedTab
     private var _serverPowerState: StateFlow<PowerState> = MutableStateFlow(PowerState.Unknown)
     val serverPowerState: StateFlow<PowerState> get() = _serverPowerState
-    private val _logs = MutableStateFlow<List<String>>(emptyList())
-    val logs: StateFlow<List<String>> = _logs
+
+    /** The server log as it comes in; the buffer drops its own oldest lines. */
+    val log = LogBuffer()
     private var logJob: Job? = null
 
     init {
@@ -102,6 +112,21 @@ class ServerComponent(
             logJob?.cancel()
             logJob = null
         }
+
+        // Another page can change this server, such as by moving it into a cluster.
+        val follow =
+            appScope.launch {
+                serversService.servers.map { it[serverId] }.distinctUntilChanged().collect { stored ->
+                    _model.update { state ->
+                        if (stored != null && !state.isDirty() && state.initialServer != null) {
+                            state.copy(server = stored, initialServer = stored)
+                        } else {
+                            state
+                        }
+                    }
+                }
+            }
+        lifecycle.doOnDestroy { follow.cancel() }
 
         serversService
             .getServer(serverId)
@@ -180,6 +205,38 @@ class ServerComponent(
             logJob?.cancel()
             logJob = null
             onServerDeleted(serverId)
+        }
+    }
+
+    val unsaved: UnsavedChanges =
+        object : UnsavedChanges {
+            override val unsavedTitle: String get() =
+                _model.value.initialServer
+                    ?.profileName
+                    .orEmpty()
+            override val canSaveChanges: Boolean get() = _model.value.canSave()
+
+            override fun hasUnsavedChanges() = _model.value.isDirty()
+
+            override fun saveChanges() = saveServer()
+
+            override fun discardChanges() = this@ServerComponent.discardChanges()
+        }
+
+    fun discardChanges() {
+        _model.update { it.copy(server = it.initialServer, drafts = emptyMap()) }
+    }
+
+    fun showServers() = onShowServers()
+
+    fun showServer(id: Uuid) = onShowServer(id)
+
+    fun cloneServer() {
+        _model.value.initialServer?.let { server ->
+            serversService.cloneServer(server).onSuccess {
+                logger.info { "Cloned server: ${server.profileName} (${server.id})" }
+                onShowServers()
+            }
         }
     }
 
@@ -318,7 +375,7 @@ class ServerComponent(
                 return
             }
 
-            _model.update { state -> state.copy(initialServer = currentServer) }
+            _model.update { state -> state.copy(initialServer = currentServer, drafts = emptyMap()) }
             refreshInstallationInfo(currentServer)
             bindPowerState(currentServer)
             if (currentServer.asaApi) {
@@ -326,7 +383,7 @@ class ServerComponent(
             } else {
                 logJob?.cancel()
                 logJob = null
-                _logs.value = emptyList()
+                log.clear()
             }
         }
     }
@@ -488,9 +545,11 @@ class ServerComponent(
         logJob =
             appScope.launch {
                 try {
+                    // The watcher sends the file from its start.
+                    log.clear()
                     logger.info { "Starting log watcher for ${server.profileName} (${server.id})" }
                     logTailPort.tailServerLog(server).collect { line ->
-                        _logs.update { (it + line).takeLast(100) }
+                        log.append(line)
                     }
                 } catch (e: CancellationException) {
                     throw e
@@ -500,7 +559,25 @@ class ServerComponent(
             }
     }
 
-    fun clearLogs() {
-        _logs.value = emptyList()
+    /** Puts the one value of [change] back to what is saved. */
+    fun revert(change: ServerChange) {
+        _model.update { state ->
+            val saved = state.initialServer
+            val current = state.server
+            if (saved == null || current == null) {
+                state
+            } else {
+                state.copy(server = revertChange(saved, current, change))
+            }
+        }
     }
+
+    fun editIni(
+        file: IniFile,
+        text: String,
+    ) {
+        _model.update { it.withIni(file, text) }
+    }
+
+    fun clearLogs() = log.clear()
 }

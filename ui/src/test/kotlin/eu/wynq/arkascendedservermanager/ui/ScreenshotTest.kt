@@ -12,6 +12,7 @@ import eu.wynq.arkascendedservermanager.appapi.ClustersApi
 import eu.wynq.arkascendedservermanager.appapi.InstallCoordinator
 import eu.wynq.arkascendedservermanager.appapi.InstallProgressSnapshot
 import eu.wynq.arkascendedservermanager.appapi.LogTailPort
+import eu.wynq.arkascendedservermanager.appapi.NewServer
 import eu.wynq.arkascendedservermanager.appapi.PowerCoordinator
 import eu.wynq.arkascendedservermanager.appapi.PowerState
 import eu.wynq.arkascendedservermanager.appapi.ServerActionPolicy
@@ -30,14 +31,14 @@ import eu.wynq.arkascendedservermanager.appcore.ResourceServerConfigUiService
 import eu.wynq.arkascendedservermanager.appcore.ServerActionPolicyImpl
 import eu.wynq.arkascendedservermanager.ui.features.clusters.ClustersComponent
 import eu.wynq.arkascendedservermanager.ui.features.clusters.ClustersScreen
-import eu.wynq.arkascendedservermanager.ui.features.info.InfoComponent
-import eu.wynq.arkascendedservermanager.ui.features.info.InfoScreen
 import eu.wynq.arkascendedservermanager.ui.features.root.RootComponent
 import eu.wynq.arkascendedservermanager.ui.features.root.RootScreen
 import eu.wynq.arkascendedservermanager.ui.features.server.OptionSearchDialog
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerComponent
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerDetailsTab
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerScreen
+import eu.wynq.arkascendedservermanager.ui.features.servers.ImportServerDialog
+import eu.wynq.arkascendedservermanager.ui.features.servers.NewServerDialog
 import eu.wynq.arkascendedservermanager.ui.features.servers.ServersComponent
 import eu.wynq.arkascendedservermanager.ui.features.servers.ServersScreen
 import eu.wynq.arkascendedservermanager.ui.features.settings.SettingsComponent
@@ -53,6 +54,7 @@ import kotlinx.coroutines.flow.flowOf
 import org.jetbrains.skia.EncodedImageFormat
 import org.koin.core.context.startKoin
 import org.koin.core.context.stopKoin
+import org.koin.core.module.Module
 import org.koin.dsl.module
 import java.io.File
 import kotlin.test.Test
@@ -73,10 +75,43 @@ class ScreenshotTest {
         try {
             val context = { DefaultComponentContext(LifecycleRegistry()) }
             shot(output, "shell") { RootScreen(RootComponent(context())) }
+            val framed = RootComponent(context())
+            framed.openServer(server.id)
+            val open = framed.stack.value.active.instance as RootComponent.Child.Server
+            open.component.selectTab(ServerDetailsTab.MAP_AND_MODS)
+            shot(output, "shell-server") { RootScreen(framed) }
+            shot(output, "shell-server-wide", 900, WIDE_WIDTH) { RootScreen(framed) }
+            open.component.selectTab(ServerDetailsTab.ADMIN_AND_SECURITY)
+            shot(output, "shell-access-wide", 900, WIDE_WIDTH) { RootScreen(framed) }
             shot(output, "servers") { ServersScreen(ServersComponent(context(), onOpenServer = {})) }
+            stopKoin()
+            startKoin { modules(fakeModule(server), serverListModule(server)) }
+            shot(output, "servers-states") { ServersScreen(ServersComponent(context(), onOpenServer = {})) }
+            stopKoin()
+            startKoin { modules(fakeModule(server)) }
             shot(output, "clusters") { ClustersScreen(ClustersComponent(context())) }
+            shot(output, "dialog-new-server") {
+                ServersScreen(ServersComponent(context(), onOpenServer = {}))
+                NewServerDialog("C:\\AASM", { false }, {}, {})
+            }
+            shot(output, "dialog-import") {
+                ServersScreen(ServersComponent(context(), onOpenServer = {}))
+                ImportServerDialog({}, {})
+            }
+            val dirty = ServerComponent(context(), onServerDeleted = {}, serverId = server.id)
+            dirty.updateServer { it.copy(profileName = "The Island PvP") }
+            dirty.selectTab(ServerDetailsTab.GENERAL)
+            shot(output, "server-unsaved") { ServerScreen(dirty) }
+            shot(output, "dialog-find-settings") {
+                ServerScreen(dirty)
+                OptionSearchDialog(onSelect = {}, onDismiss = {})
+            }
+            // A low, narrow window scrolled to its end would hide rows, so this one is tall.
+            shot(output, "server-general-narrow", TALL_HEIGHT, NARROW_WIDTH) { ServerScreen(dirty) }
+            val settings = SettingsComponent(context())
+            settings.onDataPathChanged("D:\\AASM")
+            shot(output, "settings-unsaved") { SettingsScreen(settings) }
             shot(output, "settings") { SettingsScreen(SettingsComponent(context())) }
-            shot(output, "info") { InfoScreen(InfoComponent(context())) }
             val component = ServerComponent(context(), onServerDeleted = {}, serverId = server.id)
             ServerDetailsTab.entries.forEach { tab ->
                 component.selectTab(tab)
@@ -121,9 +156,10 @@ class ScreenshotTest {
         output: File,
         name: String,
         height: Int = 800,
+        width: Int = 1040,
         content: @Composable () -> Unit,
     ) {
-        val scene = ImageComposeScene(width = 1040, height = height)
+        val scene = ImageComposeScene(width = width, height = height)
         try {
             scene.setContent { PreviewWrapper(content) }
             // Resources and component state load on other threads, so give them real time between frames.
@@ -176,6 +212,26 @@ class ScreenshotTest {
             single<ServerConfigUiService> { ResourceServerConfigUiService }
         }
 
+    /** One server in each power state, for the tints of the list. */
+    private fun serverListModule(server: Server): Module {
+        val states =
+            listOf(PowerState.Running, PowerState.Starting, PowerState.Crashed, PowerState.Stopped)
+                .associateBy { Uuid.random() }
+        val servers = states.map { (id, state) -> id to server.copy(id = id, profileName = "${state.name} server") }
+        return module {
+            single<ServersService> {
+                object : ServersService by FakeServers(server) {
+                    override val servers = MutableStateFlow(servers.toMap())
+                }
+            }
+            single<PowerCoordinator> {
+                object : PowerCoordinator by FakePower() {
+                    override fun getPowerState(server: Server) = MutableStateFlow(states.getValue(server.id))
+                }
+            }
+        }
+    }
+
     private class FakeServers(
         private val server: Server,
     ) : ServersService {
@@ -184,7 +240,7 @@ class ScreenshotTest {
 
         override fun loadServers() = Unit
 
-        override fun createServer(): Server? = null
+        override fun createServer(new: NewServer): Server? = null
 
         override fun getServer(serverId: Uuid) = Result.success(server)
 
@@ -287,6 +343,9 @@ class ScreenshotTest {
 
     private companion object {
         const val DOCS_HEIGHT = 680
+        const val TALL_HEIGHT = 2600
+        const val NARROW_WIDTH = 760
+        const val WIDE_WIDTH = 2000
         const val FRAMES = 30
         const val FRAME_NANOS = 16_000_000L
         const val FRAME_MILLIS = 20L

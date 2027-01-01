@@ -91,7 +91,7 @@ private fun MainWindow(
     exitApplication: () -> Unit,
 ) {
     RuiWindow(
-        onCloseRequest = { exitApplication() },
+        onCloseRequest = { rootComponent.leaveActivePage(exitApplication) },
         title = stringResource(Res.string.app_name),
         state = windowState,
         icon = painterResource(Res.drawable.aasm),

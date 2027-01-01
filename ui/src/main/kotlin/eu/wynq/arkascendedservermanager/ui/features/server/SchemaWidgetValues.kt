@@ -6,8 +6,6 @@ import eu.wynq.arkascendedservermanager.appapi.PowerState
 /** Power states offered by the POWER_STATE_EVENTS widget, two per row. */
 internal val powerEventStates: List<PowerState> = PowerState.entries.filter { it != PowerState.Unknown }
 
-internal const val POWER_STATES_PER_ROW = 2
-
 private const val DEFAULT_OPTIONAL_FLOAT = 8.0f
 
 private fun isValuePresenceToggle(

@@ -4,7 +4,6 @@ package eu.wynq.arkascendedservermanager.ui.features.root
 
 import arkascendedservermanager.ui.generated.resources.Res
 import arkascendedservermanager.ui.generated.resources.page_clusters
-import arkascendedservermanager.ui.generated.resources.page_info
 import arkascendedservermanager.ui.generated.resources.page_servers
 import arkascendedservermanager.ui.generated.resources.page_settings
 import com.arkivanov.decompose.ComponentContext
@@ -13,12 +12,11 @@ import com.arkivanov.decompose.router.stack.StackNavigation
 import com.arkivanov.decompose.router.stack.bringToFront
 import com.arkivanov.decompose.router.stack.childStack
 import com.arkivanov.decompose.router.stack.navigate
+import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
 import com.rotaros.rui.icons.RuiIcons
 import eu.wynq.arkascendedservermanager.ui.features.clusters.ClustersComponent
 import eu.wynq.arkascendedservermanager.ui.features.clusters.ClustersScreen
-import eu.wynq.arkascendedservermanager.ui.features.info.InfoComponent
-import eu.wynq.arkascendedservermanager.ui.features.info.InfoScreen
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerComponent
 import eu.wynq.arkascendedservermanager.ui.features.servers.ServersComponent
 import eu.wynq.arkascendedservermanager.ui.features.servers.ServersScreen
@@ -44,10 +42,6 @@ class RootComponent(
             val component: SettingsComponent,
         ) : Child()
 
-        class Info(
-            val component: InfoComponent,
-        ) : Child()
-
         class Server(
             val component: ServerComponent,
         ) : Child()
@@ -65,9 +59,6 @@ class RootComponent(
 
         @Serializable
         object Settings : Config()
-
-        @Serializable
-        object Info : Config()
 
         @Serializable
         data class Server(
@@ -93,13 +84,6 @@ class RootComponent(
                 section = PageSection.TOP,
                 content = { child -> ClustersScreen(child.component) },
             ),
-            Page<Child.Info>(
-                title = Res.string.page_info,
-                config = Config.Info,
-                icon = RuiIcons.Info,
-                section = PageSection.BOTTOM,
-                content = { child -> InfoScreen(child.component) },
-            ),
             Page<Child.Settings>(
                 title = Res.string.page_settings,
                 config = Config.Settings,
@@ -120,7 +104,7 @@ class RootComponent(
         childStack(
             source = navigation,
             serializer = Config.serializer(),
-            initialConfiguration = Config.Info,
+            initialConfiguration = Config.Servers,
             childFactory = ::createChild,
         )
 
@@ -141,17 +125,13 @@ class RootComponent(
                 Child.Settings(
                     component = SettingsComponent(context),
                 )
-            is Config.Info ->
-                Child.Info(
-                    component = InfoComponent(context),
-                )
             is Config.Server -> {
                 val parsedServerId =
                     try {
                         Uuid.parse(config.serverId)
                     } catch (_: IllegalArgumentException) {
                         logger.warn { "Invalid server UUID in navigation config: ${config.serverId}" }
-                        return Child.Info(component = InfoComponent(context))
+                        return createChild(Config.Servers, context)
                     }
 
                 Child.Server(
@@ -160,6 +140,8 @@ class RootComponent(
                             componentContext = context,
                             serverId = parsedServerId,
                             onServerDeleted = ::onServerDeleted,
+                            onShowServers = { navigateTo(Config.Servers) },
+                            onShowServer = ::openServer,
                         ),
                 )
             }
@@ -171,16 +153,56 @@ class RootComponent(
 
     fun pageFor(config: Config): Page<out Child>? = pagesByConfig[config]
 
-    fun navigateTo(config: Config) = navigation.bringToFront(config)
+    private val _leaveRequest = MutableValue(LeaveRequest())
+    val leaveRequest: Value<LeaveRequest> get() = _leaveRequest
+
+    fun navigateTo(config: Config) {
+        if (currentActive(config)) return
+        leaveActivePage { navigation.bringToFront(config) }
+    }
+
+    /** Runs [leave] at once, or after the user decided what to do with the active page's changes. */
+    fun leaveActivePage(leave: () -> Unit) {
+        val page: UnsavedChanges? =
+            when (val active = stack.value.active.instance) {
+                is Child.Server -> active.component.unsaved
+                is Child.Settings -> active.component
+                else -> null
+            }
+        if (page?.hasUnsavedChanges() == true) {
+            _leaveRequest.value = LeaveRequest(page, leave)
+        } else {
+            leave()
+        }
+    }
+
+    fun saveAndLeave() {
+        val request = _leaveRequest.value
+        request.page?.saveChanges()
+        _leaveRequest.value = LeaveRequest()
+        // A failed save leaves the page dirty, with its error in sight.
+        if (request.page?.hasUnsavedChanges() == false) request.leave()
+    }
+
+    fun discardAndLeave() {
+        val request = _leaveRequest.value
+        request.page?.discardChanges()
+        _leaveRequest.value = LeaveRequest()
+        request.leave()
+    }
+
+    fun cancelLeave() {
+        _leaveRequest.value = LeaveRequest()
+    }
 
     fun onServerDeleted(uuid: Uuid) {
         navigation.navigate { stack ->
             stack.filterNot { it is Config.Server && it.serverId == uuid.toString() }
         }
-        navigateTo(Config.Servers)
+        navigation.bringToFront(Config.Servers)
     }
 
-    fun openServer(serverId: Uuid) = navigation.bringToFront(Config.Server(serverId.toString()))
+    fun openServer(serverId: Uuid) = navigateTo(Config.Server(serverId.toString()))
 
     fun currentActive(config: Config) = stack.value.active.configuration == config
 }

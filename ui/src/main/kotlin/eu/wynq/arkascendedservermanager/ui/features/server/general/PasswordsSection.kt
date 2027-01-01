@@ -1,44 +1,39 @@
 package eu.wynq.arkascendedservermanager.ui.features.server.general
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import arkascendedservermanager.ui.generated.resources.Res
 import arkascendedservermanager.ui.generated.resources.server_details_admin_password_hint
 import arkascendedservermanager.ui.generated.resources.server_details_admin_password_label
-import arkascendedservermanager.ui.generated.resources.server_details_group_name_and_passwords
-import arkascendedservermanager.ui.generated.resources.server_details_server_name_hint
-import arkascendedservermanager.ui.generated.resources.server_details_server_name_label
+import arkascendedservermanager.ui.generated.resources.server_details_group_passwords
 import arkascendedservermanager.ui.generated.resources.server_details_server_password_hint
 import arkascendedservermanager.ui.generated.resources.server_details_server_password_label
+import arkascendedservermanager.ui.generated.resources.show_passwords
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
+import eu.wynq.arkascendedservermanager.ui.components.FormCheckboxField
 import eu.wynq.arkascendedservermanager.ui.components.FormTextField
 import eu.wynq.arkascendedservermanager.ui.components.SectionHeader
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerComponent
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
-fun NameAndPasswordsSection(component: ServerComponent) {
+fun PasswordsSection(component: ServerComponent) {
     val model = component.model.subscribeAsState().value
-    val nameAndPasswordsGroupLabel = stringResource(Res.string.server_details_group_name_and_passwords)
-    val serverNameLabel = stringResource(Res.string.server_details_server_name_label)
-    val serverNameHint = stringResource(Res.string.server_details_server_name_hint)
+    val groupLabel = stringResource(Res.string.server_details_group_passwords)
     val serverPasswordLabel = stringResource(Res.string.server_details_server_password_label)
     val serverPasswordHint = stringResource(Res.string.server_details_server_password_hint)
     val adminPasswordLabel = stringResource(Res.string.server_details_admin_password_label)
     val adminPasswordHint = stringResource(Res.string.server_details_admin_password_hint)
 
+    var shown by remember { mutableStateOf(false) }
+    val showLabel = stringResource(Res.string.show_passwords)
+
     model.server?.run {
-        SectionHeader(nameAndPasswordsGroupLabel)
-        FormTextField(
-            value = gameUserSettings.sessionSettings.sessionName,
-            onValueChange = { newValue ->
-                component.updateServerGameUserSettings {
-                    it.copy(sessionSettings = it.sessionSettings.copy(sessionName = newValue))
-                }
-            },
-            label = serverNameLabel,
-            hint = serverNameHint,
-            error = !gameUserSettings.sessionSettings.validateSessionName(),
-        )
+        SectionHeader(groupLabel)
+        FormCheckboxField(shown, onCheckedChange = { shown = it }, label = showLabel)
         FormTextField(
             value = settings.administration.serverPassword ?: "",
             onValueChange = { newValue ->
@@ -48,6 +43,7 @@ fun NameAndPasswordsSection(component: ServerComponent) {
                 }
             },
             label = serverPasswordLabel,
+            secret = !shown,
             hint = serverPasswordHint,
             error = !settings.administration.validateServerPassword(),
         )
@@ -59,6 +55,7 @@ fun NameAndPasswordsSection(component: ServerComponent) {
                 }
             },
             label = adminPasswordLabel,
+            secret = !shown,
             hint = adminPasswordHint,
             error = !settings.administration.validateAdminPassword(),
         )

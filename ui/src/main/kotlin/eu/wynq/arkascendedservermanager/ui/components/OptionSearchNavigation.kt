@@ -2,6 +2,7 @@ package eu.wynq.arkascendedservermanager.ui.components
 
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.border
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.gestures.ScrollableState
 import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -14,6 +15,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.unit.dp
@@ -37,6 +40,9 @@ class OptionSearchNavigation(
 
     /** Last token an anchor scrolled to, so recomposed lazy items do not scroll again. */
     var anchoredToken: Int = 0
+
+    /** Last token whose control was given focus, for the same reason. */
+    var focusedToken: Int = 0
 
     fun select(
         tabName: String,
@@ -105,4 +111,28 @@ fun Modifier.optionSearchAnchor(label: String?): Modifier {
             color = RuiTheme.colors.accent,
             shape = RoundedCornerShape(4.dp),
         )
+}
+
+/** Long enough to be scrolled to, and for the window to have focus again after the search dialog closed. */
+private const val FOCUS_DELAY_MS = 250L
+
+/** Gives the control of the setting that was gone to the focus, so it can be changed straight away. */
+@Composable
+fun Modifier.optionSearchFocus(label: String?): Modifier {
+    val navigation = LocalOptionSearchNavigation.current
+    val group = LocalOptionSearchGroup.current
+    val target =
+        navigation?.takeIf {
+            label != null && it.targetLabel == label && (it.targetGroup == null || it.targetGroup == group)
+        } ?: return this
+
+    val requester = remember { FocusRequester() }
+    LaunchedEffect(target.targetToken) {
+        if (target.focusedToken != target.targetToken) {
+            delay(FOCUS_DELAY_MS)
+            target.focusedToken = target.targetToken
+            requester.requestFocus()
+        }
+    }
+    return focusRequester(requester).focusGroup()
 }
