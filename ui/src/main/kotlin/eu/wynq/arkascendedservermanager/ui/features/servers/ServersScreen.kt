@@ -11,7 +11,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -39,7 +38,6 @@ import com.rotaros.rui.components.ButtonVariant
 import com.rotaros.rui.components.Dialog
 import com.rotaros.rui.components.EmptyState
 import com.rotaros.rui.components.IconButton
-import com.rotaros.rui.components.ItemList
 import com.rotaros.rui.components.Menu
 import com.rotaros.rui.components.ScrollArea
 import com.rotaros.rui.icons.RuiIcons
@@ -90,18 +88,8 @@ fun ServersScreen(component: ServersComponent) {
                 actions = { AddServerButton(component) },
             )
         } else {
-            val title = stringResource(Res.string.page_servers)
             ScrollArea(Modifier.weight(1f).fillMaxWidth()) {
-                Column {
-                    ItemList(title) {
-                        val all = servers.values.toList()
-                        all.forEachIndexed { index, server ->
-                            key(server.id) {
-                                ServerRow(component, server, statuses[server.id], divider = index < all.lastIndex)
-                            }
-                        }
-                    }
-                }
+                ServerTable(component, servers.values.toList(), statuses)
             }
         }
     }

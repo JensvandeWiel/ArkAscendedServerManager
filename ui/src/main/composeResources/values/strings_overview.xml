@@ -7,9 +7,13 @@
     <string name="servers_not_installed">Not installed</string>
     <string name="servers_update">Update available</string>
     <string name="servers_install">Install</string>
-    <string name="servers_port_format">:%1$d</string>
+    <string name="servers_column_server">Server</string>
+    <string name="servers_column_state">State</string>
+    <string name="servers_column_port">Port</string>
+    <string name="servers_column_cluster">Cluster</string>
+    <string name="servers_column_version">Version</string>
     <string name="servers_mods_format">%1$d mods</string>
-    <string name="servers_no_cluster">no cluster</string>
+    <string name="servers_no_cluster">None</string>
     <string name="servers_delete">Delete…</string>
     <string name="overview_components">Components</string>
     <string name="overview_game">Game server</string>

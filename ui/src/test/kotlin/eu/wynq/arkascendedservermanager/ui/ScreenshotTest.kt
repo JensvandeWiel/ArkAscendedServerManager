@@ -53,6 +53,7 @@ import kotlinx.coroutines.flow.flowOf
 import org.jetbrains.skia.EncodedImageFormat
 import org.koin.core.context.startKoin
 import org.koin.core.context.stopKoin
+import org.koin.core.module.Module
 import org.koin.dsl.module
 import java.io.File
 import kotlin.test.Test
@@ -74,6 +75,11 @@ class ScreenshotTest {
             val context = { DefaultComponentContext(LifecycleRegistry()) }
             shot(output, "shell") { RootScreen(RootComponent(context())) }
             shot(output, "servers") { ServersScreen(ServersComponent(context(), onOpenServer = {})) }
+            stopKoin()
+            startKoin { modules(fakeModule(server), serverListModule(server)) }
+            shot(output, "servers-states") { ServersScreen(ServersComponent(context(), onOpenServer = {})) }
+            stopKoin()
+            startKoin { modules(fakeModule(server)) }
             shot(output, "clusters") { ClustersScreen(ClustersComponent(context())) }
             shot(output, "settings") { SettingsScreen(SettingsComponent(context())) }
             shot(output, "info") { InfoScreen(InfoComponent(context())) }
@@ -175,6 +181,26 @@ class ScreenshotTest {
             single<CatalogApi> { ResourceCatalogApi() }
             single<ServerConfigUiService> { ResourceServerConfigUiService }
         }
+
+    /** One server in each power state, for the tints of the list. */
+    private fun serverListModule(server: Server): Module {
+        val states =
+            listOf(PowerState.Running, PowerState.Starting, PowerState.Crashed, PowerState.Stopped)
+                .associateBy { Uuid.random() }
+        val servers = states.map { (id, state) -> id to server.copy(id = id, profileName = "${state.name} server") }
+        return module {
+            single<ServersService> {
+                object : ServersService by FakeServers(server) {
+                    override val servers = MutableStateFlow(servers.toMap())
+                }
+            }
+            single<PowerCoordinator> {
+                object : PowerCoordinator by FakePower() {
+                    override fun getPowerState(server: Server) = MutableStateFlow(states.getValue(server.id))
+                }
+            }
+        }
+    }
 
     private class FakeServers(
         private val server: Server,
