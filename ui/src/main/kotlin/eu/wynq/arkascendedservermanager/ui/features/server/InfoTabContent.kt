@@ -86,6 +86,7 @@ import org.jetbrains.compose.resources.stringResource
 private const val PERCENT = 100
 private const val VERSION_WIDTH = 8f
 private const val STATUS_WIDTH = 14f
+private const val SETUP_NAME_WIDTH = 5f
 
 @Composable
 fun InfoTabContent(component: ServerComponent) {
@@ -100,7 +101,7 @@ fun InfoTabContent(component: ServerComponent) {
         }
     }
 
-    Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
+    Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(Spacing.large)) {
         Components(component)
         InstallState(status)
         Setup(component)
@@ -113,32 +114,34 @@ private fun Components(component: ServerComponent) {
     val model by component.model.subscribeAsState()
     val asaApi = model.server?.asaApi == true
 
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Heading(stringResource(Res.string.overview_components), Modifier.weight(1f), HeadingScale.Sm)
-        InstallButtons(component)
-    }
-    ItemList(stringResource(Res.string.overview_components)) {
-        ComponentRow(
-            stringResource(Res.string.overview_game),
-            installed = model.isInstalled,
-            version = model.version,
-            update = model.hasUpdateAvailable,
-            divider = asaApi,
-        )
-        if (asaApi) {
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Heading(stringResource(Res.string.overview_components), Modifier.weight(1f), HeadingScale.Sm)
+            InstallButtons(component)
+        }
+        ItemList(stringResource(Res.string.overview_components)) {
             ComponentRow(
-                stringResource(Res.string.overview_api),
-                installed = model.apiIsInstalled,
-                version = model.apiVersion,
-                update = model.apiUpdateStatus,
+                stringResource(Res.string.overview_game),
+                installed = model.isInstalled,
+                version = model.version,
+                update = model.hasUpdateAvailable,
+                divider = asaApi,
             )
-            ComponentRow(
-                stringResource(Res.string.overview_overseer),
-                installed = model.isOverseerInstalled,
-                version = model.overseerVersion,
-                update = model.overseerUpdateStatus,
-                divider = false,
-            )
+            if (asaApi) {
+                ComponentRow(
+                    stringResource(Res.string.overview_api),
+                    installed = model.apiIsInstalled,
+                    version = model.apiVersion,
+                    update = model.apiUpdateStatus,
+                )
+                ComponentRow(
+                    stringResource(Res.string.overview_overseer),
+                    installed = model.isOverseerInstalled,
+                    version = model.overseerVersion,
+                    update = model.overseerUpdateStatus,
+                    divider = false,
+                )
+            }
         }
     }
 }
@@ -283,8 +286,8 @@ private fun Setup(component: ServerComponent) {
         divider: Boolean = true,
     ) {
         ListItem(
-            title = title,
-            description = value,
+            title = value,
+            start = { Text(title, Modifier.width(rem(SETUP_NAME_WIDTH)), variant = TextVariant.Muted) },
             divider = divider,
             end = {
                 Button(
@@ -297,33 +300,40 @@ private fun Setup(component: ServerComponent) {
         )
     }
 
-    ItemList(stringResource(Res.string.overview_setup)) {
-        row(
-            stringResource(Res.string.overview_map),
-            stringResource(
-                Res.string.overview_map_format,
-                administration.map,
-                server.gameUserSettings.serverSettings.activeMods.size,
-            ),
-        )
-        row(
-            stringResource(Res.string.overview_ports),
-            if (administration.rconEnabled) {
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
+        Heading(stringResource(Res.string.overview_setup), scale = HeadingScale.Sm)
+        ItemList(stringResource(Res.string.overview_setup)) {
+            row(
+                stringResource(Res.string.overview_map),
                 stringResource(
-                    Res.string.overview_ports_rcon_format,
-                    administration.serverPort,
-                    administration.queryPort,
-                    administration.rconPort,
-                )
-            } else {
-                stringResource(Res.string.overview_ports_format, administration.serverPort, administration.queryPort)
-            },
-        )
-        row(
-            stringResource(Res.string.overview_cluster),
-            server.cluster?.name ?: stringResource(Res.string.clusters_none),
-            divider = false,
-        )
+                    Res.string.overview_map_format,
+                    administration.map,
+                    server.gameUserSettings.serverSettings.activeMods.size,
+                ),
+            )
+            row(
+                stringResource(Res.string.overview_ports),
+                if (administration.rconEnabled) {
+                    stringResource(
+                        Res.string.overview_ports_rcon_format,
+                        administration.serverPort,
+                        administration.queryPort,
+                        administration.rconPort,
+                    )
+                } else {
+                    stringResource(
+                        Res.string.overview_ports_format,
+                        administration.serverPort,
+                        administration.queryPort,
+                    )
+                },
+            )
+            row(
+                stringResource(Res.string.overview_cluster),
+                server.cluster?.name ?: stringResource(Res.string.clusters_none),
+                divider = false,
+            )
+        }
     }
 }
 

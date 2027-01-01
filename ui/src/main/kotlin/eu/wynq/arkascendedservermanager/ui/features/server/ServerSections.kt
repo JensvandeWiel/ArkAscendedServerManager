@@ -2,6 +2,7 @@ package eu.wynq.arkascendedservermanager.ui.features.server
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -9,6 +10,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import arkascendedservermanager.ui.generated.resources.Res
 import arkascendedservermanager.ui.generated.resources.server_details_find_settings
@@ -33,6 +35,8 @@ import arkascendedservermanager.ui.generated.resources.settings_group_server
 import arkascendedservermanager.ui.generated.resources.settings_group_system
 import com.rotaros.rui.components.Button
 import com.rotaros.rui.components.ButtonVariant
+import com.rotaros.rui.components.Heading
+import com.rotaros.rui.components.HeadingScale
 import com.rotaros.rui.components.Option
 import com.rotaros.rui.components.Orientation
 import com.rotaros.rui.components.TabList
@@ -124,7 +128,7 @@ internal fun SettingsNav(
         )
         settingsGroups.forEach { group ->
             Text(
-                stringResource(group.title),
+                stringResource(group.title).uppercase(),
                 Modifier.padding(top = Spacing.small, start = Spacing.small),
                 scale = TextScale.Sm,
                 variant = TextVariant.Muted,
@@ -140,3 +144,23 @@ internal fun SettingsNav(
         }
     }
 }
+
+/** Says which settings category is open. */
+@Composable
+internal fun CategoryTitle(
+    tab: ServerDetailsTab,
+    end: @Composable () -> Unit = {},
+) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Heading(categoryTitle(tab), Modifier.weight(1f), HeadingScale.Md)
+        end()
+    }
+}
+
+@Composable
+internal fun categoryTitle(tab: ServerDetailsTab): String =
+    settingsGroups
+        .flatMap { it.categories }
+        .firstOrNull { it.first == tab }
+        ?.let { stringResource(it.second) }
+        .orEmpty()

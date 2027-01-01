@@ -15,7 +15,6 @@ import arkascendedservermanager.ui.generated.resources.server_details_active_map
 import arkascendedservermanager.ui.generated.resources.server_details_active_map_mod_label
 import arkascendedservermanager.ui.generated.resources.server_details_difficulty_offset_hint
 import arkascendedservermanager.ui.generated.resources.server_details_difficulty_offset_label
-import arkascendedservermanager.ui.generated.resources.server_details_group_map_and_mods
 import arkascendedservermanager.ui.generated.resources.server_details_map_hint
 import arkascendedservermanager.ui.generated.resources.server_details_map_label
 import arkascendedservermanager.ui.generated.resources.server_details_map_type_label
@@ -79,7 +78,6 @@ fun MapAndModsSection(component: ServerComponent) {
             .subscribeAsState()
             .value.server ?: return
 
-    SectionHeader(stringResource(Res.string.server_details_group_map_and_mods))
     MapFields(component)
     FormFloatSliderField(
         value = server.gameUserSettings.serverSettings.difficultyOffset,

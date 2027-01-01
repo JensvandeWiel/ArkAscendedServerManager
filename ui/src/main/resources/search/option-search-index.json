@@ -212,14 +212,14 @@
   {
     "tab": "MAP_AND_MODS",
     "label": "Mods",
-    "hint": "CurseForge mod project IDs, comma separated with no spaces. The left-most mod has the highest priority. Stored in GameUserSettings.ini as ActiveMods and always mirrored to -mods on the launch line.",
+    "hint": "The mod at the top has the highest priority. Saved as ActiveMods and passed as -mods on the launch line.",
     "key": "server_details_mods_label",
     "source": "MapAndModsSection"
   },
   {
     "tab": "MAP_AND_MODS",
     "label": "Official map",
-    "hint": "Pick a stock ASA map, or type a custom/mod map below.",
+    "hint": "A stock ASA map. Choose Modded above for any other.",
     "key": "server_details_official_map_label",
     "source": "MapAndModsSection"
   },

@@ -49,7 +49,9 @@ internal fun ServerSaveBar(component: ServerComponent) {
         canSave = model.canSave(),
         onSave = component::saveServer,
         onDiscard = component::discardChanges,
-        problem = if (model.isValid()) null else stringResource(Res.string.save_bar_invalid),
+        problem =
+            model.iniError()
+                ?: if (model.isValid()) null else stringResource(Res.string.save_bar_invalid),
         onReview = { reviewing = true },
     )
 

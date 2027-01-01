@@ -1,6 +1,7 @@
 package eu.wynq.arkascendedservermanager.ui.features.server
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -10,6 +11,7 @@ import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import eu.wynq.arkascendedservermanager.appapi.ServerTabSchemaDto
 import eu.wynq.arkascendedservermanager.ui.components.LazyOptionList
 import eu.wynq.arkascendedservermanager.ui.components.LocalOptionSearchNavigation
+import eu.wynq.arkascendedservermanager.ui.components.LocalPageTitle
 import eu.wynq.arkascendedservermanager.ui.features.server.general.ClusterSection
 import eu.wynq.arkascendedservermanager.ui.features.server.general.ClusterTributeSection
 import eu.wynq.arkascendedservermanager.ui.features.server.general.MapAndModsSection
@@ -98,15 +100,20 @@ internal fun CategoryContent(
             }
         }
 
-    // Hand-written settings have no single default to compare with.
-    if (customSections[tab] == null) ChangedOnlySwitch(changedOnly) { changedOnly = it }
+    CategoryTitle(tab) {
+        // Hand-written settings have no single default to compare with.
+        if (customSections[tab] == null) ChangedOnlySwitch(changedOnly) { changedOnly = it }
+    }
     // A new list per category keeps the scroll position of one from leaking into the next.
+    val title = categoryTitle(tab)
     key(tab, changedOnly) {
-        LazyOptionList(searchIndex = searchIndex) {
-            sections.forEach { (name, section) ->
-                item(key = name) { section(component) }
+        CompositionLocalProvider(LocalPageTitle provides title) {
+            LazyOptionList(searchIndex = searchIndex) {
+                sections.forEach { (name, section) ->
+                    item(key = name) { section(component) }
+                }
+                shown.forEach { schema -> schemaItems(component, server, schema) }
             }
-            shown.forEach { schema -> schemaItems(component, server, schema) }
         }
     }
 }

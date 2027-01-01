@@ -74,11 +74,11 @@
     <string name="server_details_map_label">Map</string>
     <string name="server_details_map_hint">The map's name as the server expects it, such as TheIsland_WP.</string>
     <string name="server_details_official_map_label">Official map</string>
-    <string name="server_details_official_map_hint">Pick a stock ASA map, or type a custom/mod map below.</string>
+    <string name="server_details_official_map_hint">A stock ASA map. Choose Modded above for any other.</string>
     <string name="server_details_active_map_mod_label">Active mod map ID</string>
     <string name="server_details_active_map_mod_hint">CurseForge mod ID of the map to load, for modded maps. Leave empty for official maps.</string>
     <string name="server_details_mods_label">Mods</string>
-    <string name="server_details_mods_hint">CurseForge mod project IDs, comma separated with no spaces. The left-most mod has the highest priority. Stored in GameUserSettings.ini as ActiveMods and always mirrored to -mods on the launch line.</string>
+    <string name="server_details_mods_hint">The mod at the top has the highest priority. Saved as ActiveMods and passed as -mods on the launch line.</string>
     <string name="server_details_difficulty_offset_label">Difficulty offset</string>
     <string name="server_details_difficulty_offset_hint">Scales wild creature levels. 1.0 is the default; lower values make the world easier. Use Game.ini OverrideOfficialDifficulty when you need an exact level cap.</string>
     <string name="server_details_group_saves">Saves</string>
@@ -265,13 +265,9 @@
     <string name="server_details_rules_allow_tribe_warfare_hint">If enabled, tribes can officially declare war on each other for mutually-agreed-upon periods (PvE).</string>
     <string name="server_details_rules_allow_tribe_warfare_cancel_label">Allow Cancelling Tribe Warfare</string>
     <string name="server_details_rules_allow_tribe_warfare_cancel_hint">If enabled, allows cancellation of an agreed-upon war before it has started.</string>
-    <string name="config_editor_warning_text">Editing these configs can break your server if not done correctly. Make sure you know what you're doing and have a backup of your configs before applying changes. Use this feature at your own risk.</string>
-    <string name="config_editor_warning_custom_fields">You can also use this feature to add non-managed/custom fields and sections to your configs.</string>
+    <string name="config_editor_warning_text">Hand edits can stop the server from starting. Unknown and custom keys are kept.</string>
     <string name="config_editor_game_ini_label">Game.ini</string>
     <string name="config_editor_game_user_settings_ini_label">GameUserSettings.ini</string>
-    <string name="config_editor_apply_changes">Apply Changes</string>
-    <string name="config_editor_configs_applied_successfully">Configs applied successfully</string>
-    <string name="config_editor_invalid_configs">Invalid configs: %1$s</string>
     <string name="server_details_player_allow_flyer_carry_pve_label">Enable Flyer-Carry</string>
     <string name="server_details_player_allow_flyer_carry_pve_hint">If enabled, allows flying creatures to pick up wild creatures in PvE.</string>
     <string name="server_details_player_xp_multiplier_label">XP Multiplier</string>
@@ -785,11 +781,7 @@
     <string name="server_details_player_implant_suicide_cd_hint">Cooldown before a survivor can use the implant to suicide. Default is 28800 (8 hours).</string>
 
     <!-- Tables -->
-    <string name="server_details_tables_intro">Repeated-struct options are edited as a table: one row per class. Unknown or unconfirmed ASA support is grouped as experimental.</string>
-    <string name="server_details_tables_catalog_info">Class catalogs generated %1$s from the ASA wiki and legacy game data. Catalog entries are suggestions; custom classnames can always be typed in.</string>
-    <string name="server_details_tables_invalid_row">Rows highlighted in red have an empty, duplicate or negative value.</string>
-    <string name="server_details_tables_experimental_header">Experimental — ASA support not confirmed</string>
-    <string name="server_details_tables_verified_header">Verified in ASA</string>
+    <string name="server_details_tables_experimental_header">Experimental</string>
     <string name="server_details_tables_wild_damage_label">Wild dino damage multipliers</string>
     <string name="server_details_tables_wild_resistance_label">Wild dino resistance multipliers</string>
     <string name="server_details_tables_tamed_damage_label">Tamed dino damage multipliers</string>
@@ -898,8 +890,6 @@
     <string name="server_details_tables_catalog_search">Search by name, name tag or class name</string>
     <string name="server_details_tables_catalog_custom">Use custom class</string>
     <string name="server_details_tables_catalog_cancel">Cancel</string>
-    <string name="server_details_tables_catalog_unverified">Not ASA-verified</string>
-    <string name="server_details_tables_catalog_button">Search</string>
     <string name="server_save_startup_script_failed">Failed to write the startup script for %1$s: %2$s</string>
     <string name="server_details_open_directory">Open server directory</string>
     <string name="server_details_group_identity">Identity</string>
@@ -931,5 +921,9 @@
     <string name="server_details_mods_remove">Remove mod</string>
     <string name="server_details_mods_order">Mod order</string>
     <string name="server_details_mods_empty">No mods.</string>
-    <string name="server_details_tables_tab">Tables</string>
+    <string name="server_details_tables_filter">Filter tables</string>
+    <string name="server_details_tables_selected_duplicate">Duplicate</string>
+    <string name="server_details_tables_selected_delete">Delete</string>
+    <string name="server_details_tables_row_actions">Row actions</string>
+    <string name="server_details_tables_class_required">Enter a class name</string>
 </resources>

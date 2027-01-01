@@ -40,6 +40,12 @@ internal fun ClassMultiplierTable(
     onChange: (List<ClassMultiplier>) -> Unit,
 ) {
     SearchableGroupHeader(title)
+    AddRowButtons(
+        entries = entries,
+        hint = hint,
+        onAddDefault = { onChange(rows + ClassMultiplier()) },
+        onAddFromCatalog = { entry -> onChange(rows + ClassMultiplier(className = entry.className)) },
+    )
     val columns =
         listOf(
             DataTableColumn<ClassMultiplier>(
@@ -60,9 +66,6 @@ internal fun ClassMultiplierTable(
                     onChange(rows.replacing(index, row.copy(multiplier = it)))
                 }
             },
-            DataTableColumn<ClassMultiplier>("", 2.2f) { index, _ ->
-                RowActions(rows, index, onChange)
-            },
         )
     DataTable(
         columns,
@@ -73,12 +76,7 @@ internal fun ClassMultiplierTable(
                 row.multiplier < 0f ||
                 rows.count { it.className.equals(row.className, ignoreCase = true) } > 1
         },
-    )
-    AddRowButtons(
-        entries = entries,
-        hint = hint,
-        onAddDefault = { onChange(rows + ClassMultiplier()) },
-        onAddFromCatalog = { entry -> onChange(rows + ClassMultiplier(className = entry.className)) },
+        onRowsChange = onChange,
     )
 }
 
@@ -89,6 +87,14 @@ internal fun DinoSpawnWeightTable(
 ) {
     SearchableGroupHeader(stringResource(Res.string.server_details_tables_dino_spawns_label))
     val entries = koinInject<CatalogApi>().creatures
+    AddRowButtons(
+        entries = entries,
+        hint = stringResource(Res.string.server_details_tables_dino_spawns_hint),
+        onAddDefault = { onChange(rows + DinoSpawnWeight()) },
+        onAddFromCatalog = { entry ->
+            onChange(rows + DinoSpawnWeight(dinoNameTag = entry.nameTag ?: entry.className))
+        },
+    )
     val columns =
         listOf(
             DataTableColumn<DinoSpawnWeight>(
@@ -126,9 +132,6 @@ internal fun DinoSpawnWeightTable(
                     onChange(rows.replacing(index, row.copy(spawnLimitPercentage = it)))
                 }
             },
-            DataTableColumn<DinoSpawnWeight>("", 2.2f) { index, _ ->
-                RowActions(rows, index, onChange)
-            },
         )
     DataTable(
         columns,
@@ -140,14 +143,7 @@ internal fun DinoSpawnWeightTable(
                 row.spawnLimitPercentage < 0f ||
                 rows.count { it.dinoNameTag.equals(row.dinoNameTag, ignoreCase = true) } > 1
         },
-    )
-    AddRowButtons(
-        entries = entries,
-        hint = stringResource(Res.string.server_details_tables_dino_spawns_hint),
-        onAddDefault = { onChange(rows + DinoSpawnWeight()) },
-        onAddFromCatalog = { entry ->
-            onChange(rows + DinoSpawnWeight(dinoNameTag = entry.nameTag ?: entry.className))
-        },
+        onRowsChange = onChange,
     )
 }
 
@@ -158,6 +154,12 @@ internal fun NpcReplacementTable(
 ) {
     SearchableGroupHeader(stringResource(Res.string.server_details_tables_npc_replacements_label))
     val entries = koinInject<CatalogApi>().creatures
+    AddRowButtons(
+        entries = entries,
+        hint = stringResource(Res.string.server_details_tables_npc_replacements_hint),
+        onAddDefault = { onChange(rows + NpcReplacement()) },
+        onAddFromCatalog = { entry -> onChange(rows + NpcReplacement(fromClassName = entry.className)) },
+    )
     val columns =
         listOf(
             DataTableColumn<NpcReplacement>(
@@ -180,9 +182,6 @@ internal fun NpcReplacementTable(
                     entries = entries,
                 )
             },
-            DataTableColumn<NpcReplacement>("", 2.2f) { index, _ ->
-                RowActions(rows, index, onChange)
-            },
         )
     DataTable(
         columns,
@@ -192,11 +191,6 @@ internal fun NpcReplacementTable(
             row.fromClassName.isBlank() ||
                 rows.count { it.fromClassName.equals(row.fromClassName, ignoreCase = true) } > 1
         },
-    )
-    AddRowButtons(
-        entries = entries,
-        hint = stringResource(Res.string.server_details_tables_npc_replacements_hint),
-        onAddDefault = { onChange(rows + NpcReplacement()) },
-        onAddFromCatalog = { entry -> onChange(rows + NpcReplacement(fromClassName = entry.className)) },
+        onRowsChange = onChange,
     )
 }

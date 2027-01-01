@@ -1,34 +1,32 @@
 package eu.wynq.arkascendedservermanager.ui.components
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import arkascendedservermanager.ui.generated.resources.Res
-import arkascendedservermanager.ui.generated.resources.server_details_tables_catalog_button
 import arkascendedservermanager.ui.generated.resources.server_details_tables_catalog_cancel
 import arkascendedservermanager.ui.generated.resources.server_details_tables_catalog_custom
 import arkascendedservermanager.ui.generated.resources.server_details_tables_catalog_search
 import arkascendedservermanager.ui.generated.resources.server_details_tables_catalog_title
-import arkascendedservermanager.ui.generated.resources.server_details_tables_catalog_unverified
-import com.rotaros.rui.components.Badge
+import arkascendedservermanager.ui.generated.resources.server_details_tables_class_required
 import com.rotaros.rui.components.Button
 import com.rotaros.rui.components.ButtonVariant
+import com.rotaros.rui.components.IconButton
+import com.rotaros.rui.components.Input
+import com.rotaros.rui.components.InputGroup
 import com.rotaros.rui.components.ListItem
 import com.rotaros.rui.components.Text
 import com.rotaros.rui.components.TextVariant
-import com.rotaros.rui.components.Tone
+import com.rotaros.rui.icons.RuiIcons
 import com.rotaros.rui.theme.ControlSize
 import eu.wynq.arkascendedservermanager.appapi.catalog.CatalogEntry
 import eu.wynq.arkascendedservermanager.appapi.catalog.searchCatalog
-import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -47,20 +45,32 @@ fun ClassNameCell(
 ) {
     var dialogOpen by remember { mutableStateOf(false) }
 
-    Row(
+    val search = stringResource(Res.string.server_details_tables_catalog_title)
+    // The typed text is kept while the model catches up.
+    var text by remember { mutableStateOf(value) }
+    LaunchedEffect(value) { if (text != value) text = value }
+
+    InputGroup(
+        label = title,
         modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(Spacing.small),
-        verticalAlignment = Alignment.CenterVertically,
+        hideLabel = true,
+        error = if (value.isBlank()) stringResource(Res.string.server_details_tables_class_required) else null,
     ) {
-        FormTextField(
-            value = value,
-            onValueChange = onValueChange,
-            label = null,
+        Input(
+            value = text,
+            onValueChange = {
+                text = it
+                onValueChange(it)
+            },
+            label = title,
             modifier = Modifier.weight(1f),
+            hideLabel = true,
+            size = ControlSize.Sm,
         )
-        Button(
-            text = stringResource(Res.string.server_details_tables_catalog_button),
-            onClick = { dialogOpen = true },
+        IconButton(
+            RuiIcons.Search,
+            search,
+            { dialogOpen = true },
             variant = ButtonVariant.Outline,
             size = ControlSize.Sm,
         )
@@ -88,7 +98,6 @@ fun ClassPickerDialog(
 ) {
     var query by remember { mutableStateOf("") }
     val filtered = remember(query, entries) { searchCatalog(entries, query) }
-    val unverified = stringResource(Res.string.server_details_tables_catalog_unverified)
 
     SearchDialog(
         title = title,
@@ -112,12 +121,7 @@ fun ClassPickerDialog(
                 title = entry.name,
                 description = entry.className,
                 onClick = { onSelect(entry) },
-                end = {
-                    Row(horizontalArrangement = Arrangement.spacedBy(Spacing.small)) {
-                        if (!entry.isAsaVerified) Badge(unverified, tone = Tone.Warning)
-                        entry.category?.let { Text(it, variant = TextVariant.Muted) }
-                    }
-                },
+                end = { entry.category?.let { Text(it, variant = TextVariant.Muted) } },
             )
         }
     }

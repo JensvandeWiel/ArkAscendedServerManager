@@ -27,11 +27,11 @@ import arkascendedservermanager.ui.generated.resources.page_servers
 import arkascendedservermanager.ui.generated.resources.server_details_open_directory
 import arkascendedservermanager.ui.generated.resources.server_details_version_value_format
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
-import com.rotaros.rui.components.Breadcrumb
-import com.rotaros.rui.components.Breadcrumbs
 import com.rotaros.rui.components.Button
 import com.rotaros.rui.components.ButtonGroup
 import com.rotaros.rui.components.ButtonVariant
+import com.rotaros.rui.components.Heading
+import com.rotaros.rui.components.HeadingScale
 import com.rotaros.rui.components.IconButton
 import com.rotaros.rui.components.Menu
 import com.rotaros.rui.components.Message
@@ -59,6 +59,13 @@ internal fun ServerHeader(component: ServerComponent) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.extraSmall)) {
+            Button(
+                stringResource(Res.string.page_servers),
+                component::showServers,
+                icon = RuiIcons.ChevronLeft,
+                variant = ButtonVariant.Ghost,
+                size = ControlSize.Xs,
+            )
             ServerTitle(component)
             ServerState(component)
         }
@@ -73,9 +80,7 @@ private fun ServerTitle(component: ServerComponent) {
     val servers by component.servers.collectAsState()
     val name = model.initialServer?.profileName.orEmpty()
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Breadcrumbs(
-            listOf(Breadcrumb(stringResource(Res.string.page_servers), component::showServers), Breadcrumb(name)),
-        )
+        Heading(name, scale = HeadingScale.Md)
         if (servers.size > 1) {
             val switch = stringResource(Res.string.header_switch_server)
             Menu(trigger = { IconButton(RuiIcons.ChevronDown, switch, it::toggle, size = ControlSize.Xs) }) {

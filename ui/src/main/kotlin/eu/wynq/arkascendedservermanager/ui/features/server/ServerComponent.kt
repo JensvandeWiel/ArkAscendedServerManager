@@ -201,7 +201,7 @@ class ServerComponent(
     override fun saveChanges() = saveServer()
 
     override fun discardChanges() {
-        _model.update { it.copy(server = it.initialServer) }
+        _model.update { it.copy(server = it.initialServer, drafts = emptyMap()) }
     }
 
     fun showServers() = onShowServers()
@@ -352,7 +352,7 @@ class ServerComponent(
                 return
             }
 
-            _model.update { state -> state.copy(initialServer = currentServer) }
+            _model.update { state -> state.copy(initialServer = currentServer, drafts = emptyMap()) }
             refreshInstallationInfo(currentServer)
             bindPowerState(currentServer)
             if (currentServer.asaApi) {
@@ -532,6 +532,13 @@ class ServerComponent(
                     logger.error(t) { "Log watcher failed for ${server.profileName} (${server.id}): ${t.message}" }
                 }
             }
+    }
+
+    fun editIni(
+        file: IniFile,
+        text: String,
+    ) {
+        _model.update { it.withIni(file, text) }
     }
 
     fun clearLogs() {

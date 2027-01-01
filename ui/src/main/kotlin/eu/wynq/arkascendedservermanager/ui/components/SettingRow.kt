@@ -14,7 +14,6 @@ import com.rotaros.rui.components.Button
 import com.rotaros.rui.components.ButtonVariant
 import com.rotaros.rui.components.Separator
 import com.rotaros.rui.components.Text
-import com.rotaros.rui.components.TextScale
 import com.rotaros.rui.components.TextVariant
 import com.rotaros.rui.theme.ControlSize
 import com.rotaros.rui.theme.rem
@@ -38,15 +37,14 @@ fun SettingRow(
     hint: String? = null,
     control: @Composable () -> Unit,
 ) {
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
-        Separator()
+    Column(modifier.fillMaxWidth()) {
         Row(
-            Modifier.fillMaxWidth().padding(bottom = Spacing.extraSmall),
+            Modifier.fillMaxWidth().padding(vertical = Spacing.small),
             horizontalArrangement = Arrangement.spacedBy(Spacing.large),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(Modifier.weight(1f)) {
-                Text(label, scale = TextScale.Sm)
+                Text(label, variant = TextVariant.Small)
                 hint?.let { Text(it, variant = TextVariant.Muted) }
                 LocalSettingReset.current?.let {
                     Button(it.label, it.reset, variant = ButtonVariant.Ghost, size = ControlSize.Xs)
@@ -54,5 +52,6 @@ fun SettingRow(
             }
             Column(Modifier.width(rem(CONTROL_WIDTH))) { control() }
         }
+        Separator()
     }
 }

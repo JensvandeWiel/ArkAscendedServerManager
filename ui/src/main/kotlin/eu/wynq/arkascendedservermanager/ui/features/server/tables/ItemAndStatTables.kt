@@ -56,6 +56,12 @@ internal fun StackOverrideTable(
 ) {
     SearchableGroupHeader(stringResource(Res.string.server_details_tables_stack_overrides_label))
     val entries = koinInject<CatalogApi>().items
+    AddRowButtons(
+        entries = entries,
+        hint = stringResource(Res.string.server_details_tables_stack_overrides_hint),
+        onAddDefault = { onChange(rows + StackOverride()) },
+        onAddFromCatalog = { entry -> onChange(rows + StackOverride(itemClassString = entry.className)) },
+    )
     val columns =
         listOf(
             DataTableColumn<StackOverride>(
@@ -84,9 +90,6 @@ internal fun StackOverrideTable(
                     onChange(rows.replacing(index, row.copy(quantity = row.quantity.copy(ignoreMultiplier = it))))
                 }
             },
-            DataTableColumn<StackOverride>("", 2.2f) { index, _ ->
-                RowActions(rows, index, onChange)
-            },
         )
     DataTable(
         columns,
@@ -97,12 +100,7 @@ internal fun StackOverrideTable(
                 row.quantity.maxItemQuantity < 0 ||
                 rows.count { it.itemClassString.equals(row.itemClassString, ignoreCase = true) } > 1
         },
-    )
-    AddRowButtons(
-        entries = entries,
-        hint = stringResource(Res.string.server_details_tables_stack_overrides_hint),
-        onAddDefault = { onChange(rows + StackOverride()) },
-        onAddFromCatalog = { entry -> onChange(rows + StackOverride(itemClassString = entry.className)) },
+        onRowsChange = onChange,
     )
 }
 

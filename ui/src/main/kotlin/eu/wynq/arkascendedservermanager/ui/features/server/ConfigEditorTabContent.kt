@@ -2,105 +2,82 @@ package eu.wynq.arkascendedservermanager.ui.features.server
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import arkascendedservermanager.ui.generated.resources.Res
-import arkascendedservermanager.ui.generated.resources.config_editor_apply_changes
 import arkascendedservermanager.ui.generated.resources.config_editor_game_ini_label
 import arkascendedservermanager.ui.generated.resources.config_editor_game_user_settings_ini_label
-import arkascendedservermanager.ui.generated.resources.config_editor_warning_custom_fields
 import arkascendedservermanager.ui.generated.resources.config_editor_warning_text
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
-import com.rotaros.rui.components.Alert
-import com.rotaros.rui.components.Button
-import com.rotaros.rui.components.ButtonVariant
 import com.rotaros.rui.components.CodeEditor
+import com.rotaros.rui.components.Message
+import com.rotaros.rui.components.Option
+import com.rotaros.rui.components.SegmentedControl
 import com.rotaros.rui.components.Tone
 import com.rotaros.rui.syntax.IniGrammar
 import com.rotaros.rui.theme.ControlSize
 import eu.wynq.arkascendedservermanager.appapi.support.ConfigCodec
-import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerManager
-import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerType
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 import kotlin.uuid.ExperimentalUuidApi
 
+/** One config file at a time. Edits go into the server as they are typed and are saved with everything else. */
 @OptIn(ExperimentalUuidApi::class)
 @Composable
 fun ConfigEditorTabContent(component: ServerComponent) {
     val model = component.model.subscribeAsState().value
+    val server = model.server ?: return
+    val saved = model.initialServer ?: return
+    var file by rememberSaveable { mutableStateOf(IniFile.GAME) }
+    val gameLabel = stringResource(Res.string.config_editor_game_ini_label)
+    val userLabel = stringResource(Res.string.config_editor_game_user_settings_ini_label)
+    val label = if (file == IniFile.GAME) gameLabel else userLabel
 
-    model.server?.run {
-        val originalGameIni = remember(game) { ConfigCodec.serializeGame(game) }
-        val originalGusIni = remember(gameUserSettings) { ConfigCodec.serializeGameUserSettings(gameUserSettings) }
-        val editedGameIni = remember(game) { mutableStateOf(originalGameIni) }
-        val editedGameUserSettingsIni = remember(gameUserSettings) { mutableStateOf(originalGusIni) }
-
-        Column(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
-            Alert(
-                title = stringResource(Res.string.config_editor_warning_text),
-                description = stringResource(Res.string.config_editor_warning_custom_fields),
-                tone = Tone.Warning,
-            )
-            Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(Spacing.medium)) {
-                // The editor marks the lines that differ from the saved text.
-                CodeEditor(
-                    value = editedGameIni.value,
-                    onValueChange = { editedGameIni.value = it },
-                    label = stringResource(Res.string.config_editor_game_ini_label),
-                    modifier = Modifier.weight(1f).fillMaxHeight(),
-                    grammar = IniGrammar,
-                    compareTo = originalGameIni,
-                )
-                CodeEditor(
-                    value = editedGameUserSettingsIni.value,
-                    onValueChange = { editedGameUserSettingsIni.value = it },
-                    label = stringResource(Res.string.config_editor_game_user_settings_ini_label),
-                    modifier = Modifier.weight(1f).fillMaxHeight(),
-                    grammar = IniGrammar,
-                    compareTo = originalGusIni,
-                )
+    val written =
+        remember(file, server) {
+            if (file == IniFile.GAME) {
+                ConfigCodec.serializeGame(server.game)
+            } else {
+                ConfigCodec.serializeGameUserSettings(server.gameUserSettings)
             }
-            Button(
-                text = stringResource(Res.string.config_editor_apply_changes),
-                variant = ButtonVariant.Accent,
-                size = ControlSize.Sm,
-                onClick = {
-                    val gameResult = ConfigCodec.deserializeGame(editedGameIni.value)
-                    val gusResult = ConfigCodec.deserializeGameUserSettings(editedGameUserSettingsIni.value)
-
-                    val errors =
-                        buildList {
-                            gameResult.exceptionOrNull()?.let { ex ->
-                                add("Game.ini: (${ex::class}) ${ex.message}")
-                            }
-                            gusResult.exceptionOrNull()?.let { ex ->
-                                add("GameUserSettings.ini: (${ex::class}) ${ex.message}")
-                            }
-                        }
-
-                    if (errors.isEmpty()) {
-                        gameResult.getOrNull()?.let { parsed -> component.updateServerGame { parsed } }
-                        gusResult.getOrNull()?.let { parsed -> component.updateServerGameUserSettings { parsed } }
-                        ToastBannerManager.show(
-                            ToastBannerType.SUCCESS,
-                            "Configs applied successfully, make sure to save the profile as well, " +
-                                "otherwise they won't be applied",
-                        )
-                    } else {
-                        ToastBannerManager.show(
-                            ToastBannerType.ERROR,
-                            "Invalid configs: ${errors.joinToString("; ")}",
-                            timeoutMillis = null,
-                        )
-                    }
-                },
-            )
         }
+    val original =
+        remember(file, saved) {
+            if (file == IniFile.GAME) {
+                ConfigCodec.serializeGame(saved.game)
+            } else {
+                ConfigCodec.serializeGameUserSettings(saved.gameUserSettings)
+            }
+        }
+    val draft = model.draft(file)
+
+    Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
+        SegmentedControl(
+            listOf(Option(IniFile.GAME, gameLabel), Option(IniFile.GAME_USER_SETTINGS, userLabel)),
+            file,
+            { file = it },
+            label,
+            hideLabel = true,
+            size = ControlSize.Sm,
+        )
+        CodeEditor(
+            value = draft?.text ?: written,
+            onValueChange = { component.editIni(file, it) },
+            label = label,
+            modifier = Modifier.weight(1f).fillMaxWidth(),
+            hideLabel = true,
+            grammar = IniGrammar,
+            // The editor marks the lines that differ from the saved text.
+            compareTo = original,
+        )
+        draft?.error?.let { Message(it, tone = Tone.Error) }
+        Message(stringResource(Res.string.config_editor_warning_text), tone = Tone.Warning)
     }
 }

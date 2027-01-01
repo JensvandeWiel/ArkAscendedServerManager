@@ -203,7 +203,8 @@ private fun SliderRow(
         min = min,
         max = max,
         step = step,
-        format = { shown },
+        // rui always shows a readout; the field beside the slider is it.
+        format = { if (showManualInput) "" else shown },
         size = ControlSize.Sm,
         end =
             if (showManualInput) {
