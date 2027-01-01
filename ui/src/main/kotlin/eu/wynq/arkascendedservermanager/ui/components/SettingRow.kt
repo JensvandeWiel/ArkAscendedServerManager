@@ -63,7 +63,7 @@ fun SettingRow(
                     Button(it.label, it.reset, variant = ButtonVariant.Ghost, size = ControlSize.Xs)
                 }
             }
-            Box(Modifier.weight(CONTROL_SHARE, fill = false)) {
+            Box(Modifier.weight(CONTROL_SHARE, fill = false).optionSearchFocus(label)) {
                 Column(Modifier.widthIn(max = rem(CONTROL_WIDTH)).fillMaxWidth()) { control() }
             }
         }

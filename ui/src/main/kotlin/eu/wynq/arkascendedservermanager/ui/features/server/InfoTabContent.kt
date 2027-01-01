@@ -39,7 +39,10 @@ import arkascendedservermanager.ui.generated.resources.overview_setup
 import arkascendedservermanager.ui.generated.resources.overview_unchecked
 import arkascendedservermanager.ui.generated.resources.overview_up_to_date
 import arkascendedservermanager.ui.generated.resources.overview_validate
+import arkascendedservermanager.ui.generated.resources.server_details_asa_api_label
+import arkascendedservermanager.ui.generated.resources.server_details_cluster_label
 import arkascendedservermanager.ui.generated.resources.server_details_logs_group
+import arkascendedservermanager.ui.generated.resources.server_details_official_map_label
 import arkascendedservermanager.ui.generated.resources.server_details_progress_busy
 import arkascendedservermanager.ui.generated.resources.server_details_progress_committing
 import arkascendedservermanager.ui.generated.resources.server_details_progress_downloading
@@ -51,6 +54,7 @@ import arkascendedservermanager.ui.generated.resources.server_details_progress_p
 import arkascendedservermanager.ui.generated.resources.server_details_progress_reconfiguring
 import arkascendedservermanager.ui.generated.resources.server_details_progress_updating_steamcmd
 import arkascendedservermanager.ui.generated.resources.server_details_progress_validating
+import arkascendedservermanager.ui.generated.resources.server_details_server_port_label
 import arkascendedservermanager.ui.generated.resources.server_details_version_value_format
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.rotaros.rui.components.Alert
@@ -77,6 +81,7 @@ import eu.wynq.arkascendedservermanager.appapi.GameInstallPhase
 import eu.wynq.arkascendedservermanager.appapi.InstallProgressSnapshot
 import eu.wynq.arkascendedservermanager.appapi.PowerState
 import eu.wynq.arkascendedservermanager.appapi.UpdateStatus
+import eu.wynq.arkascendedservermanager.ui.components.LocalOptionSearchNavigation
 import eu.wynq.arkascendedservermanager.ui.helpers.PowerStatePresentation
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
@@ -278,11 +283,17 @@ private fun Setup(component: ServerComponent) {
     val server = model.server ?: return
     val administration = server.settings.administration
     val edit = stringResource(Res.string.overview_edit)
+    val goTo = rememberGoToSetting(component)
+    val mapSetting = stringResource(Res.string.server_details_official_map_label)
+    val portSetting = stringResource(Res.string.server_details_server_port_label)
+    val clusterSetting = stringResource(Res.string.server_details_cluster_label)
 
     @Composable
     fun row(
         title: String,
         value: String,
+        tab: ServerDetailsTab,
+        setting: String,
         divider: Boolean = true,
     ) {
         ListItem(
@@ -292,7 +303,7 @@ private fun Setup(component: ServerComponent) {
             end = {
                 Button(
                     edit,
-                    { component.selectTab(ServerDetailsTab.GENERAL) },
+                    { goTo(tab, setting) },
                     variant = ButtonVariant.Outline,
                     size = ControlSize.Sm,
                 )
@@ -310,6 +321,8 @@ private fun Setup(component: ServerComponent) {
                     administration.map,
                     server.gameUserSettings.serverSettings.activeMods.size,
                 ),
+                ServerDetailsTab.MAP_AND_MODS,
+                mapSetting,
             )
             row(
                 stringResource(Res.string.overview_ports),
@@ -327,10 +340,14 @@ private fun Setup(component: ServerComponent) {
                         administration.queryPort,
                     )
                 },
+                ServerDetailsTab.GENERAL,
+                portSetting,
             )
             row(
                 stringResource(Res.string.overview_cluster),
                 server.cluster?.name ?: stringResource(Res.string.clusters_none),
+                ServerDetailsTab.TRANSFERS,
+                clusterSetting,
                 divider = false,
             )
         }
@@ -344,6 +361,8 @@ private fun ServerLog(component: ServerComponent) {
     val hasApi = model.server?.asaApi == true
     val label = stringResource(Res.string.server_details_logs_group)
     val view = rememberLogViewState()
+    val goTo = rememberGoToSetting(component)
+    val apiSetting = stringResource(Res.string.server_details_asa_api_label)
 
     LaunchedEffect(powerState) {
         if (powerState == PowerState.Stopped) component.clearLogs()
@@ -358,7 +377,7 @@ private fun ServerLog(component: ServerComponent) {
             if (!hasApi) {
                 Button(
                     stringResource(Res.string.overview_enable_api),
-                    { component.selectTab(ServerDetailsTab.PROFILE) },
+                    { goTo(ServerDetailsTab.PROFILE, apiSetting) },
                     variant = ButtonVariant.Outline,
                     size = ControlSize.Sm,
                 )
@@ -374,5 +393,15 @@ private fun ServerLog(component: ServerComponent) {
             modifier = Modifier.fillMaxSize(),
             empty = if (hasApi) "" else stringResource(Res.string.overview_logs_need_api),
         )
+    }
+}
+
+/** Opens the category of a setting and puts the focus on it, as picking it in the search does. */
+@Composable
+private fun rememberGoToSetting(component: ServerComponent): (ServerDetailsTab, String) -> Unit {
+    val navigation = LocalOptionSearchNavigation.current
+    return { tab, label ->
+        navigation?.select(tab.name, label)
+        component.selectTab(tab)
     }
 }

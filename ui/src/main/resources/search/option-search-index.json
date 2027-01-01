@@ -175,6 +175,34 @@
     "source": "ServerOptionsSection"
   },
   {
+    "tab": "INFO",
+    "label": "Cluster",
+    "hint": null,
+    "key": "server_details_cluster_label",
+    "source": "InfoTabContent"
+  },
+  {
+    "tab": "INFO",
+    "label": "Enable ASA API",
+    "hint": "Enables Ark Ascended Server API, which allows the use of plugins. These are not the same as mods. Requires reinstall.",
+    "key": "server_details_asa_api_label",
+    "source": "InfoTabContent"
+  },
+  {
+    "tab": "INFO",
+    "label": "Official map",
+    "hint": "A stock ASA map. Choose Modded above for any other.",
+    "key": "server_details_official_map_label",
+    "source": "InfoTabContent"
+  },
+  {
+    "tab": "INFO",
+    "label": "Server port",
+    "hint": null,
+    "key": "server_details_server_port_label",
+    "source": "InfoTabContent"
+  },
+  {
     "tab": "MAP_AND_MODS",
     "label": "Active mod map ID",
     "hint": "CurseForge mod ID of the map to load, for modded maps. Leave empty for official maps.",
