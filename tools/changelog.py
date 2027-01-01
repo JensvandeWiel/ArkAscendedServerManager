@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Release notes from CHANGELOG.md, or from the commits when a version has no section yet.
+"""The changelog, written from the commits. A section already in CHANGELOG.md is kept as it is.
 
-python tools/changelog.py update v1.2.0   # add the section to CHANGELOG.md, to edit before tagging
-python tools/changelog.py notes v1.2.0    # print the section
+python tools/changelog.py update v1.2.0   # fill CHANGELOG.md up to this version, as the release build does
+python tools/changelog.py notes v1.2.0    # print the section of this version
 """
 
 from __future__ import annotations
@@ -119,6 +119,24 @@ def generate_section(tag: str) -> str:
     return render_section(tag, commits, previous)
 
 
+def missing_tags(tag: str, changelog: str, tags: list[str]) -> list[str]:
+    """The versions to add, newest first: final releases since the file's last one, and `tag`."""
+    listed = [line[3:].strip() for line in changelog.splitlines() if line.startswith("## ")]
+    newest = max((version_key(name) for name in listed if TAG.match(name)), default=None)
+    missing = [
+        other
+        for other in tags
+        if TAG.match(other)
+        and version_key(other)[3] == PRERELEASE_ORDER[None]
+        and newest is not None
+        and newest < version_key(other) < version_key(tag)
+        and other not in listed
+    ]
+    if tag not in listed:
+        missing.append(tag)
+    return sorted(missing, key=version_key, reverse=True)
+
+
 def section_for(tag: str, changelog: str) -> str:
     return extract_section(changelog, tag) or generate_section(tag)
 
@@ -133,15 +151,15 @@ def main(argv: list[str] | None = None) -> int:
     version_key(args.tag)
 
     changelog = CHANGELOG.read_text(encoding="utf-8")
-    section = section_for(args.tag, changelog)
     if args.command == "notes":
         sys.stdout.reconfigure(encoding="utf-8")
-        sys.stdout.write(section)
-    elif extract_section(changelog, args.tag) is None:
-        CHANGELOG.write_text(f"{section}\n{changelog}", encoding="utf-8", newline="\n")
-        print(f"Added {args.tag} to CHANGELOG.md")
-    else:
-        print(f"CHANGELOG.md already has {args.tag}")
+        sys.stdout.write(section_for(args.tag, changelog))
+        return 0
+    missing = missing_tags(args.tag, changelog, git("tag", "--list").split())
+    if missing:
+        sections = "\n".join(generate_section(tag) for tag in missing)
+        CHANGELOG.write_text(f"{sections}\n{changelog}", encoding="utf-8", newline="\n")
+    print(f"Added to CHANGELOG.md: {', '.join(missing) or 'nothing'}")
     return 0
 
 

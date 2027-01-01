@@ -61,6 +61,15 @@ class ChangelogTest(unittest.TestCase):
             changelog.parse_log(log),
         )
 
+    def test_releases_missing_from_the_file_are_filled_in(self):
+        text = "## v0.8.1\n\nnotes\n"
+
+        self.assertEqual(["v0.10.0", "v0.9.0"], changelog.missing_tags("v0.10.0", text, TAGS))
+        self.assertEqual(
+            ["v0.10.0-rc2", "v0.9.0"], changelog.missing_tags("v0.10.0-rc2", text, TAGS)
+        )
+        self.assertEqual([], changelog.missing_tags("v0.8.1", text, TAGS))
+
     def test_anything_but_a_version_is_refused(self):
         with self.assertRaises(ValueError):
             changelog.version_key("v1.0; rm -rf /")
