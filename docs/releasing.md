@@ -54,6 +54,22 @@ everyone forward.
 - RC users need the prerelease metadata to be reachable; the updater resolves the newest matching
   prerelease tag through the GitHub API.
 
+## Release notes
+
+The GitHub release and the changelog in the app show the version's `## vX.Y.Z` section of
+`CHANGELOG.md`. To write it by hand, add it before tagging and commit it through a pull request:
+
+```powershell
+python tools/changelog.py update v0.18.0
+```
+
+This drafts the section from the commits: breaking changes, `feat`, `fix` and `perf`. Other kinds are
+left out. Edit it as you like. Without a section, the release workflow drafts one itself. That draft is
+not committed back to `master`, so add it afterwards if you want to keep it in the file.
+
+A final version lists everything since the previous final version, and a candidate everything since the
+version before it.
+
 ## Release checklist
 
 ```powershell
