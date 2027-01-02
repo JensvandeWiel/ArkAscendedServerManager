@@ -1,5 +1,6 @@
 package eu.wynq.arkascendedservermanager.appcore
 
+import eu.wynq.arkascendedservermanager.core.db.DatabaseBackup
 import eu.wynq.arkascendedservermanager.core.db.DatabaseHelper
 import eu.wynq.arkascendedservermanager.core.db.repositories.SettingsRepository
 import eu.wynq.arkascendedservermanager.core.support.AppHttpClient
@@ -28,6 +29,7 @@ object AppBootstrap {
     fun databaseExists(): Boolean = File("${PathHelper.getDbFilePath()}.mv.db").exists()
 
     fun migrateDatabase() {
+        DatabaseBackup.backup(Path.of("${PathHelper.getDbFilePath()}.mv.db"))
         DatabaseHelper.migrate()
     }
 

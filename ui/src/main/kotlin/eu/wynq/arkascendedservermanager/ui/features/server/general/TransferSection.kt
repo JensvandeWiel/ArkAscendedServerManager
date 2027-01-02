@@ -33,7 +33,13 @@ import arkascendedservermanager.ui.generated.resources.server_details_transfers_
 import arkascendedservermanager.ui.generated.resources.server_details_upload_dinos_label
 import arkascendedservermanager.ui.generated.resources.server_details_upload_items_label
 import arkascendedservermanager.ui.generated.resources.server_details_upload_survivors_label
+import arkascendedservermanager.ui.generated.resources.transfers_allow
+import arkascendedservermanager.ui.generated.resources.transfers_blocked_hint
+import arkascendedservermanager.ui.generated.resources.transfers_blocked_title
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
+import com.rotaros.rui.components.Alert
+import com.rotaros.rui.components.Button
+import com.rotaros.rui.components.ButtonVariant
 import com.rotaros.rui.components.Input
 import com.rotaros.rui.components.Message
 import com.rotaros.rui.components.Switch
@@ -43,6 +49,8 @@ import com.rotaros.rui.components.TextVariant
 import com.rotaros.rui.components.Tone
 import com.rotaros.rui.theme.ControlSize
 import eu.wynq.arkascendedservermanager.appapi.ini.ServerSettings
+import eu.wynq.arkascendedservermanager.appapi.ini.allowingTransfers
+import eu.wynq.arkascendedservermanager.appapi.ini.blocksTransfers
 import eu.wynq.arkascendedservermanager.ui.components.DataTable
 import eu.wynq.arkascendedservermanager.ui.components.DataTableColumn
 import eu.wynq.arkascendedservermanager.ui.components.FormCheckboxField
@@ -123,6 +131,7 @@ fun TransferSection(component: ServerComponent) {
             ?.serverSettings ?: return
 
     SectionHeader(stringResource(Res.string.server_details_group_transfers))
+    BlockedTransfersAlert(component)
     FormCheckboxField(
         !settings.noTributeDownloads,
         onCheckedChange = { next -> component.updateServerSettingsIni { copy(noTributeDownloads = !next) } },
@@ -143,6 +152,30 @@ fun TransferSection(component: ServerComponent) {
     }
     TransferTable(component)
     Text(stringResource(Res.string.server_details_transfers_expiry_hint), variant = TextVariant.Muted)
+}
+
+/** A server in a cluster with anything blocked is usually a mistake. */
+@Composable
+private fun BlockedTransfersAlert(component: ServerComponent) {
+    val server =
+        component.model
+            .subscribeAsState()
+            .value.server ?: return
+    if (server.cluster == null || !server.gameUserSettings.serverSettings.blocksTransfers) return
+    val allow = stringResource(Res.string.transfers_allow)
+    Alert(
+        stringResource(Res.string.transfers_blocked_title),
+        description = stringResource(Res.string.transfers_blocked_hint),
+        tone = Tone.Warning,
+        actions = {
+            Button(
+                allow,
+                { component.updateServerSettingsIni { allowingTransfers() } },
+                variant = ButtonVariant.Outline,
+                size = ControlSize.Sm,
+            )
+        },
+    )
 }
 
 @Composable

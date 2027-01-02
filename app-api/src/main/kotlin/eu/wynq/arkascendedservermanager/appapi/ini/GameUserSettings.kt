@@ -63,19 +63,19 @@ data class ServerSettings(
     @IniProperty("CrossARKAllowForeignDinoDownloads")
     val crossArkAllowForeignDinoDownloads: Boolean = false,
     @IniProperty("NoTributeDownloads")
-    val noTributeDownloads: Boolean = true,
+    val noTributeDownloads: Boolean = false,
     @IniProperty("PreventDownloadDinos")
-    val preventDownloadDinos: Boolean = true,
+    val preventDownloadDinos: Boolean = false,
     @IniProperty("PreventDownloadItems")
-    val preventDownloadItems: Boolean = true,
+    val preventDownloadItems: Boolean = false,
     @IniProperty("PreventDownloadSurvivors")
-    val preventDownloadSurvivors: Boolean = true,
+    val preventDownloadSurvivors: Boolean = false,
     @IniProperty("PreventUploadDinos")
-    val preventUploadDinos: Boolean = true,
+    val preventUploadDinos: Boolean = false,
     @IniProperty("PreventUploadItems")
-    val preventUploadItems: Boolean = true,
+    val preventUploadItems: Boolean = false,
     @IniProperty("PreventUploadSurvivors")
-    val preventUploadSurvivors: Boolean = true,
+    val preventUploadSurvivors: Boolean = false,
     @IniProperty("MaxTributeDinos")
     val maxTributeDinos: Int = 20,
     @IniProperty("MaxTributeItems")
