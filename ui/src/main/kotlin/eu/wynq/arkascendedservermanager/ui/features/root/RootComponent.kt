@@ -98,7 +98,7 @@ class RootComponent(
             Page<Child.AllServers>(
                 title = Res.string.page_all_servers,
                 config = Config.AllServers,
-                icon = RuiIcons.User,
+                icon = RuiIcons.SlidersHorizontal,
                 section = PageSection.TOP,
                 content = { child -> AllServersScreen(child.component) },
             ),
