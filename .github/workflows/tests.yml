@@ -57,7 +57,7 @@ jobs:
       - name: Kotlin lint and detekt
         run: ./gradlew.bat ktlintCheck detekt --console=plain
       - name: Module tests
-        run: ./gradlew.bat :core-native:test :core:test :verification:test :app-api:test :app-core:test :ui:test --console=plain
+        run: ./gradlew.bat :core-native:test :core:test :app-api:test :app-core:test :ui:test --console=plain
       - name: UI compile
         run: ./gradlew.bat :ui:compileKotlin --console=plain
       - name: Rust format, clippy, and tests

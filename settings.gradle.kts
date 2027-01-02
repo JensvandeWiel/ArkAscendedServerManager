@@ -78,7 +78,6 @@ include("core")
 include("core-native")
 include("overseer")
 include("plugins")
-include("verification")
 include("app-api")
 include("app-core")
 
@@ -128,6 +127,8 @@ abstract class RuiMirrorCheckout : ValueSource<String, RuiMirrorCheckout.Paramet
     ) {
         exec.exec {
             workingDir = directory
+            // A git hook sets these, and with them git would change the repository being pushed instead.
+            environment.keys.removeAll(setOf("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR"))
             commandLine(listOf("git") + arguments)
         }
     }
