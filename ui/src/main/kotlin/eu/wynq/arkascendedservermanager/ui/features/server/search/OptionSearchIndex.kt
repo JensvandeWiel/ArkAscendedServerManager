@@ -88,8 +88,8 @@ internal fun buildOptionSearchEntries(stateLabels: Map<PowerState, String>): Lis
                 }
             }
         }
-    val catalogueTabs = settingCatalogue.map { it.category.name }.toSet()
-    return (catalogueEntries + customSearchEntries.filter { it.tab.name !in catalogueTabs })
+    // A page can have both: parts written by hand and options from the catalogue.
+    return (catalogueEntries + customSearchEntries)
         .distinctBy { Triple(it.tab, it.group, it.label) }
         .sortedWith(compareBy({ it.tab.name }, { it.label.lowercase() }, { it.context.orEmpty() }))
 }

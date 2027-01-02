@@ -127,6 +127,7 @@ internal val generalSettings =
                             hint =
                                 "The active event used by the server. Leave blank to " +
                                     "disable it.",
+                            trimmed = true,
                         ),
                     ),
             ),

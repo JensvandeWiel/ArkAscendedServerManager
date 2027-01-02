@@ -117,6 +117,8 @@ sealed interface Field {
         override val label: String,
         override val hint: String? = null,
         val multiline: Boolean = false,
+        /** Drops spaces around what is typed, for values that end up on the launch line. */
+        val trimmed: Boolean = false,
         override val enabledWhen: ((Server) -> Boolean)? = null,
     ) : Field
 

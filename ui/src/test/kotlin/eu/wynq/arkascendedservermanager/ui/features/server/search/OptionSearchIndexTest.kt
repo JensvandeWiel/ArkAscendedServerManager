@@ -35,10 +35,16 @@ class OptionSearchIndexTest {
     fun `every catalogue entry has a lazy item position`() {
         settingCatalogue.forEach { page ->
             val index = settingSearchIndex(page, stateLabels)
-            entries.filter { it.tab.name == page.category.name }.forEach { entry ->
+            entries.filter { it.tab.name == page.category.name && it.source == null }.forEach { entry ->
                 assertTrue(searchKey(entry.label, entry.group) in index, "${entry.tab} ${entry.label}")
             }
         }
+    }
+
+    @Test
+    fun `no hand written entry is lost`() {
+        val found = entries.map { it.tab to it.label }.toSet()
+        customSearchEntries.forEach { assertTrue(it.tab to it.label in found, "${it.tab} ${it.label}") }
     }
 
     @Test

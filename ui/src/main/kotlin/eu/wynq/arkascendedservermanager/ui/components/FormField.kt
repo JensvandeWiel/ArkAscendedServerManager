@@ -83,59 +83,6 @@ fun FormTextField(
 }
 
 @Composable
-fun FormNullableTextField(
-    value: String?,
-    onValueChange: (String?) -> Unit,
-    label: String?,
-    modifier: Modifier = Modifier,
-    hint: String? = null,
-    error: Boolean = false,
-    readOnly: Boolean = false,
-    enabled: Boolean = true,
-    labelPosition: LabelPosition = LabelPosition.Above,
-) {
-    FormTextField(
-        value = value ?: "",
-        onValueChange = { nextValue -> onValueChange(nextValue.ifEmpty { null }) },
-        label = label,
-        modifier = modifier,
-        hint = hint,
-        error = error,
-        readOnly = readOnly,
-        enabled = enabled,
-        labelPosition = labelPosition,
-    )
-}
-
-@Composable
-fun FormToggleableNullableTextField(
-    value: String?,
-    onValueChange: (String?) -> Unit,
-    enabled: Boolean,
-    onEnabledChange: (Boolean) -> Unit,
-    label: String,
-    modifier: Modifier = Modifier,
-    hint: String? = null,
-    fieldHint: String? = null,
-    error: Boolean = false,
-    readOnly: Boolean = false,
-) {
-    SettingRow(label, modifier.optionSearchAnchor(label), hint ?: fieldHint) {
-        SwitchedControl(enabled, onEnabledChange, label) {
-            FormNullableTextField(
-                value = value,
-                onValueChange = onValueChange,
-                label = null,
-                hint = fieldHint ?: hint,
-                enabled = enabled,
-                error = error,
-                readOnly = readOnly,
-            )
-        }
-    }
-}
-
-@Composable
 fun FormOptionalTextField(
     value: String?,
     onValueChange: (String?) -> Unit,

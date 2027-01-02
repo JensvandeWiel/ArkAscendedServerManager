@@ -159,7 +159,7 @@ private fun UnsettableField(
         is Field.UnsetSwitch ->
             CheckboxSectionHeader(
                 checked = field.setting.get(server) != null,
-                onCheckedChange = { component.change(field.setting, field.turnedOnAs.takeIf { _ -> it }) },
+                onCheckedChange = { component.change(field.setting, if (it) field.turnedOnAs else null) },
                 label = field.label,
                 hint = field.hint,
                 error = error,
@@ -204,7 +204,8 @@ private fun TextualField(
     when (field) {
         is Field.Text ->
             TextEntry(field, field.setting.get(server).orEmpty(), field.multiline, enabled, error) {
-                component.change(field.setting, it.ifEmpty { null })
+                val typed = if (field.trimmed) it.trim() else it
+                component.change(field.setting, typed.ifEmpty { null })
             }
         is Field.PlainText ->
             TextEntry(field, field.setting.get(server), field.multiline, enabled, error) {
@@ -218,6 +219,8 @@ private fun TextualField(
                 optionLabel = { it.orEmpty() },
                 label = field.label,
                 hint = field.hint,
+                enabled = enabled,
+                error = error,
             )
         is Field.OptionalText ->
             FormOptionalTextField(
@@ -276,7 +279,7 @@ private fun LazyListScope.statItems(
     optionRow(key = field.itemKey, contentType = "checkbox_header") {
         CheckboxSectionHeader(
             checked = current != null,
-            onCheckedChange = { component.change(field.setting, field.turnedOnAs.takeIf { _ -> it }) },
+            onCheckedChange = { component.change(field.setting, if (it) field.turnedOnAs else null) },
             label = field.label,
             hint = field.hint,
         )
