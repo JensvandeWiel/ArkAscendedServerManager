@@ -28,8 +28,8 @@ private object ImplantsTable : Table("player_implants") {
     override val primaryKey = PrimaryKey(eosId, serverId)
 }
 
-object PlayersRepository {
-    fun getPlayers(): Result<List<KnownPlayer>> =
+object PlayersRepository : PlayerStore {
+    override fun getPlayers(): Result<List<KnownPlayer>> =
         runCatching {
             transaction {
                 val implants =
@@ -45,7 +45,7 @@ object PlayersRepository {
             }
         }
 
-    fun save(players: List<KnownPlayer>): Result<Unit> =
+    override fun save(players: List<KnownPlayer>): Result<Unit> =
         runCatching {
             transaction {
                 players.forEach { player ->

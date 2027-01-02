@@ -20,6 +20,4 @@ object ResourceServerConfigUiService : ServerConfigUiService {
         val text = stream.bufferedReader(Charsets.UTF_8).use { it.readText() }
         json.decodeFromString<ServerConfigUiSchemaDto>(text)
     }
-
-    fun tabById(id: String) = schema.tabs.firstOrNull { it.id == id }
 }

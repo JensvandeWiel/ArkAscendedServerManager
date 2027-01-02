@@ -1,19 +1,8 @@
 <resources>
-    <string name="action_add_server">Add server</string>
-    <string name="action_import_server">Import server</string>
-    <string name="action_save_settings">Save settings</string>
-    <string name="action_save_server">Save server</string>
     <string name="action_delete_server">Delete server</string>
     <string name="action_install_server">Install</string>
     <string name="action_update_server">Update</string>
-    <string name="action_start_server">Start server</string>
-    <string name="action_stop_server">Stop server</string>
-    <string name="action_kill_server">Kill server</string>
-    <string name="action_show_timed_toast">Show timed toast</string>
-    <string name="action_show_persistent_toast">Show persistent toast</string>
-    <string name="action_clear_all">Clear all</string>
     <string name="action_import">Import</string>
-    <string name="action_confirm">Confirm</string>
     <string name="action_cancel">Cancel</string>
     <string name="action_skip_for_now">Skip for now</string>
     <string name="action_update_now">Update now</string>

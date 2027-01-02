@@ -3,13 +3,14 @@ package eu.wynq.arkascendedservermanager.appcore
 import eu.wynq.arkascendedservermanager.appapi.DomainEvent
 import eu.wynq.arkascendedservermanager.appapi.SettingsApi
 import eu.wynq.arkascendedservermanager.appapi.SettingsDto
+import eu.wynq.arkascendedservermanager.core.db.repositories.SettingsStore
 import io.github.oshai.kotlinlogging.KotlinLogging
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 class SettingsServiceImpl(
-    private val repository: SettingsRepositoryPort = ExposedSettingsRepositoryPort(),
+    private val repository: SettingsStore,
     private val eventBus: DomainEventBus = DomainEventBus(),
     loadOnInit: Boolean = true,
 ) : SettingsApi {

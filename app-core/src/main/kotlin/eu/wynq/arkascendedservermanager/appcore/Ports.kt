@@ -5,15 +5,8 @@ package eu.wynq.arkascendedservermanager.appcore
 import eu.wynq.arkascendedservermanager.appapi.GameInstallPhase
 import eu.wynq.arkascendedservermanager.appapi.InstallProgressSnapshot
 import eu.wynq.arkascendedservermanager.appapi.LogTailPort
-import eu.wynq.arkascendedservermanager.appapi.NewServer
 import eu.wynq.arkascendedservermanager.appapi.PowerState
-import eu.wynq.arkascendedservermanager.appapi.cluster.SharedSettings
-import eu.wynq.arkascendedservermanager.appapi.model.Cluster
 import eu.wynq.arkascendedservermanager.appapi.model.Server
-import eu.wynq.arkascendedservermanager.core.db.models.Settings
-import eu.wynq.arkascendedservermanager.core.db.repositories.ClustersRepository
-import eu.wynq.arkascendedservermanager.core.db.repositories.ServersRepository
-import eu.wynq.arkascendedservermanager.core.db.repositories.SettingsRepository
 import eu.wynq.arkascendedservermanager.core.files.readAppliedConfig
 import eu.wynq.arkascendedservermanager.core.files.saveAppliedConfig
 import eu.wynq.arkascendedservermanager.core.managers.Idle
@@ -40,81 +33,6 @@ import kotlinx.coroutines.flow.map
 import java.io.File
 import java.nio.file.Path
 import kotlin.uuid.ExperimentalUuidApi
-import kotlin.uuid.Uuid
-
-interface ServerRepositoryPort {
-    fun getServers(): Result<List<Server>>
-
-    fun createServer(new: NewServer = NewServer()): Result<Server>
-
-    fun importServer(path: String): Result<Server>
-
-    fun saveServer(server: Server): Result<Unit>
-
-    fun deleteServer(server: Server): Result<Unit>
-
-    fun cloneServer(server: Server): Result<Server>
-}
-
-class ExposedServerRepositoryPort : ServerRepositoryPort {
-    override fun getServers(): Result<List<Server>> = ServersRepository.getServers()
-
-    override fun createServer(new: NewServer): Result<Server> = ServersRepository.createServer(new)
-
-    override fun importServer(path: String): Result<Server> = ServersRepository.importServer(path)
-
-    override fun saveServer(server: Server): Result<Unit> = ServersRepository.saveServer(server)
-
-    override fun deleteServer(server: Server): Result<Unit> = ServersRepository.deleteServer(server)
-
-    override fun cloneServer(server: Server): Result<Server> = ServersRepository.cloneServer(server)
-}
-
-interface ClusterRepositoryPort {
-    fun getClusters(): Result<List<Cluster>>
-
-    fun createCluster(): Result<Cluster>
-
-    fun saveCluster(cluster: Cluster): Result<Unit>
-
-    fun deleteCluster(cluster: Cluster): Result<Unit>
-
-    fun getShared(clusterId: Uuid): Result<SharedSettings?> = Result.success(null)
-
-    fun saveShared(
-        clusterId: Uuid,
-        shared: SharedSettings,
-    ): Result<Unit> = Result.success(Unit)
-}
-
-class ExposedClusterRepositoryPort : ClusterRepositoryPort {
-    override fun getClusters(): Result<List<Cluster>> = ClustersRepository.getClusters()
-
-    override fun createCluster(): Result<Cluster> = ClustersRepository.createCluster()
-
-    override fun saveCluster(cluster: Cluster): Result<Unit> = ClustersRepository.saveCluster(cluster)
-
-    override fun deleteCluster(cluster: Cluster): Result<Unit> = ClustersRepository.deleteCluster(cluster)
-
-    override fun getShared(clusterId: Uuid): Result<SharedSettings?> = ClustersRepository.getShared(clusterId)
-
-    override fun saveShared(
-        clusterId: Uuid,
-        shared: SharedSettings,
-    ): Result<Unit> = ClustersRepository.saveShared(clusterId, shared)
-}
-
-interface SettingsRepositoryPort {
-    fun getSettings(): Result<Settings>
-
-    fun saveSettings(settings: Settings): Result<Unit>
-}
-
-class ExposedSettingsRepositoryPort : SettingsRepositoryPort {
-    override fun getSettings(): Result<Settings> = SettingsRepository.getSettings()
-
-    override fun saveSettings(settings: Settings): Result<Unit> = SettingsRepository.saveSettings(settings)
-}
 
 interface PowerBackend {
     fun pollPowerState(
@@ -225,8 +143,4 @@ fun InstallStatus.toSnapshot(): InstallProgressSnapshot =
 class FileLogTailPort : LogTailPort {
     override fun tailServerLog(server: Server): Flow<String> =
         watchFileContent(File(server.installationLocation, Constants.OVERSEER_SERVER_LOG_PATH))
-}
-
-object AppScopeDefaults {
-    fun serverKey(serverId: Uuid): String = serverId.toString()
 }

@@ -1,7 +1,5 @@
 <resources>
     <string name="clusters_title">Clusters</string>
-    <string name="clusters_add_cluster">Add Cluster</string>
-    <string name="clusters_remove_cluster">Remove Cluster</string>
     <string name="clusters_delete_dialog_title">Delete Cluster</string>
     <string name="clusters_delete_dialog_message">Are you sure you want to delete the cluster %1$s?</string>
     <string name="clusters_name_label">Cluster Name</string>

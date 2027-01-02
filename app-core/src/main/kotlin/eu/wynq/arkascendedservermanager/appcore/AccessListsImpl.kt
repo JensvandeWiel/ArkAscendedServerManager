@@ -9,7 +9,7 @@ import eu.wynq.arkascendedservermanager.appapi.access.effectiveIds
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.appapi.rcon.PlayerCommands
 import eu.wynq.arkascendedservermanager.appapi.rcon.RconService
-import eu.wynq.arkascendedservermanager.core.db.repositories.AccessRepository
+import eu.wynq.arkascendedservermanager.core.db.repositories.AccessStore
 import eu.wynq.arkascendedservermanager.core.files.AccessFiles
 import io.github.oshai.kotlinlogging.KotlinLogging
 import kotlinx.coroutines.CoroutineDispatcher
@@ -29,37 +29,13 @@ import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 import kotlin.uuid.ExperimentalUuidApi
 
-interface AccessRepositoryPort {
-    fun getEntries(): Result<List<AccessEntry>>
-
-    fun put(entry: AccessEntry): Result<Unit>
-
-    fun remove(
-        kind: AccessKind,
-        eosId: String,
-        clusterId: String?,
-    ): Result<Unit>
-}
-
-class ExposedAccessRepositoryPort : AccessRepositoryPort {
-    override fun getEntries(): Result<List<AccessEntry>> = AccessRepository.getEntries()
-
-    override fun put(entry: AccessEntry): Result<Unit> = AccessRepository.put(entry)
-
-    override fun remove(
-        kind: AccessKind,
-        eosId: String,
-        clusterId: String?,
-    ): Result<Unit> = AccessRepository.remove(kind, eosId, clusterId)
-}
-
 /**
  * Brings the lists to the servers: at once after a change, and every [interval] so that a server that starts later,
  * or joins a cluster, gets them too.
  */
 class AccessListsImpl(
     appScope: CoroutineScope,
-    private val repository: AccessRepositoryPort,
+    private val repository: AccessStore,
     private val rcon: RconService,
     private val servers: () -> Collection<Server>,
     private val isRunning: (Server) -> Boolean,

@@ -85,11 +85,6 @@ python -m unittest discover -s tools -p "test_*.py"
 python tools/audit-options.py --check
 ```
 
-Some verification tests compare committed generated CSV/Markdown artifacts in `docs/` and
-`tools/verification/evidence/`; regenerate them with the matching Gradle tasks
-(`generateVerificationMatrix`, `generatePhase3Backlog`, `generatePhase3Triage`,
-`generatePhase3Evidence`, `generatePhase3Closures`) if those tests report stale files.
-
 ## Notes
 
 - If Cargo cannot find the native toolchain, make sure the MSVC C++ build tools are installed.

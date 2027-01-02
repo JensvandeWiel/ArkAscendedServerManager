@@ -10,6 +10,7 @@ import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.appapi.rcon.RconService
 import eu.wynq.arkascendedservermanager.appapi.server.Settings
+import eu.wynq.arkascendedservermanager.core.db.repositories.AccessStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
@@ -21,7 +22,7 @@ import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
 class AccessSyncTest {
-    private class Repository : AccessRepositoryPort {
+    private class Repository : AccessStore {
         override fun getEntries() = Result.success(emptyList<AccessEntry>())
 
         override fun put(entry: AccessEntry) = Result.success(Unit)

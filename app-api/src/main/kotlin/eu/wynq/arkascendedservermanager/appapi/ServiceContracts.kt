@@ -50,7 +50,3 @@ interface SettingsApi {
 
     fun updateSettings(settings: SettingsDto): Result<Unit>
 }
-
-interface OptionSchemaApi {
-    fun getOptionSchema(): OptionSchemaDto
-}

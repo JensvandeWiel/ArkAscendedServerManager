@@ -3,6 +3,7 @@ package eu.wynq.arkascendedservermanager.appcore
 import eu.wynq.arkascendedservermanager.appapi.DomainEvent
 import eu.wynq.arkascendedservermanager.appapi.SettingsDto
 import eu.wynq.arkascendedservermanager.core.db.models.Settings
+import eu.wynq.arkascendedservermanager.core.db.repositories.SettingsStore
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
@@ -14,7 +15,7 @@ import kotlin.test.assertTrue
 class SettingsServiceImplTest {
     private class FakeSettingsRepo(
         var stored: Settings,
-    ) : SettingsRepositoryPort {
+    ) : SettingsStore {
         var failSave: Throwable? = null
         var failLoad: Throwable? = null
 

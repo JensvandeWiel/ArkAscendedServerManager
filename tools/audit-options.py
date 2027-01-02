@@ -2,12 +2,12 @@
 """Audit ArkServerOptions.csv against the Kotlin models and the UI.
 
 Produces:
-    docs/option-audit.md   - human-readable report (summary + action list)
-    docs/option-audit.csv  - one row per wiki option, for filtering
+    build/option-audit/option-audit.md   - human-readable report (summary + action list)
+    build/option-audit/option-audit.csv  - one row per wiki option, for filtering
 
 Run:
     python tools/audit-options.py
-    python tools/audit-options.py --check   # exit 1 if action items exist
+    python tools/audit-options.py --check   # exit 1 if action items exist, writes nothing
 
 The script is intentionally heuristic. It parses the source with regular
 expressions instead of compiling Kotlin; treat its output as a review aid, not
@@ -27,8 +27,8 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 CSV_PATH = REPO_ROOT / "ArkServerOptions.csv"
-OUT_MD = REPO_ROOT / "docs" / "option-audit.md"
-OUT_CSV = REPO_ROOT / "docs" / "option-audit.csv"
+OUT_MD = REPO_ROOT / "build" / "option-audit" / "option-audit.md"
+OUT_CSV = REPO_ROOT / "build" / "option-audit" / "option-audit.csv"
 LEGACY_MANAGER = Path(
     r"C:\Users\jens\MyProjects\ServerManagers\src\ARKServerManager\Lib\ServerProfile.cs"
 )
@@ -352,35 +352,6 @@ def is_repeated_or_struct(row: dict[str, str]) -> bool:
         or "[" in (row.get("name") or "")
         or "(" in (row.get("name") or "")
     )
-
-
-def without_legacy(path: Path, text: str) -> str:
-    """Drop legacy-derived content so hosts without the legacy checkout can still check."""
-    if path.suffix == ".csv":
-        rows = list(csv.reader(io.StringIO(text)))
-        if not rows:
-            return text
-        keep = [i for i, name in enumerate(rows[0]) if not name.startswith("legacy")]
-        return "\n".join(",".join(repr(row[i]) for i in keep) for row in rows)
-    text = re.sub(r"^- Legacy ARK Server Manager:.*\n", "", text, flags=re.MULTILINE)
-    return re.sub(
-        r"^## Legacy manager comparison\n.*?(?=^## )", "", text, flags=re.MULTILINE | re.DOTALL
-    )
-
-
-def stale_outputs(outputs: dict[Path, str], has_legacy: bool) -> list[Path]:
-    stale = []
-    for path, expected in outputs.items():
-        if not path.exists():
-            stale.append(path)
-            continue
-        actual = "\n".join(path.read_text(encoding="utf-8").splitlines())
-        expected = "\n".join(expected.splitlines())
-        if not has_legacy:
-            actual, expected = without_legacy(path, actual), without_legacy(path, expected)
-        if actual != expected:
-            stale.append(path)
-    return stale
 
 
 def main() -> int:
@@ -791,17 +762,15 @@ def main() -> int:
     lines.append(
         "- `status=missing-unknown` options are candidates for an experimental group; do not ship them as normal settings."
     )
-    lines.append("- Table options are tracked in `docs/server-configuration-parity-plan.md` §7.")
+    lines.append("- Table options are tracked in `docs/server-configuration-parity-plan.md` (Tables).")
     lines.append(
         "- Stale `implemented` flags are expected until phase 0 finishes; the scraper preserves them."
     )
     lines.append("")
 
     outputs = {OUT_CSV: csv_buffer.getvalue(), OUT_MD: "\n".join(lines) + "\n"}
-    stale: list[Path] = []
-    if args.check:
-        stale = stale_outputs(outputs, bool(legacy))
-    else:
+    if not args.check:
+        OUT_CSV.parent.mkdir(parents=True, exist_ok=True)
         with OUT_CSV.open("w", encoding="utf-8", newline="") as handle:
             handle.write(outputs[OUT_CSV])
         OUT_MD.write_text(outputs[OUT_MD], encoding="utf-8")
@@ -814,12 +783,9 @@ def main() -> int:
         f"legacy: {len(legacy)} entries, {len(legacy_only)} only, {len(legacy_conflicts)} conflicts"
     )
     print(f"status: {dict(sections)}")
-    if args.check:
-        for path in stale:
-            print(f"stale: {path.name} (run python tools/audit-options.py)")
-    else:
-        print(f"wrote {OUT_MD.name} and {OUT_CSV.name}")
-    if args.check and (issues or stale):
+    if not args.check:
+        print(f"wrote {OUT_MD.name} and {OUT_CSV.name} to {OUT_MD.parent}")
+    if args.check and issues:
         return 1
     return 0
 

@@ -6,6 +6,7 @@ import eu.wynq.arkascendedservermanager.appapi.DomainEvent
 import eu.wynq.arkascendedservermanager.appapi.NewServer
 import eu.wynq.arkascendedservermanager.appapi.ServersService
 import eu.wynq.arkascendedservermanager.appapi.model.Server
+import eu.wynq.arkascendedservermanager.core.db.repositories.ServerStore
 import io.github.oshai.kotlinlogging.KotlinLogging
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -14,7 +15,7 @@ import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
 class ServersServiceImpl(
-    private val repository: ServerRepositoryPort = ExposedServerRepositoryPort(),
+    private val repository: ServerStore,
     private val eventBus: DomainEventBus = DomainEventBus(),
     private val onServerDeleted: (Uuid) -> Unit = {},
     loadOnInit: Boolean = true,

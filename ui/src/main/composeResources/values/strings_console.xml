@@ -117,7 +117,6 @@
     <string name="console_stat_crafting">Crafting skill</string>
 
     <string name="console_bans_note">The game cannot list its bans, so this is what was banned from here.</string>
-    <string name="console_bans_empty">No bans made from here</string>
     <string name="console_bans_add_label">EOS ID</string>
     <string name="console_bans_add_invalid">An ID is 8 to 64 letters and digits.</string>
     <string name="console_ban_again">Ban again on all</string>

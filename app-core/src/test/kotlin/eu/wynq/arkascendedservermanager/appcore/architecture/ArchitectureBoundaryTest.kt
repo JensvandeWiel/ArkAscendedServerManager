@@ -27,7 +27,7 @@ class ArchitectureBoundaryTest {
     }
 
     @Test
-    fun `core stays free of UI, app-core, and verification dependencies`() {
+    fun `core stays free of UI and app-core dependencies`() {
         assertNoForbiddenImports(
             module = "core",
             forbiddenPrefixes =
@@ -37,7 +37,6 @@ class ArchitectureBoundaryTest {
                     "java.awt.",
                     "eu.wynq.arkascendedservermanager.ui.",
                     "eu.wynq.arkascendedservermanager.appcore.",
-                    "eu.wynq.arkascendedservermanager.verification.",
                 ),
         )
     }
@@ -55,7 +54,6 @@ class ArchitectureBoundaryTest {
                     "eu.wynq.arkascendedservermanager.core.",
                     "eu.wynq.arkascendedservermanager.appcore.",
                     "eu.wynq.arkascendedservermanager.ui.",
-                    "eu.wynq.arkascendedservermanager.verification.",
                 ),
         )
     }
@@ -71,13 +69,12 @@ class ArchitectureBoundaryTest {
                     "org.jetbrains.exposed.",
                     "java.awt.",
                     "eu.wynq.arkascendedservermanager.ui.",
-                    "eu.wynq.arkascendedservermanager.verification.",
                 ),
         )
     }
 
     @Test
-    fun `ui does not access repositories, infra managers, Exposed, inisaur, or verification directly`() {
+    fun `ui does not access repositories, infra managers, Exposed, or inisaur directly`() {
         assertNoForbiddenImports(
             module = "ui",
             forbiddenPrefixes =
@@ -90,7 +87,6 @@ class ArchitectureBoundaryTest {
                     "eu.wynq.arkascendedservermanager.core.managers.PowerManager",
                     "eu.wynq.arkascendedservermanager.core.support.watchFileContent",
                     "eu.wynq.arkascendedservermanager.core.support.SteamCMDHelper",
-                    "eu.wynq.arkascendedservermanager.verification.",
                 ),
         )
     }
@@ -117,7 +113,7 @@ class ArchitectureBoundaryTest {
 
     @Test
     fun `all production kotlin files use the root package prefix`() {
-        listOf("core", "app-api", "app-core", "verification", "ui").forEach { module ->
+        listOf("core", "app-api", "app-core", "ui").forEach { module ->
             Konsist
                 .scopeFromExternalDirectory(moduleMainPath(module))
                 .files

@@ -11,8 +11,8 @@ import org.jetbrains.exposed.v1.jdbc.update
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
-object ScheduleRepository {
-    fun get(clusterId: Uuid): Result<ClusterSchedule> =
+object ScheduleRepository : ScheduleStore {
+    override fun get(clusterId: Uuid): Result<ClusterSchedule> =
         runCatching {
             transaction {
                 ClustersTable
@@ -29,7 +29,7 @@ object ScheduleRepository {
             }
         }
 
-    fun save(
+    override fun save(
         clusterId: Uuid,
         schedule: ClusterSchedule,
     ): Result<Unit> =

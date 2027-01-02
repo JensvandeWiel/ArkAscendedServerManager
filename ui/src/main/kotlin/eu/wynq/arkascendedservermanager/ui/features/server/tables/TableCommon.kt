@@ -130,8 +130,6 @@ internal fun <T> List<T>.replacing(
     value: T,
 ): List<T> = toMutableList().also { it[index] = value }
 
-internal fun <T> List<T>.removing(index: Int): List<T> = toMutableList().also { it.removeAt(index) }
-
 internal fun <T> List<T>.moving(
     from: Int,
     to: Int,
@@ -139,5 +137,3 @@ internal fun <T> List<T>.moving(
     if (from == to) return this
     return toMutableList().also { it.add(to, it.removeAt(from)) }
 }
-
-internal fun <T> List<T>.duplicating(index: Int): List<T> = toMutableList().also { it.add(index + 1, it[index]) }

@@ -4,7 +4,7 @@ import eu.wynq.arkascendedservermanager.core.db.models.Settings
 import eu.wynq.arkascendedservermanager.core.db.models.SettingsEntity
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 
-object SettingsRepository {
+object SettingsRepository : SettingsStore {
     fun createDefaultSettings(): Result<Unit> =
         runCatching {
             transaction {
@@ -14,7 +14,7 @@ object SettingsRepository {
             }
         }
 
-    fun getSettings(): Result<Settings> =
+    override fun getSettings(): Result<Settings> =
         runCatching {
             transaction {
                 val entity =
@@ -25,7 +25,7 @@ object SettingsRepository {
             }
         }
 
-    fun saveSettings(settings: Settings): Result<Unit> =
+    override fun saveSettings(settings: Settings): Result<Unit> =
         runCatching {
             transaction {
                 val existingSettings =

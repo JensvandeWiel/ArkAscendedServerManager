@@ -3,29 +3,17 @@ package eu.wynq.arkascendedservermanager.appcore
 import eu.wynq.arkascendedservermanager.appapi.rcon.KnownPlayer
 import eu.wynq.arkascendedservermanager.appapi.rcon.OnlinePlayer
 import eu.wynq.arkascendedservermanager.appapi.rcon.PlayerDirectory
-import eu.wynq.arkascendedservermanager.core.db.repositories.PlayersRepository
+import eu.wynq.arkascendedservermanager.core.db.repositories.PlayerStore
 import io.github.oshai.kotlinlogging.KotlinLogging
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-interface PlayerRepositoryPort {
-    fun getPlayers(): Result<List<KnownPlayer>>
-
-    fun save(players: List<KnownPlayer>): Result<Unit>
-}
-
-class ExposedPlayerRepositoryPort : PlayerRepositoryPort {
-    override fun getPlayers(): Result<List<KnownPlayer>> = PlayersRepository.getPlayers()
-
-    override fun save(players: List<KnownPlayer>): Result<Unit> = PlayersRepository.save(players)
-}
-
 // Being seen again is only worth a write once in a while.
 private const val SEEN_EVERY_MILLIS = 60_000L
 
 class PlayerDirectoryImpl(
-    private val repository: PlayerRepositoryPort,
+    private val repository: PlayerStore,
     private val clock: () -> Long = System::currentTimeMillis,
 ) : PlayerDirectory {
     private val logger = KotlinLogging.logger {}
