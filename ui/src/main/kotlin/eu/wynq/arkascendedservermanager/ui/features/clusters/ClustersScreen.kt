@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -20,23 +19,20 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import arkascendedservermanager.ui.generated.resources.Res
 import arkascendedservermanager.ui.generated.resources.action_cancel
+import arkascendedservermanager.ui.generated.resources.cluster_page_overview
 import arkascendedservermanager.ui.generated.resources.clusters_add_server
-import arkascendedservermanager.ui.generated.resources.clusters_copy
 import arkascendedservermanager.ui.generated.resources.clusters_create
-import arkascendedservermanager.ui.generated.resources.clusters_data
 import arkascendedservermanager.ui.generated.resources.clusters_delete
 import arkascendedservermanager.ui.generated.resources.clusters_delete_blocked
 import arkascendedservermanager.ui.generated.resources.clusters_delete_dialog_message
 import arkascendedservermanager.ui.generated.resources.clusters_delete_dialog_title
 import arkascendedservermanager.ui.generated.resources.clusters_empty_description
-import arkascendedservermanager.ui.generated.resources.clusters_id
 import arkascendedservermanager.ui.generated.resources.clusters_more
 import arkascendedservermanager.ui.generated.resources.clusters_name_hint
 import arkascendedservermanager.ui.generated.resources.clusters_name_label
 import arkascendedservermanager.ui.generated.resources.clusters_nav_format
 import arkascendedservermanager.ui.generated.resources.clusters_new
 import arkascendedservermanager.ui.generated.resources.clusters_no_servers
-import arkascendedservermanager.ui.generated.resources.clusters_open
 import arkascendedservermanager.ui.generated.resources.clusters_remove_server
 import arkascendedservermanager.ui.generated.resources.clusters_rename
 import arkascendedservermanager.ui.generated.resources.clusters_rename_title
@@ -59,6 +55,7 @@ import com.rotaros.rui.components.MenuScope
 import com.rotaros.rui.components.Option
 import com.rotaros.rui.components.Orientation
 import com.rotaros.rui.components.ScrollArea
+import com.rotaros.rui.components.Select
 import com.rotaros.rui.components.TabList
 import com.rotaros.rui.components.TabsVariant
 import com.rotaros.rui.components.Text
@@ -66,7 +63,6 @@ import com.rotaros.rui.components.TextVariant
 import com.rotaros.rui.components.Tone
 import com.rotaros.rui.icons.RuiIcons
 import com.rotaros.rui.theme.ControlSize
-import com.rotaros.rui.theme.rem
 import eu.wynq.arkascendedservermanager.appapi.ClusterSummaryDto
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.ui.components.ConfirmationDialog
@@ -81,7 +77,6 @@ import org.jetbrains.compose.resources.stringResource
 import kotlin.uuid.ExperimentalUuidApi
 
 private const val NAV_WIDTH = 13f
-private const val NAME_WIDTH = 7f
 
 @Composable
 fun ClustersScreen(component: ClustersComponent) {
@@ -102,28 +97,42 @@ fun ClustersScreen(component: ClustersComponent) {
             Text(stringResource(Res.string.clusters_empty_description), variant = TextVariant.Muted)
         } else {
             Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(Spacing.large)) {
-                SidePanel(NAV_WIDTH) {
-                    ScrollArea(Modifier.weight(1f)) {
-                        TabList(
-                            all.map {
-                                Option(
-                                    it.id,
-                                    stringResource(Res.string.clusters_nav_format, it.name, it.serverIds.size),
-                                )
-                            },
-                            selected.id,
-                            component::select,
-                            Modifier.fillMaxWidth(),
-                            orientation = Orientation.Vertical,
-                            variant = TabsVariant.Ghost,
-                        )
-                    }
-                }
+                ClusterNav(component, all, selected, model.page)
                 ScrollArea(Modifier.weight(1f).fillMaxSize()) {
-                    ClusterDetail(component, selected)
+                    ClusterDetail(component, selected, model.page)
                 }
             }
         }
+    }
+}
+
+private val pageTitles = mapOf(ClusterPage.OVERVIEW to Res.string.cluster_page_overview)
+
+@Composable
+private fun ClusterNav(
+    component: ClustersComponent,
+    all: List<ClusterSummaryDto>,
+    selected: ClusterSummaryDto,
+    page: ClusterPage,
+) {
+    val names = all.map { Option(it.id, stringResource(Res.string.clusters_nav_format, it.name, it.serverIds.size)) }
+    SidePanel(NAV_WIDTH) {
+        Select(
+            names,
+            selected.id,
+            component::select,
+            stringResource(Res.string.clusters_title),
+            Modifier.fillMaxWidth(),
+            hideLabel = true,
+        )
+        TabList(
+            ClusterPage.entries.map { Option(it, stringResource(pageTitles.getValue(it))) },
+            page,
+            component::show,
+            Modifier.fillMaxWidth().padding(top = Spacing.medium),
+            orientation = Orientation.Vertical,
+            variant = TabsVariant.Ghost,
+        )
     }
 }
 
@@ -131,6 +140,7 @@ fun ClustersScreen(component: ClustersComponent) {
 private fun ClusterDetail(
     component: ClustersComponent,
     cluster: ClusterSummaryDto,
+    page: ClusterPage,
 ) {
     val rename = stringResource(Res.string.clusters_rename)
     val more = stringResource(Res.string.clusters_more)
@@ -154,52 +164,16 @@ private fun ClusterDetail(
                 MenuItem(delete, { component.onDeleteClusterClicked(cluster) }, enabled = empty, tone = Tone.Error)
             }
         }
-        Column(Modifier.padding(top = Spacing.medium)) { ClusterFacts(component, cluster) }
-        Members(component, cluster)
+        Column(Modifier.padding(top = Spacing.medium, bottom = Spacing.medium)) {
+            when (page) {
+                ClusterPage.OVERVIEW -> ClusterOverview(component, cluster)
+            }
+        }
     }
 }
 
 @Composable
-private fun ClusterFacts(
-    component: ClustersComponent,
-    cluster: ClusterSummaryDto,
-) {
-    val copy = stringResource(Res.string.clusters_copy)
-    val open = stringResource(Res.string.clusters_open)
-    val id = stringResource(Res.string.clusters_id)
-    val data = stringResource(Res.string.clusters_data)
-
-    @Composable
-    fun name(text: String) {
-        Text(text, Modifier.width(rem(NAME_WIDTH)), variant = TextVariant.Muted)
-    }
-
-    ItemList(cluster.name) {
-        ListItem(
-            title = cluster.id,
-            start = { name(id) },
-            end = {
-                Button(copy, { copyToClipboard(cluster.id) }, variant = ButtonVariant.Ghost, size = ControlSize.Sm)
-            },
-        )
-        ListItem(
-            title = component.dataPath,
-            start = { name(data) },
-            divider = false,
-            end = {
-                Button(
-                    open,
-                    { openFolder(component.dataPath) },
-                    variant = ButtonVariant.Ghost,
-                    size = ControlSize.Sm,
-                )
-            },
-        )
-    }
-}
-
-@Composable
-private fun Members(
+internal fun Members(
     component: ClustersComponent,
     cluster: ClusterSummaryDto,
 ) {
@@ -210,7 +184,7 @@ private fun Members(
     val title = stringResource(Res.string.clusters_servers)
 
     Row(
-        Modifier.fillMaxWidth().padding(top = Spacing.large, bottom = Spacing.small),
+        Modifier.fillMaxWidth().padding(bottom = Spacing.small),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Heading(title, Modifier.weight(1f), HeadingScale.Sm)

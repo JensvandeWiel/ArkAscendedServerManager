@@ -7,4 +7,6 @@ data class ServerInstallationSnapshot(
     val overseerIsInstalled: Boolean,
     val overseerVersion: String?,
     val version: String?,
+    /** The launch script on disk is not what the saved settings give. */
+    val scriptOutdated: Boolean = false,
 )

@@ -52,6 +52,23 @@ class DatabaseRepositoriesTest {
     }
 
     @Test
+    fun `importing a server adopts its cluster id, and a new cluster uses its own id`() {
+        val install = tempDir.resolve("imported")
+        val script = install.resolve(Constants.STARTUP_SCRIPT_PATH)
+        script.parent.createDirectories()
+        script.writeText("""start "a" "C:\x\ArkAscendedServer.exe" TheIsland_WP?Port=7777 -clusterid=mine""")
+
+        val imported = ServersRepository.importServer(install.toString()).getOrThrow()
+        val cluster = ClustersRepository.getClusters().getOrThrow().single()
+        val created = ClustersRepository.createCluster().getOrThrow()
+
+        assertEquals("mine", cluster.gameId)
+        assertEquals(cluster.id, imported.cluster?.id)
+        assertEquals(null, imported.settings.administration.clusterId)
+        assertEquals(created.id.toString(), created.gameId)
+    }
+
+    @Test
     fun `players repository keeps what is known and updates it`() {
         val player = KnownPlayer("0002a1b2", "Helena", playerId = 42)
         PlayersRepository.save(listOf(player)).getOrThrow()

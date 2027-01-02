@@ -14,26 +14,28 @@ import kotlin.uuid.ExperimentalUuidApi
 
 private val logger = KotlinLogging.logger {}
 
-/** Which servers a cluster has. [dataPath] is where ARK keeps the data they share. */
+/** Which servers a cluster has. */
 class ClusterMembers(
     private val clustersService: ClustersApi,
     private val serversService: ServersService,
     private val serverInfoService: ServerInfoService,
-    private val dataPath: () -> String,
 ) {
     fun add(
         cluster: ClusterSummaryDto,
         server: Server,
     ) {
         val found = clustersService.findCluster(cluster.id) ?: return
-        val administration =
-            server.settings.administration.copy(clusterId = cluster.id, clusterDirOverride = dataPath())
-        move(server.copy(cluster = found, settings = server.settings.copy(administration = administration)))
+        move(server.copy(cluster = found).withoutOwnCluster())
     }
 
     fun remove(server: Server) {
-        val administration = server.settings.administration.copy(clusterId = null, clusterDirOverride = null)
-        move(server.copy(cluster = null, settings = server.settings.copy(administration = administration)))
+        move(server.copy(cluster = null).withoutOwnCluster())
+    }
+
+    // The launch line takes both from the cluster.
+    private fun Server.withoutOwnCluster(): Server {
+        val administration = settings.administration.copy(clusterId = null, clusterDirOverride = null)
+        return copy(settings = settings.copy(administration = administration))
     }
 
     private fun move(server: Server) {

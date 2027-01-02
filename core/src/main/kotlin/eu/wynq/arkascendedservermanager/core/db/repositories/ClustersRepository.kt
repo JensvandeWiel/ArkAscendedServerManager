@@ -24,9 +24,11 @@ object ClustersRepository {
                     .get()
 
             transaction {
+                val id = Uuid.random()
                 ClusterEntity
-                    .new {
+                    .new(id) {
                         this.name = name
+                        gameId = id.toString()
                     }.toCluster()
             }
         }

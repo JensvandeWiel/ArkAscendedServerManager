@@ -17,4 +17,22 @@
     <string name="transfers_blocked_title">Transfers are blocked</string>
     <string name="transfers_blocked_hint">Players cannot move everything between this cluster's servers.</string>
     <string name="transfers_allow">Allow transfers</string>
+    <string name="cluster_page_overview">Overview</string>
+    <string name="cluster_identity">Cluster identity</string>
+    <string name="cluster_edit">Edit</string>
+    <string name="cluster_id_hint">Servers transfer to each other when this matches. Change it to join a cluster that already exists.</string>
+    <string name="cluster_folder_hint">Where the shared data is kept. Leave empty to use the data path.</string>
+    <string name="cluster_healthy">No problems found</string>
+    <string name="cluster_issue_fix">Fix</string>
+    <string name="cluster_issue_transfers">Transfers are blocked</string>
+    <string name="cluster_issue_ports">Ports clash</string>
+    <string name="cluster_issue_folder">The cluster folder does not exist yet</string>
+    <string name="cluster_issue_script">The launch script is out of date</string>
+    <string name="cluster_issue_rcon">RCON is off</string>
+    <string name="cluster_issue_password">No admin password</string>
+    <string name="cluster_issue_mods">Members run different mods</string>
+    <string name="cluster_issue_versions">Members run different game versions</string>
+    <string name="cluster_start_all">Start all</string>
+    <string name="cluster_stop_all">Stop all</string>
+    <string name="cluster_update_all">Update all</string>
 </resources>

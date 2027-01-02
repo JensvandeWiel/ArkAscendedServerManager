@@ -10,6 +10,9 @@ data class ClusterSummaryDto(
     val id: String,
     val name: String,
     val serverIds: List<String> = emptyList(),
+    val gameId: String = id,
+    val folder: String? = null,
+    val directory: String? = folder,
 )
 
 @Serializable

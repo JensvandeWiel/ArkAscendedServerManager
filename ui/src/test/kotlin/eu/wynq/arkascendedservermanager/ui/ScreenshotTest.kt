@@ -27,6 +27,7 @@ import eu.wynq.arkascendedservermanager.appapi.SettingsDto
 import eu.wynq.arkascendedservermanager.appapi.ini.Game
 import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings
 import eu.wynq.arkascendedservermanager.appapi.ini.tables.ClassMultiplier
+import eu.wynq.arkascendedservermanager.appapi.model.Cluster
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.appapi.rcon.ChatLog
 import eu.wynq.arkascendedservermanager.appapi.rcon.ChatMessage
@@ -77,6 +78,8 @@ import kotlin.math.sin
 import kotlin.test.Test
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
+
+private const val CLUSTER_ID = "54c7d043-2283-4332-992c-b0b208969a90"
 
 /**
  * Renders every screen offscreen with fake services. It does nothing unless `AASM_SCREENSHOTS` names a folder:
@@ -285,6 +288,7 @@ class ScreenshotTest {
             settings = Settings.createForNewServer(),
             gameUserSettings = GameUserSettings.createForNewServer("The Island"),
             game = fixtureGame(),
+            cluster = Cluster(Uuid.parse(CLUSTER_ID), "Weekend cluster", directory = "C:\\AASM"),
         )
 
     private fun fixtureGame(): Game {
@@ -449,7 +453,11 @@ class ScreenshotTest {
 
     private class FakeClusters : ClustersApi {
         override val clusters =
-            MutableStateFlow(mapOf("aasm" to ClusterSummaryDto(id = "aasm", name = "Weekend cluster")))
+            MutableStateFlow(
+                mapOf(
+                    CLUSTER_ID to ClusterSummaryDto(id = CLUSTER_ID, name = "Weekend cluster", directory = "C:\\AASM"),
+                ),
+            )
         override val error = MutableStateFlow<String?>(null)
 
         override fun loadClusters() = Unit
@@ -464,6 +472,12 @@ class ScreenshotTest {
         ) = Result.success(Unit)
 
         override fun deleteCluster(clusterId: String) = Result.success(Unit)
+
+        override fun updateCluster(
+            clusterId: String,
+            gameId: String,
+            folder: String?,
+        ) = Result.success(Unit)
     }
 
     private class FakeSettings : SettingsApi {
