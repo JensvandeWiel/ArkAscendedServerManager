@@ -19,6 +19,8 @@
     <string name="automation_minute">Minute</string>
     <string name="automation_states">States</string>
     <string name="automation_steps">Steps</string>
+    <string name="automation_step">Step</string>
+    <string name="automation_value">Value</string>
     <string name="automation_add_step">Add step</string>
     <string name="automation_remove_step">Remove step</string>
     <string name="automation_step_start">Start</string>

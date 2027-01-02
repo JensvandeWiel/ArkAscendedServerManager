@@ -4,13 +4,13 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import arkascendedservermanager.ui.generated.resources.Res
 import arkascendedservermanager.ui.generated.resources.action_cancel
@@ -32,16 +32,17 @@ import arkascendedservermanager.ui.generated.resources.automation_remove_step
 import arkascendedservermanager.ui.generated.resources.automation_save
 import arkascendedservermanager.ui.generated.resources.automation_seconds
 import arkascendedservermanager.ui.generated.resources.automation_states
+import arkascendedservermanager.ui.generated.resources.automation_step
 import arkascendedservermanager.ui.generated.resources.automation_steps
 import arkascendedservermanager.ui.generated.resources.automation_trigger_daily
 import arkascendedservermanager.ui.generated.resources.automation_trigger_every
 import arkascendedservermanager.ui.generated.resources.automation_trigger_state
+import arkascendedservermanager.ui.generated.resources.automation_value
 import arkascendedservermanager.ui.generated.resources.automation_warning_minutes
 import arkascendedservermanager.ui.generated.resources.automation_webhook
 import arkascendedservermanager.ui.generated.resources.automation_when
 import com.rotaros.rui.components.Button
 import com.rotaros.rui.components.ButtonVariant
-import com.rotaros.rui.components.Card
 import com.rotaros.rui.components.Dialog
 import com.rotaros.rui.components.Heading
 import com.rotaros.rui.components.HeadingScale
@@ -52,6 +53,9 @@ import com.rotaros.rui.components.NumberInput
 import com.rotaros.rui.components.Option
 import com.rotaros.rui.components.Select
 import com.rotaros.rui.components.Switch
+import com.rotaros.rui.components.Table
+import com.rotaros.rui.components.TableColumn
+import com.rotaros.rui.components.TableRow
 import com.rotaros.rui.components.Text
 import com.rotaros.rui.components.TextScale
 import com.rotaros.rui.components.TextVariant
@@ -66,10 +70,14 @@ import eu.wynq.arkascendedservermanager.appapi.jobs.Step
 import eu.wynq.arkascendedservermanager.ui.features.server.powerEventStates
 import eu.wynq.arkascendedservermanager.ui.helpers.getPowerStateLabel
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
 private const val WIDTH = 36f
 private const val NUMBER_WIDTH = 12f
+private const val STEP_WEIGHT = 1.2f
+private const val VALUE_WEIGHT = 1.4f
+private const val REMOVE_WEIGHT = 0.3f
 
 /** The steps that can be added, each with the values it starts with. */
 private val stepChoices =
@@ -176,24 +184,9 @@ private fun StepFields(
     onChange: (List<Step>) -> Unit,
 ) {
     val add = stringResource(Res.string.automation_add_step)
-    val remove = stringResource(Res.string.automation_remove_step)
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
         Heading(stringResource(Res.string.automation_steps), scale = HeadingScale.Sm)
-        steps.forEachIndexed { index, step ->
-            // A card keeps a step and its value together; beside the name the value's label put it out of line.
-            Card(Modifier.fillMaxWidth()) {
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Text("${index + 1}. ${stringResource(step.label)}", Modifier.weight(1f), scale = TextScale.Sm)
-                    IconButton(
-                        RuiIcons.X,
-                        remove,
-                        { onChange(steps.filterIndexed { position, _ -> position != index }) },
-                        size = ControlSize.Sm,
-                    )
-                }
-                StepValue(step) { changed -> onChange(steps.toMutableList().also { it[index] = changed }) }
-            }
-        }
+        if (steps.isNotEmpty()) StepTable(steps, onChange)
         Menu(
             trigger = { Button(add, it::toggle, variant = ButtonVariant.Outline, size = ControlSize.Sm) },
         ) {
@@ -203,27 +196,76 @@ private fun StepFields(
 }
 
 @Composable
+private fun StepTable(
+    steps: List<Step>,
+    onChange: (List<Step>) -> Unit,
+) {
+    val remove = stringResource(Res.string.automation_remove_step)
+    val columns =
+        listOf(
+            TableColumn(stringResource(Res.string.automation_step), STEP_WEIGHT),
+            TableColumn(stringResource(Res.string.automation_value), VALUE_WEIGHT),
+            TableColumn("", REMOVE_WEIGHT, numeric = true),
+        )
+    Table(stringResource(Res.string.automation_steps), columns) {
+        steps.forEachIndexed { index, step ->
+            val name = "${index + 1}. ${stringResource(step.label)}"
+            val unit = step.valueLabel?.let { stringResource(it) }
+            TableRow {
+                TableCell {
+                    Column(Modifier.padding(start = Spacing.medium)) {
+                        Text(name, scale = TextScale.Sm)
+                        if (unit != null) Text(unit, variant = TextVariant.Muted, scale = TextScale.Sm)
+                    }
+                }
+                TableCell {
+                    StepValue(step, unit.orEmpty()) { changed ->
+                        onChange(steps.toMutableList().also { it[index] = changed })
+                    }
+                }
+                TableCell {
+                    IconButton(
+                        RuiIcons.X,
+                        remove,
+                        { onChange(steps.filterIndexed { position, _ -> position != index }) },
+                        size = ControlSize.Sm,
+                    )
+                }
+            }
+        }
+    }
+}
+
+private val Step.valueLabel: StringResource?
+    get() =
+        when (this) {
+            is Step.Stop, is Step.Restart -> Res.string.automation_warning_minutes
+            is Step.Backup -> Res.string.automation_kept
+            is Step.Wait -> Res.string.automation_seconds
+            is Step.Broadcast -> Res.string.automation_message
+            Step.Start, Step.SaveWorld -> null
+        }
+
+// The row names the value, so the field's own label is only read out.
+@Composable
 private fun StepValue(
     step: Step,
+    label: String,
     onChange: (Step) -> Unit,
 ) {
-    val warning = stringResource(Res.string.automation_warning_minutes)
     when (step) {
-        is Step.Stop -> Count(step.warningMinutes, warning) { onChange(step.copy(warningMinutes = it)) }
-        is Step.Restart -> Count(step.warningMinutes, warning) { onChange(step.copy(warningMinutes = it)) }
-        is Step.Backup ->
-            Count(step.kept, stringResource(Res.string.automation_kept)) {
-                onChange(step.copy(kept = it.coerceAtLeast(1)))
-            }
-        is Step.Wait ->
-            Count(step.seconds, stringResource(Res.string.automation_seconds)) { onChange(step.copy(seconds = it)) }
+        is Step.Stop -> Count(step.warningMinutes, label, true) { onChange(step.copy(warningMinutes = it)) }
+        is Step.Restart -> Count(step.warningMinutes, label, true) { onChange(step.copy(warningMinutes = it)) }
+        is Step.Backup -> Count(step.kept, label, true) { onChange(step.copy(kept = it.coerceAtLeast(1))) }
+        is Step.Wait -> Count(step.seconds, label, true) { onChange(step.copy(seconds = it)) }
         is Step.Broadcast ->
             Input(
                 step.message,
                 { onChange(step.copy(message = it)) },
-                stringResource(Res.string.automation_message),
+                label,
                 Modifier.fillMaxWidth(),
                 size = ControlSize.Sm,
+                hideLabel = true,
             )
         Step.Start, Step.SaveWorld -> Unit
     }
@@ -265,6 +307,7 @@ private fun DiscordFields(
 private fun Count(
     value: Int,
     label: String,
+    hideLabel: Boolean = false,
     onChange: (Int) -> Unit,
 ) {
     NumberInput(
@@ -272,6 +315,7 @@ private fun Count(
         { onChange(it?.toInt() ?: 0) },
         label,
         Modifier.width(rem(NUMBER_WIDTH)),
+        hideLabel = hideLabel,
         min = 0.0,
     )
 }
