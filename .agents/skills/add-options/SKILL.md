@@ -29,7 +29,7 @@ Check `ArkServerOptions.csv` for the given option, and check the location.
   - `Command line options` (boolean) → `Settings.kt` → `Options`
   - `Command line options` (other types) → `Settings.kt` → `Administration`
   - Mods (CurseForge IDs) → `GameUserSettings.kt` → `ServerSettings.activeMods` (`ActiveMods`); never `-mods`
-  - Structured/repeated Game.ini option (CSV `type` is `(...)`, or the key is repeated/indexed) → `app-api/src/main/kotlin/eu/wynq/arkascendedservermanager/appapi/ini/tables/` and the Tables tab. Do not force it into a scalar property; see `docs/server-configuration-parity-plan.md` §7.
+  - Structured/repeated Game.ini option (CSV `type` is `(...)`, or the key is repeated/indexed) → `app-api/src/main/kotlin/eu/wynq/arkascendedservermanager/appapi/ini/tables/` and the Tables tab. Do not force it into a scalar property; see the Tables section of `docs/server-configuration-parity-plan.md`.
 
 ## 3. Add config option
 Add the option to the selected file, derive attribute usage for correct setup also get default value from `ArkServerOptions.csv` also add `@Unsure` annotation if in the csv `inASA` is `Unknown`
@@ -78,8 +78,8 @@ Find the best fitting field in `ui/src/main/kotlin/components/FormField.kt`
   FormCheckboxField(
       gameUserSettings.serverSettings.serverHardcore,
       onCheckedChange = { newval -> ... },
-      label = stringResource(Res.string.server_details_rules_enable_hardcore_mode_label),
-      hint = stringResource(Res.string.server_details_rules_enable_hardcore_mode_hint)
+      label = stringResource(Res.string.server_details_use_dynamic_config_label),
+      hint = stringResource(Res.string.server_details_use_dynamic_config_hint)
   )
   ```
 - `FormSliderField`: For `Int` values. Provides a slider with an optional manual text input.
@@ -87,7 +87,7 @@ Find the best fitting field in `ui/src/main/kotlin/components/FormField.kt`
   FormSliderField(
       value = game.shooterGameMode.maxNumberOfPlayersInTribe,
       onValueChange = { newval -> ... },
-      label = stringResource(Res.string.server_details_rules_max_players_in_tribe_label),
+      label = stringResource(Res.string.server_details_slots_label),
       valueRange = 0..100,
       showManualInput = true,
       allowOutsideRange = true,
@@ -99,7 +99,7 @@ Find the best fitting field in `ui/src/main/kotlin/components/FormField.kt`
   FormFloatSliderField(
       value = game.shooterGameMode.customRecipeEffectivenessMultiplier,
       onValueChange = { newval -> ... },
-      label = stringResource(Res.string.server_details_rules_custom_recipe_effectiveness_multiplier_label),
+      label = stringResource(Res.string.server_details_difficulty_offset_label),
       valueRange = 0.1f..5.0f,
       showManualInput = true,
       allowOutsideRange = true,

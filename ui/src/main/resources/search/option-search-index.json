@@ -289,7 +289,7 @@
   {
     "tab": "TABLES",
     "label": "Crafting Speed",
-    "hint": null,
+    "hint": "Specifies multiplier for crafting speed gained per level. Higher values increase Crafting Speed faster; lower values increase Crafting Speed slower.",
     "key": "server_details_player_per_level_crafting_speed_label",
     "source": "ItemAndStatTables"
   },
@@ -338,14 +338,14 @@
   {
     "tab": "TABLES",
     "label": "Food",
-    "hint": null,
+    "hint": "Specifies multiplier for food gained per level. Higher values increase Food faster; lower values increase Food slower.",
     "key": "server_details_player_per_level_food_label",
     "source": "ItemAndStatTables"
   },
   {
     "tab": "TABLES",
     "label": "Fortitude",
-    "hint": null,
+    "hint": "Specifies multiplier for fortitude gained per level. Higher values increase Fortitude faster; lower values increase Fortitude slower.",
     "key": "server_details_player_per_level_fortitude_label",
     "source": "ItemAndStatTables"
   },
@@ -359,7 +359,7 @@
   {
     "tab": "TABLES",
     "label": "Health",
-    "hint": null,
+    "hint": "Specifies multiplier for health gained per level. Higher values increase Health faster; lower values increase Health slower.",
     "key": "server_details_player_per_level_health_label",
     "source": "ItemAndStatTables"
   },
@@ -387,14 +387,14 @@
   {
     "tab": "TABLES",
     "label": "Melee Damage",
-    "hint": null,
+    "hint": "Specifies multiplier for melee damage gained per level. Higher values increase Melee Damage faster; lower values increase Melee Damage slower.",
     "key": "server_details_player_per_level_melee_damage_label",
     "source": "ItemAndStatTables"
   },
   {
     "tab": "TABLES",
     "label": "Movement Speed",
-    "hint": null,
+    "hint": "Specifies multiplier for movement speed gained per level. Higher values increase Movement Speed faster; lower values increase Movement Speed slower.",
     "key": "server_details_player_per_level_movement_speed_label",
     "source": "ItemAndStatTables"
   },
@@ -415,7 +415,7 @@
   {
     "tab": "TABLES",
     "label": "Oxygen",
-    "hint": null,
+    "hint": "Specifies multiplier for oxygen gained per level. Higher values increase Oxygen faster; lower values increase Oxygen slower.",
     "key": "server_details_player_per_level_oxygen_label",
     "source": "ItemAndStatTables"
   },
@@ -443,7 +443,7 @@
   {
     "tab": "TABLES",
     "label": "Stamina",
-    "hint": null,
+    "hint": "Specifies multiplier for stamina gained per level. Higher values increase Stamina faster; lower values increase Stamina slower.",
     "key": "server_details_player_per_level_stamina_label",
     "source": "ItemAndStatTables"
   },
@@ -478,28 +478,28 @@
   {
     "tab": "TABLES",
     "label": "Temperature",
-    "hint": null,
+    "hint": "Specifies multiplier for temperature gained per level. Higher values increase Temperature faster; lower values increase Temperature slower.",
     "key": "server_details_player_per_level_temperature_label",
     "source": "ItemAndStatTables"
   },
   {
     "tab": "TABLES",
     "label": "Torpidity",
-    "hint": null,
+    "hint": "Specifies multiplier for torpidity gained per level. Higher values increase Torpidity faster; lower values increase Torpidity slower.",
     "key": "server_details_player_per_level_torpidity_label",
     "source": "ItemAndStatTables"
   },
   {
     "tab": "TABLES",
     "label": "Water",
-    "hint": null,
+    "hint": "Specifies multiplier for water gained per level. Higher values increase Water faster; lower values increase Water slower.",
     "key": "server_details_player_per_level_water_label",
     "source": "ItemAndStatTables"
   },
   {
     "tab": "TABLES",
     "label": "Weight",
-    "hint": null,
+    "hint": "Specifies multiplier for weight gained per level. Higher values increase Weight faster; lower values increase Weight slower.",
     "key": "server_details_player_per_level_weight_label",
     "source": "ItemAndStatTables"
   },
@@ -604,21 +604,21 @@
   {
     "tab": "TRANSFERS",
     "label": "Override Dino Upload Expiration (minutes)",
-    "hint": null,
+    "hint": "Set, in minutes, the expiration timer for uploaded dinosaurs in ARK Data. If set to 0 or lower, the server will revert to default. Warning: do not set this option to an extremely high value; it can overflow and may cause upload time checks to fail and ARK Data to be deleted.",
     "key": "server_details_override_dino_upload_expiration_label",
     "source": "TransferSection"
   },
   {
     "tab": "TRANSFERS",
     "label": "Override Item Upload Expiration (minutes)",
-    "hint": null,
+    "hint": "Set, in minutes, the expiration timer for uploaded items in ARK Data. If set to 0 or lower, the server will revert to default. Warning: do not set this option to an extremely high value; it can overflow and may cause upload time checks to fail and ARK Data to be deleted.",
     "key": "server_details_override_item_upload_expiration_label",
     "source": "TransferSection"
   },
   {
     "tab": "TRANSFERS",
     "label": "Override Survivor Upload Expiration (minutes)",
-    "hint": null,
+    "hint": "Enable to write tribute character expiration in minutes. Warning: do not set this option to an extremely high value; it can overflow and may cause upload time checks to fail and ARK Data to be deleted.",
     "key": "server_details_override_survivor_upload_expiration_label",
     "source": "TransferSection"
   },

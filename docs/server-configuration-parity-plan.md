@@ -14,6 +14,17 @@ How server options are modelled and what is still missing. The step by step inst
   `MaxNumberOfPlayersInTribe` is in `Game.ini`).
 - Changing a default only affects new profiles.
 
+## Tabs
+
+| Group | Categories |
+|-------|------------|
+| Server | Server & network, Access & admin, Map & mods, Transfers & cluster |
+| Gameplay | World, Rules, Players, Dinos, Structures & items, Chat & HUD |
+| System | Performance & launch, Installation |
+
+Tables and Config files are pages of their own. Booleans, sliders and text fields are one row each; table options
+belong on the Tables page.
+
 ## Where an option goes
 
 | Location | Model |
@@ -44,6 +55,10 @@ Not modelled yet: crafting costs, supply crate items, spawn containers, level ex
 - A new struct or list shape needs a round-trip test.
 - `python tools/audit-options.py --check` reports 0 action items.
 - Behaviour on a real server is not covered by tests. `implemented=Yes` only means the app exposes the option.
+
+## Next
+
+The tables listed above, then checking on a real server what only the wiki says.
 
 ## Risks
 
