@@ -2,6 +2,9 @@
 
 package eu.wynq.arkascendedservermanager.ui.features.server
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import arkascendedservermanager.ui.generated.resources.Res
 import arkascendedservermanager.ui.generated.resources.console_failed
 import arkascendedservermanager.ui.generated.resources.console_partly_failed
@@ -29,10 +32,11 @@ import eu.wynq.arkascendedservermanager.appapi.changes.newOverrides
 import eu.wynq.arkascendedservermanager.appapi.changes.revertChange
 import eu.wynq.arkascendedservermanager.appapi.changes.settingId
 import eu.wynq.arkascendedservermanager.appapi.changes.shareFrom
-import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterConfiguration
+import eu.wynq.arkascendedservermanager.appapi.cluster.SharedConfiguration
 import eu.wynq.arkascendedservermanager.appapi.cluster.SharedSettings
 import eu.wynq.arkascendedservermanager.appapi.ini.Game
 import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings
+import eu.wynq.arkascendedservermanager.appapi.jobs.Scope
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.appapi.rcon.ChatLog
 import eu.wynq.arkascendedservermanager.appapi.rcon.PlayerDirectory
@@ -181,12 +185,9 @@ class ServerComponent(
         _model.update { it.copy(deleteDialogOpen = false) }
     }
 
-    private val clusterConfiguration: ClusterConfiguration by inject()
+    private val sharedConfiguration: SharedConfiguration by inject()
 
-    fun clusterShared(): SharedSettings? =
-        _model.value.server
-            ?.cluster
-            ?.let { clusterConfiguration.shared(it.id.toString()) }
+    fun clusterShared(): SharedSettings? = _model.value.server?.let(sharedConfiguration::effective)
 
     /** The shared settings the edited server would newly override. */
     fun newOverrides(): List<ServerChange> {
@@ -197,16 +198,31 @@ class ServerComponent(
         return newOverrides(saved, edited, shared)
     }
 
-    /** Saves, and makes the edited values of [changes] the cluster's. */
-    fun saveForCluster(changes: List<ServerChange>) {
-        val shared = clusterShared() ?: return
-        val edited = _model.value.server
+    /** Bumped when a shared value changes, so that the marks are read again. */
+    var sharedRevision by mutableStateOf(0)
+        private set
+
+    /** The scope whose shared value [change] differs from: the cluster where it shares the setting. */
+    fun sharedBy(change: ServerChange): Scope {
+        val cluster =
+            _model.value.server
+                ?.cluster
+                ?.let { Scope.Cluster(it.id.toString()) }
+        val clusterShares = cluster != null && change.settingId in sharedConfiguration.shared(cluster)?.keys.orEmpty()
+        return if (cluster != null && clusterShares) cluster else Scope.Manager
+    }
+
+    /** Saves, and makes the edited values of [changes] the shared ones, each where it is shared. */
+    fun saveShared(changes: List<ServerChange>) {
+        val edited = _model.value.server ?: return
+        val targets = changes.groupBy(::sharedBy)
         saveServer()
-        val cluster = edited?.cluster
-        if (cluster != null && !_model.value.isDirty()) {
-            val ids = changes.map { it.settingId }.toSet()
-            clusterConfiguration.share(cluster.id.toString(), shareFrom(shared, edited, ids))
+        if (_model.value.isDirty()) return
+        targets.forEach { (scope, owned) ->
+            val ids = owned.map { it.settingId }.toSet()
+            sharedConfiguration.share(scope, shareFrom(sharedConfiguration.shared(scope), edited, ids))
         }
+        sharedRevision++
     }
 
     fun updateServerCluster(selected: ClusterSummaryDto?) {

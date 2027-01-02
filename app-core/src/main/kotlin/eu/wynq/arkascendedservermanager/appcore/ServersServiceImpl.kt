@@ -21,6 +21,7 @@ class ServersServiceImpl(
     private val eventBus: DomainEventBus = DomainEventBus(),
     private val onServerDeleted: (Uuid) -> Unit = {},
     loadOnInit: Boolean = true,
+    private val prepare: (Server) -> Server = { it },
 ) : ServersService {
     private val logger = KotlinLogging.logger {}
     private val _servers = MutableStateFlow<Map<Uuid, Server>>(emptyMap())
@@ -48,7 +49,7 @@ class ServersServiceImpl(
     }
 
     override fun createServer(new: NewServer): Server? =
-        repository.createServer(new).fold(
+        repository.createServer(new).mapCatching(::prepared).fold(
             onSuccess = { created ->
                 _servers.value = _servers.value + (created.id to created)
                 _error.value = null
@@ -61,6 +62,12 @@ class ServersServiceImpl(
                 null
             },
         )
+
+    private fun prepared(created: Server): Server {
+        val ready = prepare(created)
+        if (ready != created) repository.saveServer(ready).getOrThrow()
+        return ready
+    }
 
     override fun importServer(path: String): Result<Server> =
         repository

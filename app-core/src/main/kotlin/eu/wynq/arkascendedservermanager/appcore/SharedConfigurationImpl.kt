@@ -8,42 +8,65 @@ import eu.wynq.arkascendedservermanager.appapi.ServerInfoService
 import eu.wynq.arkascendedservermanager.appapi.ServersService
 import eu.wynq.arkascendedservermanager.appapi.changes.applyShared
 import eu.wynq.arkascendedservermanager.appapi.changes.followShared
+import eu.wynq.arkascendedservermanager.appapi.changes.layered
 import eu.wynq.arkascendedservermanager.appapi.changes.overriddenSettings
-import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterConfiguration
 import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterFacts
 import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterIssue
 import eu.wynq.arkascendedservermanager.appapi.cluster.IssueKind
+import eu.wynq.arkascendedservermanager.appapi.cluster.SharedConfiguration
 import eu.wynq.arkascendedservermanager.appapi.cluster.SharedSettings
 import eu.wynq.arkascendedservermanager.appapi.ini.allowingTransfers
+import eu.wynq.arkascendedservermanager.appapi.jobs.Scope
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.appapi.server.Administration
 import eu.wynq.arkascendedservermanager.appapi.server.withFreePorts
+import eu.wynq.arkascendedservermanager.core.db.repositories.SettingsStore
 import java.io.File
 import kotlin.uuid.ExperimentalUuidApi
 
-class ClusterConfigurationImpl(
+class SharedConfigurationImpl(
     private val clusters: ClustersApi,
     private val servers: ServersService,
     private val info: ServerInfoService,
-) : ClusterConfiguration {
-    override fun shared(clusterId: String): SharedSettings? = clusters.sharedSettings(clusterId)
+    private val manager: SettingsStore,
+) : SharedConfiguration {
+    override fun shared(scope: Scope): SharedSettings? =
+        when (scope) {
+            Scope.Manager -> manager.getShared().getOrNull()
+            is Scope.Cluster -> clusters.sharedSettings(scope.id)
+            is Scope.Server -> null
+        }
+
+    override fun effective(server: Server): SharedSettings? =
+        layered(shared(Scope.Manager), server.cluster?.let { shared(Scope.Cluster(it.id.toString())) })
 
     override fun share(
-        clusterId: String,
+        scope: Scope,
         new: SharedSettings,
     ) {
-        val old = shared(clusterId)
-        clusters.saveSharedSettings(clusterId, new).onSuccess {
-            members(clusterId).forEach { servers.save(it, followShared(it, old, new)) }
+        if (scope is Scope.Server) return
+        val members = servers.members(scope)
+        val before = members.associate { it.id to effective(it) }
+        val saved =
+            when (scope) {
+                Scope.Manager -> manager.saveShared(new)
+                is Scope.Cluster -> clusters.saveSharedSettings(scope.id, new)
+                is Scope.Server -> return
+            }
+        saved.onSuccess {
+            members.forEach { member ->
+                val now = effective(member) ?: return@forEach
+                servers.save(member, followShared(member, before[member.id], now))
+            }
         }
     }
 
     override fun unshare(
-        clusterId: String,
+        scope: Scope,
         ids: Set<String>,
     ) {
-        val old = shared(clusterId) ?: return
-        clusters.saveSharedSettings(clusterId, old.copy(keys = old.keys - ids))
+        val old = shared(scope) ?: return
+        share(scope, old.copy(keys = old.keys - ids))
     }
 
     override fun addMember(
@@ -53,29 +76,31 @@ class ClusterConfigurationImpl(
         val found = clusters.findCluster(cluster.id) ?: return
         val joined = server.copy(cluster = found).withoutOwnCluster()
         // A new member takes what the cluster shares.
-        servers.move(shared(cluster.id)?.let { applyShared(joined, it) } ?: joined, clusters)
+        val own = shared(Scope.Cluster(cluster.id))
+        servers.move(own?.let { applyShared(joined, it) } ?: joined, clusters)
     }
 
-    override fun removeMember(server: Server) = servers.move(server.copy(cluster = null).withoutOwnCluster(), clusters)
+    override fun removeMember(server: Server) {
+        val left = server.copy(cluster = null).withoutOwnCluster()
+        // What only the cluster shared stays as it is; the manager's settings apply again.
+        val now = effective(left)
+        servers.move(now?.let { followShared(left, effective(server), it) } ?: left, clusters)
+    }
 
     override fun facts(
         cluster: ClusterSummaryDto,
         members: List<Server>,
     ): ClusterFacts {
         val found = members.associate { it.id to info.readInstallationInfo(it) }
-        val current = shared(cluster.id)
         return ClusterFacts(
             folderExists = cluster.directory?.let { File(it).isDirectory } ?: true,
             outdatedScripts = found.filterValues { it.scriptOutdated }.keys,
             versions = found.mapValues { it.value.version },
             overrides =
-                current
-                    ?.let {
-                        members.associate { member ->
-                            member.id to
-                                overriddenSettings(member, it).map { c -> c.name }
-                        }
-                    }.orEmpty(),
+                members.associate { member ->
+                    val applies = effective(member)
+                    member.id to applies?.let { overriddenSettings(member, it) }.orEmpty().map { it.name }
+                },
         )
     }
 
@@ -86,7 +111,7 @@ class ClusterConfigurationImpl(
         when (issue.kind) {
             IssueKind.TRANSFERS_BLOCKED -> issue.servers.forEach { servers.allowTransfers(it) }
             IssueKind.PORT_CLASH -> servers.separatePorts(issue.servers)
-            IssueKind.SETTINGS_OVERRIDDEN -> useClusterValues(cluster.id, issue.servers)
+            IssueKind.SETTINGS_OVERRIDDEN -> useSharedValues(issue.servers)
             IssueKind.FOLDER_MISSING -> cluster.directory?.let { File(it).mkdirs() }
             // Saving writes the launch script.
             IssueKind.SCRIPT_OUTDATED -> issue.servers.forEach { servers.updateServer(it) }
@@ -103,13 +128,9 @@ class ClusterConfigurationImpl(
     ) {
         clusters.updateCluster(cluster.id, gameId, folder).onSuccess {
             servers.loadServers()
-            members(cluster.id).forEach { servers.updateServer(it) }
+            servers.members(Scope.Cluster(cluster.id)).forEach { servers.updateServer(it) }
         }
     }
-
-    private fun members(clusterId: String) =
-        servers.servers.value.values
-            .filter { it.cluster?.id?.toString() == clusterId }
 
     // The launch line takes both from the cluster.
     private fun Server.withoutOwnCluster(): Server {
@@ -117,12 +138,8 @@ class ClusterConfigurationImpl(
         return copy(settings = settings.copy(administration = administration))
     }
 
-    private fun useClusterValues(
-        clusterId: String,
-        members: List<Server>,
-    ) {
-        val current = shared(clusterId) ?: return
-        members.forEach { servers.save(it, applyShared(it, current)) }
+    private fun useSharedValues(members: List<Server>) {
+        members.forEach { member -> effective(member)?.let { servers.save(member, applyShared(member, it)) } }
     }
 }
 
@@ -166,4 +183,13 @@ private fun ServersService.move(
     clusters: ClustersApi,
 ) {
     if (updateServer(server).isSuccess) clusters.loadClusters()
+}
+
+private fun ServersService.members(scope: Scope): List<Server> {
+    val all = servers.value.values
+    return when (scope) {
+        Scope.Manager -> all.toList()
+        is Scope.Cluster -> all.filter { it.cluster?.id?.toString() == scope.id }
+        is Scope.Server -> all.filter { it.id.toString() == scope.id }
+    }
 }

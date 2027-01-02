@@ -13,6 +13,6 @@ data class ClusterNaming(
 data class ClustersModel(
     val isDeleteClusterDialogOpen: ClusterSummaryDto? = null,
     val selected: String? = null,
-    val page: ClusterFeature = clusterOverview,
+    val page: Feature = overviewFeature,
     val naming: ClusterNaming? = null,
 )

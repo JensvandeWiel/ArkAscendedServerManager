@@ -3,10 +3,13 @@
 package eu.wynq.arkascendedservermanager.appcore
 
 import eu.wynq.arkascendedservermanager.appapi.ClustersApi
+import eu.wynq.arkascendedservermanager.appapi.ServerInfoService
 import eu.wynq.arkascendedservermanager.appapi.ServersService
 import eu.wynq.arkascendedservermanager.appapi.SettingsApi
 import eu.wynq.arkascendedservermanager.appapi.access.AccessLists
+import eu.wynq.arkascendedservermanager.appapi.changes.applyShared
 import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterMaintenance
+import eu.wynq.arkascendedservermanager.appapi.cluster.SharedConfiguration
 import eu.wynq.arkascendedservermanager.appapi.jobs.Jobs
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.appapi.rcon.PlayerDirectory
@@ -26,7 +29,16 @@ import kotlin.uuid.Uuid
 fun serversService(
     eventBus: DomainEventBus,
     onServerDeleted: (Uuid) -> Unit,
-): ServersService = ServersServiceImpl(ServersRepository, eventBus, onServerDeleted)
+): ServersService =
+    ServersServiceImpl(ServersRepository, eventBus, onServerDeleted) { created ->
+        SettingsRepository.getShared().getOrNull()?.let { applyShared(created, it) } ?: created
+    }
+
+fun sharedConfiguration(
+    clusters: ClustersApi,
+    servers: ServersService,
+    info: ServerInfoService,
+): SharedConfiguration = SharedConfigurationImpl(clusters, servers, info, SettingsRepository)
 
 fun settingsService(eventBus: DomainEventBus): SettingsApi = SettingsServiceImpl(SettingsRepository, eventBus)
 

@@ -41,15 +41,14 @@ import eu.wynq.arkascendedservermanager.appapi.ServerInfoService
 import eu.wynq.arkascendedservermanager.appapi.ServersService
 import eu.wynq.arkascendedservermanager.appapi.SettingsApi
 import eu.wynq.arkascendedservermanager.appapi.access.AccessLists
-import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterConfiguration
 import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterMaintenance
+import eu.wynq.arkascendedservermanager.appapi.cluster.SharedConfiguration
 import eu.wynq.arkascendedservermanager.appapi.jobs.Jobs
 import eu.wynq.arkascendedservermanager.appapi.rcon.ChatLog
 import eu.wynq.arkascendedservermanager.appapi.rcon.PlayerDirectory
 import eu.wynq.arkascendedservermanager.appapi.rcon.RconService
 import eu.wynq.arkascendedservermanager.appcore.AppBootstrap
 import eu.wynq.arkascendedservermanager.appcore.ChatLogImpl
-import eu.wynq.arkascendedservermanager.appcore.ClusterConfigurationImpl
 import eu.wynq.arkascendedservermanager.appcore.DomainEventBus
 import eu.wynq.arkascendedservermanager.appcore.FileLogTailPort
 import eu.wynq.arkascendedservermanager.appcore.InstallCoordinatorImpl
@@ -67,6 +66,7 @@ import eu.wynq.arkascendedservermanager.appcore.jobs.JobServers
 import eu.wynq.arkascendedservermanager.appcore.playerDirectory
 import eu.wynq.arkascendedservermanager.appcore.serversService
 import eu.wynq.arkascendedservermanager.appcore.settingsService
+import eu.wynq.arkascendedservermanager.appcore.sharedConfiguration
 import eu.wynq.arkascendedservermanager.ui.features.root.RootComponent
 import eu.wynq.arkascendedservermanager.ui.features.root.RootScreen
 import eu.wynq.arkascendedservermanager.ui.helpers.AppBuildInfo
@@ -277,7 +277,7 @@ internal fun buildAppModule(
             eventBus = eventBus,
         )
     }
-    single<ClusterConfiguration> { ClusterConfigurationImpl(get(), get(), get()) }
+    single<SharedConfiguration> { sharedConfiguration(get(), get(), get()) }
     single<ClustersApi> { clustersService(eventBus) }
     single<ServerInfoService> { ServerInfoServiceImpl() }
     single<ServerActionPolicy> { ServerActionPolicyImpl() }

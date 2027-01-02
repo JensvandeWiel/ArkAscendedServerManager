@@ -111,7 +111,7 @@ private fun ClusterNav(
     component: ClustersComponent,
     all: List<ClusterSummaryDto>,
     selected: ClusterSummaryDto,
-    page: ClusterFeature,
+    page: Feature,
 ) {
     val names = all.map { Option(it.id, stringResource(Res.string.clusters_nav_format, it.name, it.serverIds.size)) }
     SidePanel(NAV_WIDTH) {
@@ -124,7 +124,7 @@ private fun ClusterNav(
             hideLabel = true,
         )
         TabList(
-            clusterFeatures.map { Option(it, stringResource(it.title)) },
+            features.filter { it.cluster != null }.map { Option(it, stringResource(it.title)) },
             page,
             component::show,
             Modifier.fillMaxWidth().padding(top = Spacing.medium),
@@ -138,7 +138,7 @@ private fun ClusterNav(
 private fun ClusterDetail(
     component: ClustersComponent,
     cluster: ClusterSummaryDto,
-    page: ClusterFeature,
+    page: Feature,
 ) {
     val rename = stringResource(Res.string.clusters_rename)
     val more = stringResource(Res.string.clusters_more)
@@ -163,7 +163,7 @@ private fun ClusterDetail(
             }
         }
         Column(Modifier.padding(top = Spacing.medium, bottom = Spacing.medium)) {
-            page.content(component, cluster)
+            page.cluster?.invoke(component, cluster)
         }
     }
 }

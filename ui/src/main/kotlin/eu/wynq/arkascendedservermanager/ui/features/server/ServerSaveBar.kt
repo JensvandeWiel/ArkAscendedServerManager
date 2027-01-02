@@ -10,6 +10,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import arkascendedservermanager.ui.generated.resources.Res
+import arkascendedservermanager.ui.generated.resources.page_all_servers
 import arkascendedservermanager.ui.generated.resources.review_app_group
 import arkascendedservermanager.ui.generated.resources.review_close
 import arkascendedservermanager.ui.generated.resources.review_entries_format
@@ -31,6 +32,7 @@ import com.rotaros.rui.theme.rem
 import eu.wynq.arkascendedservermanager.appapi.changes.ServerChange
 import eu.wynq.arkascendedservermanager.appapi.changes.humanize
 import eu.wynq.arkascendedservermanager.appapi.changes.serverChanges
+import eu.wynq.arkascendedservermanager.appapi.jobs.Scope
 import eu.wynq.arkascendedservermanager.appapi.validation.errors
 import eu.wynq.arkascendedservermanager.appapi.validation.issues
 import eu.wynq.arkascendedservermanager.ui.components.ResizableDialogs
@@ -81,15 +83,16 @@ internal fun ServerSaveBar(component: ServerComponent) {
 
     if (reviewing) ReviewDialog(changes, component::revert) { reviewing = false }
     if (sharedChanges.isNotEmpty()) {
+        val inCluster = sharedChanges.any { component.sharedBy(it) is Scope.Cluster }
         SharedChangeDialog(
-            cluster = edited.cluster?.name.orEmpty(),
+            sharedBy = edited.cluster?.name.takeIf { inCluster } ?: stringResource(Res.string.page_all_servers),
             names = sharedChanges.map { it.name },
             onOverride = {
                 component.saveServer()
                 sharedChanges = emptyList()
             },
-            onChangeCluster = {
-                component.saveForCluster(sharedChanges)
+            onChangeShared = {
+                component.saveShared(sharedChanges)
                 sharedChanges = emptyList()
             },
             onClose = { sharedChanges = emptyList() },

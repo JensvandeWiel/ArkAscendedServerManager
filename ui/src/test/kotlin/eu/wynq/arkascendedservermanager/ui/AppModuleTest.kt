@@ -11,8 +11,8 @@ import eu.wynq.arkascendedservermanager.appapi.ServerInfoService
 import eu.wynq.arkascendedservermanager.appapi.ServersService
 import eu.wynq.arkascendedservermanager.appapi.SettingsApi
 import eu.wynq.arkascendedservermanager.appapi.access.AccessLists
-import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterConfiguration
 import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterMaintenance
+import eu.wynq.arkascendedservermanager.appapi.cluster.SharedConfiguration
 import eu.wynq.arkascendedservermanager.appapi.jobs.Jobs
 import eu.wynq.arkascendedservermanager.appapi.rcon.PlayerDirectory
 import eu.wynq.arkascendedservermanager.appapi.rcon.RconService
@@ -41,7 +41,7 @@ class AppModuleTest {
                 PlayerDirectory::class,
                 RconService::class,
                 ClustersApi::class,
-                ClusterConfiguration::class,
+                SharedConfiguration::class,
                 CoroutineScope::class,
                 InstallCoordinator::class,
                 LogTailPort::class,
