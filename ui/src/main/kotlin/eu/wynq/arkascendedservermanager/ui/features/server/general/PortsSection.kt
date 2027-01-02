@@ -1,7 +1,12 @@
 package eu.wynq.arkascendedservermanager.ui.features.server.general
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import arkascendedservermanager.ui.generated.resources.Res
+import arkascendedservermanager.ui.generated.resources.port_clash_fix
+import arkascendedservermanager.ui.generated.resources.port_clash_format
+import arkascendedservermanager.ui.generated.resources.port_clash_title
 import arkascendedservermanager.ui.generated.resources.server_details_game_port_hint
 import arkascendedservermanager.ui.generated.resources.server_details_group_ports
 import arkascendedservermanager.ui.generated.resources.server_details_query_port_hint
@@ -14,6 +19,14 @@ import arkascendedservermanager.ui.generated.resources.server_details_rcon_serve
 import arkascendedservermanager.ui.generated.resources.server_details_rcon_server_game_log_buffer_label
 import arkascendedservermanager.ui.generated.resources.server_details_server_port_label
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
+import com.rotaros.rui.components.Alert
+import com.rotaros.rui.components.Button
+import com.rotaros.rui.components.ButtonVariant
+import com.rotaros.rui.components.Tone
+import com.rotaros.rui.theme.ControlSize
+import eu.wynq.arkascendedservermanager.appapi.model.Server
+import eu.wynq.arkascendedservermanager.appapi.server.portClashes
+import eu.wynq.arkascendedservermanager.appapi.server.withFreePorts
 import eu.wynq.arkascendedservermanager.ui.components.CheckboxSectionHeader
 import eu.wynq.arkascendedservermanager.ui.components.FormTextField
 import eu.wynq.arkascendedservermanager.ui.components.SectionHeader
@@ -36,6 +49,7 @@ fun PortsSection(component: ServerComponent) {
 
     model.server?.run {
         SectionHeader(portsGroupLabel)
+        PortClashAlert(component, this)
         FormTextField(
             value = settings.administration.serverPort.toString(),
             onValueChange = { newValue ->
@@ -111,4 +125,45 @@ fun PortsSection(component: ServerComponent) {
             enabled = settings.administration.rconEnabled,
         )
     }
+}
+
+@Composable
+private fun PortClashAlert(
+    component: ServerComponent,
+    server: Server,
+) {
+    val servers by component.servers.collectAsState()
+    val others = servers.values.filter { it.id != server.id }
+    val clashes = portClashes(others + server).filter { clash -> clash.servers.any { it.id == server.id } }
+    if (clashes.isEmpty()) return
+
+    val names =
+        clashes
+            .flatMap { it.servers }
+            .filter { it.id != server.id }
+            .map { it.profileName }
+            .distinct()
+    val fix = stringResource(Res.string.port_clash_fix)
+    Alert(
+        stringResource(Res.string.port_clash_title),
+        description =
+            stringResource(
+                Res.string.port_clash_format,
+                clashes.joinToString { it.port.toString() },
+                names.joinToString(),
+            ),
+        tone = Tone.Warning,
+        actions = {
+            Button(
+                fix,
+                {
+                    component.updateServerAdministrationSettings { administration ->
+                        administration.withFreePorts(others.map { it.settings.administration })
+                    }
+                },
+                variant = ButtonVariant.Outline,
+                size = ControlSize.Sm,
+            )
+        },
+    )
 }

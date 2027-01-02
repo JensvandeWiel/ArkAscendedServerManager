@@ -3,7 +3,6 @@
 package eu.wynq.arkascendedservermanager.ui.features.servers
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
@@ -34,7 +33,6 @@ import arkascendedservermanager.ui.generated.resources.servers_column_state
 import arkascendedservermanager.ui.generated.resources.servers_column_version
 import arkascendedservermanager.ui.generated.resources.servers_delete
 import arkascendedservermanager.ui.generated.resources.servers_install
-import arkascendedservermanager.ui.generated.resources.servers_mods_format
 import arkascendedservermanager.ui.generated.resources.servers_no_cluster
 import arkascendedservermanager.ui.generated.resources.servers_not_installed
 import arkascendedservermanager.ui.generated.resources.servers_players_format
@@ -104,7 +102,7 @@ internal fun ServerTable(
         }
     DataTable(
         rows = rows,
-        columns = serverColumns(component),
+        columns = serverColumns(component, clashingServers(servers)),
         key = { it.server.id },
         label = stringResource(Res.string.page_servers),
         modifier = modifier.fillMaxWidth(),
@@ -117,7 +115,10 @@ internal fun ServerTable(
 }
 
 @Composable
-private fun serverColumns(component: ServersComponent): List<TableColumn<ServerTableRow>> {
+private fun serverColumns(
+    component: ServersComponent,
+    clashing: Set<Uuid>,
+): List<TableColumn<ServerTableRow>> {
     val noCluster = stringResource(Res.string.servers_no_cluster)
     return listOf(
         TableColumn(
@@ -126,7 +127,7 @@ private fun serverColumns(component: ServersComponent): List<TableColumn<ServerT
             value = { it.server.profileName },
             weight = NAME_WEIGHT,
             sortBy = { it.server.profileName.lowercase() },
-            cell = { NameCell(it.server) },
+            cell = { NameCell(it.server, it.server.id in clashing) },
         ),
         TableColumn(
             id = "state",
@@ -145,6 +146,7 @@ private fun serverColumns(component: ServersComponent): List<TableColumn<ServerT
                     ?.name
                     .orEmpty()
             },
+            cell = { ClusterCell(it.server, noCluster) },
         ),
         TableColumn(
             id = "version",
@@ -196,22 +198,6 @@ private val PowerState.tone: Tone
             PowerState.Crashed -> Tone.Error
             PowerState.Stopped, PowerState.Unknown -> Tone.Neutral
         }
-
-@Composable
-private fun NameCell(server: Server) {
-    val mods = server.gameUserSettings.serverSettings.activeMods.size
-    Column {
-        Text(server.profileName, scale = TextScale.Sm)
-        Text(
-            listOfNotNull(
-                server.settings.administration.map,
-                ":${server.settings.administration.serverPort}",
-                if (mods > 0) stringResource(Res.string.servers_mods_format, mods) else null,
-            ).joinToString(" · "),
-            variant = TextVariant.Muted,
-        )
-    }
-}
 
 @Composable
 private fun PlayersCell(row: ServerTableRow) {

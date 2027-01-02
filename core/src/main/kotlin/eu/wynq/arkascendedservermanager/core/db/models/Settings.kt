@@ -6,8 +6,8 @@ import org.jetbrains.exposed.v1.dao.IntEntity
 import org.jetbrains.exposed.v1.dao.IntEntityClass
 
 object SettingsTable : IntIdTable("settings") {
-    val data_path = varchar("data_path", 255).default("C:\\\\aasm")
-    val steamcmd_path = varchar("steamcmd_path", 255).default("C:\\\\steamcmd")
+    val data_path = varchar("data_path", 255).default("C:\\aasm")
+    val steamcmd_path = varchar("steamcmd_path", 255).default("C:\\steamcmd")
 }
 
 // Property names mirror SQL column names in Flyway migrations.

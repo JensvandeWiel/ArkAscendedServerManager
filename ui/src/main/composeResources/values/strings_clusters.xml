@@ -11,4 +11,10 @@
     <string name="clusters_error_create_failed">Failed to create cluster: %1$s</string>
     <string name="clusters_error_delete_failed">Failed to delete cluster: %1$s</string>
     <string name="clusters_error_delete_has_servers">Cannot delete cluster with associated servers</string>
+    <string name="port_clash_title">Ports in use by another server</string>
+    <string name="port_clash_format">Port %1$s is also set on %2$s, so they cannot run at the same time.</string>
+    <string name="port_clash_fix">Use free ports</string>
+    <string name="transfers_blocked_title">Transfers are blocked</string>
+    <string name="transfers_blocked_hint">Players cannot move everything between this cluster's servers.</string>
+    <string name="transfers_allow">Allow transfers</string>
 </resources>

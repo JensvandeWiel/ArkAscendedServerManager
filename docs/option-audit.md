@@ -237,7 +237,7 @@ reported here, not silently resolved. `ase-only` rows are expected (SOTF/PGM/ASE
 | `MinimumDinoReuploadInterval` | GameUserSettings.kt | Int? | null | Unknown | yes | yes | Yes |  |
 | `MultiHome` | GameUserSettings.kt | String? | null | Unknown | **no** | yes | Yes |  |
 | `NightTimeSpeedScale` | GameUserSettings.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
-| `NoTributeDownloads` | GameUserSettings.kt | Boolean | true | Yes | yes |  | Yes |  |
+| `NoTributeDownloads` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
 | `NonPermanentDiseases` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
 | `OverrideOfficialDifficulty` | GameUserSettings.kt | Float | 0.0f | Yes | **no** |  | Yes |  |
 | `OverrideStructurePlatformPrevention` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
@@ -251,17 +251,17 @@ reported here, not silently resolved. `ase-only` rows are expected (SOTF/PGM/ASE
 | `PlayerDamageMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
 | `PlayerResistanceMultiplier` | GameUserSettings.kt | Float | 1.0f | Yes | **no** |  | Yes |  |
 | `PreventDiseases` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
-| `PreventDownloadDinos` | GameUserSettings.kt | Boolean | true | Yes | yes |  | Yes |  |
-| `PreventDownloadItems` | GameUserSettings.kt | Boolean | true | Yes | yes |  | Yes |  |
-| `PreventDownloadSurvivors` | GameUserSettings.kt | Boolean | true | Yes | yes |  | Yes |  |
+| `PreventDownloadDinos` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
+| `PreventDownloadItems` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
+| `PreventDownloadSurvivors` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
 | `PreventMateBoost` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
 | `PreventOfflinePvP` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
 | `PreventOfflinePvPInterval` | GameUserSettings.kt | Float | 0.0f | Yes | **no** |  | Yes |  |
 | `PreventSpawnAnimations` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
 | `PreventTribeAlliances` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
-| `PreventUploadDinos` | GameUserSettings.kt | Boolean | true | Yes | yes |  | Yes |  |
-| `PreventUploadItems` | GameUserSettings.kt | Boolean | true | Yes | yes |  | Yes |  |
-| `PreventUploadSurvivors` | GameUserSettings.kt | Boolean | true | Yes | yes |  | Yes |  |
+| `PreventUploadDinos` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
+| `PreventUploadItems` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
+| `PreventUploadSurvivors` | GameUserSettings.kt | Boolean | false | Yes | yes |  | Yes |  |
 | `ProximityChat` | GameUserSettings.kt | Boolean | false | Yes | **no** |  | Yes |  |
 | `PvEStructureDecayPeriodMultiplier` | GameUserSettings.kt | Float | 1.0f | Unknown | **no** | yes | Yes |  |
 | `PvPStructureDecay` | GameUserSettings.kt | Boolean | false | Unknown | **no** | yes | Yes |  |

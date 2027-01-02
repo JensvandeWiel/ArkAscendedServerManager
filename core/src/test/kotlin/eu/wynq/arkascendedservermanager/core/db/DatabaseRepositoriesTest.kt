@@ -222,7 +222,7 @@ class DatabaseRepositoriesTest {
         val cloned = ServersRepository.cloneServer(original).getOrThrow()
 
         assertEquals("${original.profileName} - Clone", cloned.profileName)
-        assertEquals(original.settings.administration.serverPort + 1, cloned.settings.administration.serverPort)
+        assertEquals(original.settings.administration.serverPort + 2, cloned.settings.administration.serverPort)
         assertEquals(original.settings.administration.queryPort + 1, cloned.settings.administration.queryPort)
         assertEquals(original.settings.administration.rconPort + 1, cloned.settings.administration.rconPort)
         assertFalse(cloned.id == original.id)

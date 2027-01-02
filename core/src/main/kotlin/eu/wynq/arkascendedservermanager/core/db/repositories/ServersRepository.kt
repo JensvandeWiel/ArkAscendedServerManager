@@ -9,6 +9,7 @@ import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.appapi.server.Settings
 import eu.wynq.arkascendedservermanager.appapi.server.tokenizeStartupString
+import eu.wynq.arkascendedservermanager.appapi.server.withFreePorts
 import eu.wynq.arkascendedservermanager.core.db.models.ClusterEntity
 import eu.wynq.arkascendedservermanager.core.db.models.ServerEntity
 import eu.wynq.arkascendedservermanager.core.db.models.applyTo
@@ -55,10 +56,11 @@ object ServersRepository {
                 .normalize()
                 .toString()
         val defaults = Settings.createForNewServer()
-        val newSettings =
+        val withMap =
             new.map?.let { defaults.copy(administration = defaults.administration.copy(map = it)) } ?: defaults
 
         return runCatching {
+            val newSettings = withFreePorts(withMap)
             val created =
                 transaction {
                     ServerEntity
@@ -136,9 +138,8 @@ object ServersRepository {
             if (existingGame != null) {
                 candidate = candidate.copy(game = existingGame)
             }
-            if (existingSettings != null) {
-                candidate = candidate.copy(settings = existingSettings)
-            }
+            // An install that already says its ports keeps them; clashes are shown in the app.
+            candidate = candidate.copy(settings = existingSettings ?: withFreePorts(candidate.settings))
 
             val clusterUuid =
                 candidate.settings.administration.clusterId
@@ -247,6 +248,11 @@ object ServersRepository {
         return updatedServer
     }
 
+    private fun withFreePorts(settings: Settings): Settings {
+        val taken = transaction { ServerEntity.all().map { it.settings.administration } }
+        return settings.copy(administration = settings.administration.withFreePorts(taken))
+    }
+
     // Matches the launched executable only, so a profile name or folder containing "Overseer" is ignored.
     private fun launchesAsaApi(startupScript: String): Boolean =
         tokenizeStartupString(startupScript).any { token ->
@@ -278,16 +284,7 @@ object ServersRepository {
             val newProfileName = "${server.profileName} - Clone"
             val newInstallationLocation = "${server.installationLocation}_clone"
 
-            val oldSettings = server.settings
-            val newSettings =
-                oldSettings.copy(
-                    administration =
-                        oldSettings.administration.copy(
-                            serverPort = oldSettings.administration.serverPort + 1,
-                            queryPort = oldSettings.administration.queryPort + 1,
-                            rconPort = oldSettings.administration.rconPort + 1,
-                        ),
-                )
+            val newSettings = withFreePorts(server.settings)
 
             val newServer =
                 transaction {

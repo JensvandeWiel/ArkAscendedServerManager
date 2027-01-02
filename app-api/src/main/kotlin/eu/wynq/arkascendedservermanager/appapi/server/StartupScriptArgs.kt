@@ -65,7 +65,8 @@ private fun formatFlagValueArg(
     value: Any,
 ): String? =
     when (value) {
-        is String -> value.takeIf { it.isNotBlank() }?.let { "-$name=$it" }
+        // A path with a space would otherwise end at the space.
+        is String -> value.takeIf { it.isNotBlank() }?.let { if (" " in it) "-$name=\"$it\"" else "-$name=$it" }
         else -> "-$name=$value"
     }
 

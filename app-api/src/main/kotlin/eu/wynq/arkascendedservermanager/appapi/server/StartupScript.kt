@@ -82,27 +82,30 @@ fun parseProcessCommandLine(commandLine: String): ParsedStartupScript {
     return parseArgumentTokens(tokens.drop(1))
 }
 
+/** Splits at spaces outside quotes and drops the quotes, also those around only a value. */
 fun tokenizeStartupString(input: String): List<String> {
     val result = mutableListOf<String>()
-    var i = 0
-    val n = input.length
-    while (i < n) {
-        while (i < n && input[i].isWhitespace()) i++
-        if (i >= n) break
-        if (input[i] == '"') {
-            i++
-            val start = i
-            while (i < n && input[i] != '"') i++
-            val token = input.substring(start, i)
-            result.add(token)
-            if (i < n && input[i] == '"') i++
-        } else {
-            val start = i
-            while (i < n && !input[i].isWhitespace()) i++
-            val token = input.substring(start, i)
-            result.add(token)
+    val token = StringBuilder()
+    var quoted = false
+    var started = false
+    input.forEach { char ->
+        when {
+            char == '"' -> {
+                quoted = !quoted
+                started = true
+            }
+            char.isWhitespace() && !quoted -> {
+                if (started) result.add(token.toString())
+                token.clear()
+                started = false
+            }
+            else -> {
+                token.append(char)
+                started = true
+            }
         }
     }
+    if (started) result.add(token.toString())
     return result
 }
 
