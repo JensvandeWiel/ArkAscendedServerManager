@@ -61,7 +61,7 @@ val features: List<Feature> =
             "automation",
             Res.string.automation_title,
             allServers = { AutomationsPage(Scope.Manager) },
-            cluster = { _, cluster -> AutomationsPage(Scope.Cluster(cluster.id), inherited = listOf(Scope.Manager)) },
+            cluster = { _, cluster -> AutomationsPage(Scope.Cluster(cluster.id)) },
         ),
         Feature(
             "maintenance",

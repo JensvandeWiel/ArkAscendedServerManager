@@ -1,6 +1,7 @@
 package eu.wynq.arkascendedservermanager.appapi.jobs
 
 import eu.wynq.arkascendedservermanager.appapi.PowerState
+import eu.wynq.arkascendedservermanager.appapi.model.Server
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -54,9 +55,9 @@ data class Automation(
     val lastRunMillis: Long = 0,
 )
 
-/** How many backups of [scope] are kept, by what its automations ask for. */
-fun List<Automation>.backupsKept(scope: Scope): Int =
-    filter { it.scope == scope }
+/** How many backups of [server] are kept, by what the automations that reach it ask for. */
+fun List<Automation>.backupsKept(server: Server): Int =
+    filter { it.scope.includes(server) }
         .flatMap { it.steps }
         .filterIsInstance<Step.Backup>()
         .maxOfOrNull { it.kept }
@@ -75,7 +76,15 @@ interface Automations {
 
 /** Removes what belonged to a server or cluster that is gone. */
 fun Automations.deleteFor(scope: Scope) {
-    all.value.filter { it.scope == scope }.forEach { delete(it.id) }
+    all.value.forEach { automation ->
+        val group = automation.scope as? Scope.Group
+        if (automation.scope == scope) {
+            delete(automation.id)
+        } else if (scope is Scope.Server && group != null && scope.id in group.servers) {
+            val rest = group.servers - scope.id
+            if (rest.isEmpty()) delete(automation.id) else save(automation.copy(scope = Scope.Group(rest)))
+        }
+    }
 }
 
 /** A backup made by hand counts for the schedules that only back up. */

@@ -27,7 +27,24 @@ sealed interface Scope {
     data class Server(
         override val id: String,
     ) : Scope
+
+    /** Servers picked by hand, by their ids. */
+    @Serializable
+    @SerialName("group")
+    data class Group(
+        val servers: Set<String>,
+    ) : Scope {
+        override val id: String get() =
+            "group-" +
+                servers
+                    .sorted()
+                    .hashCode()
+                    .toUInt()
+                    .toString(HEX)
+    }
 }
+
+private const val HEX = 16
 
 /** One thing done to the servers of a scope. Data, so that it can be stored. */
 @Serializable
@@ -65,6 +82,13 @@ sealed interface Step {
         val kept: Int = 5,
     ) : Step
 
+    /** Puts the world of a backup back. Only for one server, which has to be stopped. */
+    @Serializable
+    @SerialName("restore")
+    data class Restore(
+        val backup: String,
+    ) : Step
+
     @Serializable
     @SerialName("wait")
     data class Wait(
@@ -84,6 +108,7 @@ enum class JobPhase {
     UPDATING,
     STARTING,
     BACKING_UP,
+    RESTORING,
     DONE,
     CANCELLED,
     FAILED,

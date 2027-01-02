@@ -43,6 +43,7 @@ import eu.wynq.arkascendedservermanager.appapi.SettingsApi
 import eu.wynq.arkascendedservermanager.appapi.access.AccessLists
 import eu.wynq.arkascendedservermanager.appapi.cluster.SharedConfiguration
 import eu.wynq.arkascendedservermanager.appapi.jobs.Automations
+import eu.wynq.arkascendedservermanager.appapi.jobs.Backups
 import eu.wynq.arkascendedservermanager.appapi.jobs.Jobs
 import eu.wynq.arkascendedservermanager.appapi.jobs.Scope
 import eu.wynq.arkascendedservermanager.appapi.jobs.copyServer
@@ -63,6 +64,7 @@ import eu.wynq.arkascendedservermanager.appcore.ServerActionPolicyImpl
 import eu.wynq.arkascendedservermanager.appcore.ServerInfoServiceImpl
 import eu.wynq.arkascendedservermanager.appcore.accessLists
 import eu.wynq.arkascendedservermanager.appcore.automations
+import eu.wynq.arkascendedservermanager.appcore.backups
 import eu.wynq.arkascendedservermanager.appcore.clustersService
 import eu.wynq.arkascendedservermanager.appcore.jobs.JobRunner
 import eu.wynq.arkascendedservermanager.appcore.jobs.JobServers
@@ -238,6 +240,7 @@ internal fun buildAppModule(
             powerCoordinator.getPowerState(it).value == PowerState.Running
         }
     }
+    single<Backups> { backups { AppBootstrap.backupDirectory() } }
     single<Jobs> {
         val servers = get<ServersService>()
         val reach = JobServers({ servers.servers.value.values }, powerCoordinator, get(), rconService)

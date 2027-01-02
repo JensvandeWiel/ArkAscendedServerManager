@@ -34,7 +34,7 @@ class SharedConfigurationImpl(
         when (scope) {
             Scope.Manager -> manager.getShared().getOrNull()
             is Scope.Cluster -> clusters.sharedSettings(scope.id)
-            is Scope.Server -> null
+            is Scope.Server, is Scope.Group -> null
         }
 
     override fun effective(server: Server): SharedSettings? =
@@ -44,14 +44,14 @@ class SharedConfigurationImpl(
         scope: Scope,
         new: SharedSettings,
     ) {
-        if (scope is Scope.Server) return
+        if (scope is Scope.Server || scope is Scope.Group) return
         val members = servers.members(scope)
         val before = members.associate { it.id to effective(it) }
         val saved =
             when (scope) {
                 Scope.Manager -> manager.saveShared(new)
                 is Scope.Cluster -> clusters.saveSharedSettings(scope.id, new)
-                is Scope.Server -> return
+                is Scope.Server, is Scope.Group -> return
             }
         saved.onSuccess {
             members.forEach { member ->
@@ -191,5 +191,6 @@ private fun ServersService.members(scope: Scope): List<Server> {
         Scope.Manager -> all.toList()
         is Scope.Cluster -> all.filter { it.cluster?.id?.toString() == scope.id }
         is Scope.Server -> all.filter { it.id.toString() == scope.id }
+        is Scope.Group -> all.filter { it.id.toString() in scope.servers }
     }
 }

@@ -49,6 +49,7 @@ import eu.wynq.arkascendedservermanager.ui.components.LocalIssues
 import eu.wynq.arkascendedservermanager.ui.components.LocalOptionSearchNavigation
 import eu.wynq.arkascendedservermanager.ui.components.OptionSearchNavigation
 import eu.wynq.arkascendedservermanager.ui.features.automation.AutomationsPage
+import eu.wynq.arkascendedservermanager.ui.features.backups.BackupList
 import eu.wynq.arkascendedservermanager.ui.features.console.ConsoleContent
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
@@ -112,6 +113,7 @@ private fun ServerTabs(
                     ServerSection.TABLES -> ServerDetailsTab.TABLES
                     ServerSection.CONFIG_FILES -> ServerDetailsTab.CONFIG_EDITOR
                     ServerSection.CONSOLE -> ServerDetailsTab.CONSOLE
+                    ServerSection.BACKUPS -> ServerDetailsTab.BACKUPS
                     ServerSection.AUTOMATION -> ServerDetailsTab.AUTOMATION
                 },
             )
@@ -204,7 +206,9 @@ private fun ServerActiveTabBody(
             when (selectedTab) {
                 ServerDetailsTab.INFO -> InfoTabContent(component)
                 ServerDetailsTab.PROFILE -> ProfileTabContent(component)
-                ServerDetailsTab.AUTOMATION -> ServerAutomationTab(loadedServer)
+                ServerDetailsTab.BACKUPS -> ServerPage { BackupList(Scope.Server(loadedServer.id.toString())) }
+                ServerDetailsTab.AUTOMATION ->
+                    ServerPage { AutomationsPage(Scope.Server(loadedServer.id.toString())) }
                 ServerDetailsTab.TABLES -> TablesTabContent(component)
                 ServerDetailsTab.CONFIG_EDITOR -> ConfigEditorTabContent(component)
                 ServerDetailsTab.CONSOLE ->
@@ -237,11 +241,8 @@ private fun ServerActiveTabBody(
 }
 
 @Composable
-private fun ServerAutomationTab(server: Server) {
+private fun ServerPage(content: @Composable () -> Unit) {
     ScrollArea(Modifier.fillMaxSize()) {
-        Column(Modifier.padding(end = Spacing.medium)) {
-            val wider = listOfNotNull(Scope.Manager, server.cluster?.let { Scope.Cluster(it.id.toString()) })
-            AutomationsPage(Scope.Server(server.id.toString()), inherited = wider)
-        }
+        Column(Modifier.padding(end = Spacing.medium)) { content() }
     }
 }

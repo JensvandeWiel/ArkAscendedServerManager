@@ -92,10 +92,25 @@
     <string name="maintenance_step_updating">Updating %1$s</string>
     <string name="maintenance_step_starting">Starting %1$s</string>
     <string name="maintenance_step_backing_up">Backing up</string>
+    <string name="maintenance_step_restoring">Restoring</string>
+    <string name="backup_server">Server</string>
+    <string name="backup_taken">Taken</string>
+    <string name="backup_size">Size</string>
+    <string name="backup_kept">Kept</string>
+    <string name="backup_before_restore">Taken before a restore</string>
+    <string name="backup_shared">From an earlier version</string>
+    <string name="backup_restore">Restore</string>
+    <string name="backup_keep">Keep</string>
+    <string name="backup_unkeep">Stop keeping</string>
+    <string name="backup_delete">Delete</string>
+    <string name="backup_delete_title">Delete this backup?</string>
+    <string name="backup_delete_message">The backup of %1$s from %2$s is gone for good.</string>
+    <string name="backup_restore_title">Restore %1$s?</string>
+    <string name="backup_restore_message">The world of %1$s is replaced by the one of %2$s. The current world is backed up first.</string>
     <string name="maintenance_step_done">Done</string>
     <string name="maintenance_step_cancelled">Cancelled</string>
     <string name="maintenance_step_failed">Stopped by a failure</string>
     <string name="maintenance_backups">Backups</string>
-    <string name="maintenance_backup_hint">A backup holds the saved worlds of the servers and the data their clusters share. Schedule one under Automation.</string>
+    <string name="maintenance_backup_hint">A backup holds a server's saved world and its cluster's transfer data. Restoring puts back the world of a stopped server. Schedule backups under Automation.</string>
     <string name="maintenance_backup_now">Back up now</string>
 </resources>

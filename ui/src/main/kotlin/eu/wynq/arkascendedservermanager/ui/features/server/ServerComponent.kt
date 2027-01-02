@@ -68,6 +68,7 @@ enum class ServerDetailsTab {
     GENERAL,
     PROFILE,
     AUTOMATION,
+    BACKUPS,
     ENVIRONMENT,
     RULES,
     PLAYER,

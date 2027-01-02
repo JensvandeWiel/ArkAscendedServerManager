@@ -6,6 +6,9 @@ import eu.wynq.arkascendedservermanager.appapi.jobs.Notification
 import eu.wynq.arkascendedservermanager.appapi.jobs.Scope
 import eu.wynq.arkascendedservermanager.appapi.jobs.Step
 import eu.wynq.arkascendedservermanager.appapi.jobs.Trigger
+import eu.wynq.arkascendedservermanager.appapi.jobs.scopeFor
+import eu.wynq.arkascendedservermanager.appapi.jobs.targets
+import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.appapi.support.isValidUrl
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
@@ -26,6 +29,8 @@ internal data class DefaultMessages(
 /** An automation while it is edited: every trigger keeps its own values while another is picked. */
 internal data class AutomationDraft(
     val name: String = "",
+    /** The ids of the servers it runs on. */
+    val servers: Set<String> = emptySet(),
     val kind: TriggerKind = TriggerKind.EVERY,
     val minutes: Int = DEFAULT_MINUTES,
     val hour: Int = DEFAULT_HOUR,
@@ -63,15 +68,19 @@ internal data class AutomationDraft(
                     TriggerKind.DAILY -> hour in 0..23 && minute in 0..59
                     TriggerKind.STATE -> states.isNotEmpty()
                 }
-            return name.isNotBlank() && does && posts && runs
+            return name.isNotBlank() && servers.isNotEmpty() && does && posts && runs
         }
 
     @OptIn(ExperimentalUuidApi::class)
     fun toAutomation(
-        scope: Scope,
+        page: Scope,
+        all: Collection<Server>,
         original: Automation?,
-    ): Automation =
-        Automation(
+    ): Automation {
+        // Servers that were not touched leave the scope as it was.
+        val scope =
+            original?.scope?.takeIf { it.targets(all) == servers } ?: scopeFor(servers, original?.scope ?: page, all)
+        return Automation(
             id = original?.id ?: Uuid.random().toString(),
             name = name.trim(),
             scope = scope,
@@ -81,13 +90,15 @@ internal data class AutomationDraft(
             enabled = original?.enabled ?: true,
             lastRunMillis = original?.lastRunMillis ?: 0,
         )
+    }
 
     companion object {
         fun of(
             automation: Automation?,
             defaults: DefaultMessages,
+            picked: Set<String>,
         ): AutomationDraft {
-            val empty = AutomationDraft(message = defaults.clock)
+            val empty = AutomationDraft(servers = picked, message = defaults.clock)
             if (automation == null) return empty
             val base =
                 empty.copy(

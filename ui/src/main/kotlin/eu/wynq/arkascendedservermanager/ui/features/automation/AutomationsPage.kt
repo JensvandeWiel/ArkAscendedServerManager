@@ -34,29 +34,33 @@ import com.rotaros.rui.components.TextScale
 import com.rotaros.rui.components.TextVariant
 import com.rotaros.rui.icons.RuiIcons
 import com.rotaros.rui.theme.ControlSize
+import eu.wynq.arkascendedservermanager.appapi.ServersService
 import eu.wynq.arkascendedservermanager.appapi.jobs.Automation
 import eu.wynq.arkascendedservermanager.appapi.jobs.Automations
 import eu.wynq.arkascendedservermanager.appapi.jobs.Scope
+import eu.wynq.arkascendedservermanager.appapi.jobs.alsoRunsOn
+import eu.wynq.arkascendedservermanager.appapi.jobs.belongsOn
+import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.ui.components.ConfirmationDialog
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 
 /**
- * The automations of [scope]. Those of the wider scopes in [inherited] run here too and are only named.
+ * The automations of the servers of [scope], to be changed here. Those set for more servers run here too and are only
+ * named.
  */
 @Composable
-internal fun AutomationsPage(
-    scope: Scope,
-    inherited: List<Scope> = emptyList(),
-) {
+internal fun AutomationsPage(scope: Scope) {
     val automations = koinInject<Automations>()
     val all by automations.all.collectAsState()
+    val known by koinInject<ServersService>().servers.collectAsState()
+    val servers = known.values.sortedBy { it.profileName.lowercase() }
     var editing by remember(scope) { mutableStateOf<Automation?>(null) }
     var creating by remember(scope) { mutableStateOf(false) }
     var deleting by remember(scope) { mutableStateOf<Automation?>(null) }
-    val own = all.filter { it.scope == scope }.sortedBy { it.name.lowercase() }
-    val wider = all.filter { it.enabled && it.scope in inherited }
+    val own = all.filter { it.belongsOn(scope, servers) }.sortedBy { it.name.lowercase() }
+    val wider = all.filter { it.enabled && it.alsoRunsOn(scope, servers) }
 
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
         Header { creating = true }
@@ -67,6 +71,7 @@ internal fun AutomationsPage(
                 own.forEachIndexed { index, automation ->
                     AutomationRow(
                         automation,
+                        servers,
                         divider = index < own.lastIndex,
                         onEnabled = { automations.save(automation.copy(enabled = it)) },
                         onEdit = { editing = automation },
@@ -85,7 +90,7 @@ internal fun AutomationsPage(
     }
 
     if (creating || editing != null) {
-        AutomationDialog(scope, editing, automations::save) {
+        AutomationDialog(scope, servers, editing, automations::save) {
             creating = false
             editing = null
         }
@@ -120,6 +125,7 @@ private fun Header(onNew: () -> Unit) {
 @Composable
 private fun AutomationRow(
     automation: Automation,
+    servers: List<Server>,
     divider: Boolean,
     onEnabled: (Boolean) -> Unit,
     onEdit: () -> Unit,
@@ -127,7 +133,7 @@ private fun AutomationRow(
 ) {
     ListItem(
         title = automation.name,
-        description = summary(automation),
+        description = summary(automation) + " - " + targetNames(automation.scope, servers),
         divider = divider,
         end = {
             Row(
