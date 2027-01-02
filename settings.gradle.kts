@@ -78,7 +78,6 @@ include("core")
 include("core-native")
 include("overseer")
 include("plugins")
-include("verification")
 include("app-api")
 include("app-core")
 
