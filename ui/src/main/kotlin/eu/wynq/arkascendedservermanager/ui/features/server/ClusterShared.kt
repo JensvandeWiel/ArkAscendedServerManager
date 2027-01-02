@@ -43,7 +43,7 @@ internal fun ClusterSharedSettings(
 ) {
     val model by component.model.subscribeAsState()
     val server = model.server
-    val shared = remember(server?.cluster) { component.clusterShared() }
+    val shared = remember(server?.cluster, component.sharedRevision) { component.clusterShared() }
     if (server == null || shared == null || shared.keys.isEmpty()) {
         content()
         return
@@ -86,10 +86,10 @@ internal fun ClusterSharedSettings(
 /** Asked before saving a server that newly differs from what its cluster shares. */
 @Composable
 internal fun SharedChangeDialog(
-    cluster: String,
+    sharedBy: String,
     names: List<String>,
     onOverride: () -> Unit,
-    onChangeCluster: () -> Unit,
+    onChangeShared: () -> Unit,
     onClose: () -> Unit,
 ) {
     val cancel = stringResource(Res.string.action_cancel)
@@ -98,12 +98,12 @@ internal fun SharedChangeDialog(
     Dialog(
         open = true,
         onClose = onClose,
-        title = stringResource(Res.string.shared_dialog_title, cluster),
+        title = stringResource(Res.string.shared_dialog_title, sharedBy),
         description = stringResource(Res.string.shared_dialog_message, names.joinToString()),
         actions = {
             Button(cancel, onClose, variant = ButtonVariant.Outline)
             Button(override, onOverride, variant = ButtonVariant.Outline)
-            Button(everywhere, onChangeCluster)
+            Button(everywhere, onChangeShared)
         },
     )
 }

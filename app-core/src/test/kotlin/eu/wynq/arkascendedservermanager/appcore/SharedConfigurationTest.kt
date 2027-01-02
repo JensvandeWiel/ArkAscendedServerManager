@@ -115,6 +115,26 @@ class SharedConfigurationTest {
     }
 
     @Test
+    fun `joining a cluster keeps what the server overrides of everyone's settings`() {
+        val own =
+            server("own").let {
+                it.copy(gameUserSettings = GameUserSettings(serverSettings = ServerSettings(xpMultiplier = 7f)))
+            }
+        val cluster = Cluster(Uuid.random(), "c")
+        val servers = ServersServiceImpl(Servers(mutableListOf(own)), DomainEventBus())
+        val clusters = ClustersServiceImpl(ClusterShared(cluster), DomainEventBus())
+        val manager = Manager()
+        manager.stored = SharedSettings(setOf(XP), server("source"))
+        val configuration = SharedConfigurationImpl(clusters, servers, unused<ServerInfoService>(), manager)
+
+        configuration.addMember(ClusterSummaryDto(cluster.id.toString(), "c"), own)
+
+        val joined = servers.servers.value.getValue(own.id)
+        assertEquals(cluster.id, joined.cluster?.id)
+        assertEquals(7f, joined.gameUserSettings.serverSettings.xpMultiplier)
+    }
+
+    @Test
     fun `fixing a port clash keeps the first server and moves the others apart`() {
         val members = listOf(server("a"), server("b"), server("c"))
         val servers = ServersServiceImpl(Servers(members.toMutableList()), DomainEventBus())

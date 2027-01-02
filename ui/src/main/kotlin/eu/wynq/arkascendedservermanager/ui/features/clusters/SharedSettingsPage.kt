@@ -85,7 +85,13 @@ internal fun SharedSettingsPage(
     var sourceId by remember(scope) { mutableStateOf(members.first().id) }
     var onlyShared by remember { mutableStateOf(false) }
     val source = members.firstOrNull { it.id == sourceId } ?: members.first()
-    val rows = remember(members, source, shared) { sharedRows(members, source, shared) }
+    val rows =
+        remember(members, source, shared) {
+            sharedRows(members, source, shared) { member ->
+                val own = member.cluster?.takeIf { scope == Scope.Manager }
+                own?.let { component.configuration.shared(Scope.Cluster(it.id.toString()))?.keys }.orEmpty()
+            }
+        }
 
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
         Text(stringResource(Res.string.shared_hint), variant = TextVariant.Muted, scale = TextScale.Sm)
@@ -132,11 +138,19 @@ private fun sharedRows(
     members: List<Server>,
     source: Server,
     shared: SharedSettings?,
+    sharedElsewhere: (Server) -> Set<String>,
 ): List<SharedRow> {
     val overrides =
         shared
-            ?.let { current -> members.flatMap { m -> overriddenSettings(m, current).map { it.settingId to m } } }
-            .orEmpty()
+            ?.let { current ->
+                members.flatMap { member ->
+                    val elsewhere = sharedElsewhere(member)
+                    overriddenSettings(member, current)
+                        .map { it.settingId }
+                        .filterNot { it in elsewhere }
+                        .map { it to member }
+                }
+            }.orEmpty()
             .groupBy({ it.first }, { it.second.profileName })
     val clusterValues = shared?.let { shareableSettings(listOf(it.template)) }.orEmpty().associateBy { it.settingId }
     val sourceValues = shareableSettings(listOf(source)).associateBy { it.settingId }

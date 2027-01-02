@@ -3,6 +3,7 @@
 package eu.wynq.arkascendedservermanager.core.db
 
 import eu.wynq.arkascendedservermanager.appapi.NewServer
+import eu.wynq.arkascendedservermanager.appapi.cluster.SharedSettings
 import eu.wynq.arkascendedservermanager.appapi.rcon.KnownPlayer
 import eu.wynq.arkascendedservermanager.core.db.models.Settings
 import eu.wynq.arkascendedservermanager.core.db.repositories.ClustersRepository
@@ -243,6 +244,16 @@ class DatabaseRepositoriesTest {
         script.mkdirs()
         assertTrue(ServersRepository.saveServer(created.copy(profileName = "Again")).isFailure)
         assertEquals("Renamed", ServersRepository.getServer(created.id).getOrThrow().profileName)
+    }
+
+    @Test
+    fun `what all servers share is stored, and saving the paths keeps it`() {
+        val shared = SharedSettings(setOf("a"), ServersRepository.createServer().getOrThrow())
+
+        SettingsRepository.saveShared(shared).getOrThrow()
+        SettingsRepository.saveSettings(Settings(dataPath = "D:\\aasm")).getOrThrow()
+
+        assertEquals(shared.keys, SettingsRepository.getShared().getOrThrow()?.keys)
     }
 
     @Test

@@ -44,6 +44,7 @@ class SharedConfigurationImpl(
         scope: Scope,
         new: SharedSettings,
     ) {
+        if (scope is Scope.Server) return
         val members = servers.members(scope)
         val before = members.associate { it.id to effective(it) }
         val saved =
@@ -75,7 +76,8 @@ class SharedConfigurationImpl(
         val found = clusters.findCluster(cluster.id) ?: return
         val joined = server.copy(cluster = found).withoutOwnCluster()
         // A new member takes what the cluster shares.
-        servers.move(effective(joined)?.let { applyShared(joined, it) } ?: joined, clusters)
+        val own = shared(Scope.Cluster(cluster.id))
+        servers.move(own?.let { applyShared(joined, it) } ?: joined, clusters)
     }
 
     override fun removeMember(server: Server) {

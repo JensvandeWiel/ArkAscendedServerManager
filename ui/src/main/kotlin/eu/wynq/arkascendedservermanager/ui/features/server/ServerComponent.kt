@@ -2,6 +2,9 @@
 
 package eu.wynq.arkascendedservermanager.ui.features.server
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import arkascendedservermanager.ui.generated.resources.Res
 import arkascendedservermanager.ui.generated.resources.console_failed
 import arkascendedservermanager.ui.generated.resources.console_partly_failed
@@ -195,14 +198,31 @@ class ServerComponent(
         return newOverrides(saved, edited, shared)
     }
 
-    /** Saves, and makes the edited values of [changes] the shared ones: the cluster's, or else everyone's. */
-    fun saveForCluster(changes: List<ServerChange>) {
+    /** Bumped when a shared value changes, so that the marks are read again. */
+    var sharedRevision by mutableStateOf(0)
+        private set
+
+    /** The scope whose shared value [change] differs from: the cluster where it shares the setting. */
+    fun sharedBy(change: ServerChange): Scope {
+        val cluster =
+            _model.value.server
+                ?.cluster
+                ?.let { Scope.Cluster(it.id.toString()) }
+        val clusterShares = cluster != null && change.settingId in sharedConfiguration.shared(cluster)?.keys.orEmpty()
+        return if (cluster != null && clusterShares) cluster else Scope.Manager
+    }
+
+    /** Saves, and makes the edited values of [changes] the shared ones, each where it is shared. */
+    fun saveShared(changes: List<ServerChange>) {
         val edited = _model.value.server ?: return
+        val targets = changes.groupBy(::sharedBy)
         saveServer()
         if (_model.value.isDirty()) return
-        val scope = edited.cluster?.let { Scope.Cluster(it.id.toString()) } ?: Scope.Manager
-        val ids = changes.map { it.settingId }.toSet()
-        sharedConfiguration.share(scope, shareFrom(sharedConfiguration.shared(scope), edited, ids))
+        targets.forEach { (scope, owned) ->
+            val ids = owned.map { it.settingId }.toSet()
+            sharedConfiguration.share(scope, shareFrom(sharedConfiguration.shared(scope), edited, ids))
+        }
+        sharedRevision++
     }
 
     fun updateServerCluster(selected: ClusterSummaryDto?) {

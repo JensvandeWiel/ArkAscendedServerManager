@@ -78,7 +78,7 @@
     <string name="access_excluded">Excluded here</string>
     <string name="access_empty">No players yet</string>
     <string name="whitelist_only_label">Whitelist only</string>
-    <string name="whitelist_only_hint">Only players on the whitelist may join. Add players on the Players page first, or nobody gets in.</string>
+    <string name="whitelist_only_hint">Only players on the whitelist may join. Add players under All servers, Players and access, first, or nobody gets in.</string>
     <string name="cluster_page_chat">Chat</string>
     <string name="cluster_page_maintenance">Maintenance</string>
     <string name="maintenance_rolling">Rolling restart</string>

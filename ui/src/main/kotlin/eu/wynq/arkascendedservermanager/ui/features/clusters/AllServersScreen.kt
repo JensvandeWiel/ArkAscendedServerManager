@@ -32,7 +32,7 @@ fun AllServersScreen(component: ClustersComponent) {
     val page = model.page.takeIf { it.allServers != null } ?: shown.first()
 
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
-        PageHeader(stringResource(Res.string.page_all_servers)) {}
+        PageHeader(stringResource(Res.string.page_all_servers))
         Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(Spacing.large)) {
             SidePanel(NAV_WIDTH) {
                 TabList(
