@@ -45,6 +45,7 @@ import eu.wynq.arkascendedservermanager.ui.components.ConfirmationDialog
 import eu.wynq.arkascendedservermanager.ui.components.LocalContentToEdge
 import eu.wynq.arkascendedservermanager.ui.components.LocalOptionSearchNavigation
 import eu.wynq.arkascendedservermanager.ui.components.OptionSearchNavigation
+import eu.wynq.arkascendedservermanager.ui.features.console.ConsoleContent
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
@@ -108,6 +109,7 @@ private fun ServerTabs(
                     ServerSection.SETTINGS -> settingsTab
                     ServerSection.TABLES -> ServerDetailsTab.TABLES
                     ServerSection.CONFIG_FILES -> ServerDetailsTab.CONFIG_EDITOR
+                    ServerSection.CONSOLE -> ServerDetailsTab.CONSOLE
                 },
             )
         },
@@ -131,8 +133,9 @@ private fun ServerBody(
         if (selectedTab.section == ServerSection.SETTINGS) {
             SettingsNav(selectedTab, component::selectTab, onSearch)
         }
-        // Tables brings its own side list, which has to reach the tab line.
-        val top = if (selectedTab.section == ServerSection.TABLES) 0.dp else Spacing.medium
+        // Tables and the console bring their own side list, which has to reach the tab line.
+        val ownList = selectedTab.section == ServerSection.TABLES || selectedTab.section == ServerSection.CONSOLE
+        val top = if (ownList) 0.dp else Spacing.medium
         Column(
             modifier =
                 Modifier
@@ -196,6 +199,14 @@ private fun ServerActiveTabBody(
                 ServerDetailsTab.PROFILE -> ProfileTabContent(component)
                 ServerDetailsTab.TABLES -> TablesTabContent(component)
                 ServerDetailsTab.CONFIG_EDITOR -> ConfigEditorTabContent(component)
+                ServerDetailsTab.CONSOLE ->
+                    ConsoleContent(
+                        component.console,
+                        rconEnabled = loadedServer.settings.administration.rconEnabled,
+                        metrics = remember(loadedServer) { component.metrics(loadedServer) },
+                        slots = loadedServer.settings.administration.slots,
+                        onOpenSettings = component::selectGeneralTab,
+                    )
                 else ->
                     CategoryContent(
                         component,

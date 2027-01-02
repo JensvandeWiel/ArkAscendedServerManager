@@ -7,6 +7,7 @@ import eu.wynq.arkascendedservermanager.core.support.LoggerConfigurator
 import eu.wynq.arkascendedservermanager.core.support.PathHelper
 import eu.wynq.arkascendedservermanager.core.support.SteamCMDHelper
 import java.io.File
+import java.nio.file.Path
 
 /**
  * Headless application bootstrap used by desktop UI (and future daemon/CLI).
@@ -20,6 +21,8 @@ object AppBootstrap {
     fun shutdown() {
         AppHttpClient.close()
     }
+
+    fun chatLogDirectory(): Path = Path.of(PathHelper.getAppPath(), "chat")
 
     /** False on a first start, before [migrateDatabase] has run. H2 adds the extension itself. */
     fun databaseExists(): Boolean = File("${PathHelper.getDbFilePath()}.mv.db").exists()

@@ -28,6 +28,13 @@ import eu.wynq.arkascendedservermanager.appapi.ini.Game
 import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings
 import eu.wynq.arkascendedservermanager.appapi.ini.tables.ClassMultiplier
 import eu.wynq.arkascendedservermanager.appapi.model.Server
+import eu.wynq.arkascendedservermanager.appapi.rcon.ChatLog
+import eu.wynq.arkascendedservermanager.appapi.rcon.ChatMessage
+import eu.wynq.arkascendedservermanager.appapi.rcon.DinoSpec
+import eu.wynq.arkascendedservermanager.appapi.rcon.KnownPlayer
+import eu.wynq.arkascendedservermanager.appapi.rcon.OnlinePlayer
+import eu.wynq.arkascendedservermanager.appapi.rcon.PlayerDirectory
+import eu.wynq.arkascendedservermanager.appapi.rcon.RconService
 import eu.wynq.arkascendedservermanager.appapi.server.Settings
 import eu.wynq.arkascendedservermanager.appapi.support.ConfigCodec
 import eu.wynq.arkascendedservermanager.appcore.ResourceCatalogApi
@@ -35,6 +42,7 @@ import eu.wynq.arkascendedservermanager.appcore.ResourceServerConfigUiService
 import eu.wynq.arkascendedservermanager.appcore.ServerActionPolicyImpl
 import eu.wynq.arkascendedservermanager.ui.features.clusters.ClustersComponent
 import eu.wynq.arkascendedservermanager.ui.features.clusters.ClustersScreen
+import eu.wynq.arkascendedservermanager.ui.features.console.ConsoleTab
 import eu.wynq.arkascendedservermanager.ui.features.copy.CopySettingsDialog
 import eu.wynq.arkascendedservermanager.ui.features.onboarding.Onboarding
 import eu.wynq.arkascendedservermanager.ui.features.onboarding.OnboardingDialog
@@ -132,6 +140,7 @@ class ScreenshotTest {
                 component.selectTab(tab)
                 shot(output, "server-${tab.name.lowercase()}") { ServerScreen(component) }
             }
+            shootConsole(output, component)
         } finally {
             stopKoin()
         }
@@ -290,6 +299,19 @@ class ScreenshotTest {
         )
     }
 
+    private fun shootConsole(
+        output: File,
+        component: ServerComponent,
+    ) {
+        component.selectTab(ServerDetailsTab.CONSOLE)
+        component.console.dino.value =
+            DinoSpec(blueprint = "/Game/PrimalEarth/Dinos/Raptor/Raptor_Character_BP.Raptor_Character_BP")
+        ConsoleTab.entries.forEach { tab ->
+            component.console.selectTab(tab)
+            shot(output, "console-${tab.name.lowercase()}") { ServerScreen(component) }
+        }
+    }
+
     private fun fakeModule(server: Server) =
         module {
             single { CoroutineScope(SupervisorJob() + Dispatchers.Default) }
@@ -303,6 +325,9 @@ class ScreenshotTest {
             single<LogTailPort> { FakeLogs() }
             single<MetricsCoordinator> { FakeMetrics() }
             single<CatalogApi> { ResourceCatalogApi() }
+            single<RconService> { FakeRcon() }
+            single<PlayerDirectory> { FakePlayers() }
+            single<ChatLog> { FakeChat() }
             single<ServerConfigUiService> { ResourceServerConfigUiService }
         }
 
@@ -369,6 +394,57 @@ class ScreenshotTest {
         override fun importServer(path: String) = Result.success(server)
 
         override fun cloneServer(server: Server) = Result.success(server)
+    }
+
+    private class FakeRcon : RconService {
+        override suspend fun execute(
+            server: Server,
+            command: String,
+        ) = Result.success(
+            "0. Helena, 0002a1b2c3d4e5f60718293a4b5c6d7e\n1. Rockwell, 0002ffeeddccbbaa99887766554433221",
+        )
+
+        override fun disconnect(serverId: Uuid) = Unit
+
+        override fun shutdown() = Unit
+    }
+
+    private class FakePlayers : PlayerDirectory {
+        override val players =
+            MutableStateFlow(
+                listOf(
+                    KnownPlayer("0002a1b2c3d4e5f60718293a4b5c6d7e", "Helena", playerId = 915874562),
+                    KnownPlayer("00021111222233334444555566667777", "Nerva", banned = true),
+                ),
+            )
+
+        override fun seen(online: List<OnlinePlayer>) = Unit
+
+        override fun setPlayerId(
+            eosId: String,
+            playerId: Long?,
+        ) = Unit
+
+        override fun setBanned(
+            eosId: String,
+            name: String,
+            banned: Boolean,
+        ) = Unit
+    }
+
+    private class FakeChat : ChatLog {
+        override fun messages(serverId: Uuid) =
+            MutableStateFlow(
+                listOf(
+                    ChatMessage(0, "Helena (Human): anyone at the red obelisk?"),
+                    ChatMessage(0, "Rockwell (Rocky): on my way"),
+                    ChatMessage(0, "SERVER: Restart in 10 minutes"),
+                ),
+            )
+
+        override fun clear(serverId: Uuid) = Unit
+
+        override fun shutdown() = Unit
     }
 
     private class FakeClusters : ClustersApi {

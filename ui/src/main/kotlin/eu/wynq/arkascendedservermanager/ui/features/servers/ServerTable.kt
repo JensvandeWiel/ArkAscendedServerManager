@@ -45,7 +45,6 @@ import com.rotaros.rui.components.ButtonVariant
 import com.rotaros.rui.components.DataTable
 import com.rotaros.rui.components.IconButton
 import com.rotaros.rui.components.Menu
-import com.rotaros.rui.components.Message
 import com.rotaros.rui.components.TableMobile
 import com.rotaros.rui.components.Text
 import com.rotaros.rui.components.TextScale
@@ -57,8 +56,9 @@ import eu.wynq.arkascendedservermanager.appapi.InstallProgressSnapshot
 import eu.wynq.arkascendedservermanager.appapi.MetricsSample
 import eu.wynq.arkascendedservermanager.appapi.PowerState
 import eu.wynq.arkascendedservermanager.appapi.model.Server
-import eu.wynq.arkascendedservermanager.ui.features.server.RestartPendingMessage
+import eu.wynq.arkascendedservermanager.ui.components.WarningMark
 import eu.wynq.arkascendedservermanager.ui.features.server.pendingRestartCount
+import eu.wynq.arkascendedservermanager.ui.features.server.restartPendingText
 import eu.wynq.arkascendedservermanager.ui.helpers.formatGigabytes
 import eu.wynq.arkascendedservermanager.ui.helpers.getPowerStateLabel
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
@@ -111,7 +111,8 @@ internal fun ServerTable(
         filterRow = false,
         onRowClick = { component.onServerClicked(it.server) },
         mobile = TableMobile.Scroll,
-        rowTone = { if (it.pendingRestart > 0) Tone.Warning else it.powerState.tone },
+        // Warnings have a mark of their own in their column, so the row only says what the server does.
+        rowTone = { it.powerState.tone },
     )
 }
 
@@ -235,18 +236,24 @@ private fun StateCell(row: ServerTableRow) {
         row.installStatus !is InstallProgressSnapshot.Idle &&
             row.installStatus !is InstallProgressSnapshot.Done &&
             row.installStatus !is InstallProgressSnapshot.Failed
-    Column {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(Spacing.extraSmall),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         Text(
             if (installing) installingLabel(row.installStatus) else getPowerStateLabel(row.powerState),
             scale = TextScale.Sm,
         )
-        RestartPendingMessage(row.pendingRestart)
+        if (row.pendingRestart > 0) WarningMark(restartPendingText(row.pendingRestart))
     }
 }
 
 @Composable
 private fun VersionCell(status: ServerStatus?) {
-    Column {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(Spacing.extraSmall),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         when {
             status == null -> Unit
             !status.isInstalled ->
@@ -255,7 +262,7 @@ private fun VersionCell(status: ServerStatus?) {
                 status.version?.let {
                     Text(stringResource(Res.string.server_details_version_value_format, it), scale = TextScale.Sm)
                 }
-                if (status.hasUpdate) Message(stringResource(Res.string.servers_update), tone = Tone.Warning)
+                if (status.hasUpdate) WarningMark(stringResource(Res.string.servers_update))
             }
         }
     }

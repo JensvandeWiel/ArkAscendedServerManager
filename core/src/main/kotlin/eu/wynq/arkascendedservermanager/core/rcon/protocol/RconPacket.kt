@@ -37,9 +37,12 @@ data class SourceRconPacket(
         const val MIN_PACKET_SIZE = 10
         const val MAX_PACKET_SIZE = 4096
 
+        // ARK answers a long list in one packet, past the size the protocol allows a request.
+        const val MAX_RESPONSE_SIZE = 1 shl 20
+
         fun readFrom(input: InputStream): SourceRconPacket? {
             val packetSize = readInt32LEOrNull(input) ?: return null
-            require(packetSize in MIN_PACKET_SIZE..MAX_PACKET_SIZE) {
+            require(packetSize in MIN_PACKET_SIZE..MAX_RESPONSE_SIZE) {
                 "Invalid RCON packet size: $packetSize"
             }
 

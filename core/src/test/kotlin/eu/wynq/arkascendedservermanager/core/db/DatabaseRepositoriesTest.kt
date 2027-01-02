@@ -3,8 +3,10 @@
 package eu.wynq.arkascendedservermanager.core.db
 
 import eu.wynq.arkascendedservermanager.appapi.NewServer
+import eu.wynq.arkascendedservermanager.appapi.rcon.KnownPlayer
 import eu.wynq.arkascendedservermanager.core.db.models.Settings
 import eu.wynq.arkascendedservermanager.core.db.repositories.ClustersRepository
+import eu.wynq.arkascendedservermanager.core.db.repositories.PlayersRepository
 import eu.wynq.arkascendedservermanager.core.db.repositories.ServersRepository
 import eu.wynq.arkascendedservermanager.core.db.repositories.SettingsRepository
 import eu.wynq.arkascendedservermanager.core.files.getGusFromInstall
@@ -47,6 +49,18 @@ class DatabaseRepositoriesTest {
     fun tearDown() {
         TransactionManager.closeAndUnregister(db)
         tempDir.toFile().deleteRecursively()
+    }
+
+    @Test
+    fun `players repository keeps what is known and updates it`() {
+        val player = KnownPlayer("0002a1b2", "Helena", playerId = 42)
+        PlayersRepository.save(listOf(player)).getOrThrow()
+        PlayersRepository.save(listOf(player.copy(banned = true, lastSeenMillis = 5))).getOrThrow()
+
+        assertEquals(
+            listOf(player.copy(banned = true, lastSeenMillis = 5)),
+            PlayersRepository.getPlayers().getOrThrow(),
+        )
     }
 
     @Test

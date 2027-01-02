@@ -1,6 +1,6 @@
 {
   "source": "Item_IDs/Resources + legacy game data",
-  "generatedAt": "2026-10-24",
+  "generatedAt": "2027-01-02",
   "count": 135,
   "entries": [
     {
@@ -12,7 +12,8 @@
       "asa": "unknown",
       "aliases": [
         "Absorbent Substrate"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_SubstrateAbsorbent.PrimalItemResource_SubstrateAbsorbent"
     },
     {
       "name": "Achatina Paste",
@@ -23,7 +24,8 @@
       "asa": "unknown",
       "aliases": [
         "Achatina Paste"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Achatina/PrimalItemResource_SnailPaste.PrimalItemResource_SnailPaste"
     },
     {
       "name": "Aggeravic Mushroom",
@@ -34,7 +36,8 @@
       "asa": "unknown",
       "aliases": [
         "Aggeravic Mushroom"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/CoreBlueprints/Items/Consumables/PrimalItemResource_CommonMushroom.PrimalItemResource_CommonMushroom"
     },
     {
       "name": "Allosaurus Brain",
@@ -45,7 +48,8 @@
       "asa": "unknown",
       "aliases": [
         "Allosaurus Brain"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_ApexDrop_Allo.PrimalItemResource_ApexDrop_Allo"
     },
     {
       "name": "Alpha Basilisk Fang",
@@ -56,7 +60,8 @@
       "asa": "unknown",
       "aliases": [
         "Alpha Basilisk Fang"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/CoreBlueprints/Resources/PrimalItemResource_ApexDrop_Basilisk_Alpha.PrimalItemResource_ApexDrop_Basilisk_Alpha"
     },
     {
       "name": "Alpha Carnotaurus Arm",
@@ -67,7 +72,8 @@
       "asa": "unknown",
       "aliases": [
         "Alpha Carnotaurus Arm"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_ApexDrop_AlphaCarno.PrimalItemResource_ApexDrop_AlphaCarno"
     },
     {
       "name": "Alpha Crystal Talon",
@@ -78,7 +84,8 @@
       "asa": "unknown",
       "aliases": [
         "Alpha Crystal Talon"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/CrystalWyvern/Mega/PrimalItemResource_ApexDrop_AlphaCrystalWyvern.PrimalItemResource_ApexDrop_AlphaCrystalWyvern"
     },
     {
       "name": "Alpha Karkinos Claw",
@@ -89,7 +96,8 @@
       "asa": "unknown",
       "aliases": [
         "Alpha Karkinos Claw"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/CoreBlueprints/Resources/PrimalItemResource_ApexDrop_CrabClaw.PrimalItemResource_ApexDrop_CrabClaw"
     },
     {
       "name": "Alpha Leedsichthys Blubber",
@@ -100,7 +108,8 @@
       "asa": "unknown",
       "aliases": [
         "Alpha Leedsichthys Blubber"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_ApexDrop_AlphaLeeds.PrimalItemResource_ApexDrop_AlphaLeeds"
     },
     {
       "name": "Alpha Megalodon Fin",
@@ -111,7 +120,8 @@
       "asa": "unknown",
       "aliases": [
         "Alpha Megalodon Fin"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_ApexDrop_AlphaMegalodon.PrimalItemResource_ApexDrop_AlphaMegalodon"
     },
     {
       "name": "Alpha Mosasaur Tooth",
@@ -122,7 +132,8 @@
       "asa": "unknown",
       "aliases": [
         "Alpha Mosasaur Tooth"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_ApexDrop_AlphaMosasaur.PrimalItemResource_ApexDrop_AlphaMosasaur"
     },
     {
       "name": "Alpha Raptor Claw",
@@ -133,7 +144,8 @@
       "asa": "unknown",
       "aliases": [
         "Alpha Raptor Claw"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_ApexDrop_AlphaRaptor.PrimalItemResource_ApexDrop_AlphaRaptor"
     },
     {
       "name": "Alpha Reaper King Barb",
@@ -144,7 +156,8 @@
       "asa": "unknown",
       "aliases": [
         "Alpha Reaper King Barb"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/CoreBlueprints/Resources/PrimalItemResource_ApexDrop_ReaperBarb.PrimalItemResource_ApexDrop_ReaperBarb"
     },
     {
       "name": "Alpha Tusoteuthis Eye",
@@ -155,7 +168,8 @@
       "asa": "unknown",
       "aliases": [
         "Alpha Tusoteuthis Eye"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_ApexDrop_AlphaTuso.PrimalItemResource_ApexDrop_AlphaTuso"
     },
     {
       "name": "Alpha Tyrannosaur Tooth",
@@ -166,7 +180,8 @@
       "asa": "unknown",
       "aliases": [
         "Alpha Tyrannosaur Tooth"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_ApexDrop_AlphaRex.PrimalItemResource_ApexDrop_AlphaRex"
     },
     {
       "name": "Alpha Water Talon",
@@ -177,7 +192,8 @@
       "asa": "unknown",
       "aliases": [
         "Alpha Water Talon"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/CoreBlueprints/Resources/PrimalItemResource_ApexDrop_AlphaWaterWyvern.PrimalItemResource_ApexDrop_AlphaWaterWyvern"
     },
     {
       "name": "Ambergris",
@@ -188,7 +204,8 @@
       "asa": "unknown",
       "aliases": [
         "Ambergris"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/SpaceWhale/PrimalItemResource_Ambergris.PrimalItemResource_Ambergris"
     },
     {
       "name": "Ammonite Bile",
@@ -199,7 +216,8 @@
       "asa": "unknown",
       "aliases": [
         "Ammonite Bile"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_AmmoniteBlood.PrimalItemResource_AmmoniteBlood"
     },
     {
       "name": "AnglerGel",
@@ -211,7 +229,8 @@
       "aliases": [
         "Angler Gel",
         "AnglerGel"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_AnglerGel.PrimalItemResource_AnglerGel"
     },
     {
       "name": "Argentavis Talon",
@@ -222,7 +241,8 @@
       "asa": "unknown",
       "aliases": [
         "Argentavis Talon"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_ApexDrop_Argentavis.PrimalItemResource_ApexDrop_Argentavis"
     },
     {
       "name": "Basilisk Scale",
@@ -233,7 +253,8 @@
       "asa": "unknown",
       "aliases": [
         "Basilisk Scale"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/CoreBlueprints/Resources/PrimalItemResource_ApexDrop_Basilisk.PrimalItemResource_ApexDrop_Basilisk"
     },
     {
       "name": "Basilosaurus Blubber",
@@ -244,7 +265,8 @@
       "asa": "unknown",
       "aliases": [
         "Basilosaurus Blubber"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_ApexDrop_Basilo.PrimalItemResource_ApexDrop_Basilo"
     },
     {
       "name": "Beer Liquid",
@@ -255,7 +277,8 @@
       "asa": "unknown",
       "aliases": [
         "Beer Liquid"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Beer.PrimalItemResource_Beer"
     },
     {
       "name": "Birthday Candle",
@@ -266,7 +289,8 @@
       "asa": "unknown",
       "aliases": [
         "Birthday Candle"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_BirthdayCandle.PrimalItemResource_BirthdayCandle"
     },
     {
       "name": "Black Pearl",
@@ -277,7 +301,8 @@
       "asa": "unknown",
       "aliases": [
         "Black Pearl"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_BlackPearl.PrimalItemResource_BlackPearl"
     },
     {
       "name": "Blood Pack",
@@ -288,7 +313,8 @@
       "asa": "unknown",
       "aliases": [
         "Blood Pack"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Items/Consumables/PrimalItemConsumable_BloodPack.PrimalItemConsumable_BloodPack"
     },
     {
       "name": "Blue Crystalized Sap",
@@ -299,7 +325,8 @@
       "asa": "unknown",
       "aliases": [
         "Blue Crystalized Sap"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/CoreBlueprints/Resources/PrimalItemResource_BlueSap.PrimalItemResource_BlueSap"
     },
     {
       "name": "Blue Gem",
@@ -310,7 +337,8 @@
       "asa": "unknown",
       "aliases": [
         "Blue Gem"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/CoreBlueprints/Resources/PrimalItemResource_Gem_BioLum.PrimalItemResource_Gem_BioLum"
     },
     {
       "name": "Cake Slice",
@@ -321,7 +349,8 @@
       "asa": "unknown",
       "aliases": [
         "Cake Slice"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_CakeSlice.PrimalItemResource_CakeSlice"
     },
     {
       "name": "Cementing Paste",
@@ -332,7 +361,8 @@
       "asa": "unknown",
       "aliases": [
         "Cementing Paste"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_ChitinPaste.PrimalItemResource_ChitinPaste"
     },
     {
       "name": "Cerato Venom Spine",
@@ -343,7 +373,8 @@
       "asa": "unknown",
       "aliases": [
         "Cerato Venom Spine"
-      ]
+      ],
+      "blueprint": "/Game/ASA/Dinos/Ceratosaurus/Dinos/PrimalItemResource_ApexDrop_Cerato_ASA.PrimalItemResource_ApexDrop_Cerato_ASA"
     },
     {
       "name": "Charcoal",
@@ -354,7 +385,8 @@
       "asa": "unknown",
       "aliases": [
         "Charcoal"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Charcoal.PrimalItemResource_Charcoal"
     },
     {
       "name": "Charge Battery",
@@ -365,7 +397,8 @@
       "asa": "unknown",
       "aliases": [
         "Charge Battery"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/WeaponGlowStickCharge/PrimalItem_ChargeBattery.PrimalItem_ChargeBattery"
     },
     {
       "name": "Chitin",
@@ -376,7 +409,8 @@
       "asa": "unknown",
       "aliases": [
         "Chitin"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Chitin.PrimalItemResource_Chitin"
     },
     {
       "name": "Chitin or Keratin",
@@ -387,7 +421,8 @@
       "asa": "unknown",
       "aliases": [
         "Chitin or Keratin"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_ChitinOrKeratin.PrimalItemResource_ChitinOrKeratin"
     },
     {
       "name": "Clay",
@@ -398,7 +433,8 @@
       "asa": "unknown",
       "aliases": [
         "Clay"
-      ]
+      ],
+      "blueprint": "/Game/ScorchedEarth/CoreBlueprints/Resources/PrimalItemResource_Clay.PrimalItemResource_Clay"
     },
     {
       "name": "Coal",
@@ -409,7 +445,8 @@
       "asa": "unknown",
       "aliases": [
         "Coal"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Coal.PrimalItemResource_Coal"
     },
     {
       "name": "Condensed Gas",
@@ -420,7 +457,8 @@
       "asa": "unknown",
       "aliases": [
         "Condensed Gas"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/CoreBlueprints/Resources/PrimalItemResource_CondensedGas.PrimalItemResource_CondensedGas"
     },
     {
       "name": "Congealed Gas Ball",
@@ -431,7 +469,8 @@
       "asa": "unknown",
       "aliases": [
         "Congealed Gas Ball"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/CoreBlueprints/Resources/PrimalItemResource_Gas.PrimalItemResource_Gas"
     },
     {
       "name": "Corrupt Heart",
@@ -442,7 +481,8 @@
       "asa": "unknown",
       "aliases": [
         "Corrupt Heart"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/CoreBlueprints/Resources/PrimalItemResource_RareDrop_CorruptHeart.PrimalItemResource_RareDrop_CorruptHeart"
     },
     {
       "name": "Corrupted Nodule",
@@ -453,7 +493,8 @@
       "asa": "unknown",
       "aliases": [
         "Corrupted Nodule"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/CoreBlueprints/Resources/PrimalItemResource_CorruptedPolymer.PrimalItemResource_CorruptedPolymer"
     },
     {
       "name": "Corrupted Wood",
@@ -464,7 +505,8 @@
       "asa": "unknown",
       "aliases": [
         "Corrupted Wood"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/CoreBlueprints/Resources/PrimalItemResource_CorruptedWood.PrimalItemResource_CorruptedWood"
     },
     {
       "name": "Crafted Element Dust",
@@ -476,7 +518,8 @@
       "aliases": [
         "Crafted Element Dust",
         "Crafted Element Dust (Element Shard)"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/CoreBlueprints/Resources/PrimalItemResource_ElementDustFromShards.PrimalItemResource_ElementDustFromShards"
     },
     {
       "name": "Crafted Element Dust (Element)",
@@ -498,7 +541,8 @@
       "asa": "unknown",
       "aliases": [
         "Crystal"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Crystal.PrimalItemResource_Crystal"
     },
     {
       "name": "Crystal Talon",
@@ -509,7 +553,8 @@
       "asa": "unknown",
       "aliases": [
         "Crystal Talon"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/CrystalWyvern/PrimalItemResource_ApexDrop_CrystalWyvern.PrimalItemResource_ApexDrop_CrystalWyvern"
     },
     {
       "name": "Deathworm Horn",
@@ -520,7 +565,8 @@
       "asa": "unknown",
       "aliases": [
         "Deathworm Horn"
-      ]
+      ],
+      "blueprint": "/Game/ScorchedEarth/Dinos/Deathworm/PrimalItemResource_KeratinSpike.PrimalItemResource_KeratinSpike"
     },
     {
       "name": "Dermis",
@@ -531,7 +577,8 @@
       "asa": "unknown",
       "aliases": [
         "Dermis"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/CoreBlueprints/Items/PrimalItem_TaxidermyDermis.PrimalItem_TaxidermyDermis"
     },
     {
       "name": "Dinosaur Bone",
@@ -542,7 +589,8 @@
       "asa": "unknown",
       "aliases": [
         "Dinosaur Bone"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_ARKBone.PrimalItemResource_ARKBone"
     },
     {
       "name": "Electronics",
@@ -553,7 +601,8 @@
       "asa": "unknown",
       "aliases": [
         "Electronics"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Electronics.PrimalItemResource_Electronics"
     },
     {
       "name": "Element",
@@ -564,7 +613,8 @@
       "asa": "unknown",
       "aliases": [
         "Element"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Element.PrimalItemResource_Element"
     },
     {
       "name": "Element (Crafted)",
@@ -586,7 +636,8 @@
       "asa": "unknown",
       "aliases": [
         "Element Dust"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/CoreBlueprints/Resources/PrimalItemResource_ElementDust.PrimalItemResource_ElementDust"
     },
     {
       "name": "Element Ore",
@@ -597,7 +648,8 @@
       "asa": "unknown",
       "aliases": [
         "Element Ore"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/CoreBlueprints/Resources/PrimalItemResource_ElementOre.PrimalItemResource_ElementOre"
     },
     {
       "name": "Element Shard",
@@ -608,7 +660,8 @@
       "asa": "unknown",
       "aliases": [
         "Element Shard"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_ElementShard.PrimalItemResource_ElementShard"
     },
     {
       "name": "Fertilizer",
@@ -619,7 +672,8 @@
       "asa": "unknown",
       "aliases": [
         "Fertilizer"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Items/Consumables/PrimalItemConsumable_Fertilizer_Compost.PrimalItemConsumable_Fertilizer_Compost"
     },
     {
       "name": "Fiber",
@@ -630,7 +684,8 @@
       "asa": "unknown",
       "aliases": [
         "Fiber"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Fibers.PrimalItemResource_Fibers"
     },
     {
       "name": "Fire Talon",
@@ -641,7 +696,8 @@
       "asa": "unknown",
       "aliases": [
         "Fire Talon"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_ApexDrop_FireWyvern.PrimalItemResource_ApexDrop_FireWyvern"
     },
     {
       "name": "Flint",
@@ -652,7 +708,8 @@
       "asa": "unknown",
       "aliases": [
         "Flint"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Flint.PrimalItemResource_Flint"
     },
     {
       "name": "Fragmented Green Gem",
@@ -663,7 +720,8 @@
       "asa": "unknown",
       "aliases": [
         "Fragmented Green Gem"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/CoreBlueprints/Resources/PrimalItemResource_FracturedGem.PrimalItemResource_FracturedGem"
     },
     {
       "name": "Fungal Wood",
@@ -674,7 +732,8 @@
       "asa": "unknown",
       "aliases": [
         "Fungal Wood"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/CoreBlueprints/Resources/PrimalItemResource_FungalWood.PrimalItemResource_FungalWood"
     },
     {
       "name": "Gasbags bladder",
@@ -685,7 +744,8 @@
       "asa": "unknown",
       "aliases": [
         "Gasbags bladder"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/CoreBlueprints/Resources/PrimalItemResource_ApexDrop_GasBag.PrimalItemResource_ApexDrop_GasBag"
     },
     {
       "name": "Gasoline",
@@ -696,7 +756,8 @@
       "asa": "unknown",
       "aliases": [
         "Gasoline"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Gasoline.PrimalItemResource_Gasoline"
     },
     {
       "name": "Gasoline (Gas-Crafted)",
@@ -718,7 +779,8 @@
       "asa": "unknown",
       "aliases": [
         "Giganotosaurus Heart"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_ApexDrop_Giga.PrimalItemResource_ApexDrop_Giga"
     },
     {
       "name": "Golden Nugget",
@@ -729,7 +791,8 @@
       "asa": "unknown",
       "aliases": [
         "Golden Nugget"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Missions/Retrieve/RetrieveItems/GoldenNugget/PrimalItemResource_GoldenNugget.PrimalItemResource_GoldenNugget"
     },
     {
       "name": "Golden Striped Megalodon Tooth",
@@ -740,7 +803,8 @@
       "asa": "unknown",
       "aliases": [
         "Golden Striped Megalodon Tooth"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Missions/Retrieve/RetrieveItems/MegTeeth/PrimalItemResource_RetrieveMegTooth.PrimalItemResource_RetrieveMegTooth"
     },
     {
       "name": "Green Gem",
@@ -751,7 +815,8 @@
       "asa": "unknown",
       "aliases": [
         "Green Gem"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/CoreBlueprints/Resources/PrimalItemResource_Gem_Fertile.PrimalItemResource_Gem_Fertile"
     },
     {
       "name": "Gunpowder",
@@ -762,7 +827,8 @@
       "asa": "unknown",
       "aliases": [
         "Gunpowder"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Gunpowder.PrimalItemResource_Gunpowder"
     },
     {
       "name": "Hide",
@@ -773,7 +839,8 @@
       "asa": "unknown",
       "aliases": [
         "Hide"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Hide.PrimalItemResource_Hide"
     },
     {
       "name": "High Quality Pollen",
@@ -784,7 +851,8 @@
       "asa": "unknown",
       "aliases": [
         "High Quality Pollen"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Missions/Retrieve/RetrieveItems/HighQualityPollen/PrimalItemResource_HighQualityPollen.PrimalItemResource_HighQualityPollen"
     },
     {
       "name": "Human Hair",
@@ -795,7 +863,8 @@
       "asa": "unknown",
       "aliases": [
         "Human Hair"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Hair.PrimalItemResource_Hair"
     },
     {
       "name": "Keratin",
@@ -806,7 +875,8 @@
       "asa": "unknown",
       "aliases": [
         "Keratin"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Keratin.PrimalItemResource_Keratin"
     },
     {
       "name": "Leech Blood",
@@ -817,7 +887,8 @@
       "asa": "unknown",
       "aliases": [
         "Leech Blood"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_LeechBlood.PrimalItemResource_LeechBlood"
     },
     {
       "name": "Leech Blood or Horns",
@@ -828,7 +899,8 @@
       "asa": "unknown",
       "aliases": [
         "Leech Blood or Horns"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResourceGeneric_Curing.PrimalItemResourceGeneric_Curing"
     },
     {
       "name": "Lightning Talon",
@@ -839,7 +911,8 @@
       "asa": "unknown",
       "aliases": [
         "Lightning Talon"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_ApexDrop_LightningWyvern.PrimalItemResource_ApexDrop_LightningWyvern"
     },
     {
       "name": "Megalania Toxin",
@@ -850,7 +923,8 @@
       "asa": "unknown",
       "aliases": [
         "Megalania Toxin"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_ApexDrop_Megalania.PrimalItemResource_ApexDrop_Megalania"
     },
     {
       "name": "Megalodon Tooth",
@@ -861,7 +935,8 @@
       "asa": "unknown",
       "aliases": [
         "Megalodon Tooth"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_ApexDrop_Megalodon.PrimalItemResource_ApexDrop_Megalodon"
     },
     {
       "name": "Metal",
@@ -872,7 +947,8 @@
       "asa": "unknown",
       "aliases": [
         "Metal"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Metal.PrimalItemResource_Metal"
     },
     {
       "name": "Metal Ingot",
@@ -883,7 +959,8 @@
       "asa": "unknown",
       "aliases": [
         "Metal Ingot"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_MetalIngot.PrimalItemResource_MetalIngot"
     },
     {
       "name": "Mistletoe",
@@ -894,7 +971,8 @@
       "asa": "unknown",
       "aliases": [
         "Mistletoe"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_MistleToe.PrimalItemResource_MistleToe"
     },
     {
       "name": "Monodon Horn",
@@ -905,7 +983,8 @@
       "asa": "unknown",
       "aliases": [
         "Monodon Horn"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/CoreBlueprints/Resources/PrimalItemResource_ApexDrop_Monodon.PrimalItemResource_ApexDrop_Monodon"
     },
     {
       "name": "Mutagel",
@@ -916,7 +995,8 @@
       "asa": "unknown",
       "aliases": [
         "Mutagel"
-      ]
+      ],
+      "blueprint": "/Game/Genesis2/CoreBlueprints/Environment/Mutagen/PrimalItemConsumable_Mutagel.PrimalItemConsumable_Mutagel"
     },
     {
       "name": "Mutagen",
@@ -927,7 +1007,8 @@
       "asa": "unknown",
       "aliases": [
         "Mutagen"
-      ]
+      ],
+      "blueprint": "/Game/Genesis2/CoreBlueprints/Environment/Mutagen/PrimalItemConsumable_Mutagen.PrimalItemConsumable_Mutagen"
     },
     {
       "name": "Narcotic",
@@ -938,7 +1019,8 @@
       "asa": "unknown",
       "aliases": [
         "Narcotic"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Items/Consumables/PrimalItemConsumable_Narcotic.PrimalItemConsumable_Narcotic"
     },
     {
       "name": "Obsidian",
@@ -949,7 +1031,8 @@
       "asa": "unknown",
       "aliases": [
         "Obsidian"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Obsidian.PrimalItemResource_Obsidian"
     },
     {
       "name": "Oil",
@@ -960,7 +1043,8 @@
       "asa": "unknown",
       "aliases": [
         "Oil"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Oil.PrimalItemResource_Oil"
     },
     {
       "name": "Oil (Tusoteuthis)",
@@ -971,7 +1055,8 @@
       "asa": "unknown",
       "aliases": [
         "Oil (Tusoteuthis)"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Tusoteuthis/PrimalItemResource_SquidOil.PrimalItemResource_SquidOil"
     },
     {
       "name": "Onchopristis Blade",
@@ -982,7 +1067,8 @@
       "asa": "unknown",
       "aliases": [
         "Onchopristis Blade"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/CoreBlueprints/Resources/PrimalItemResource_ApexDrop_Onchopristis.PrimalItemResource_ApexDrop_Onchopristis"
     },
     {
       "name": "Organic Polymer",
@@ -993,7 +1079,8 @@
       "asa": "unknown",
       "aliases": [
         "Organic Polymer"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Polymer_Organic.PrimalItemResource_Polymer_Organic"
     },
     {
       "name": "Pelt",
@@ -1004,7 +1091,8 @@
       "asa": "unknown",
       "aliases": [
         "Pelt"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Pelt.PrimalItemResource_Pelt"
     },
     {
       "name": "Pelt, Hair, or Wool",
@@ -1016,7 +1104,8 @@
       "aliases": [
         "Pelt or Hair",
         "Pelt, Hair, or Wool"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_PeltOrHair.PrimalItemResource_PeltOrHair"
     },
     {
       "name": "Poison Talon",
@@ -1027,7 +1116,8 @@
       "asa": "unknown",
       "aliases": [
         "Poison Talon"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_ApexDrop_PoisonWyvern.PrimalItemResource_ApexDrop_PoisonWyvern"
     },
     {
       "name": "Polymer",
@@ -1038,7 +1128,8 @@
       "asa": "unknown",
       "aliases": [
         "Polymer"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Polymer.PrimalItemResource_Polymer"
     },
     {
       "name": "Preserving Salt",
@@ -1049,7 +1140,8 @@
       "asa": "unknown",
       "aliases": [
         "Preserving Salt"
-      ]
+      ],
+      "blueprint": "/Game/ScorchedEarth/CoreBlueprints/Resources/PrimalItemResource_PreservingSalt.PrimalItemResource_PreservingSalt"
     },
     {
       "name": "Primal Crystal",
@@ -1060,7 +1152,8 @@
       "asa": "unknown",
       "aliases": [
         "Primal Crystal"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/CrystalWyvern/CrystalResources/Primal/PrimalItemResource_Crystal_IslesPrimal.PrimalItemResource_Crystal_IslesPrimal"
     },
     {
       "name": "Propellant",
@@ -1071,7 +1164,8 @@
       "asa": "unknown",
       "aliases": [
         "Propellant"
-      ]
+      ],
+      "blueprint": "/Game/ScorchedEarth/CoreBlueprints/Resources/PrimalItemResource_Propellant.PrimalItemResource_Propellant"
     },
     {
       "name": "Rare Flower",
@@ -1082,7 +1176,8 @@
       "asa": "unknown",
       "aliases": [
         "Rare Flower"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_RareFlower.PrimalItemResource_RareFlower"
     },
     {
       "name": "Rare Mushroom",
@@ -1093,7 +1188,8 @@
       "asa": "unknown",
       "aliases": [
         "Rare Mushroom"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_RareMushroom.PrimalItemResource_RareMushroom"
     },
     {
       "name": "Raw Salt",
@@ -1104,7 +1200,8 @@
       "asa": "unknown",
       "aliases": [
         "Raw Salt"
-      ]
+      ],
+      "blueprint": "/Game/ScorchedEarth/CoreBlueprints/Resources/PrimalItemResource_RawSalt.PrimalItemResource_RawSalt"
     },
     {
       "name": "Re-Fertilizer",
@@ -1115,7 +1212,8 @@
       "asa": "unknown",
       "aliases": [
         "Re-Fertilizer"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Items/Consumables/BaseBPs/PrimalItemConsumableMiracleGro.PrimalItemConsumableMiracleGro"
     },
     {
       "name": "Reaper King Pheromone Gland",
@@ -1126,7 +1224,8 @@
       "asa": "unknown",
       "aliases": [
         "Reaper King Pheromone Gland"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Missions/Retrieve/RetrieveItems/ReaperGland/PrimalItemResource_RetrieveReaperGland.PrimalItemResource_RetrieveReaperGland"
     },
     {
       "name": "Reaper Pheromone Gland",
@@ -1137,7 +1236,8 @@
       "asa": "unknown",
       "aliases": [
         "Reaper Pheromone Gland"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/CoreBlueprints/Resources/PrimalItemResource_XenomorphPheromoneGland.PrimalItemResource_XenomorphPheromoneGland"
     },
     {
       "name": "Red Crystalized Sap",
@@ -1148,7 +1248,8 @@
       "asa": "unknown",
       "aliases": [
         "Red Crystalized Sap"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/CoreBlueprints/Resources/PrimalItemResource_RedSap.PrimalItemResource_RedSap"
     },
     {
       "name": "Red Gem",
@@ -1159,7 +1260,8 @@
       "asa": "unknown",
       "aliases": [
         "Red Gem"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/CoreBlueprints/Resources/PrimalItemResource_Gem_Element.PrimalItemResource_Gem_Element"
     },
     {
       "name": "Rock Drake Feather",
@@ -1170,7 +1272,8 @@
       "asa": "unknown",
       "aliases": [
         "Rock Drake Feather"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/CoreBlueprints/Resources/PrimalItemResource_ApexDrop_RockDrake.PrimalItemResource_ApexDrop_RockDrake"
     },
     {
       "name": "Sand",
@@ -1181,7 +1284,8 @@
       "asa": "unknown",
       "aliases": [
         "Sand"
-      ]
+      ],
+      "blueprint": "/Game/ScorchedEarth/CoreBlueprints/Resources/PrimalItemResource_Sand.PrimalItemResource_Sand"
     },
     {
       "name": "Sap",
@@ -1192,7 +1296,8 @@
       "asa": "unknown",
       "aliases": [
         "Sap"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Sap.PrimalItemResource_Sap"
     },
     {
       "name": "Sarcosuchus Skin",
@@ -1203,7 +1308,8 @@
       "asa": "unknown",
       "aliases": [
         "Sarcosuchus Skin"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_ApexDrop_Sarco.PrimalItemResource_ApexDrop_Sarco"
     },
     {
       "name": "Sauropod Vertebra",
@@ -1214,7 +1320,8 @@
       "asa": "unknown",
       "aliases": [
         "Sauropod Vertebra"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_ApexDrop_Sauro.PrimalItemResource_ApexDrop_Sauro"
     },
     {
       "name": "Scrap Metal",
@@ -1225,7 +1332,8 @@
       "asa": "unknown",
       "aliases": [
         "Scrap Metal"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/CoreBlueprints/Resources/PrimalItemResource_ScrapMetal.PrimalItemResource_ScrapMetal"
     },
     {
       "name": "Scrap Metal Ingot",
@@ -1236,7 +1344,8 @@
       "asa": "unknown",
       "aliases": [
         "Scrap Metal Ingot"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/CoreBlueprints/Resources/PrimalItemResource_ScrapMetalIngot.PrimalItemResource_ScrapMetalIngot"
     },
     {
       "name": "Shell Fragment",
@@ -1247,7 +1356,8 @@
       "asa": "unknown",
       "aliases": [
         "Shell Fragment"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/CoreBlueprints/Resources/PrimalItemResource_TurtleShell.PrimalItemResource_TurtleShell"
     },
     {
       "name": "Silica Pearls",
@@ -1258,7 +1368,8 @@
       "asa": "unknown",
       "aliases": [
         "Silica Pearls"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Silicon.PrimalItemResource_Silicon"
     },
     {
       "name": "Silicate",
@@ -1269,7 +1380,8 @@
       "asa": "unknown",
       "aliases": [
         "Silicate"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/CoreBlueprints/Resources/PrimalItemResource_Silicate.PrimalItemResource_Silicate"
     },
     {
       "name": "Silk",
@@ -1280,7 +1392,8 @@
       "asa": "unknown",
       "aliases": [
         "Silk"
-      ]
+      ],
+      "blueprint": "/Game/ScorchedEarth/CoreBlueprints/Resources/PrimalItemResource_Silk.PrimalItemResource_Silk"
     },
     {
       "name": "Sparkpowder",
@@ -1291,7 +1404,8 @@
       "asa": "unknown",
       "aliases": [
         "Sparkpowder"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Sparkpowder.PrimalItemResource_Sparkpowder"
     },
     {
       "name": "Spinosaurus Sail",
@@ -1302,7 +1416,8 @@
       "asa": "unknown",
       "aliases": [
         "Spinosaurus Sail"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_ApexDrop_Spino.PrimalItemResource_ApexDrop_Spino"
     },
     {
       "name": "Stimulant",
@@ -1313,7 +1428,8 @@
       "asa": "unknown",
       "aliases": [
         "Stimulant"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Items/Consumables/PrimalItemConsumable_Stimulant.PrimalItemConsumable_Stimulant"
     },
     {
       "name": "Stone",
@@ -1324,7 +1440,8 @@
       "asa": "unknown",
       "aliases": [
         "Stone"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Stone.PrimalItemResource_Stone"
     },
     {
       "name": "Sulfur",
@@ -1335,7 +1452,8 @@
       "asa": "unknown",
       "aliases": [
         "Sulfur"
-      ]
+      ],
+      "blueprint": "/Game/ScorchedEarth/CoreBlueprints/Resources/PrimalItemResource_Sulfur.PrimalItemResource_Sulfur"
     },
     {
       "name": "Thatch",
@@ -1346,7 +1464,8 @@
       "asa": "unknown",
       "aliases": [
         "Thatch"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Thatch.PrimalItemResource_Thatch"
     },
     {
       "name": "Therizino Claws",
@@ -1357,7 +1476,8 @@
       "asa": "unknown",
       "aliases": [
         "Therizino Claws"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_ApexDrop_Theriz.PrimalItemResource_ApexDrop_Theriz"
     },
     {
       "name": "Thylacoleo Hook-Claw",
@@ -1368,7 +1488,8 @@
       "asa": "unknown",
       "aliases": [
         "Thylacoleo Hook-Claw"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_ApexDrop_Thylaco.PrimalItemResource_ApexDrop_Thylaco"
     },
     {
       "name": "Titanoboa Venom",
@@ -1379,7 +1500,8 @@
       "asa": "unknown",
       "aliases": [
         "Titanoboa Venom"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_ApexDrop_Boa.PrimalItemResource_ApexDrop_Boa"
     },
     {
       "name": "Tusoteuthis Tentacle",
@@ -1390,7 +1512,8 @@
       "asa": "unknown",
       "aliases": [
         "Tusoteuthis Tentacle"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_ApexDrop_Tuso.PrimalItemResource_ApexDrop_Tuso"
     },
     {
       "name": "Tyrannosaurus Arm",
@@ -1401,7 +1524,8 @@
       "asa": "unknown",
       "aliases": [
         "Tyrannosaurus Arm"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_ApexDrop_Rex.PrimalItemResource_ApexDrop_Rex"
     },
     {
       "name": "Unstable Element",
@@ -1412,7 +1536,8 @@
       "asa": "unknown",
       "aliases": [
         "Unstable Element"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/CoreBlueprints/Resources/PrimalItemResource_ElementRefined.PrimalItemResource_ElementRefined"
     },
     {
       "name": "Unstable Element Shard",
@@ -1423,7 +1548,8 @@
       "asa": "unknown",
       "aliases": [
         "Unstable Element Shard"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/CoreBlueprints/Resources/PrimalItemResource_ShardRefined.PrimalItemResource_ShardRefined"
     },
     {
       "name": "Water Talon",
@@ -1434,7 +1560,8 @@
       "asa": "unknown",
       "aliases": [
         "Water Talon"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/CoreBlueprints/Resources/PrimalItemResource_ApexDrop_WaterWyvern.PrimalItemResource_ApexDrop_WaterWyvern"
     },
     {
       "name": "Wishbone",
@@ -1445,7 +1572,8 @@
       "asa": "unknown",
       "aliases": [
         "Wishbone"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Wishbone.PrimalItemResource_Wishbone"
     },
     {
       "name": "Wood",
@@ -1456,7 +1584,8 @@
       "asa": "unknown",
       "aliases": [
         "Wood"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Wood.PrimalItemResource_Wood"
     },
     {
       "name": "Wool",
@@ -1467,7 +1596,8 @@
       "asa": "unknown",
       "aliases": [
         "Wool"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Wool.PrimalItemResource_Wool"
     },
     {
       "name": "Woolly Rhino Horn",
@@ -1478,7 +1608,8 @@
       "asa": "unknown",
       "aliases": [
         "Woolly Rhino Horn"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_Horn.PrimalItemResource_Horn"
     },
     {
       "name": "Yutyrannus Lungs",
@@ -1489,7 +1620,8 @@
       "asa": "unknown",
       "aliases": [
         "Yutyrannus Lungs"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/Resources/PrimalItemResource_ApexDrop_Yuty.PrimalItemResource_ApexDrop_Yuty"
     }
   ]
 }

@@ -11,6 +11,8 @@ import eu.wynq.arkascendedservermanager.appapi.ServerConfigUiService
 import eu.wynq.arkascendedservermanager.appapi.ServerInfoService
 import eu.wynq.arkascendedservermanager.appapi.ServersService
 import eu.wynq.arkascendedservermanager.appapi.SettingsApi
+import eu.wynq.arkascendedservermanager.appapi.rcon.PlayerDirectory
+import eu.wynq.arkascendedservermanager.appapi.rcon.RconService
 import eu.wynq.arkascendedservermanager.appcore.DomainEventBus
 import eu.wynq.arkascendedservermanager.appcore.PowerCoordinatorImpl
 import kotlinx.coroutines.CoroutineScope
@@ -30,6 +32,8 @@ class AppModuleTest {
         try {
             listOf(
                 CatalogApi::class,
+                PlayerDirectory::class,
+                RconService::class,
                 ClustersApi::class,
                 CoroutineScope::class,
                 InstallCoordinator::class,

@@ -18,6 +18,8 @@ data class CatalogEntry(
     val mod: String? = null,
     val asa: String = "unknown",
     val aliases: List<String> = emptyList(),
+    /** The /Game/... path the wiki lists, for the commands that take one. */
+    val blueprint: String? = null,
 ) {
     val isAsaVerified: Boolean get() = asa == "yes"
 

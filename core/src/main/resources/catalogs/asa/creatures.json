@@ -1,7 +1,7 @@
 {
   "source": "https://ark.wiki.gg/wiki/Creature_IDs",
-  "generatedAt": "2026-10-24",
-  "count": 599,
+  "generatedAt": "2027-01-02",
+  "count": 631,
   "entries": [
     {
       "name": "Aberrant Achatina",
@@ -13,7 +13,8 @@
       "aliases": [
         "Aberrant Achatina",
         "Achatina"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Achatina/Achatina_Character_BP_Aberrant.Achatina_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Anglerfish",
@@ -25,7 +26,8 @@
       "aliases": [
         "Aberrant Anglerfish",
         "Angler"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Anglerfish/Angler_Character_BP_Aberrant.Angler_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Ankylosaurus",
@@ -38,7 +40,8 @@
         "Aberrant Ankylosaurus",
         "Anky",
         "Ankylo"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Ankylo/Ankylo_Character_BP_Aberrant.Ankylo_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Araneo",
@@ -50,7 +53,8 @@
       "aliases": [
         "Aberrant Araneo",
         "Spider"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Spider-Small/SpiderS_Character_BP_Aberrant.SpiderS_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Arthropluera",
@@ -62,7 +66,8 @@
       "aliases": [
         "Aberrant Arthropluera",
         "Arthro"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Arthropluera/Arthro_Character_BP_Aberrant.Arthro_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Baryonyx",
@@ -74,7 +79,8 @@
       "aliases": [
         "Aberrant Baryonyx",
         "Baryonyx"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Baryonyx/Baryonyx_Character_BP_Aberrant.Baryonyx_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Beelzebufo",
@@ -86,7 +92,8 @@
       "aliases": [
         "Aberrant Beelzebufo",
         "Toad"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Toad/Toad_Character_BP_Aberrant.Toad_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Carbonemys",
@@ -98,7 +105,8 @@
       "aliases": [
         "Aberrant Carbonemys",
         "Turtle"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Turtle/Turtle_Character_BP_Aberrant.Turtle_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Carnotaurus",
@@ -110,7 +118,8 @@
       "aliases": [
         "Aberrant Carnotaurus",
         "Carno"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Carno/Carno_Character_BP_Aberrant.Carno_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Cnidaria",
@@ -122,7 +131,8 @@
       "aliases": [
         "Aberrant Cnidaria",
         "Cnidaria"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Cnidaria/Cnidaria_Character_BP_Aberrant.Cnidaria_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Coelacanth",
@@ -134,7 +144,8 @@
       "aliases": [
         "Aberrant Coelacanth",
         "Coel"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Coelacanth/Coel_Character_BP_Aberrant.Coel_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Concavenator",
@@ -146,7 +157,8 @@
       "aliases": [
         "Aberrant Concavenator",
         "Concavenator"
-      ]
+      ],
+      "blueprint": "/Game/ASA/Dinos/Concavenator/Concavenator_Character_BP_Aberrant.Concavenator_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Dimetrodon",
@@ -158,7 +170,8 @@
       "aliases": [
         "Aberrant Dimetrodon",
         "Dimetro"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Dimetrodon/Dimetro_Character_BP_Aberrant.Dimetro_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Dimorphodon",
@@ -170,7 +183,8 @@
       "aliases": [
         "Aberrant Dimorphodon",
         "Dimorph"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Dimorphodon/Dimorph_Character_BP_Aberrant.Dimorph_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Diplocaulus",
@@ -182,7 +196,8 @@
       "aliases": [
         "Aberrant Diplocaulus",
         "Diplocaulus"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Diplocaulus/Diplocaulus_Character_BP_Aberrant.Diplocaulus_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Diplodocus",
@@ -194,7 +209,8 @@
       "aliases": [
         "Aberrant Diplodocus",
         "Diplo"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Diplodocus/Diplodocus_Character_BP_Aberrant.Diplodocus_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Dire Bear",
@@ -207,7 +223,8 @@
         "Aberrant Dire Bear",
         "Aberrant Direbear",
         "Direbear"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Direbear/Direbear_Character_BP_Aberrant.Direbear_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Dodo",
@@ -219,7 +236,8 @@
       "aliases": [
         "Aberrant Dodo",
         "Dodo"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Dodo/Dodo_Character_BP_Aberrant.Dodo_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Doedicurus",
@@ -231,7 +249,8 @@
       "aliases": [
         "Aberrant Doedicurus",
         "Doed"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Doedicurus/Doed_Character_BP_Aberrant.Doed_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Dung Beetle",
@@ -243,7 +262,8 @@
       "aliases": [
         "Aberrant Dung Beetle",
         "Beetle"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/DungBeetle/DungBeetle_Character_BP_Aberrant.DungBeetle_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Electrophorus",
@@ -255,7 +275,8 @@
       "aliases": [
         "Aberrant Electrophorus",
         "Eel"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Eel/Eel_Character_BP_Aberrant.Eel_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Equus",
@@ -267,7 +288,8 @@
       "aliases": [
         "Aberrant Equus",
         "Equus"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Equus/Equus_Character_BP_Aberrant.Equus_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Fasolasuchus",
@@ -279,7 +301,8 @@
       "aliases": [
         "Aberrant Fasolasuchus",
         "Fasola"
-      ]
+      ],
+      "blueprint": "/Game/ASA/Dinos/Fasolasuchus/Fasola_Character_BP_Aberrant.Fasola_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Gigantopithecus",
@@ -303,7 +326,8 @@
       "aliases": [
         "Aberrant Gigantopithecus",
         "Bigfoot"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Bigfoot/Bigfoot_Character_BP_Aberrant.Bigfoot_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Gigantoraptor",
@@ -315,7 +339,8 @@
       "aliases": [
         "Aberrant Gigantoraptor",
         "Gigantoraptor"
-      ]
+      ],
+      "blueprint": "/Game/ASA/Dinos/Gigantoraptor/Gigantoraptor_Character_BP_Aberrant.Gigantoraptor_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Iguanodon",
@@ -327,7 +352,8 @@
       "aliases": [
         "Aberrant Iguanodon",
         "Iguanodon"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Iguanodon/Iguanodon_Character_BP_Aberrant.Iguanodon_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Lystrosaurus",
@@ -339,7 +365,8 @@
       "aliases": [
         "Aberrant Lystrosaurus",
         "Lystro"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Lystrosaurus/Lystro_Character_BP_Aberrant.Lystro_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Manta",
@@ -351,7 +378,8 @@
       "aliases": [
         "Aberrant Manta",
         "Manta"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Manta/Manta_Character_BP_Aberrant.Manta_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Megalania",
@@ -363,7 +391,8 @@
       "aliases": [
         "Aberrant Megalania",
         "Megalania"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Megalania/Megalania_Character_BP_Aberrant.Megalania_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Megalosaurus",
@@ -375,7 +404,8 @@
       "aliases": [
         "Aberrant Megalosaurus",
         "Megalosaurus"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Megalosaurus/Megalosaurus_Character_BP_Aberrant.Megalosaurus_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Meganeura",
@@ -387,7 +417,8 @@
       "aliases": [
         "Aberrant Meganeura",
         "Dragonfly"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Dragonfly/Dragonfly_Character_BP_Aberrant.Dragonfly_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Moschops",
@@ -399,7 +430,8 @@
       "aliases": [
         "Aberrant Moschops",
         "Moschops"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Moschops/Moschops_Character_BP_Aberrant.Moschops_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Otter",
@@ -411,7 +443,8 @@
       "aliases": [
         "Aberrant Otter",
         "Otter"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Otter/Otter_Character_BP_Aberrant.Otter_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Oviraptor",
@@ -423,7 +456,8 @@
       "aliases": [
         "Aberrant Oviraptor",
         "Oviraptor"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Oviraptor/Oviraptor_Character_BP_Aberrant.Oviraptor_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Ovis",
@@ -435,7 +469,8 @@
       "aliases": [
         "Aberrant Ovis",
         "Sheep"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Sheep/Sheep_Character_BP_Aberrant.Sheep_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Paraceratherium",
@@ -447,7 +482,8 @@
       "aliases": [
         "Aberrant Paraceratherium",
         "Paracer"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Paraceratherium/Paracer_Character_BP_Aberrant.Paracer_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Parasaur",
@@ -459,7 +495,8 @@
       "aliases": [
         "Aberrant Parasaur",
         "Para"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Para/Para_Character_BP_Aberrant.Para_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Piranha",
@@ -471,7 +508,8 @@
       "aliases": [
         "Aberrant Piranha",
         "Piranha"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Piranha/Piranha_Character_BP_Aberrant.Piranha_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Pulmonoscorpius",
@@ -483,7 +521,8 @@
       "aliases": [
         "Aberrant Pulmonoscorpius",
         "Scorpion"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Scorpion/Scorpion_Character_BP_Aberrant.Scorpion_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Purlovia",
@@ -495,7 +534,8 @@
       "aliases": [
         "Aberrant Purlovia",
         "Purlovia"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Purlovia/Purlovia_Character_BP_Aberrant.Purlovia_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Raptor",
@@ -507,7 +547,8 @@
       "aliases": [
         "Aberrant Raptor",
         "Raptor"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Raptor/Raptor_Character_BP_Aberrant.Raptor_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Sabertooth Salmon",
@@ -520,7 +561,8 @@
         "Aberrant Sabertooth Salmon",
         "Aberrant Salmon",
         "Salmon"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Salmon/Salmon_Character_Aberrant.Salmon_Character_Aberrant"
     },
     {
       "name": "Aberrant Sarco",
@@ -532,7 +574,8 @@
       "aliases": [
         "Aberrant Sarco",
         "Sarco"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Sarco/Sarco_Character_BP_Aberrant.Sarco_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Spino",
@@ -544,7 +587,8 @@
       "aliases": [
         "Aberrant Spino",
         "Spino"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Spino/Spino_Character_BP_Aberrant.Spino_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Stegosaurus",
@@ -556,7 +600,8 @@
       "aliases": [
         "Aberrant Stegosaurus",
         "Stego"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Stego/Stego_Character_BP_Aberrant.Stego_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Titanoboa",
@@ -568,7 +613,8 @@
       "aliases": [
         "Aberrant Titanoboa",
         "Titanboa"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/BoaFrill/BoaFrill_Character_BP_Aberrant.BoaFrill_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Triceratops",
@@ -580,7 +626,8 @@
       "aliases": [
         "Aberrant Triceratops",
         "Trike"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Trike/Trike_Character_BP_Aberrant.Trike_Character_BP_Aberrant"
     },
     {
       "name": "Aberrant Trilobite",
@@ -592,7 +639,8 @@
       "aliases": [
         "Aberrant Trilobite",
         "Trilobite"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Trilobite/Trilobite_Character_Aberrant.Trilobite_Character_Aberrant"
     },
     {
       "name": "Abyssal Alpha T-Rex",
@@ -604,7 +652,8 @@
       "aliases": [
         "???",
         "Abyssal Alpha T-Rex"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Abyssal/Rex/Alpha/MegaRex_Character_BP_Abyssal.MegaRex_Character_BP_Abyssal"
     },
     {
       "name": "Abyssal Ankylosaurus",
@@ -616,7 +665,8 @@
       "aliases": [
         "???",
         "Abyssal Ankylosaurus"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Abyssal/Ankylosaurus/Ankylo_Character_BP_Abyssal.Ankylo_Character_BP_Abyssal"
     },
     {
       "name": "Abyssal Moschops",
@@ -628,7 +678,8 @@
       "aliases": [
         "???",
         "Abyssal Moschops"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Abyssal/Moschops/Moschops_Character_BP_Abyssal.Moschops_Character_BP_Abyssal"
     },
     {
       "name": "Abyssal Procoptodon",
@@ -640,7 +691,8 @@
       "aliases": [
         "???",
         "Abyssal Procoptodon"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Abyssal/Procoptodon/Procoptodon_Character_BP_Abyssal.Procoptodon_Character_BP_Abyssal"
     },
     {
       "name": "Abyssal Reaper King",
@@ -652,7 +704,8 @@
       "aliases": [
         "???",
         "Abyssal Reaper King"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Abyssal/Reaper/Reaper_Character_BP_Male_Abyssal.Reaper_Character_BP_Male_Abyssal"
     },
     {
       "name": "Abyssal Reaper Offspring",
@@ -664,7 +717,8 @@
       "aliases": [
         "???",
         "Abyssal Reaper Offspring"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Abyssal/Reaper/Reaper_Character_BP_Offspring_Abyssal.Reaper_Character_BP_Offspring_Abyssal"
     },
     {
       "name": "Abyssal Reaper Queen",
@@ -676,7 +730,8 @@
       "aliases": [
         "???",
         "Abyssal Reaper Queen"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Abyssal/Reaper/Reaper_Character_BP_Female_Abyssal.Reaper_Character_BP_Female_Abyssal"
     },
     {
       "name": "Abyssal Rex",
@@ -688,7 +743,8 @@
       "aliases": [
         "???",
         "Abyssal Rex"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Abyssal/Rex/Rex_Character_BP_Abyssal.Rex_Character_BP_Abyssal"
     },
     {
       "name": "Abyssal Stegosaurus",
@@ -700,7 +756,8 @@
       "aliases": [
         "???",
         "Abyssal Stegosaurus"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Abyssal/Stego/Stego_Character_BP_Abyssal.Stego_Character_BP_Abyssal"
     },
     {
       "name": "Abyssal Therizinosaur",
@@ -712,7 +769,8 @@
       "aliases": [
         "???",
         "Abyssal Therizinosaur"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Abyssal/Therizinosaurus/Therizino_Character_BP_Abyssal.Therizino_Character_BP_Abyssal"
     },
     {
       "name": "Abyssal Thylacoleo",
@@ -724,7 +782,8 @@
       "aliases": [
         "???",
         "Abyssal Thylacoleo"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Abyssal/Thylacoleo/Thylacoleo_Character_BP_Abyssal.Thylacoleo_Character_BP_Abyssal"
     },
     {
       "name": "Abyssal Yutyrannus",
@@ -736,7 +795,8 @@
       "aliases": [
         "???",
         "Abyssal Yutyrannus"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Abyssal/Yutyrannus/Yutyrannus_Character_BP_Abyssal.Yutyrannus_Character_BP_Abyssal"
     },
     {
       "name": "Achatina",
@@ -747,7 +807,8 @@
       "asa": "yes",
       "aliases": [
         "Achatina"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Achatina/Achatina_Character_BP.Achatina_Character_BP"
     },
     {
       "name": "Acrocanthosaurus",
@@ -758,7 +819,8 @@
       "asa": "yes",
       "aliases": [
         "Acrocanthosaurus"
-      ]
+      ],
+      "blueprint": "/Game/ASA/Dinos/Acrocanthosaurus/Acrocanthosaurus_Character_BP.Acrocanthosaurus_Character_BP"
     },
     {
       "name": "Allosaurus",
@@ -770,7 +832,8 @@
       "aliases": [
         "Allo",
         "Allosaurus"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Allosaurus/Allo_Character_BP.Allo_Character_BP"
     },
     {
       "name": "Alpha Basilisk",
@@ -782,7 +845,8 @@
       "aliases": [
         "Alpha Basilisk",
         "Elite Basilisk"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/Dinos/Basilisk/MegaBasilisk_Character_BP.MegaBasilisk_Character_BP"
     },
     {
       "name": "Alpha Blood Crystal Wyvern",
@@ -794,7 +858,8 @@
       "aliases": [
         "Alpha Blood Crystal Wyvern",
         "Wyvern"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/CrystalWyvern/CrystalWyvern_Character_BP_Mega.CrystalWyvern_Character_BP_Mega"
     },
     {
       "name": "Alpha Carno",
@@ -807,7 +872,8 @@
         "Alpha Carno",
         "Alpha Carnotaurus",
         "Elite Carno"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Carno/MegaCarno_Character_BP.MegaCarno_Character_BP"
     },
     {
       "name": "Alpha Chrysaora",
@@ -819,7 +885,8 @@
       "aliases": [
         "???",
         "Alpha Chrysaora"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Chrysaora/Alpha/MegaChrysaora_Character_BP.MegaChrysaora_Character_BP"
     },
     {
       "name": "Alpha Corrupted Master Controller",
@@ -830,7 +897,8 @@
       "asa": "yes",
       "aliases": [
         "Alpha Corrupted Master Controller"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/VRMainBoss/VRMainBoss_Character_Hard.VRMainBoss_Character_Hard"
     },
     {
       "name": "Alpha Dakosaurus",
@@ -842,7 +910,8 @@
       "aliases": [
         "???",
         "Alpha Dakosaurus"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Dakosaurus/Alpha/Dakosaurus_Character_BP_Alpha.Dakosaurus_Character_BP_Alpha"
     },
     {
       "name": "Alpha Deathworm",
@@ -854,7 +923,21 @@
       "aliases": [
         "Alpha Deathworm",
         "Deathworm"
-      ]
+      ],
+      "blueprint": "/Game/ScorchedEarth/Dinos/Deathworm/MegaDeathworm_Character_BP.MegaDeathworm_Character_BP"
+    },
+    {
+      "name": "Alpha Fire Wyvern",
+      "className": "Alpha_Wyvern_Character_BP_Fire_C",
+      "category": "Fantasy Creatures",
+      "nameTag": "Wyvern",
+      "mod": "ArkPrime",
+      "asa": "yes",
+      "aliases": [
+        "Alpha Fire Wyvern",
+        "Wyvern"
+      ],
+      "blueprint": "/Game/Dragontopia/Dragons/Wyvern/Alpha/Alpha_Wyvern_Character_BP_Fire.Alpha_Wyvern_Character_BP_Fire"
     },
     {
       "name": "Alpha Fire Wyvern",
@@ -867,7 +950,34 @@
         "Alpha Fire Wyvern",
         "Alpha Wyvern",
         "Wyvern"
-      ]
+      ],
+      "blueprint": "/Game/ScorchedEarth/Dinos/Wyvern/MegaWyvern_Character_BP_Fire.MegaWyvern_Character_BP_Fire"
+    },
+    {
+      "name": "Alpha Gargantar",
+      "className": "Alpha_Gargantar_Character_BP_C",
+      "category": "Reptiles",
+      "nameTag": "Gargantar",
+      "mod": "ArkPrime",
+      "asa": "yes",
+      "aliases": [
+        "Alpha Gargantar",
+        "Gargantar"
+      ],
+      "blueprint": "/Game/Dragontopia/Dragons/GasBagRhino/Alpha/Alpha_Gargantar_Character_BP.Alpha_Gargantar_Character_BP"
+    },
+    {
+      "name": "Alpha Ice Wyvern",
+      "className": "Alpha_Wyvern_Character_BP_Ice_C",
+      "category": "Fantasy Creatures",
+      "nameTag": "Wyvern",
+      "mod": "ArkPrime",
+      "asa": "yes",
+      "aliases": [
+        "Alpha Ice Wyvern",
+        "Wyvern"
+      ],
+      "blueprint": "/Game/Dragontopia/Dragons/Wyvern/Alpha/Alpha_Wyvern_Character_BP_Ice.Alpha_Wyvern_Character_BP_Ice"
     },
     {
       "name": "Alpha Karkinos",
@@ -879,7 +989,21 @@
       "aliases": [
         "Alpha Karkinos",
         "Elite CaveCrab"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/Dinos/Crab/MegaCrab_Character_BP.MegaCrab_Character_BP"
+    },
+    {
+      "name": "Alpha Khoron",
+      "className": "Alpha_DracoHydra_Character_BP_C",
+      "category": "Reptiles",
+      "nameTag": "Hydra",
+      "mod": "ArkPrime",
+      "asa": "yes",
+      "aliases": [
+        "Alpha Khoron",
+        "Hydra"
+      ],
+      "blueprint": "/Game/Dragontopia/Dragons/Hydra/Alpha/Alpha_DracoHydra_Character_BP.Alpha_DracoHydra_Character_BP"
     },
     {
       "name": "Alpha King Titan",
@@ -892,7 +1016,8 @@
         "Alpha King Titan",
         "King Titan (Alpha)",
         "KingTitanAlpha"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/Dinos/KingKaiju/KingKaiju_Character_BP_Alpha.KingKaiju_Character_BP_Alpha"
     },
     {
       "name": "Alpha Leedsichthys",
@@ -904,7 +1029,34 @@
       "aliases": [
         "Alpha Leedsichthys",
         "Leedsichthys"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Leedsichthys/Alpha_Leedsichthys_Character_BP.Alpha_Leedsichthys_Character_BP"
+    },
+    {
+      "name": "Alpha Lightning Wyvern",
+      "className": "Alpha_Wyvern_Character_BP_Lightning_C",
+      "category": "Fantasy Creatures",
+      "nameTag": "Wyvern",
+      "mod": "ArkPrime",
+      "asa": "yes",
+      "aliases": [
+        "Alpha Lightning Wyvern",
+        "Wyvern"
+      ],
+      "blueprint": "/Game/Dragontopia/Dragons/Wyvern/Alpha/Alpha_Wyvern_Character_BP_Lightning.Alpha_Wyvern_Character_BP_Lightning"
+    },
+    {
+      "name": "Alpha Lumina",
+      "className": "Alpha_Lumina_Character_BP_C",
+      "category": "Reptiles",
+      "nameTag": "Lumina",
+      "mod": "ArkPrime",
+      "asa": "yes",
+      "aliases": [
+        "Alpha Lumina",
+        "Lumina"
+      ],
+      "blueprint": "/Game/Dragontopia/Dragons/Eclipsar/Lumina/Alpha/Alpha_Lumina_Character_BP.Alpha_Lumina_Character_BP"
     },
     {
       "name": "Alpha Malleocephalus",
@@ -916,7 +1068,8 @@
       "aliases": [
         "???",
         "Alpha Malleocephalus"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Malleocephalus/Alpha/MegaMalleocephalus_Character_BP.MegaMalleocephalus_Character_BP"
     },
     {
       "name": "Alpha Megalodon",
@@ -940,7 +1093,8 @@
       "aliases": [
         "Alpha Megalodon",
         "Elite Mega"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Megalodon/MEgaMegalodon_Character_BP.MegaMegalodon_Character_BP"
     },
     {
       "name": "Alpha Moeder, Master of the Ocean",
@@ -952,7 +1106,8 @@
       "aliases": [
         "Alpha Moeder, Master of the Ocean",
         "EelBoss"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/EelBoss/EelBoss_Character_BP_Hard.EelBoss_Character_BP_Hard"
     },
     {
       "name": "Alpha Mosasaur",
@@ -965,7 +1120,8 @@
         "Alpha Mosasaur",
         "Alpha Mosasaurus",
         "Mosasaur"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Mosasaurus/Mosa_Character_BP_Mega.Mosa_Character_BP_Mega"
     },
     {
       "name": "Alpha Mosasaurus (Cave)",
@@ -979,6 +1135,58 @@
       ]
     },
     {
+      "name": "Alpha Nanuqo",
+      "className": "ClassicDragon_Ice_Alpha_Character_BP_C",
+      "category": "Reptiles",
+      "nameTag": "ClassicDragon_Ice",
+      "mod": "ArkPrime",
+      "asa": "yes",
+      "aliases": [
+        "Alpha Nanuqo",
+        "ClassicDragon_Ice"
+      ],
+      "blueprint": "/Game/Dragontopia/Dragons/Classic/Ice/Alpha/ClassicDragon_Ice_Alpha_Character_BP.ClassicDragon_Ice_Alpha_Character_BP"
+    },
+    {
+      "name": "Alpha Poison Wyvern",
+      "className": "Alpha_Wyvern_Character_BP_Poison_C",
+      "category": "Fantasy Creatures",
+      "nameTag": "Wyvern",
+      "mod": "ArkPrime",
+      "asa": "yes",
+      "aliases": [
+        "Alpha Poison Wyvern",
+        "Wyvern"
+      ],
+      "blueprint": "/Game/Dragontopia/Dragons/Wyvern/Alpha/Alpha_Wyvern_Character_BP_Poison.Alpha_Wyvern_Character_BP_Poison"
+    },
+    {
+      "name": "Alpha Pyraxus",
+      "className": "ClassicDragon_Fire_Alpha_Character_BP_C",
+      "category": "Reptiles",
+      "nameTag": "ClassicDragon_Fire",
+      "mod": "ArkPrime",
+      "asa": "yes",
+      "aliases": [
+        "Alpha Pyraxus",
+        "ClassicDragon_Fire"
+      ],
+      "blueprint": "/Game/Dragontopia/Dragons/Classic/Fire/Alpha/ClassicDragon_Fire_Alpha_Character_BP.ClassicDragon_Fire_Alpha_Character_BP"
+    },
+    {
+      "name": "Alpha Qilin",
+      "className": "Alpha_Qilin_Character_BP_C",
+      "category": "Mammal",
+      "nameTag": "Qilin",
+      "mod": "ArkPrime",
+      "asa": "yes",
+      "aliases": [
+        "Alpha Qilin",
+        "Qilin"
+      ],
+      "blueprint": "/Game/Dragontopia/Dragons/Qilin/Alpha/Alpha_Qilin_Character_BP.Alpha_Qilin_Character_BP"
+    },
+    {
       "name": "Alpha Raptor",
       "className": "MegaRaptor_Character_BP_C",
       "category": "Alpha Creatures",
@@ -988,7 +1196,21 @@
       "aliases": [
         "Alpha Raptor",
         "Elite Raptor"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Raptor/MegaRaptor_Character_BP.MegaRaptor_Character_BP"
+    },
+    {
+      "name": "Alpha Silvanor",
+      "className": "ClassicDragon_Grass_Alpha_Character_BP_C",
+      "category": "Reptiles",
+      "nameTag": "ClassicDragon_Grass",
+      "mod": "ArkPrime",
+      "asa": "yes",
+      "aliases": [
+        "Alpha Silvanor",
+        "ClassicDragon_Grass"
+      ],
+      "blueprint": "/Game/Dragontopia/Dragons/Classic/Grass/Alpha/ClassicDragon_Grass_Alpha_Character_BP.ClassicDragon_Grass_Alpha_Character_BP"
     },
     {
       "name": "Alpha Surface Reaper King",
@@ -1000,7 +1222,8 @@
       "aliases": [
         "Alpha Surface Reaper King",
         "Elite Xenomorph"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/Dinos/Nameless/MegaXenomorph_Character_BP_Male_Surface.MegaXenomorph_Character_BP_Male_Surface"
     },
     {
       "name": "Alpha T-Rex",
@@ -1012,7 +1235,8 @@
       "aliases": [
         "Alpha T-Rex",
         "Elite Rex"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Rex/MegaRex_Character_BP.MegaRex_Character_BP"
     },
     {
       "name": "Alpha Tridacna",
@@ -1024,7 +1248,8 @@
       "aliases": [
         "???",
         "Alpha Tridacna"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/AlphaCorruptTridacna/AlphaCorruptTridacna_Character_BP.AlphaCorruptTridacna_Character_BP"
     },
     {
       "name": "Alpha Tusoteuthis",
@@ -1036,7 +1261,34 @@
       "aliases": [
         "Alpha Tusoteuthis",
         "Tusoteuthis"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Tusoteuthis/Mega_Tusoteuthis_Character_BP.Mega_Tusoteuthis_Character_BP"
+    },
+    {
+      "name": "Alpha Umbra",
+      "className": "Alpha_Umbra_Character_BP_C",
+      "category": "Reptiles",
+      "nameTag": "Umbra",
+      "mod": "ArkPrime",
+      "asa": "yes",
+      "aliases": [
+        "Alpha Umbra",
+        "Umbra"
+      ],
+      "blueprint": "/Game/Dragontopia/Dragons/Eclipsar/Umbra/Alpha/Alpha_Umbra_Character_BP.Alpha_Umbra_Character_BP"
+    },
+    {
+      "name": "Alpha Vitryon",
+      "className": "ClassicDragon_Crystal_Alpha_Character_BP_C",
+      "category": "Reptiles",
+      "nameTag": "ClassicDragon_Crystal",
+      "mod": "ArkPrime",
+      "asa": "yes",
+      "aliases": [
+        "Alpha Vitryon",
+        "ClassicDragon_Crystal"
+      ],
+      "blueprint": "/Game/Dragontopia/Dragons/Classic/Crystal/Alpha/ClassicDragon_Crystal_Alpha_Character_BP.ClassicDragon_Crystal_Alpha_Character_BP"
     },
     {
       "name": "Alpha Water Wyvern",
@@ -1048,7 +1300,8 @@
       "aliases": [
         "???",
         "Alpha Water Wyvern"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/WaterWyvern/Alpha/MegaWyvern_Character_BP_Water.MegaWyvern_Character_BP_Water"
     },
     {
       "name": "Alpha X-Triceratops",
@@ -1060,7 +1313,21 @@
       "aliases": [
         "Alpha X-Triceratops",
         "Trike"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/MissionVariants/Retrieve/Volcanic/Volcano_Trike_Character_BP_Retrieve_Alpha.Volcano_Trike_Character_BP_Retrieve_Alpha"
+    },
+    {
+      "name": "Alpha Zuffin",
+      "className": "Alpha_DracoPorcupine_Character_BP_C",
+      "category": "Reptiles",
+      "nameTag": "DracoPorcupine",
+      "mod": "ArkPrime",
+      "asa": "yes",
+      "aliases": [
+        "Alpha Zuffin",
+        "DracoPorcupine"
+      ],
+      "blueprint": "/Game/Dragontopia/Dragons/Porcupine/Alpha/Alpha_DracoPorcupine_Character_BP.Alpha_DracoPorcupine_Character_BP"
     },
     {
       "name": "Amargasaurus",
@@ -1072,7 +1339,8 @@
       "aliases": [
         "Amarga",
         "Amargasaurus"
-      ]
+      ],
+      "blueprint": "/Game/LostIsland/Dinos/Amargasaurus/Amargasaurus_Character_BP.Amargasaurus_Character_BP"
     },
     {
       "name": "Ammonite",
@@ -1083,7 +1351,8 @@
       "asa": "yes",
       "aliases": [
         "Ammonite"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Ammonite/Ammonite_Character.Ammonite_Character"
     },
     {
       "name": "Andrewsarchus",
@@ -1094,7 +1363,8 @@
       "asa": "yes",
       "aliases": [
         "Andrewsarchus"
-      ]
+      ],
+      "blueprint": "/Game/Fjordur/Dinos/Andrewsarchus/Andrewsarchus_Character_BP.Andrewsarchus_Character_BP"
     },
     {
       "name": "Anglerfish",
@@ -1106,7 +1376,8 @@
       "aliases": [
         "Angler",
         "Anglerfish"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Anglerfish/Angler_Character_BP.Angler_Character_BP"
     },
     {
       "name": "Ankylosaurus",
@@ -1118,7 +1389,8 @@
       "aliases": [
         "Anky",
         "Ankylosaurus"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Ankylo/Ankylo_Character_BP.Ankylo_Character_BP"
     },
     {
       "name": "Araneo",
@@ -1130,7 +1402,8 @@
       "aliases": [
         "Araneo",
         "Spider"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Spider-Small/SpiderS_Character_BP.SpiderS_Character_BP"
     },
     {
       "name": "Archaeopteryx",
@@ -1142,7 +1415,8 @@
       "aliases": [
         "Archa",
         "Archaeopteryx"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Archaeopteryx/Archa_Character_BP.Archa_Character_BP"
     },
     {
       "name": "Archelon",
@@ -1153,7 +1427,8 @@
       "asa": "yes",
       "aliases": [
         "Archelon"
-      ]
+      ],
+      "blueprint": "/Game/ASA/Dinos/Archelon/Dinos/Archelon_Character_BP_ASA.Archelon_Character_BP_ASA"
     },
     {
       "name": "Argentavis",
@@ -1165,7 +1440,8 @@
       "aliases": [
         "Argent",
         "Argentavis"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Argentavis/Argent_Character_BP.Argent_Character_BP"
     },
     {
       "name": "Armadoggo",
@@ -1177,7 +1453,8 @@
       "aliases": [
         "Armadoggo",
         "Doggo"
-      ]
+      ],
+      "blueprint": "/Game/Packs/Wasteland/Dinos/Doggo/Doggo_Character_BP.Doggo_Character_BP"
     },
     {
       "name": "Arthropluera",
@@ -1189,7 +1466,8 @@
       "aliases": [
         "Arthro",
         "Arthropluera"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Arthropluera/Arthro_Character_BP.Arthro_Character_BP"
     },
     {
       "name": "Astrocetus",
@@ -1201,7 +1479,8 @@
       "aliases": [
         "Astrocetus",
         "Space Whale"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/SpaceWhale/SpaceWhale_Character_BP.SpaceWhale_Character_BP"
     },
     {
       "name": "Astrodelphis",
@@ -1212,7 +1491,8 @@
       "asa": "yes",
       "aliases": [
         "Astrodelphis"
-      ]
+      ],
+      "blueprint": "/Game/Genesis2/Dinos/SpaceDolphin/SpaceDolphin_Character_BP.SpaceDolphin_Character_BP"
     },
     {
       "name": "Attack Drone",
@@ -1257,7 +1537,8 @@
       "aliases": [
         "Aureliax",
         "SnowDragon"
-      ]
+      ],
+      "blueprint": "/Game/LostColony/Dinos/SnowDragon/SnowDragon_Character_BP.SnowDragon_Character_BP"
     },
     {
       "name": "Baryonyx",
@@ -1268,7 +1549,8 @@
       "asa": "yes",
       "aliases": [
         "Baryonyx"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Baryonyx/Baryonyx_Character_BP.Baryonyx_Character_BP"
     },
     {
       "name": "Basilisk",
@@ -1279,7 +1561,8 @@
       "asa": "yes",
       "aliases": [
         "Basilisk"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/Dinos/Basilisk/Basilisk_Character_BP.Basilisk_Character_BP"
     },
     {
       "name": "Basilisk Ghost",
@@ -1291,7 +1574,8 @@
       "aliases": [
         "Basilisk",
         "Basilisk Ghost"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/Dinos/Basilisk/Ghost_Basilisk_Character_BP.Ghost_Basilisk_Character_BP"
     },
     {
       "name": "Basilosaurus",
@@ -1302,7 +1586,8 @@
       "asa": "yes",
       "aliases": [
         "Basilosaurus"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Basilosaurus/Basilosaurus_Character_BP.Basilosaurus_Character_BP"
     },
     {
       "name": "Beelzebufo",
@@ -1314,7 +1599,8 @@
       "aliases": [
         "Beelzebufo",
         "Toad"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Toad/Toad_Character_BP.Toad_Character_BP"
     },
     {
       "name": "Beta Corrupted Master Controller",
@@ -1325,7 +1611,8 @@
       "asa": "yes",
       "aliases": [
         "Beta Corrupted Master Controller"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/VRMainBoss/VRMainBoss_Character_Medium.VRMainBoss_Character_Medium"
     },
     {
       "name": "Beta King Titan",
@@ -1338,7 +1625,8 @@
         "Beta King Titan",
         "King Titan",
         "King Titan (Beta)"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/Dinos/KingKaiju/KingKaiju_Character_BP_Beta.KingKaiju_Character_BP_Beta"
     },
     {
       "name": "Beta Moeder, Master of the Ocean",
@@ -1350,7 +1638,8 @@
       "aliases": [
         "Beta Moeder, Master of the Ocean",
         "EelBoss"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/EelBoss/EelBoss_Character_BP_Medium.EelBoss_Character_BP_Medium"
     },
     {
       "name": "Bison",
@@ -1361,7 +1650,8 @@
       "asa": "yes",
       "aliases": [
         "Bison"
-      ]
+      ],
+      "blueprint": "/Game/ASA/Dinos/Bison/Bison_Character_BP.Bison_Character_BP"
     },
     {
       "name": "Blood Crystal Wyvern",
@@ -1373,7 +1663,8 @@
       "aliases": [
         "Blood Crystal Wyvern",
         "Wyvern"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/CrystalWyvern/CrystalWyvern_Character_BP_Blood.CrystalWyvern_Character_BP_Blood"
     },
     {
       "name": "Bloodstalker",
@@ -1384,7 +1675,8 @@
       "asa": "yes",
       "aliases": [
         "Bloodstalker"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/BogSpider/BogSpider_Character_BP.BogSpider_Character_BP"
     },
     {
       "name": "Boaratos",
@@ -1395,7 +1687,8 @@
       "asa": "yes",
       "aliases": [
         "Boaratos"
-      ]
+      ],
+      "blueprint": "/Game/ASA/Dinos/Boaratos/Boaratos_Character_BP.Boaratos_Character_BP"
     },
     {
       "name": "Bone Fire Wyvern",
@@ -1407,7 +1700,8 @@
       "aliases": [
         "Bone Fire Wyvern",
         "Wyvern"
-      ]
+      ],
+      "blueprint": "/Game/ScorchedEarth/Dinos/Wyvern/Bone_MegaWyvern_Character_BP_Fire.Bone_MegaWyvern_Character_BP_Fire"
     },
     {
       "name": "Brontosaurus",
@@ -1419,7 +1713,8 @@
       "aliases": [
         "Bronto",
         "Brontosaurus"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Sauropod/Sauropod_Character_BP.Sauropod_Character_BP"
     },
     {
       "name": "Broodmother Guardian",
@@ -1474,7 +1769,8 @@
       "asa": "yes",
       "aliases": [
         "Broodmother Lysrix"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Spider-Large/SpiderL_Character_BP.SpiderL_Character_BP"
     },
     {
       "name": "Broodmother Lysrix",
@@ -1498,7 +1794,8 @@
       "aliases": [
         "Broodmother Lysrix (Alpha)",
         "Broodmother Lysrix (Hard Variant)"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Spider-Large/SpiderL_Character_BP_Hard.SpiderL_Character_BP_Hard"
     },
     {
       "name": "Broodmother Lysrix (Beta)",
@@ -1510,7 +1807,8 @@
       "aliases": [
         "Broodmother Lysrix (Beta)",
         "Broodmother Lysrix (Medium Variant)"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Spider-Large/SpiderL_Character_BP_Medium.SpiderL_Character_BP_Medium"
     },
     {
       "name": "Broodmother Lysrix (Easy Variant)",
@@ -1533,7 +1831,8 @@
       "aliases": [
         "Broodmother Lysrix (Easy Variant)",
         "Broodmother Lysrix (Gamma)"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Spider-Large/SpiderL_Character_BP_Easy.SpiderL_Character_BP_Easy"
     },
     {
       "name": "Broodmother Lysrix (Hard Variant)",
@@ -1567,7 +1866,8 @@
       "aliases": [
         "Brute Araneo",
         "Spider"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/MissionVariants/Hunt/Bog/SpiderS_Character_BP_Hunt.SpiderS_Character_BP_Hunt"
     },
     {
       "name": "Brute Astrocetus",
@@ -1579,7 +1879,8 @@
       "aliases": [
         "Brute Astrocetus",
         "Space Whale"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/MissionVariants/Hunt/Lunar/SpaceWhale_Character_BP_Brute.SpaceWhale_Character_BP_Brute"
     },
     {
       "name": "Brute Basilosaurus",
@@ -1591,7 +1892,8 @@
       "aliases": [
         "Basilosaurus",
         "Brute Basilosaurus"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/MissionVariants/Hunt/Ocean/Basilosaurus_Character_BP_Hunt.Basilosaurus_Character_BP_Hunt"
     },
     {
       "name": "Brute Bloodstalker",
@@ -1603,7 +1905,8 @@
       "aliases": [
         "Bloodstalker",
         "Brute Bloodstalker"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/MissionVariants/Hunt/Bog/BogSpider_Character_BP_Hunt.BogSpider_Character_BP_Hunt"
     },
     {
       "name": "Brute Ferox",
@@ -1615,7 +1918,8 @@
       "aliases": [
         "Bigly",
         "Brute Ferox"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/MissionVariants/Hunt/Arctic/Shapeshifter_Large_Character_BP_Hunt.Shapeshifter_Large_Character_BP_Hunt"
     },
     {
       "name": "Brute Fire Wyvern",
@@ -1627,7 +1931,8 @@
       "aliases": [
         "Brute Fire Wyvern",
         "Wyvern"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/MissionVariants/Gauntlet/Volcanic/Wyvern_Character_BP_Fire_GauntletBoss.Wyvern_Character_BP_Fire_GauntletBoss"
     },
     {
       "name": "Brute Leedsichthys",
@@ -1639,7 +1944,8 @@
       "aliases": [
         "Brute Leedsichthys",
         "Leedsichthys"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/MissionVariants/Hunt/Ocean/Leedsichthys_Character_BP_Hunt.Leedsichthys_Character_BP_Hunt"
     },
     {
       "name": "Brute Magmasaur",
@@ -1651,7 +1957,8 @@
       "aliases": [
         "Brute Magmasaur",
         "LavaLizard"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/MissionVariants/Hunt/Volcanic/Cherufe_Character_BP_Hunt.Cherufe_Character_BP_Hunt"
     },
     {
       "name": "Brute Malfunctioned Tek Giganotosaurus",
@@ -1663,7 +1970,8 @@
       "aliases": [
         "Brute Malfunctioned Tek Giganotosaurus",
         "Gigant"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/MissionVariants/Hunt/Lunar/BionicGigant_Character_BP_Malfunctioned_Hunt.BionicGigant_Character_BP_Malfunctioned_Hunt"
     },
     {
       "name": "Brute Malfunctioned Tek Rex",
@@ -1675,7 +1983,8 @@
       "aliases": [
         "Brute Malfunctioned Tek Rex",
         "Rex"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/MissionVariants/Hunt/Lunar/BionicRex_Character_BP_Malfunctioned_Hunt.BionicRex_Character_BP_Malfunctioned_Hunt"
     },
     {
       "name": "Brute Mammoth",
@@ -1687,7 +1996,8 @@
       "aliases": [
         "Brute Mammoth",
         "Mammoth"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/MissionVariants/Hunt/Arctic/Mammoth_Character_BP_Hunt.Mammoth_Character_BP_Hunt"
     },
     {
       "name": "Brute Megaloceros",
@@ -1699,7 +2009,8 @@
       "aliases": [
         "Brute Megaloceros",
         "Stag"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/MissionVariants/Hunt/Arctic/Stag_Character_BP_Hunt.Stag_Character_BP_Hunt"
     },
     {
       "name": "Brute Plesiosaur",
@@ -1711,7 +2022,8 @@
       "aliases": [
         "Brute Plesiosaur",
         "Plesiosaur"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/MissionVariants/Hunt/Ocean/Plesiosaur_Character_BP_Hunt.Plesiosaur_Character_BP_Hunt"
     },
     {
       "name": "Brute Reaper King",
@@ -1723,7 +2035,8 @@
       "aliases": [
         "Brute Reaper King",
         "Xenomorph"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/MissionVariants/Hunt/Lunar/Xenomorph_Character_BP_Male_InitialBuryOnly_Hunt.Xenomorph_Character_BP_Male_InitialBuryOnly_Hunt"
     },
     {
       "name": "Brute Sarco",
@@ -1735,7 +2048,8 @@
       "aliases": [
         "Brute Sarco",
         "Sarco"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/MissionVariants/Hunt/Bog/Sarco_Character_BP_Hunt.Sarco_Character_BP_Hunt"
     },
     {
       "name": "Brute Seeker",
@@ -1747,7 +2061,8 @@
       "aliases": [
         "Brute Seeker",
         "Seeker"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/MissionVariants/Hunt/Lunar/Pteroteuthis_Char_BP_HuntFollower.Pteroteuthis_Char_BP_HuntFollower"
     },
     {
       "name": "Brute Tusoteuthis",
@@ -1759,7 +2074,8 @@
       "aliases": [
         "Brute Tusoteuthis",
         "Tusoteuthis"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/MissionVariants/Hunt/Ocean/Tusoteuthis_Character_BP_Hunt.Tusoteuthis_Character_BP_Hunt"
     },
     {
       "name": "Brute X-Allosaurus",
@@ -1771,7 +2087,8 @@
       "aliases": [
         "Allo",
         "Brute X-Allosaurus"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/MissionVariants/Hunt/Volcanic/Volcano_Allo_Character_BP_Hunt.Volcano_Allo_Character_BP_Hunt"
     },
     {
       "name": "Brute X-Megalodon",
@@ -1783,7 +2100,8 @@
       "aliases": [
         "Brute X-Megalodon",
         "Mega"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/MissionVariants/Hunt/Ocean/Ocean_Megalodon_Character_BP_Hunt.Ocean_Megalodon_Character_BP_Hunt"
     },
     {
       "name": "Brute X-Mosasaurus",
@@ -1795,7 +2113,8 @@
       "aliases": [
         "Brute X-Mosasaurus",
         "Mosasaur"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/MissionVariants/Hunt/Ocean/Ocean_Mosa_Character_BP_Hunt.Ocean_Mosa_Character_BP_Hunt"
     },
     {
       "name": "Brute X-Raptor",
@@ -1807,7 +2126,8 @@
       "aliases": [
         "Brute X-Raptor",
         "Raptor"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/MissionVariants/Hunt/Bog/Bog_Raptor_Character_BP_Hunt.Bog_Raptor_Character_BP_Hunt"
     },
     {
       "name": "Brute X-Rex",
@@ -1819,7 +2139,8 @@
       "aliases": [
         "Brute X-Rex",
         "Rex"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/MissionVariants/Hunt/Volcanic/Volcano_Rex_Character_BP_Hunt.Volcano_Rex_Character_BP_Hunt"
     },
     {
       "name": "Brute X-Rock Elemental",
@@ -1831,7 +2152,8 @@
       "aliases": [
         "Brute X-Rock Elemental",
         "RockElemental"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/MissionVariants/Hunt/Volcanic/Volcano_Golem_Character_BP_Hunt.Volcano_Golem_Character_BP_Hunt"
     },
     {
       "name": "Brute X-Spino",
@@ -1843,7 +2165,8 @@
       "aliases": [
         "Brute X-Spino",
         "Spino"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/MissionVariants/Hunt/Bog/Bog_Spino_Character_BP_Hunt.Bog_Spino_Character_BP_Hunt"
     },
     {
       "name": "Brute X-Yutyrannus",
@@ -1855,7 +2178,8 @@
       "aliases": [
         "Brute X-Yutyrannus",
         "Yutyrannus"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/MissionVariants/Hunt/Arctic/Snow_Yutyrannus_Character_BP_Hunt.Snow_Yutyrannus_Character_BP_Hunt"
     },
     {
       "name": "Bulbdog",
@@ -1867,7 +2191,8 @@
       "aliases": [
         "Bulbdog",
         "Pug"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/Dinos/LanternPug/LanternPug_Character_BP.LanternPug_Character_BP"
     },
     {
       "name": "Bulbdog Ghost",
@@ -1879,7 +2204,8 @@
       "aliases": [
         "Bulbdog Ghost",
         "Pug"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/Dinos/LanternPug/Ghost_LanternPug_Character_BP.Ghost_LanternPug_Character_BP"
     },
     {
       "name": "Bunny Dodo",
@@ -1891,7 +2217,8 @@
       "aliases": [
         "Bunny Dodo",
         "Dodo"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Dodo/Dodo_Character_BP_Bunny.Dodo_Character_BP_Bunny"
     },
     {
       "name": "Bunny Oviraptor",
@@ -1903,7 +2230,8 @@
       "aliases": [
         "Bunny Oviraptor",
         "Ovi"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Oviraptor/BunnyOviraptor_Character_BP.BunnyOviraptor_Character_BP"
     },
     {
       "name": "Burrowbuck",
@@ -1915,7 +2243,8 @@
       "aliases": [
         "Burrowbuck",
         "Jackalope"
-      ]
+      ],
+      "blueprint": "/Game/ASA/Dinos/Jackalope/Jackalope_Character_BP.Jackalope_Character_BP"
     },
     {
       "name": "Carbonemys",
@@ -1927,7 +2256,8 @@
       "aliases": [
         "Carbonemys",
         "Turtle"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Turtle/Turtle_Character_BP.Turtle_Character_BP"
     },
     {
       "name": "Carcharodontosaurus",
@@ -1939,7 +2269,8 @@
       "aliases": [
         "Carcha",
         "Carcharodontosaurus"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Carcharodontosaurus/Carcha_Character_BP.Carcha_Character_BP"
     },
     {
       "name": "Carnotaurus",
@@ -1951,7 +2282,8 @@
       "aliases": [
         "Carno",
         "Carnotaurus"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Carno/Carno_Character_BP.Carno_Character_BP"
     },
     {
       "name": "Castoroides",
@@ -1963,7 +2295,8 @@
       "aliases": [
         "Beaver",
         "Castoroides"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Beaver/Beaver_Character_BP.Beaver_Character_BP"
     },
     {
       "name": "Cat",
@@ -1974,7 +2307,8 @@
       "asa": "yes",
       "aliases": [
         "Cat"
-      ]
+      ],
+      "blueprint": "/Game/ASA/Dinos/Cat/Cat_Character_BP.Cat_Character_BP"
     },
     {
       "name": "Ceratosaurus",
@@ -1986,7 +2320,8 @@
       "aliases": [
         "Ceratosaurus",
         "CeratosaurusAA"
-      ]
+      ],
+      "blueprint": "/Game/ASA/Dinos/Ceratosaurus/Dinos/Ceratosaurus_Character_BP_ASA.Ceratosaurus_Character_BP_ASA"
     },
     {
       "name": "Cerberax",
@@ -1998,7 +2333,8 @@
       "aliases": [
         "Cerberax",
         "Cerberus"
-      ]
+      ],
+      "blueprint": "/Game/ASA/Dinos/Cerberus/Cerberus_Character_BP.Cerberus_Character_BP"
     },
     {
       "name": "Chalicotherium",
@@ -2010,7 +2346,8 @@
       "aliases": [
         "Chalico",
         "Chalicotherium"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Chalicotherium/Chalico_Character_BP.Chalico_Character_BP"
     },
     {
       "name": "Chalk Golem",
@@ -2023,7 +2360,8 @@
         "Chalk Golem",
         "ChalkRockElemental",
         "RockElemental"
-      ]
+      ],
+      "blueprint": "/Game/Mods/Valguero/Assets/Dinos/RockGolem/ChalkGolem/ChalkGolem_Character_BP.ChalkGolem_Character_BP"
     },
     {
       "name": "Chrysaora",
@@ -2035,7 +2373,8 @@
       "aliases": [
         "???",
         "Chrysaora"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Chrysaora/Chrysaora_Character_BP.Chrysaora_Character_BP"
     },
     {
       "name": "Cnidaria",
@@ -2046,7 +2385,8 @@
       "asa": "yes",
       "aliases": [
         "Cnidaria"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Cnidaria/Cnidaria_Character_BP.Cnidaria_Character_BP"
     },
     {
       "name": "Coelacanth",
@@ -2058,7 +2398,8 @@
       "aliases": [
         "Coel",
         "Coelacanth"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Coelacanth/Coel_Character_BP.Coel_Character_BP"
     },
     {
       "name": "Coelacanth (Ocean)",
@@ -2080,7 +2421,8 @@
       "asa": "yes",
       "aliases": [
         "Compy"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Compy/Compy_Character_BP.Compy_Character_BP"
     },
     {
       "name": "Concavenator",
@@ -2091,7 +2433,8 @@
       "asa": "yes",
       "aliases": [
         "Concavenator"
-      ]
+      ],
+      "blueprint": "/Game/ASA/Dinos/Concavenator/Concavenator_Character_BP.Concavenator_Character_BP"
     },
     {
       "name": "Corrupt Tumor",
@@ -2126,7 +2469,8 @@
       "aliases": [
         "Arthro Corrupt",
         "Corrupted Arthropluera"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/Dinos/Corrupt/Arthropluera/Arthro_Character_BP_Corrupt.Arthro_Character_BP_Corrupt"
     },
     {
       "name": "Corrupted Avatar",
@@ -2138,7 +2482,8 @@
       "aliases": [
         "?",
         "Corrupted Avatar"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/Bots/Bot_Character_BP.Bot_Character_BP"
     },
     {
       "name": "Corrupted Carnotaurus",
@@ -2151,7 +2496,8 @@
         "Carno",
         "Carno Corrupt",
         "Corrupted Carnotaurus"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/Dinos/Corrupt/Carno/Carno_Character_BP_Corrupt.Carno_Character_BP_Corrupt"
     },
     {
       "name": "Corrupted Chalicotherium",
@@ -2163,7 +2509,8 @@
       "aliases": [
         "Chalico",
         "Corrupted Chalicotherium"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/Dinos/Corrupt/Chalicotherium/Chalico_Character_BP_Corrupt.Chalico_Character_BP_Corrupt"
     },
     {
       "name": "Corrupted Deathworm",
@@ -2188,7 +2535,8 @@
         "Corrupted Dilophosaur",
         "Dilo",
         "Dilo Corrupt"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/Dinos/Corrupt/Dilo/Dilo_Character_BP_Corrupt.Dilo_Character_BP_Corrupt"
     },
     {
       "name": "Corrupted Dimorphodon",
@@ -2201,7 +2549,8 @@
         "Corrupted Dimorphodon",
         "Dimorph",
         "Dimorph Corrupt"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/Dinos/Corrupt/Dimorphodon/Dimorph_Character_BP_Corrupt.Dimorph_Character_BP_Corrupt"
     },
     {
       "name": "Corrupted Giganotosaurus",
@@ -2214,7 +2563,8 @@
         "Corrupted Giganotosaurus",
         "Gigant",
         "Gigant Corrupt"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/Dinos/Corrupt/Giganotosaurus/Gigant_Character_BP_Corrupt.Gigant_Character_BP_Corrupt"
     },
     {
       "name": "Corrupted Paraceratherium",
@@ -2226,7 +2576,8 @@
       "aliases": [
         "Corrupted Paraceratherium",
         "Paracer"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/Dinos/Corrupt/Paraceratherium/Paracer_Character_BP_Corrupt.Paracer_Character_BP_Corrupt"
     },
     {
       "name": "Corrupted Pteranodon",
@@ -2239,7 +2590,8 @@
         "Corrupted Pteranodon",
         "Ptera Corrupt",
         "Ptero"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/Dinos/Corrupt/Ptero/Ptero_Character_BP_Corrupt.Ptero_Character_BP_Corrupt"
     },
     {
       "name": "Corrupted Raptor",
@@ -2252,7 +2604,8 @@
         "Corrupted Raptor",
         "Raptor",
         "Raptor Corrupt"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/Dinos/Corrupt/Raptor/Raptor_Character_BP_Corrupt.Raptor_Character_BP_Corrupt"
     },
     {
       "name": "Corrupted Reaper King",
@@ -2265,7 +2618,8 @@
         "Corrupted Reaper King",
         "Xenomorph",
         "Xenomorph Corrupt"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/Dinos/Corrupt/Nameless/Xenomorph_Character_BP_Male_Tamed_Corrupt.Xenomorph_Character_BP_Male_Tamed_Corrupt"
     },
     {
       "name": "Corrupted Rex",
@@ -2278,7 +2632,8 @@
         "Corrupted Rex",
         "Rex",
         "Rex Corrupt"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/Dinos/Corrupt/Rex/Rex_Character_BP_Corrupt.Rex_Character_BP_Corrupt"
     },
     {
       "name": "Corrupted Rock Drake",
@@ -2291,7 +2646,8 @@
         "Corrupted Rock Drake",
         "RockDrake",
         "RockDrake Corrupt"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/Dinos/Corrupt/RockDrake/RockDrake_Character_BP_Corrupt.RockDrake_Character_BP_Corrupt"
     },
     {
       "name": "Corrupted Spino",
@@ -2304,7 +2660,8 @@
         "Corrupted Spino",
         "Spino",
         "Spino Corrupt"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/Dinos/Corrupt/Spino/Spino_Character_BP_Corrupt.Spino_Character_BP_Corrupt"
     },
     {
       "name": "Corrupted Stegosaurus",
@@ -2317,7 +2674,8 @@
         "Corrupted Stegosaurus",
         "Stego",
         "Stego Corrupt"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/Dinos/Corrupt/Stego/Stego_Character_BP_Corrupt.Stego_Character_BP_Corrupt"
     },
     {
       "name": "Corrupted Triceratops",
@@ -2329,7 +2687,8 @@
       "aliases": [
         "Corrupted Triceratops",
         "Trike"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/Dinos/Corrupt/Trike/Trike_Character_BP_Corrupt.Trike_Character_BP_Corrupt"
     },
     {
       "name": "Corrupted Wyvern",
@@ -2341,7 +2700,8 @@
       "aliases": [
         "Corrupted Wyvern",
         "Wyvern"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/Dinos/Corrupt/Wyvern/Wyvern_Character_BP_Fire_Corrupt.Wyvern_Character_BP_Fire_Corrupt"
     },
     {
       "name": "Cosmo",
@@ -2353,7 +2713,8 @@
       "aliases": [
         "Cosmo",
         "JumpingSpider"
-      ]
+      ],
+      "blueprint": "/Game/Packs/Steampunk/Dinos/JumpingSpider/JumpingSpider_Character_BP.JumpingSpider_Character_BP"
     },
     {
       "name": "Cryolophosaurus",
@@ -2364,7 +2725,8 @@
       "asa": "yes",
       "aliases": [
         "Cryolophosaurus"
-      ]
+      ],
+      "blueprint": "/Game/ASA/Dinos/Cryolophosaurus/Cryolophosaurus_Character_BP.Cryolophosaurus_Character_BP"
     },
     {
       "name": "Crystal Wyvern Queen (Alpha)",
@@ -2376,7 +2738,8 @@
       "aliases": [
         "Crystal Wyvern Queen (Alpha)",
         "Wyvern"
-      ]
+      ],
+      "blueprint": "/Game/Mods/CrystalIsles/Assets/Dinos/CIBoss/CrystalWyvern_Character_BP_Boss_Hard.CrystalWyvern_Character_BP_Boss_Hard"
     },
     {
       "name": "Crystal Wyvern Queen (Beta)",
@@ -2388,7 +2751,8 @@
       "aliases": [
         "Crystal Wyvern Queen (Beta)",
         "Wyvern"
-      ]
+      ],
+      "blueprint": "/Game/Mods/CrystalIsles/Assets/Dinos/CIBoss/CrystalWyvern_Character_BP_Boss_Medium.CrystalWyvern_Character_BP_Boss_Medium"
     },
     {
       "name": "Crystal Wyvern Queen (Gamma)",
@@ -2400,7 +2764,8 @@
       "aliases": [
         "Crystal Wyvern Queen (Gamma)",
         "Wyvern"
-      ]
+      ],
+      "blueprint": "/Game/Mods/CrystalIsles/Assets/Dinos/CIBoss/CrystalWyvern_Character_BP_Boss_Easy.CrystalWyvern_Character_BP_Boss_Easy"
     },
     {
       "name": "Cymathoa",
@@ -2412,7 +2777,8 @@
       "aliases": [
         "???",
         "Cymathoa"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Cymathoa/Cymathoa_Character_BP.Cymathoa_Character_BP"
     },
     {
       "name": "Cymathoa (Alpha)",
@@ -2424,7 +2790,8 @@
       "aliases": [
         "???",
         "Cymathoa (Alpha)"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Cymathoa/Cymathoa_Character_BP_Hard.Cymathoa_Character_BP_Hard"
     },
     {
       "name": "Cymathoa (Beta)",
@@ -2436,7 +2803,8 @@
       "aliases": [
         "???",
         "Cymathoa (Beta)"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Cymathoa/Cymathoa_Character_BP_Medium.Cymathoa_Character_BP_Medium"
     },
     {
       "name": "Cymathoa (Gamma)",
@@ -2448,7 +2816,8 @@
       "aliases": [
         "???",
         "Cymathoa (Gamma)"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Cymathoa/Cymathoa_Character_BP_Easy.Cymathoa_Character_BP_Easy"
     },
     {
       "name": "Daeodon",
@@ -2459,7 +2828,8 @@
       "asa": "yes",
       "aliases": [
         "Daeodon"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Daeodon/Daeodon_Character_BP.Daeodon_Character_BP"
     },
     {
       "name": "Dakosaurus",
@@ -2471,7 +2841,8 @@
       "aliases": [
         "???",
         "Dakosaurus"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Dakosaurus/Dakosaurus_Character_BP.Dakosaurus_Character_BP"
     },
     {
       "name": "Deathworm",
@@ -2482,7 +2853,8 @@
       "asa": "yes",
       "aliases": [
         "Deathworm"
-      ]
+      ],
+      "blueprint": "/Game/ScorchedEarth/Dinos/DeathWorm/DeathWorm_Character_BP.DeathWorm_Character_BP"
     },
     {
       "name": "Defense Unit",
@@ -2495,7 +2867,8 @@
         "Defender",
         "Defense Unit",
         "EndTank"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/Dinos/Tank/Defender_Character_BP.Defender_Character_BP"
     },
     {
       "name": "Defense Unit",
@@ -2539,7 +2912,8 @@
       "asa": "yes",
       "aliases": [
         "Deinonychus"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Raptor/Uberraptor/Deinonychus_Character_BP.Deinonychus_Character_BP"
     },
     {
       "name": "Deinosuchus",
@@ -2551,7 +2925,8 @@
       "aliases": [
         "Deinosuchus",
         "DeinosuchusAA"
-      ]
+      ],
+      "blueprint": "/Game/ASA/Dinos/Deinosuchus/Deinosuchusasa_Character_BP.Deinosuchusasa_Character_BP"
     },
     {
       "name": "Deinotherium",
@@ -2563,7 +2938,8 @@
       "aliases": [
         "Deinotherium",
         "DeinotheriumASA"
-      ]
+      ],
+      "blueprint": "/Game/ASA/Dinos/Deinotherium/Dinos/DeinotheriumASA_Character_BP.DeinotheriumASA_Character_BP"
     },
     {
       "name": "Desert Titan",
@@ -2575,7 +2951,8 @@
       "aliases": [
         "Desert Titan",
         "DesertTitan"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/Dinos/DesertKaiju/DesertKaiju_Character_BP.DesertKaiju_Character_BP"
     },
     {
       "name": "Desert Titan Flock",
@@ -2587,7 +2964,8 @@
       "aliases": [
         "Desert Titan Flock",
         "Flock"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/Dinos/DesertKaiju/DesertKaiju_FirstFlockChar_BP.DesertKaiju_FirstFlockChar_BP"
     },
     {
       "name": "Desmodus",
@@ -2598,7 +2976,8 @@
       "asa": "yes",
       "aliases": [
         "Desmodus"
-      ]
+      ],
+      "blueprint": "/Game/Fjordur/Dinos/Desmodus/Desmodus_Character_BP.Desmodus_Character_BP"
     },
     {
       "name": "Dilophosaur",
@@ -2611,7 +2990,8 @@
         "Dilo",
         "Dilophosaur",
         "Dilophosaurus"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Dilo/Dilo_Character_BP.Dilo_Character_BP"
     },
     {
       "name": "Dimetrodon",
@@ -2623,7 +3003,8 @@
       "aliases": [
         "Dimetro",
         "Dimetrodon"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Dimetrodon/Dimetro_Character_BP.Dimetro_Character_BP"
     },
     {
       "name": "Dimorphodon",
@@ -2635,7 +3016,8 @@
       "aliases": [
         "Dimorph",
         "Dimorphodon"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Dimorphodon/Dimorph_Character_BP.Dimorph_Character_BP"
     },
     {
       "name": "Dinopithecus",
@@ -2646,7 +3028,8 @@
       "asa": "yes",
       "aliases": [
         "Dinopithecus"
-      ]
+      ],
+      "blueprint": "/Game/LostIsland/Dinos/Dinopithecus/Dinopithecus_Character_BP.Dinopithecus_Character_BP"
     },
     {
       "name": "Dinopithecus King (Alpha)",
@@ -2658,7 +3041,8 @@
       "aliases": [
         "Dinopithecus",
         "Dinopithecus King (Alpha)"
-      ]
+      ],
+      "blueprint": "/Game/LostIsland/Boss/BossDinopithecus_Character_BP_Hard.BossDinopithecus_Character_BP_Hard"
     },
     {
       "name": "Dinopithecus King (Beta)",
@@ -2670,7 +3054,8 @@
       "aliases": [
         "Dinopithecus",
         "Dinopithecus King (Beta)"
-      ]
+      ],
+      "blueprint": "/Game/LostIsland/Boss/BossDinopithecus_Character_BP_Medium.BossDinopithecus_Character_BP_Medium"
     },
     {
       "name": "Dinopithecus King (Gamma)",
@@ -2682,7 +3067,8 @@
       "aliases": [
         "Dinopithecus",
         "Dinopithecus King (Gamma)"
-      ]
+      ],
+      "blueprint": "/Game/LostIsland/Boss/BossDinopithecus_Character_BP_Easy.BossDinopithecus_Character_BP_Easy"
     },
     {
       "name": "Diplocaulus",
@@ -2694,7 +3080,8 @@
       "aliases": [
         "Diplocalus",
         "Diplocaulus"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Diplocaulus/Diplocaulus_Character_BP.Diplocaulus_Character_BP"
     },
     {
       "name": "Diplodocus",
@@ -2706,7 +3093,8 @@
       "aliases": [
         "Diplo",
         "Diplodocus"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Diplodocus/Diplodocus_Character_BP.Diplodocus_Character_BP"
     },
     {
       "name": "Dire Bear",
@@ -2718,7 +3106,8 @@
       "aliases": [
         "Dire Bear",
         "Direbear"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Direbear/Direbear_Character_BP.Direbear_Character_BP"
     },
     {
       "name": "Direwolf",
@@ -2729,7 +3118,8 @@
       "asa": "yes",
       "aliases": [
         "Direwolf"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Direwolf/Direwolf_Character_BP.Direwolf_Character_BP"
     },
     {
       "name": "Direwolf Ghost",
@@ -2741,7 +3131,8 @@
       "aliases": [
         "Direwolf",
         "Direwolf Ghost"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Direwolf/Ghost_Direwolf_Character_BP.Ghost_Direwolf_Character_BP"
     },
     {
       "name": "Diseased Leech",
@@ -2753,7 +3144,8 @@
       "aliases": [
         "Diseased Leech",
         "Leech"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Leech/Leech_Character_Diseased.Leech_Character_Diseased"
     },
     {
       "name": "Dodo",
@@ -2764,7 +3156,8 @@
       "asa": "yes",
       "aliases": [
         "Dodo"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Dodo/Dodo_Character_BP.Dodo_Character_BP"
     },
     {
       "name": "Dodo Wyvern",
@@ -2776,7 +3169,8 @@
       "aliases": [
         "Dodo Wyvern",
         "Wyvern"
-      ]
+      ],
+      "blueprint": "/Game/ScorchedEarth/Dinos/DodoWyvern/DodoWyvern_Character_BP.DodoWyvern_Character_BP"
     },
     {
       "name": "DodoRex",
@@ -2787,7 +3181,8 @@
       "asa": "yes",
       "aliases": [
         "DodoRex"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/DodoRex/DodoRex_Character_BP.DodoRex_Character_BP"
     },
     {
       "name": "Doedicurus",
@@ -2799,7 +3194,8 @@
       "aliases": [
         "Doed",
         "Doedicurus"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Doedicurus/Doed_Character_BP.Doed_Character_BP"
     },
     {
       "name": "Dragon",
@@ -2823,7 +3219,8 @@
         "Dragon",
         "Dragon (Alpha)",
         "Dragon (Hard Variant)"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Dragon/Dragon_Character_BP_Boss_Hard.Dragon_Character_BP_Boss_Hard"
     },
     {
       "name": "Dragon (Beta)",
@@ -2836,7 +3233,8 @@
         "Dragon",
         "Dragon (Beta)",
         "Dragon (Medium Variant)"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Dragon/Dragon_Character_BP_Boss_Medium.Dragon_Character_BP_Boss_Medium"
     },
     {
       "name": "Dragon (Easy Variant)",
@@ -2860,7 +3258,8 @@
         "Dragon",
         "Dragon (Easy Variant)",
         "Dragon (Gamma)"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Dragon/Dragon_Character_BP_Boss_Easy.Dragon_Character_BP_Boss_Easy"
     },
     {
       "name": "Dragon (Hard Variant)",
@@ -2929,6 +3328,58 @@
       ]
     },
     {
+      "name": "Drathorak",
+      "className": "TitanDragon_Character_BP_C",
+      "category": "Reptiles",
+      "nameTag": "TitanDragon",
+      "mod": "ArkPrime",
+      "asa": "yes",
+      "aliases": [
+        "Drathorak",
+        "TitanDragon"
+      ],
+      "blueprint": "/Game/Dragontopia/Dragons/TitanDragon/TitanDragon_Character_BP.TitanDragon_Character_BP"
+    },
+    {
+      "name": "Drathorak (Alpha)",
+      "className": "TitanDragonBoss_Character_BP_Alpha_C",
+      "category": "Reptiles",
+      "nameTag": "TitanDragon",
+      "mod": "ArkPrime",
+      "asa": "yes",
+      "aliases": [
+        "Drathorak (Alpha)",
+        "TitanDragon"
+      ],
+      "blueprint": "/Game/Dragontopia/Dragons/TitanDragon/Boss/TitanDragonBoss_Character_BP_Alpha.TitanDragonBoss_Character_BP_Alpha"
+    },
+    {
+      "name": "Drathorak (Beta)",
+      "className": "TitanDragonBoss_Character_BP_Beta_C",
+      "category": "Reptiles",
+      "nameTag": "TitanDragon",
+      "mod": "ArkPrime",
+      "asa": "yes",
+      "aliases": [
+        "Drathorak (Beta)",
+        "TitanDragon"
+      ],
+      "blueprint": "/Game/Dragontopia/Dragons/TitanDragon/Boss/TitanDragonBoss_Character_BP_Beta.TitanDragonBoss_Character_BP_Beta"
+    },
+    {
+      "name": "Drathorak (Gamma)",
+      "className": "TitanDragonBoss_Character_BP_Gamma_C",
+      "category": "Reptiles",
+      "nameTag": "TitanDragon",
+      "mod": "ArkPrime",
+      "asa": "yes",
+      "aliases": [
+        "Drathorak (Gamma)",
+        "TitanDragon"
+      ],
+      "blueprint": "/Game/Dragontopia/Dragons/TitanDragon/Boss/TitanDragonBoss_Character_BP_Gamma.TitanDragonBoss_Character_BP_Gamma"
+    },
+    {
       "name": "Dreadmare",
       "className": "DarkPegasus_Character_BP_C",
       "category": "Fantasy Creatures",
@@ -2938,7 +3389,8 @@
       "aliases": [
         "DarkPegasus",
         "Dreadmare"
-      ]
+      ],
+      "blueprint": "/Game/ASA/Dinos/DarkPegasus/DarkPegasus_Character_BP.DarkPegasus_Character_BP"
     },
     {
       "name": "Dreadnoughtus",
@@ -2949,7 +3401,8 @@
       "asa": "yes",
       "aliases": [
         "Dreadnoughtus"
-      ]
+      ],
+      "blueprint": "/Game/ASA/Dinos/Dreadnoughtus/Dreadnoughtus_Character_BP.Dreadnoughtus_Character_BP"
     },
     {
       "name": "Dung Beetle",
@@ -2961,7 +3414,8 @@
       "aliases": [
         "Beetle",
         "Dung Beetle"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/DungBeetle/DungBeetle_Character_BP.DungBeetle_Character_BP"
     },
     {
       "name": "Dunkleosteus",
@@ -2973,7 +3427,8 @@
       "aliases": [
         "Dunkle",
         "Dunkleosteus"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Dunkleosteus/Dunkle_Character_BP.Dunkle_Character_BP"
     },
     {
       "name": "Eel Minion",
@@ -2984,7 +3439,8 @@
       "asa": "yes",
       "aliases": [
         "Eel Minion"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/EelBoss/EelMinion_Character_BP_Easy.EelMinion_Character_BP_Easy"
     },
     {
       "name": "Elderclaw",
@@ -2996,7 +3452,8 @@
       "aliases": [
         "Elderclaw",
         "SpiritBear"
-      ]
+      ],
+      "blueprint": "/Game/ASA/Dinos/SpiritBear/SpiritBear_Character_BP.SpiritBear_Character_BP"
     },
     {
       "name": "Electrophorus",
@@ -3008,7 +3465,8 @@
       "aliases": [
         "Eel",
         "Electrophorus"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Eel/Eel_Character_BP.Eel_Character_BP"
     },
     {
       "name": "Elemental Reaper King",
@@ -3031,7 +3489,8 @@
       "aliases": [
         "Ember Crystal Wyvern",
         "Wyvern"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/CrystalWyvern/CrystalWyvern_Character_BP_Ember.CrystalWyvern_Character_BP_Ember"
     },
     {
       "name": "Enforcer",
@@ -3042,7 +3501,21 @@
       "asa": "yes",
       "aliases": [
         "Enforcer"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/Dinos/Enforcer/Enforcer_Character_BP.Enforcer_Character_BP"
+    },
+    {
+      "name": "Enigmasaur",
+      "className": "Chameleon_Character_BP_C",
+      "category": "Fantasy Creatures",
+      "nameTag": "Chameleon",
+      "mod": "ArkPrime",
+      "asa": "yes",
+      "aliases": [
+        "Chameleon",
+        "Enigmasaur"
+      ],
+      "blueprint": "/Game/ASA/Dinos/Chameleon/Chameleon_Character_BP.Chameleon_Character_BP"
     },
     {
       "name": "Enraged Corrupted Rex",
@@ -3055,7 +3528,8 @@
         "Elite Rex Corrupt",
         "Enraged Corrupted Rex",
         "MegaRex"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/Dinos/Corrupt/Rex/MegaRex_Character_BP_Corrupt.MegaRex_Character_BP_Corrupt"
     },
     {
       "name": "Enraged Triceratops",
@@ -3068,7 +3542,8 @@
         "Enraged Triceratops",
         "MegaTrike",
         "Trike"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/Dinos/Corrupt/Trike/MegaTrike_Character_BP_Corrupt.MegaTrike_Character_BP_Corrupt"
     },
     {
       "name": "Equus",
@@ -3079,7 +3554,8 @@
       "asa": "yes",
       "aliases": [
         "Equus"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Equus/Equus_Character_BP.Equus_Character_BP"
     },
     {
       "name": "Eurypterid",
@@ -3091,7 +3567,8 @@
       "aliases": [
         "Euryp",
         "Eurypterid"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Eurypterid/Euryp_Character.Euryp_Character"
     },
     {
       "name": "Exo-Mek",
@@ -3103,7 +3580,8 @@
       "aliases": [
         "Exo-Mek",
         "Exosuit"
-      ]
+      ],
+      "blueprint": "/Game/Genesis2/Dinos/Exosuit/Exosuit_Character_BP.Exosuit_Character_BP"
     },
     {
       "name": "Fasolasuchus",
@@ -3115,7 +3593,8 @@
       "aliases": [
         "Fasola",
         "Fasolasuchus"
-      ]
+      ],
+      "blueprint": "/Game/ASA/Dinos/Fasolasuchus/Fasola_Character_BP.Fasola_Character_BP"
     },
     {
       "name": "Featherlight",
@@ -3127,7 +3606,8 @@
       "aliases": [
         "Featherlight",
         "Lantern Bird"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/Dinos/LanternBird/LanternBird_Character_BP.LanternBird_Character_BP"
     },
     {
       "name": "Fenrir",
@@ -3139,7 +3619,8 @@
       "aliases": [
         "Fenrir",
         "Fenrir Wolf"
-      ]
+      ],
+      "blueprint": "/Game/Fjordur/Dinos/Fenrir/Fenrir_Character_BP.Fenrir_Character_BP"
     },
     {
       "name": "Ferox",
@@ -3151,7 +3632,8 @@
       "aliases": [
         "Ferox",
         "Gremlin"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/Shapeshifter/Shapeshifter_Small/Shapeshifter_Small_Character_BP.Shapeshifter_Small_Character_BP"
     },
     {
       "name": "Ferox (Large)",
@@ -3163,7 +3645,8 @@
       "aliases": [
         "Bigly",
         "Ferox (Large)"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/Shapeshifter/Shapeshifter_Large/Shapeshifter_Large_Character_BP.Shapeshifter_Large_Character_BP"
     },
     {
       "name": "Fire Wyvern",
@@ -3175,7 +3658,8 @@
       "aliases": [
         "Fire Wyvern",
         "Wyvern"
-      ]
+      ],
+      "blueprint": "/Game/ScorchedEarth/Dinos/Wyvern/Wyvern_Character_BP_Fire.Wyvern_Character_BP_Fire"
     },
     {
       "name": "Fjordhawk",
@@ -3186,7 +3670,8 @@
       "asa": "yes",
       "aliases": [
         "Fjordhawk"
-      ]
+      ],
+      "blueprint": "/Game/Fjordur/Dinos/Fjordhawk/Fjordhawk_Character_BP.Fjordhawk_Character_BP"
     },
     {
       "name": "Forest Titan",
@@ -3198,7 +3683,8 @@
       "aliases": [
         "Forest Titan",
         "ForestTitan"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/Dinos/ForestKaiju/ForestKaiju_Character_BP.ForestKaiju_Character_BP"
     },
     {
       "name": "Forest Wyvern",
@@ -3210,7 +3696,8 @@
       "aliases": [
         "Forest Wyvern",
         "Wyvern"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/Dinos/ForestKaiju/Minion/Wyvern_Character_BP_Fire_Minion.Wyvern_Character_BP_Fire_Minion"
     },
     {
       "name": "Fractalis (Gamma)",
@@ -3222,7 +3709,8 @@
       "aliases": [
         "???",
         "Fractalis (Gamma)"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Fractalis/Fractalis_Character_BP_Easy.Fractalis_Character_BP_Easy"
     },
     {
       "name": "Gacha",
@@ -3233,7 +3721,8 @@
       "asa": "yes",
       "aliases": [
         "Gacha"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/Dinos/Gacha/Gacha_Character_BP.Gacha_Character_BP"
     },
     {
       "name": "GachaClaus",
@@ -3245,7 +3734,8 @@
       "aliases": [
         "Gacha",
         "GachaClaus"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/Dinos/Gacha/Gacha_Claus_Character_BP.Gacha_Claus_Character_BP"
     },
     {
       "name": "Gallimimus",
@@ -3257,7 +3747,8 @@
       "aliases": [
         "Galli",
         "Gallimimus"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Gallimimus/Galli_Character_BP.Galli_Character_BP"
     },
     {
       "name": "Gamma Corrupted Master Controller",
@@ -3268,7 +3759,8 @@
       "asa": "yes",
       "aliases": [
         "Gamma Corrupted Master Controller"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/VRMainBoss/VRMainBoss_Character_Easy.VRMainBoss_Character_Easy"
     },
     {
       "name": "Gamma King Titan",
@@ -3281,7 +3773,8 @@
         "Gamma King Titan",
         "King Titan",
         "King Titan (Gamma)"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/Dinos/KingKaiju/KingKaiju_Character_BP.KingKaiju_Character_BP"
     },
     {
       "name": "Gamma Moeder, Master of the Ocean",
@@ -3293,7 +3786,8 @@
       "aliases": [
         "EelBoss",
         "Gamma Moeder, Master of the Ocean"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/EelBoss/EelBoss_Character_BP_Easy.EelBoss_Character_BP_Easy"
     },
     {
       "name": "Gargantar",
@@ -3305,7 +3799,8 @@
       "aliases": [
         "Gargantar",
         "GasBagRhino"
-      ]
+      ],
+      "blueprint": "/Game/Dragontopia/Dragons/GasBagRhino/Gargantar_Character_BP.Gargantar_Character_BP"
     },
     {
       "name": "Gasbags",
@@ -3317,7 +3812,8 @@
       "aliases": [
         "GasBags",
         "Gasbags"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/Dinos/GasBag/GasBags_Character_BP.GasBags_Character_BP"
     },
     {
       "name": "Giant Bee",
@@ -3329,7 +3825,8 @@
       "aliases": [
         "Bee",
         "Giant Bee"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Bee/Bee_Character_BP.Bee_Character_BP"
     },
     {
       "name": "Giant Worker Bee",
@@ -3341,7 +3838,8 @@
       "aliases": [
         "Bee",
         "Giant Worker Bee"
-      ]
+      ],
+      "blueprint": "/Game/Mods/CrystalIsles/Assets/Dinos/HoneyBee/HoneyBee_Character_BP.HoneyBee_Character_BP"
     },
     {
       "name": "Gigadesmodus",
@@ -3353,7 +3851,8 @@
       "aliases": [
         "BossBat",
         "Gigadesmodus"
-      ]
+      ],
+      "blueprint": "/Game/LostColony/Dinos/BossBat/BossBat_Character_BP.BossBat_Character_BP"
     },
     {
       "name": "Giganotosaurus",
@@ -3365,7 +3864,8 @@
       "aliases": [
         "Giganotosaurus",
         "Gigant"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Giganotosaurus/Gigant_Character_BP.Gigant_Character_BP"
     },
     {
       "name": "Giganotosaurus (Tek Cave)",
@@ -3400,7 +3900,8 @@
       "aliases": [
         "Bigfoot",
         "Gigantopithecus"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Bigfoot/Bigfoot_Character_BP.Bigfoot_Character_BP"
     },
     {
       "name": "Gigantoraptor",
@@ -3411,7 +3912,8 @@
       "asa": "yes",
       "aliases": [
         "Gigantoraptor"
-      ]
+      ],
+      "blueprint": "/Game/ASA/Dinos/Gigantoraptor/Gigantoraptor_Character_BP.Gigantoraptor_Character_BP"
     },
     {
       "name": "Gloon",
@@ -3423,7 +3925,8 @@
       "aliases": [
         "Gloon",
         "LostCharge"
-      ]
+      ],
+      "blueprint": "/Game/LostColony/Dinos/LostChargePet/LostCharge_LanternPet_Char_BP.LostCharge_LanternPet_Char_BP"
     },
     {
       "name": "Glowbug",
@@ -3435,7 +3938,8 @@
       "aliases": [
         "Glowbug",
         "Lightbug"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/Dinos/Lightbug/Lightbug_Character_BaseBP.Lightbug_Character_BaseBP"
     },
     {
       "name": "Glowtail",
@@ -3447,7 +3951,8 @@
       "aliases": [
         "Glowtail",
         "Lantern Lizard"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/Dinos/LanternLizard/LanternLizard_Character_BP.LanternLizard_Character_BP"
     },
     {
       "name": "Golden Striped Brute Megalodon",
@@ -3459,7 +3964,8 @@
       "aliases": [
         "Golden Striped Brute Megalodon",
         "Mega"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/MissionVariants/Retrieve/Ocean/Ocean_Megalodon_Character_BP_Retrieve_Brute.Ocean_Megalodon_Character_BP_Retrieve_Brute"
     },
     {
       "name": "Golden Striped Megalodon",
@@ -3471,7 +3977,8 @@
       "aliases": [
         "Golden Striped Megalodon",
         "Mega"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/MissionVariants/Retrieve/Ocean/Ocean_Megalodon_Character_BP_Retrieve.Ocean_Megalodon_Character_BP_Retrieve"
     },
     {
       "name": "Grand Tortugar",
@@ -3483,7 +3990,8 @@
       "aliases": [
         "Grand Tortugar",
         "GrandTortugar"
-      ]
+      ],
+      "blueprint": "/Game/ASA/Dinos/GrandTortugar/GrandTortugar_Character_BP.GrandTortugar_Character_BP"
     },
     {
       "name": "Griffin",
@@ -3494,7 +4002,8 @@
       "asa": "yes",
       "aliases": [
         "Griffin"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Griffin/Griffin_Character_BP.Griffin_Character_BP"
     },
     {
       "name": "Helicoprion",
@@ -3505,7 +4014,8 @@
       "asa": "yes",
       "aliases": [
         "Helicoprion"
-      ]
+      ],
+      "blueprint": "/Game/ASA/Dinos/Helicoprion/Helicoprion_Character_BP.Helicoprion_Character_BP"
     },
     {
       "name": "Hesperornis",
@@ -3516,7 +4026,8 @@
       "asa": "yes",
       "aliases": [
         "Hesperornis"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Hesperornis/Hesperornis_Character_BP.Hesperornis_Character_BP"
     },
     {
       "name": "Homarus",
@@ -3528,7 +4039,8 @@
       "aliases": [
         "???",
         "Homarus"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Homarus/Homarus_Character_BP.Homarus_Character_BP"
     },
     {
       "name": "Hover Skiff",
@@ -3539,7 +4051,8 @@
       "asa": "yes",
       "aliases": [
         "Hover Skiff"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/TekHoverSkiff/TekHoverSkiff_Character_BP.TekHoverSkiff_Character_BP"
     },
     {
       "name": "Human (Female)",
@@ -3550,7 +4063,8 @@
       "asa": "yes",
       "aliases": [
         "Human (Female)"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/PlayerPawnTest_Female.PlayerPawnTest_Female"
     },
     {
       "name": "Human (Male)",
@@ -3561,7 +4075,8 @@
       "asa": "yes",
       "aliases": [
         "Human (Male)"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/CoreBlueprints/PlayerPawnTest_Male.PlayerPawnTest_Male"
     },
     {
       "name": "Hyaenodon",
@@ -3572,7 +4087,8 @@
       "asa": "yes",
       "aliases": [
         "Hyaenodon"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Hyaenodon/Hyaenodon_Character_BP.Hyaenodon_Character_BP"
     },
     {
       "name": "Ice Golem",
@@ -3585,7 +4101,8 @@
         "Ice Golem",
         "IceRockElemental",
         "RockElemental"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/IceGolem/IceGolem_Character_BP.IceGolem_Character_BP"
     },
     {
       "name": "Ice Titan",
@@ -3597,7 +4114,8 @@
       "aliases": [
         "Ice Titan",
         "IceTitan"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/Dinos/IceKaiju/IceKaiju_Character_BP.IceKaiju_Character_BP"
     },
     {
       "name": "Ice Wyvern",
@@ -3609,7 +4127,8 @@
       "aliases": [
         "Ice Wyvern",
         "Wyvern"
-      ]
+      ],
+      "blueprint": "/Game/Mods/Ragnarok/Custom_Assets/Dinos/Wyvern/Ice_Wyvern/Ragnarok_Wyvern_Override_Ice.Ragnarok_Wyvern_Override_Ice"
     },
     {
       "name": "Ice Wyvern",
@@ -3621,7 +4140,8 @@
       "aliases": [
         "Ice Wyvern",
         "Wyvern"
-      ]
+      ],
+      "blueprint": "/Game/ASA/Dinos/IceWyvern/Wyvern_Character_BP_Ice.Wyvern_Character_BP_Ice"
     },
     {
       "name": "Iceworm",
@@ -3654,7 +4174,8 @@
       "asa": "yes",
       "aliases": [
         "Ichthyornis"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Ichthyornis/Ichthyornis_Character_BP.Ichthyornis_Character_BP"
     },
     {
       "name": "Ichthyosaurus",
@@ -3667,7 +4188,8 @@
         "Dolphin",
         "Ichthy",
         "Ichthyosaurus"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Dolphin/Dolphin_Character_BP.Dolphin_Character_BP"
     },
     {
       "name": "Iguanodon",
@@ -3678,7 +4200,8 @@
       "asa": "yes",
       "aliases": [
         "Iguanodon"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Iguanodon/Iguanodon_Character_BP.Iguanodon_Character_BP"
     },
     {
       "name": "Injured Brute Reaper King",
@@ -3690,7 +4213,8 @@
       "aliases": [
         "Injured Brute Reaper King",
         "Xenomorph"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/MissionVariants/Retrieve/Lunar/Xenomorph_Character_BP_Male_InitialBuryOnly_Brute_Retrieve.Xenomorph_Character_BP_Male_InitialBuryOnly_Brute_Retrieve"
     },
     {
       "name": "Insect Swarm",
@@ -3702,7 +4226,8 @@
       "aliases": [
         "Insect Swarm",
         "InsectSwarm"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/Swarms/InsectSwarmChar_BP.InsectSwarmChar_BP"
     },
     {
       "name": "Istiophorus",
@@ -3714,7 +4239,8 @@
       "aliases": [
         "???",
         "Istiophorus"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Istiophorus/Istiophorus_Character_BP.Istiophorus_Character_BP"
     },
     {
       "name": "Jerboa",
@@ -3725,7 +4251,8 @@
       "asa": "yes",
       "aliases": [
         "Jerboa"
-      ]
+      ],
+      "blueprint": "/Game/ScorchedEarth/Dinos/Jerboa/Jerboa_Character_BP.Jerboa_Character_BP"
     },
     {
       "name": "Jug Bug",
@@ -3737,7 +4264,8 @@
       "aliases": [
         "Jug Bug",
         "Jugbug"
-      ]
+      ],
+      "blueprint": "/Game/ScorchedEarth/Dinos/Jugbug/JugBug_Character_BaseBP.JugBug_Character_BaseBP"
     },
     {
       "name": "Kairuku",
@@ -3749,7 +4277,8 @@
       "aliases": [
         "Kairu",
         "Kairuku"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Kairuku/Kairuku_Character_BP.Kairuku_Character_BP"
     },
     {
       "name": "Kaprosuchus",
@@ -3760,7 +4289,8 @@
       "asa": "yes",
       "aliases": [
         "Kaprosuchus"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Kaprosuchus/Kaprosuchus_Character_BP.Kaprosuchus_Character_BP"
     },
     {
       "name": "Karkinos",
@@ -3772,7 +4302,8 @@
       "aliases": [
         "CaveCrab",
         "Karkinos"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/Dinos/Crab/Crab_Character_BP.Crab_Character_BP"
     },
     {
       "name": "Kathreptis",
@@ -3784,7 +4315,8 @@
       "aliases": [
         "???",
         "Kathreptis"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Kathreptis/Kathreptis_Character_BP.Kathreptis_Character_BP"
     },
     {
       "name": "Kentrosaurus",
@@ -3796,7 +4328,21 @@
       "aliases": [
         "Kentro",
         "Kentrosaurus"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Kentrosaurus/Kentro_Character_BP.Kentro_Character_BP"
+    },
+    {
+      "name": "Khoron",
+      "className": "DracoHydra_Character_BP_C",
+      "category": "Reptiles",
+      "nameTag": "Hydra",
+      "mod": "ArkPrime",
+      "asa": "yes",
+      "aliases": [
+        "Hydra",
+        "Khoron"
+      ],
+      "blueprint": "/Game/Dragontopia/Dragons/Hydra/DracoHydra_Character_BP.DracoHydra_Character_BP"
     },
     {
       "name": "Lamprey",
@@ -3807,7 +4353,8 @@
       "asa": "yes",
       "aliases": [
         "Lamprey"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/Dinos/Lamprey/Lamprey_Character.Lamprey_Character"
     },
     {
       "name": "Lava Golem",
@@ -3829,7 +4376,8 @@
       "asa": "yes",
       "aliases": [
         "Leech"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Leech/Leech_Character.Leech_Character"
     },
     {
       "name": "Leedsichthys",
@@ -3840,7 +4388,8 @@
       "asa": "yes",
       "aliases": [
         "Leedsichthys"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Leedsichthys/Leedsichthys_Character_BP.Leedsichthys_Character_BP"
     },
     {
       "name": "Lightning Wyvern",
@@ -3852,7 +4401,8 @@
       "aliases": [
         "Lightning Wyvern",
         "Wyvern"
-      ]
+      ],
+      "blueprint": "/Game/ScorchedEarth/Dinos/Wyvern/Wyvern_Character_BP_Lightning.Wyvern_Character_BP_Lightning"
     },
     {
       "name": "Liopleurodon",
@@ -3863,7 +4413,8 @@
       "asa": "yes",
       "aliases": [
         "Liopleurodon"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Liopleurodon/Liopleurodon_Character_BP.Liopleurodon_Character_BP"
     },
     {
       "name": "Lumina",
@@ -3874,7 +4425,8 @@
       "asa": "yes",
       "aliases": [
         "Lumina"
-      ]
+      ],
+      "blueprint": "/Game/Dragontopia/Dragons/Eclipsar/Lumina/Lumina_Character_BP.Lumina_Character_BP"
     },
     {
       "name": "Lymantria",
@@ -3886,7 +4438,8 @@
       "aliases": [
         "Lymantria",
         "Moth"
-      ]
+      ],
+      "blueprint": "/Game/ScorchedEarth/Dinos/Moth/Moth_Character_BP.Moth_Character_BP"
     },
     {
       "name": "Lystrosaurus",
@@ -3898,7 +4451,8 @@
       "aliases": [
         "Lystro",
         "Lystrosaurus"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Lystrosaurus/Lystro_Character_BP.Lystro_Character_BP"
     },
     {
       "name": "Macrophage",
@@ -3909,7 +4463,8 @@
       "asa": "yes",
       "aliases": [
         "Macrophage"
-      ]
+      ],
+      "blueprint": "/Game/Genesis2/Dinos/Macrophage/Macrophage_Swarm_Character.Macrophage_Swarm_Character"
     },
     {
       "name": "Maeguana",
@@ -3921,7 +4476,8 @@
       "aliases": [
         "Maeguana",
         "Maelizard"
-      ]
+      ],
+      "blueprint": "/Game/ASA/Dinos/Maelizard/Maelizard_Character_BP.Maelizard_Character_BP"
     },
     {
       "name": "Maewing",
@@ -3932,7 +4488,8 @@
       "asa": "yes",
       "aliases": [
         "Maewing"
-      ]
+      ],
+      "blueprint": "/Game/Genesis2/Dinos/MilkGlider/MilkGlider_Character_BP.MilkGlider_Character_BP"
     },
     {
       "name": "Magmasaur",
@@ -3944,7 +4501,8 @@
       "aliases": [
         "LavaLizard",
         "Magmasaur"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/Cherufe/Cherufe_Character_BP.Cherufe_Character_BP"
     },
     {
       "name": "Malfunctioned Tek Giganotosaurus",
@@ -3956,7 +4514,8 @@
       "aliases": [
         "Gigant",
         "Malfunctioned Tek Giganotosaurus"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Giganotosaurus/BionicGigant_Character_BP_Malfunctioned.BionicGigant_Character_BP_Malfunctioned"
     },
     {
       "name": "Malfunctioned Tek Giganotosaurus",
@@ -3968,7 +4527,8 @@
       "aliases": [
         "Gigant",
         "Malfunctioned Tek Giganotosaurus"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/MissionVariants/Gauntlet/Lunar/BionicGigant_Character_BP_Malfunctioned_Gauntlet.BionicGigant_Character_BP_Malfunctioned_Gauntlet"
     },
     {
       "name": "Malfunctioned Tek Parasaur",
@@ -3980,7 +4540,8 @@
       "aliases": [
         "Malfunctioned Tek Parasaur",
         "Para"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Para/BionicPara_Character_BP_Malfunctioned.BionicPara_Character_BP_Malfunctioned"
     },
     {
       "name": "Malfunctioned Tek Quetzal",
@@ -3992,7 +4553,8 @@
       "aliases": [
         "Malfunctioned Tek Quetzal",
         "Quetz"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Quetzalcoatlus/BionicQuetz_Character_BP_Malfunctioned.BionicQuetz_Character_BP_Malfunctioned"
     },
     {
       "name": "Malfunctioned Tek Raptor",
@@ -4004,7 +4566,8 @@
       "aliases": [
         "Malfunctioned Tek Raptor",
         "Raptor"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Raptor/BionicRaptor_Character_BP_Malfunctioned.BionicRaptor_Character_BP_Malfunctioned"
     },
     {
       "name": "Malfunctioned Tek Rex",
@@ -4016,7 +4579,8 @@
       "aliases": [
         "Malfunctioned Tek Rex",
         "Rex"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Rex/BionicRex_Character_BP_Malfunctioned.BionicRex_Character_BP_Malfunctioned"
     },
     {
       "name": "Malfunctioned Tek Stegosaurus",
@@ -4028,7 +4592,8 @@
       "aliases": [
         "Malfunctioned Tek Stegosaurus",
         "Stego"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Stego/BionicStego_Character_BP_Malfunctioned.BionicStego_Character_BP_Malfunctioned"
     },
     {
       "name": "Malfunctioned Tek Triceratops",
@@ -4040,7 +4605,8 @@
       "aliases": [
         "Malfunctioned Tek Triceratops",
         "Trike"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Trike/BionicTrike_Character_BP_Malfunctioned.BionicTrike_Character_BP_Malfunctioned"
     },
     {
       "name": "Malleocephalus",
@@ -4052,7 +4618,8 @@
       "aliases": [
         "???",
         "Malleocephalus"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Malleocephalus/Malleocephalus_Character_BP.Malleocephalus_Character_BP"
     },
     {
       "name": "Malwyn",
@@ -4064,7 +4631,8 @@
       "aliases": [
         "DevilFox",
         "Malwyn"
-      ]
+      ],
+      "blueprint": "/Game/LostColony/Dinos/DevilFox/DevilFox_Character_BP.DevilFox_Character_BP"
     },
     {
       "name": "Mammoth",
@@ -4075,7 +4643,8 @@
       "asa": "yes",
       "aliases": [
         "Mammoth"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Mammoth/Mammoth_Character_BP.Mammoth_Character_BP"
     },
     {
       "name": "Managarmr",
@@ -4086,7 +4655,8 @@
       "asa": "yes",
       "aliases": [
         "Managarmr"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/Dinos/IceJumper/IceJumper_Character_BP.IceJumper_Character_BP"
     },
     {
       "name": "Manta",
@@ -4097,7 +4667,8 @@
       "asa": "yes",
       "aliases": [
         "Manta"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Manta/Manta_Character_BP.Manta_Character_BP"
     },
     {
       "name": "Manticore",
@@ -4121,7 +4692,8 @@
         "Manticore",
         "Manticore (Alpha)",
         "Manticore (Hard Variant)"
-      ]
+      ],
+      "blueprint": "/Game/ScorchedEarth/Dinos/Manticore/Manticore_Character_BP_Hard.Manticore_Character_BP_Hard"
     },
     {
       "name": "Manticore (Beta)",
@@ -4134,7 +4706,8 @@
         "Manticore",
         "Manticore (Beta)",
         "Manticore (Medium Variant)"
-      ]
+      ],
+      "blueprint": "/Game/ScorchedEarth/Dinos/Manticore/Manticore_Character_BP_Medium.Manticore_Character_BP_Medium"
     },
     {
       "name": "Manticore (Easy Variant)",
@@ -4158,7 +4731,8 @@
         "Manticore",
         "Manticore (Easy Variant)",
         "Manticore (Gamma)"
-      ]
+      ],
+      "blueprint": "/Game/ScorchedEarth/Dinos/Manticore/Manticore_Character_BP_Easy.Manticore_Character_BP_Easy"
     },
     {
       "name": "Manticore (Hard Variant)",
@@ -4191,7 +4765,8 @@
       "asa": "yes",
       "aliases": [
         "Mantis"
-      ]
+      ],
+      "blueprint": "/Game/ScorchedEarth/Dinos/Mantis/Mantis_Character_BP.Mantis_Character_BP"
     },
     {
       "name": "Mantis Ghost",
@@ -4203,7 +4778,8 @@
       "aliases": [
         "Mantis",
         "Mantis Ghost"
-      ]
+      ],
+      "blueprint": "/Game/ScorchedEarth/Dinos/Mantis/Ghost_Mantis_Character_BP.Ghost_Mantis_Character_BP"
     },
     {
       "name": "Mantis Shrimp",
@@ -4215,7 +4791,8 @@
       "aliases": [
         "???",
         "Mantis Shrimp"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/MantisShrimp/MantisShrimp_Character_BP.MantisShrimp_Character_BP"
     },
     {
       "name": "Mega Mek",
@@ -4227,7 +4804,8 @@
       "aliases": [
         "Mega Mek",
         "MegaMek"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/Dinos/Mek/MegaMek_Character_BP.MegaMek_Character_BP"
     },
     {
       "name": "Megachelon",
@@ -4239,7 +4817,8 @@
       "aliases": [
         "GiantTurtle",
         "Megachelon"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/GiantTurtle/GiantTurtle_Character_BP.GiantTurtle_Character_BP"
     },
     {
       "name": "Megalania",
@@ -4250,7 +4829,8 @@
       "asa": "yes",
       "aliases": [
         "Megalania"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Megalania/Megalania_Character_BP.Megalania_Character_BP"
     },
     {
       "name": "Megaloceros",
@@ -4262,7 +4842,8 @@
       "aliases": [
         "Megaloceros",
         "Stag"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Stag/Stag_Character_BP.Stag_Character_BP"
     },
     {
       "name": "Megalodon",
@@ -4274,7 +4855,8 @@
       "aliases": [
         "Mega",
         "Megalodon"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Megalodon/Megalodon_Character_BP.Megalodon_Character_BP"
     },
     {
       "name": "Megalosaurus",
@@ -4285,7 +4867,8 @@
       "asa": "yes",
       "aliases": [
         "Megalosaurus"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Megalosaurus/Megalosaurus_Character_BP.Megalosaurus_Character_BP"
     },
     {
       "name": "Megalosaurus (Tek Cave)",
@@ -4308,7 +4891,8 @@
       "aliases": [
         "Dragonfly",
         "Meganeura"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Dragonfly/Dragonfly_Character_BP.Dragonfly_Character_BP"
     },
     {
       "name": "Megapithecus",
@@ -4319,7 +4903,8 @@
       "asa": "yes",
       "aliases": [
         "Megapithecus"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Gorilla/Gorilla_Character_BP.Gorilla_Character_BP"
     },
     {
       "name": "Megapithecus (Alpha)",
@@ -4332,7 +4917,8 @@
         "Megapithecus",
         "Megapithecus (Alpha)",
         "Megapithecus (Hard Variant)"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Gorilla/Gorilla_Character_BP_Hard.Gorilla_Character_BP_Hard"
     },
     {
       "name": "Megapithecus (Beta)",
@@ -4345,7 +4931,8 @@
         "Megapithecus",
         "Megapithecus (Beta)",
         "Megapithecus (Medium Variant)"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Gorilla/Gorilla_Character_BP_Medium.Gorilla_Character_BP_Medium"
     },
     {
       "name": "Megapithecus (Easy Variant)",
@@ -4369,7 +4956,8 @@
         "Megapithecus",
         "Megapithecus (Easy Variant)",
         "Megapithecus (Gamma)"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Gorilla/Gorilla_Character_BP_Easy.Gorilla_Character_BP_Easy"
     },
     {
       "name": "Megapithecus (Hard Variant)",
@@ -4446,7 +5034,8 @@
       "asa": "yes",
       "aliases": [
         "Megaraptor"
-      ]
+      ],
+      "blueprint": "/Game/ASA/Dinos/Megaraptor/ValMegaraptor_Character_BP.ValMegaraptor_Character_BP"
     },
     {
       "name": "Megatherium",
@@ -4457,7 +5046,8 @@
       "asa": "yes",
       "aliases": [
         "Megatherium"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Megatherium/Megatherium_Character_BP.Megatherium_Character_BP"
     },
     {
       "name": "Mek",
@@ -4468,7 +5058,8 @@
       "asa": "yes",
       "aliases": [
         "Mek"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/Dinos/Mek/Mek_Character_BP.Mek_Character_BP"
     },
     {
       "name": "Mesopithecus",
@@ -4480,7 +5071,8 @@
       "aliases": [
         "Mesopithecus",
         "Monkey"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Monkey/Monkey_Character_BP.Monkey_Character_BP"
     },
     {
       "name": "Microraptor",
@@ -4491,7 +5083,8 @@
       "asa": "yes",
       "aliases": [
         "Microraptor"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Microraptor/Microraptor_Character_BP.Microraptor_Character_BP"
     },
     {
       "name": "Monodon",
@@ -4503,7 +5096,8 @@
       "aliases": [
         "???",
         "Monodon"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Monodon/Monodon_Character_BP.Monodon_Character_BP"
     },
     {
       "name": "Morellatops",
@@ -4515,7 +5109,8 @@
       "aliases": [
         "Camelsaurus",
         "Morellatops"
-      ]
+      ],
+      "blueprint": "/Game/ScorchedEarth/Dinos/Camelsaurus/camelsaurus_Character_BP.camelsaurus_Character_BP"
     },
     {
       "name": "Mosasaurus",
@@ -4527,7 +5122,8 @@
       "aliases": [
         "Mosasaur",
         "Mosasaurus"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Mosasaurus/Mosa_Character_BP.Mosa_Character_BP"
     },
     {
       "name": "Mosasaurus (Cave)",
@@ -4549,7 +5145,8 @@
       "asa": "yes",
       "aliases": [
         "Moschops"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Moschops/Moschops_Character_BP.Moschops_Character_BP"
     },
     {
       "name": "Mudpuppy",
@@ -4561,7 +5158,8 @@
       "aliases": [
         "???",
         "Mudpuppy"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Mudpuppy/Mudpuppy_Character_BP.Mudpuppy_Character_BP"
     },
     {
       "name": "Nameless",
@@ -4573,7 +5171,8 @@
       "aliases": [
         "Chupacabra",
         "Nameless"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/Dinos/ChupaCabra/ChupaCabra_Character_BP.ChupaCabra_Character_BP"
     },
     {
       "name": "Nameless (Minion)",
@@ -4610,6 +5209,19 @@
       ]
     },
     {
+      "name": "Nanuqo",
+      "className": "ClassicDragon_Ice_Character_BP_C",
+      "category": "Reptiles",
+      "nameTag": "ClassicDragon_Ice",
+      "mod": "ArkPrime",
+      "asa": "yes",
+      "aliases": [
+        "ClassicDragon_Ice",
+        "Nanuqo"
+      ],
+      "blueprint": "/Game/Dragontopia/Dragons/Classic/Ice/ClassicDragon_Ice_Character_BP.ClassicDragon_Ice_Character_BP"
+    },
+    {
       "name": "Noglin",
       "className": "BrainSlug_Character_BP_C",
       "category": "Fantasy Creatures",
@@ -4619,7 +5231,8 @@
       "aliases": [
         "BrainSlug",
         "Noglin"
-      ]
+      ],
+      "blueprint": "/Game/Genesis2/Dinos/BrainSlug/BrainSlug_Character_BP.BrainSlug_Character_BP"
     },
     {
       "name": "Oasisaur",
@@ -4630,7 +5243,8 @@
       "asa": "yes",
       "aliases": [
         "Oasisaur"
-      ]
+      ],
+      "blueprint": "/Game/Packs/Frontier/Dinos/Oasisaur/Oasisaur_Character_BP.Oasisaur_Character_BP"
     },
     {
       "name": "Ocepechelon",
@@ -4642,7 +5256,8 @@
       "aliases": [
         "???",
         "Ocepechelon"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Ocepechelon/Ocepechelon_Character_BP.Ocepechelon_Character_BP"
     },
     {
       "name": "Oil Jug Bug",
@@ -4655,7 +5270,8 @@
         "JugBug",
         "Jugbug",
         "Oil Jug Bug"
-      ]
+      ],
+      "blueprint": "/Game/ScorchedEarth/Dinos/Jugbug/Jugbug_Oil_Character_BP.Jugbug_Oil_Character_BP"
     },
     {
       "name": "Onchopristis",
@@ -4667,7 +5283,8 @@
       "aliases": [
         "???",
         "Onchopristis"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Onchopristis/Onchopristis_Character_BP.Onchopristis_Character_BP"
     },
     {
       "name": "Onyc",
@@ -4679,7 +5296,8 @@
       "aliases": [
         "Bat",
         "Onyc"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Bat/Bat_Character_BP.Bat_Character_BP"
     },
     {
       "name": "Ossidon",
@@ -4691,7 +5309,8 @@
       "aliases": [
         "Ossidon",
         "SnowMonster"
-      ]
+      ],
+      "blueprint": "/Game/LostColony/Dinos/SnowMonster/SnowMonster_Character_BP.SnowMonster_Character_BP"
     },
     {
       "name": "Otter",
@@ -4702,7 +5321,8 @@
       "asa": "yes",
       "aliases": [
         "Otter"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Otter/Otter_Character_BP.Otter_Character_BP"
     },
     {
       "name": "Overseer",
@@ -4713,7 +5333,8 @@
       "asa": "yes",
       "aliases": [
         "Overseer"
-      ]
+      ],
+      "blueprint": "/Game/EndGame/Dinos/Endboss/EndBoss_Character.EndBoss_Character"
     },
     {
       "name": "Overseer (Alpha)",
@@ -4725,7 +5346,8 @@
       "aliases": [
         "Overseer (Alpha)",
         "Overseer (Hard Variant)"
-      ]
+      ],
+      "blueprint": "/Game/EndGame/Dinos/Endboss/EndBoss_Character_Hard.EndBoss_Character_Hard"
     },
     {
       "name": "Overseer (Beta)",
@@ -4737,7 +5359,8 @@
       "aliases": [
         "Overseer (Beta)",
         "Overseer (Medium Variant)"
-      ]
+      ],
+      "blueprint": "/Game/EndGame/Dinos/Endboss/EndBoss_Character_Medium.EndBoss_Character_Medium"
     },
     {
       "name": "Overseer (Gamma)",
@@ -4749,7 +5372,8 @@
       "aliases": [
         "Overseer (Easy Variant)",
         "Overseer (Gamma)"
-      ]
+      ],
+      "blueprint": "/Game/EndGame/Dinos/Endboss/EndBoss_Character_Easy.EndBoss_Character_Easy"
     },
     {
       "name": "Oviraptor",
@@ -4761,7 +5385,8 @@
       "aliases": [
         "Ovi",
         "Oviraptor"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Oviraptor/Oviraptor_Character_BP.Oviraptor_Character_BP"
     },
     {
       "name": "Ovis",
@@ -4774,7 +5399,8 @@
         "Ovis",
         "Ovis (Sheep)",
         "Sheep"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Sheep/Sheep_Character_BP.Sheep_Character_BP"
     },
     {
       "name": "Pachy",
@@ -4785,7 +5411,8 @@
       "asa": "yes",
       "aliases": [
         "Pachy"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Pachy/Pachy_Character_BP.Pachy_Character_BP"
     },
     {
       "name": "Pachyrhinosaurus",
@@ -4797,7 +5424,8 @@
       "aliases": [
         "Pachyrhino",
         "Pachyrhinosaurus"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Pachyrhinosaurus/Pachyrhino_Character_BP.Pachyrhino_Character_BP"
     },
     {
       "name": "Palaeoctopus",
@@ -4809,7 +5437,8 @@
       "aliases": [
         "Palaeoctopus",
         "Paleoctopus"
-      ]
+      ],
+      "blueprint": "/Game/Packs/TidesOfFortune/Dinos/Paleoctopus/Palaeoctopus_Character_BP.Palaeoctopus_Character_BP"
     },
     {
       "name": "Paraceratherium",
@@ -4821,7 +5450,8 @@
       "aliases": [
         "Paracer",
         "Paraceratherium"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Paraceratherium/Paracer_Character_BP.Paracer_Character_BP"
     },
     {
       "name": "Parakeet Fish School",
@@ -4833,7 +5463,8 @@
       "aliases": [
         "Parakeet Fish School",
         "Swarm"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/Swarms/MicrobeSwarmChar_BP.MicrobeSwarmChar_BP"
     },
     {
       "name": "Parasaur",
@@ -4845,7 +5476,8 @@
       "aliases": [
         "Para",
         "Parasaur"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Para/Para_Character_BP.Para_Character_BP"
     },
     {
       "name": "Parrot",
@@ -4856,7 +5488,8 @@
       "asa": "yes",
       "aliases": [
         "Parrot"
-      ]
+      ],
+      "blueprint": "/Game/Packs/TidesOfFortune/Dinos/Parrot/Parrot_Character_BP.Parrot_Character_BP"
     },
     {
       "name": "Pegomastax",
@@ -4867,7 +5500,8 @@
       "asa": "yes",
       "aliases": [
         "Pegomastax"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Pegomastax/Pegomastax_Character_BP.Pegomastax_Character_BP"
     },
     {
       "name": "Pelagornis",
@@ -4879,7 +5513,8 @@
       "aliases": [
         "Pela",
         "Pelagornis"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Pelagornis/Pela_Character_BP.Pela_Character_BP"
     },
     {
       "name": "Phiomia",
@@ -4890,7 +5525,8 @@
       "asa": "yes",
       "aliases": [
         "Phiomia"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Phiomia/Phiomia_Character_BP.Phiomia_Character_BP"
     },
     {
       "name": "Phoenix",
@@ -4901,7 +5537,8 @@
       "asa": "yes",
       "aliases": [
         "Phoenix"
-      ]
+      ],
+      "blueprint": "/Game/ScorchedEarth/Dinos/Phoenix/Phoenix_Character_BP.Phoenix_Character_BP"
     },
     {
       "name": "Piranha",
@@ -4913,7 +5550,8 @@
       "aliases": [
         "Megapiranha",
         "Piranha"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Piranha/Piranha_Character_BP.Piranha_Character_BP"
     },
     {
       "name": "Plesiosaur",
@@ -4924,7 +5562,8 @@
       "asa": "yes",
       "aliases": [
         "Plesiosaur"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Plesiosaur/Plesiosaur_Character_BP.Plesiosaur_Character_BP"
     },
     {
       "name": "Poison Wyvern",
@@ -4936,7 +5575,8 @@
       "aliases": [
         "Poison Wyvern",
         "Wyvern"
-      ]
+      ],
+      "blueprint": "/Game/ScorchedEarth/Dinos/Wyvern/Wyvern_Character_BP_Poison.Wyvern_Character_BP_Poison"
     },
     {
       "name": "Polar Bear",
@@ -4970,7 +5610,8 @@
       "aliases": [
         "Kangaroo",
         "Procoptodon"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Procoptodon/Procoptodon_Character_BP.Procoptodon_Character_BP"
     },
     {
       "name": "Pteranodon",
@@ -4982,7 +5623,8 @@
       "aliases": [
         "Ptera",
         "Pteranodon"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Ptero/Ptero_Character_BP.Ptero_Character_BP"
     },
     {
       "name": "Pulmonoscorpius",
@@ -4994,7 +5636,8 @@
       "aliases": [
         "Pulmonoscorpius",
         "Scorpion"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Scorpion/Scorpion_Character_BP.Scorpion_Character_BP"
     },
     {
       "name": "Purlovia",
@@ -5005,7 +5648,8 @@
       "asa": "yes",
       "aliases": [
         "Purlovia"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Purlovia/Purlovia_Character_BP.Purlovia_Character_BP"
     },
     {
       "name": "Purlovia (Snow Cave)",
@@ -5028,7 +5672,8 @@
       "aliases": [
         "???",
         "Pygocentrus"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Pygocentrus/Pygocentrus_Character_BP.Pygocentrus_Character_BP"
     },
     {
       "name": "Pygocentrus (Alpha)",
@@ -5040,7 +5685,8 @@
       "aliases": [
         "???",
         "Pygocentrus (Alpha)"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Pygocentrus/Pygocentrus_Character_BP_Hard.Pygocentrus_Character_BP_Hard"
     },
     {
       "name": "Pygocentrus (Beta)",
@@ -5052,7 +5698,8 @@
       "aliases": [
         "???",
         "Pygocentrus (Beta)"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Pygocentrus/Pygocentrus_Character_BP_Medium.Pygocentrus_Character_BP_Medium"
     },
     {
       "name": "Pygocentrus (Gamma)",
@@ -5064,7 +5711,21 @@
       "aliases": [
         "???",
         "Pygocentrus (Gamma)"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Pygocentrus/Pygocentrus_Character_BP_Easy.Pygocentrus_Character_BP_Easy"
+    },
+    {
+      "name": "Pyraxus",
+      "className": "ClassicDragon_Fire_Character_BP_C",
+      "category": "Reptiles",
+      "nameTag": "ClassicDragon_Fire",
+      "mod": "ArkPrime",
+      "asa": "yes",
+      "aliases": [
+        "ClassicDragon_Fire",
+        "Pyraxus"
+      ],
+      "blueprint": "/Game/Dragontopia/Dragons/Classic/Fire/ClassicDragon_Fire_Character_BP.ClassicDragon_Fire_Character_BP"
     },
     {
       "name": "Pyromane",
@@ -5076,7 +5737,8 @@
       "aliases": [
         "FireLion",
         "Pyromane"
-      ]
+      ],
+      "blueprint": "/Game/ASA/Dinos/FireLion/FireLion_Character_BP.FireLion_Character_BP"
     },
     {
       "name": "Qarmoutus",
@@ -5088,7 +5750,20 @@
       "aliases": [
         "???",
         "Qarmoutus"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Qarmoutus/Qarmoutus_Character_BP.Qarmoutus_Character_BP"
+    },
+    {
+      "name": "Qilin",
+      "className": "Qilin_Character_BP_C",
+      "category": "Mammal",
+      "nameTag": "Qilin",
+      "mod": "ArkPrime",
+      "asa": "yes",
+      "aliases": [
+        "Qilin"
+      ],
+      "blueprint": "/Game/Dragontopia/Dragons/Qilin/Qilin_Character_BP.Qilin_Character_BP"
     },
     {
       "name": "Queen Bee",
@@ -5111,7 +5786,8 @@
       "aliases": [
         "Quetz",
         "Quetzal"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Quetzalcoatlus/Quetz_Character_BP.Quetz_Character_BP"
     },
     {
       "name": "R-Allosaurus",
@@ -5123,7 +5799,8 @@
       "aliases": [
         "Allo",
         "R-Allosaurus"
-      ]
+      ],
+      "blueprint": "/Game/Genesis2/Dinos/BiomeVariants/Allo_Character_BP_Rockwell.Allo_Character_BP_Rockwell"
     },
     {
       "name": "R-Brontosaurus",
@@ -5135,7 +5812,8 @@
       "aliases": [
         "Bronto",
         "R-Brontosaurus"
-      ]
+      ],
+      "blueprint": "/Game/Genesis2/Dinos/BiomeVariants/Sauropod_Character_BP_Rockwell.Sauropod_Character_BP_Rockwell"
     },
     {
       "name": "R-Carbonemys",
@@ -5147,7 +5825,8 @@
       "aliases": [
         "R-Carbonemys",
         "Turtle"
-      ]
+      ],
+      "blueprint": "/Game/Genesis2/Dinos/BiomeVariants/Turtle_Character_BP_Rockwell.Turtle_Character_BP_Rockwell"
     },
     {
       "name": "R-Carnotaurus",
@@ -5159,7 +5838,8 @@
       "aliases": [
         "Carno",
         "R-Carnotaurus"
-      ]
+      ],
+      "blueprint": "/Game/Genesis2/Dinos/BiomeVariants/Carno_Character_BP_Rockwell.Carno_Character_BP_Rockwell"
     },
     {
       "name": "R-Daeodon",
@@ -5171,7 +5851,8 @@
       "aliases": [
         "Daeodon",
         "R-Daeodon"
-      ]
+      ],
+      "blueprint": "/Game/Genesis2/Dinos/BiomeVariants/Daeodon_Character_BP_Eden.Daeodon_Character_BP_Eden"
     },
     {
       "name": "R-Dilophosaur",
@@ -5183,7 +5864,8 @@
       "aliases": [
         "Dilo",
         "R-Dilophosaur"
-      ]
+      ],
+      "blueprint": "/Game/Genesis2/Dinos/BiomeVariants/Dilo_Character_BP_Rockwell.Dilo_Character_BP_Rockwell"
     },
     {
       "name": "R-Dire Bear",
@@ -5195,7 +5877,8 @@
       "aliases": [
         "Direbear",
         "R-Dire Bear"
-      ]
+      ],
+      "blueprint": "/Game/Genesis2/Dinos/BiomeVariants/Direbear_Character_BP_Rockwell.Direbear_Character_BP_Rockwell"
     },
     {
       "name": "R-Direwolf",
@@ -5207,7 +5890,8 @@
       "aliases": [
         "Direwolf",
         "R-Direwolf"
-      ]
+      ],
+      "blueprint": "/Game/Genesis2/Dinos/BiomeVariants/Direwolf_Character_BP_Eden.Direwolf_Character_BP_Eden"
     },
     {
       "name": "R-Equus",
@@ -5219,7 +5903,8 @@
       "aliases": [
         "Equus",
         "R-Equus"
-      ]
+      ],
+      "blueprint": "/Game/Genesis2/Dinos/BiomeVariants/Equus_Character_BP_Eden.Equus_Character_BP_Eden"
     },
     {
       "name": "R-Gasbags",
@@ -5231,7 +5916,8 @@
       "aliases": [
         "GasBags",
         "R-Gasbags"
-      ]
+      ],
+      "blueprint": "/Game/Genesis2/Dinos/BiomeVariants/GasBags_Character_BP_Eden.GasBags_Character_BP_Eden"
     },
     {
       "name": "R-Giganotosaurus",
@@ -5243,7 +5929,8 @@
       "aliases": [
         "Gigant",
         "R-Giganotosaurus"
-      ]
+      ],
+      "blueprint": "/Game/Genesis2/Dinos/BiomeVariants/Gigant_Character_BP_Rockwell.Gigant_Character_BP_Rockwell"
     },
     {
       "name": "R-Megatherium",
@@ -5255,7 +5942,8 @@
       "aliases": [
         "Megatherium",
         "R-Megatherium"
-      ]
+      ],
+      "blueprint": "/Game/Genesis2/Dinos/BiomeVariants/Megatherium_Character_BP_Eden.Megatherium_Character_BP_Eden"
     },
     {
       "name": "R-Parasaur",
@@ -5267,7 +5955,8 @@
       "aliases": [
         "Para",
         "R-Parasaur"
-      ]
+      ],
+      "blueprint": "/Game/Genesis2/Dinos/BiomeVariants/Para_Character_BP_Eden.Para_Character_BP_Eden"
     },
     {
       "name": "R-Procoptodon",
@@ -5279,7 +5968,8 @@
       "aliases": [
         "Kangaroo",
         "R-Procoptodon"
-      ]
+      ],
+      "blueprint": "/Game/Genesis2/Dinos/BiomeVariants/Procoptodon_Character_BP_Eden.Procoptodon_Character_BP_Eden"
     },
     {
       "name": "R-Quetzal",
@@ -5291,7 +5981,8 @@
       "aliases": [
         "Quetz",
         "R-Quetzal"
-      ]
+      ],
+      "blueprint": "/Game/Genesis2/Dinos/BiomeVariants/Quetz_Character_BP_Rockwell.Quetz_Character_BP_Rockwell"
     },
     {
       "name": "R-Reaper King",
@@ -5303,7 +5994,8 @@
       "aliases": [
         "R-Reaper King",
         "Xenomorph"
-      ]
+      ],
+      "blueprint": "/Game/Genesis2/Dinos/BiomeVariants/Xenomorph_Character_BP_Male_Gen2.Xenomorph_Character_BP_Male_Gen2"
     },
     {
       "name": "R-Reaper King (Tamed)",
@@ -5315,7 +6007,8 @@
       "aliases": [
         "R-Reaper King (Tamed)",
         "Xenomorph"
-      ]
+      ],
+      "blueprint": "/Game/Genesis2/Dinos/BiomeVariants/Xenomorph_Character_BP_Male_Tamed_Gen2.Xenomorph_Character_BP_Male_Tamed_Gen2"
     },
     {
       "name": "R-Reaper Queen",
@@ -5327,7 +6020,8 @@
       "aliases": [
         "R-Reaper Queen",
         "Xenomorph"
-      ]
+      ],
+      "blueprint": "/Game/Genesis2/Dinos/BiomeVariants/Xenomorph_Character_BP_Female_Gen2.Xenomorph_Character_BP_Female_Gen2"
     },
     {
       "name": "R-Snow Owl",
@@ -5339,7 +6033,8 @@
       "aliases": [
         "Owl",
         "R-Snow Owl"
-      ]
+      ],
+      "blueprint": "/Game/Genesis2/Dinos/BiomeVariants/Owl_Character_BP_Eden.Owl_Character_BP_Eden"
     },
     {
       "name": "R-Thylacoleo",
@@ -5351,7 +6046,8 @@
       "aliases": [
         "R-Thylacoleo",
         "Thylacoleo"
-      ]
+      ],
+      "blueprint": "/Game/Genesis2/Dinos/BiomeVariants/Thylacoleo_Character_BP_Eden.Thylacoleo_Character_BP_Eden"
     },
     {
       "name": "R-Velonasaur",
@@ -5363,7 +6059,8 @@
       "aliases": [
         "R-Velonasaur",
         "Velonasaur"
-      ]
+      ],
+      "blueprint": "/Game/Genesis2/Dinos/BiomeVariants/Spindles_Character_BP_Rockwell.Spindles_Character_BP_Rockwell"
     },
     {
       "name": "Raptor",
@@ -5374,7 +6071,8 @@
       "asa": "yes",
       "aliases": [
         "Raptor"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Raptor/Raptor_Character_BP.Raptor_Character_BP"
     },
     {
       "name": "Rare X-Sabertooth Salmon",
@@ -5386,7 +6084,8 @@
       "aliases": [
         "Rare X-Sabertooth Salmon",
         "RareSalmon"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/BiomeVariants/Lunar_Salmon/Rare_Lunar_Salmon_Character_BP.Rare_Lunar_Salmon_Character_BP"
     },
     {
       "name": "Ravager",
@@ -5398,7 +6097,8 @@
       "aliases": [
         "CaveWolf",
         "Ravager"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/Dinos/CaveWolf/CaveWolf_Character_BP.CaveWolf_Character_BP"
     },
     {
       "name": "Reaper King",
@@ -5410,7 +6110,8 @@
       "aliases": [
         "Reaper King",
         "Xenomorph"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/Dinos/Nameless/Xenomorph_Character_BP_Male.Xenomorph_Character_BP_Male"
     },
     {
       "name": "Reaper King (Tamed)",
@@ -5423,7 +6124,8 @@
         "Reaper King (Tamed)",
         "Reaper King Tamed",
         "Xenomorph"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/Dinos/Nameless/Xenomorph_Character_BP_Male_Tamed.Xenomorph_Character_BP_Male_Tamed"
     },
     {
       "name": "Reaper Prince",
@@ -5435,7 +6137,8 @@
       "aliases": [
         "Reaper Prince",
         "Xenomorph"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/Dinos/Nameless/Xenomorph_Character_BP_Male_InitialBuryOnly_Adolescent.Xenomorph_Character_BP_Male_InitialBuryOnly_Adolescent"
     },
     {
       "name": "Reaper Queen",
@@ -5447,7 +6150,8 @@
       "aliases": [
         "Reaper Queen",
         "Xenomorph"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/Dinos/Nameless/Xenomorph_Character_BP_Female.Xenomorph_Character_BP_Female"
     },
     {
       "name": "Rex",
@@ -5458,7 +6162,8 @@
       "asa": "yes",
       "aliases": [
         "Rex"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Rex/Rex_Character_BP.Rex_Character_BP"
     },
     {
       "name": "Rex Ghost",
@@ -5470,7 +6175,8 @@
       "aliases": [
         "Rex",
         "Rex Ghost"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Rex/Ghost_Rex_Character_BP.Ghost_Rex_Character_BP"
     },
     {
       "name": "Rhyniognatha",
@@ -5482,7 +6188,8 @@
       "aliases": [
         "Rhynio",
         "Rhyniognatha"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Rhyniognatha/Rhynio_Character_BP.Rhynio_Character_BP"
     },
     {
       "name": "Riftcrawler",
@@ -5494,7 +6201,8 @@
       "aliases": [
         "???",
         "Riftcrawler"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Riftcrawler/RiftCrawler_Character_BP.RiftCrawler_Character_BP"
     },
     {
       "name": "Riftwalker",
@@ -5506,7 +6214,8 @@
       "aliases": [
         "???",
         "Riftwalker"
-      ]
+      ],
+      "blueprint": "/Game//Abyss/Dinos/Riftwalker/Riftwalker_BP.Riftwalker_BP"
     },
     {
       "name": "Rock Drake",
@@ -5518,7 +6227,8 @@
       "aliases": [
         "Rock Drake",
         "RockDrake"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/Dinos/RockDrake/RockDrake_Character_BP.RockDrake_Character_BP"
     },
     {
       "name": "Rock Elemental",
@@ -5530,7 +6240,8 @@
       "aliases": [
         "Rock Elemental",
         "RockElemental"
-      ]
+      ],
+      "blueprint": "/Game/ScorchedEarth/Dinos/RockGolem/RockGolem_Character_BP.RockGolem_Character_BP"
     },
     {
       "name": "Rockwell",
@@ -5541,7 +6252,8 @@
       "asa": "yes",
       "aliases": [
         "Rockwell"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/Boss/Rockwell/Rockwell_Character_BP.Rockwell_Character_BP"
     },
     {
       "name": "Rockwell (Alpha)",
@@ -5554,7 +6266,8 @@
         "Rockwell",
         "Rockwell (Alpha)",
         "Rockwell (Hard Variant)"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/Boss/Rockwell/Rockwell_Character_BP_Hard.Rockwell_Character_BP_Hard"
     },
     {
       "name": "Rockwell (Beta)",
@@ -5567,7 +6280,8 @@
         "Rockwell",
         "Rockwell (Beta)",
         "Rockwell (Medium Variant)"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/Boss/Rockwell/Rockwell_Character_BP_Medium.Rockwell_Character_BP_Medium"
     },
     {
       "name": "Rockwell (Gamma)",
@@ -5580,7 +6294,8 @@
         "Rockwell",
         "Rockwell (Easy Variant)",
         "Rockwell (Gamma)"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/Boss/Rockwell/Rockwell_Character_BP_Easy.Rockwell_Character_BP_Easy"
     },
     {
       "name": "Rockwell Node",
@@ -5592,7 +6307,8 @@
       "aliases": [
         "Rockwell Node",
         "RockwellPrime"
-      ]
+      ],
+      "blueprint": "/Game/Genesis2/Missions/ModularMission/FinalBattleAlt/Dinos/RockwellNode_Character_BP_FinalFight.RockwellNode_Character_BP_FinalFight"
     },
     {
       "name": "Rockwell Node (Alpha)",
@@ -5604,7 +6320,8 @@
       "aliases": [
         "Rockwell Node (Alpha)",
         "RockwellPrime"
-      ]
+      ],
+      "blueprint": "/Game/Genesis2/Missions/ModularMission/FinalBattleAlt/Difficulties/Alpha/RockwellNode_Character_BP_FinalFight_Alpha.RockwellNode_Character_BP_FinalFight_Alpha"
     },
     {
       "name": "Rockwell Node (Beta)",
@@ -5616,7 +6333,8 @@
       "aliases": [
         "Rockwell Node (Beta)",
         "RockwellPrime"
-      ]
+      ],
+      "blueprint": "/Game/Genesis2/Missions/ModularMission/FinalBattleAlt/Difficulties/Beta/RockwellNode_Character_BP_FinalFight_Beta.RockwellNode_Character_BP_FinalFight_Beta"
     },
     {
       "name": "Rockwell Node (Gamma)",
@@ -5628,7 +6346,8 @@
       "aliases": [
         "Rockwell Node (Gamma)",
         "RockwellPrime"
-      ]
+      ],
+      "blueprint": "/Game/Genesis2/Missions/ModularMission/FinalBattleAlt/Difficulties/Gamma/RockwellNode_Character_BP_FinalFight_Gamma.RockwellNode_Character_BP_FinalFight_Gamma"
     },
     {
       "name": "Rockwell Prime",
@@ -5640,7 +6359,8 @@
       "aliases": [
         "Rockwell Prime",
         "RockwellPrime"
-      ]
+      ],
+      "blueprint": "/Game/Genesis2/Missions/ModularMission/FinalBattleAlt/Dinos/RockwellNode_Character_BP_Boss.RockwellNode_Character_BP_Boss"
     },
     {
       "name": "Rockwell Prime (Alpha)",
@@ -5652,7 +6372,8 @@
       "aliases": [
         "Rockwell Prime (Alpha)",
         "RockwellPrime"
-      ]
+      ],
+      "blueprint": "/Game/Genesis2/Missions/ModularMission/FinalBattleAlt/Difficulties/Alpha/RockwellNode_Character_BP_Boss_Alpha.RockwellNode_Character_BP_Boss_Alpha"
     },
     {
       "name": "Rockwell Prime (Beta)",
@@ -5664,7 +6385,8 @@
       "aliases": [
         "Rockwell Prime (Beta)",
         "RockwellPrime"
-      ]
+      ],
+      "blueprint": "/Game/Genesis2/Missions/ModularMission/FinalBattleAlt/Difficulties/Beta/RockwellNode_Character_BP_Boss_Beta.RockwellNode_Character_BP_Boss_Beta"
     },
     {
       "name": "Rockwell Prime (Gamma)",
@@ -5676,7 +6398,8 @@
       "aliases": [
         "Rockwell Prime (Gamma)",
         "RockwellPrime"
-      ]
+      ],
+      "blueprint": "/Game/Genesis2/Missions/ModularMission/FinalBattleAlt/Difficulties/Gamma/RockwellNode_Character_BP_Boss_Gamma.RockwellNode_Character_BP_Boss_Gamma"
     },
     {
       "name": "Rockwell Tentacle",
@@ -5688,7 +6411,8 @@
       "aliases": [
         "Rockwell Tentacle",
         "RockwellTentacle"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/Boss/RockwellTentacle/RockwellTentacle_Character_BP.RockwellTentacle_Character_BP"
     },
     {
       "name": "Rockwell Tentacle (Alpha)",
@@ -5701,7 +6425,8 @@
         "Rockwell Tentacle (Alpha)",
         "Rockwell Tentacle (Hard Variant)",
         "RockwellTentacle"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/Boss/RockwellTentacle/RockwellTentacle_Character_BP_Alpha.RockwellTentacle_Character_BP_Alpha"
     },
     {
       "name": "Rockwell Tentacle (Beta)",
@@ -5714,7 +6439,8 @@
         "Rockwell Tentacle (Beta)",
         "Rockwell Tentacle (Medium Variant)",
         "RockwellTentacle"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/Boss/RockwellTentacle/RockwellTentacle_Character_BP_Beta.RockwellTentacle_Character_BP_Beta"
     },
     {
       "name": "Rockwell Tentacle (Gamma)",
@@ -5727,7 +6453,8 @@
         "Rockwell Tentacle (Easy Variant)",
         "Rockwell Tentacle (Gamma)",
         "RockwellTentacle"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/Boss/RockwellTentacle/RockwellTentacle_Character_BP_Gamma.RockwellTentacle_Character_BP_Gamma"
     },
     {
       "name": "Roll Rat",
@@ -5739,7 +6466,8 @@
       "aliases": [
         "MoleRat",
         "Roll Rat"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/Dinos/MoleRat/MoleRat_Character_BP.MoleRat_Character_BP"
     },
     {
       "name": "Rubble Golem",
@@ -5751,7 +6479,8 @@
       "aliases": [
         "RockElemental",
         "Rubble Golem"
-      ]
+      ],
+      "blueprint": "/Game/ScorchedEarth/Dinos/RockGolem/RubbleGolem_Character_BP.RubbleGolem_Character_BP"
     },
     {
       "name": "Sabertooth",
@@ -5762,7 +6491,8 @@
       "asa": "yes",
       "aliases": [
         "Sabertooth"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Saber/Saber_Character_BP.Saber_Character_BP"
     },
     {
       "name": "Sabertooth Salmon",
@@ -5774,7 +6504,8 @@
       "aliases": [
         "Sabertooth Salmon",
         "Salmon"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Salmon/Salmon_Character_BP.Salmon_Character_BP"
     },
     {
       "name": "Sarco",
@@ -5785,7 +6516,8 @@
       "asa": "yes",
       "aliases": [
         "Sarco"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Sarco/Sarco_Character_BP.Sarco_Character_BP"
     },
     {
       "name": "Scout",
@@ -5796,7 +6528,8 @@
       "asa": "yes",
       "aliases": [
         "Scout"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/Dinos/Scout/Scout_Character_BP.Scout_Character_BP"
     },
     {
       "name": "Seahorse",
@@ -5808,7 +6541,8 @@
       "aliases": [
         "???",
         "Seahorse"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Seahorse/Seahorse_Character_BP.Seahorse_Character_BP"
     },
     {
       "name": "Seeker",
@@ -5820,7 +6554,8 @@
       "aliases": [
         "Bat",
         "Seeker"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/Dinos/Pteroteuthis/Pteroteuthis_Char_BP.Pteroteuthis_Char_BP"
     },
     {
       "name": "Seeker (Surface)",
@@ -5843,7 +6578,8 @@
       "aliases": [
         "Lionfish Lion",
         "Shadowmane"
-      ]
+      ],
+      "blueprint": "/Game/Genesis2/Dinos/LionfishLion/LionfishLion_Character_BP.LionfishLion_Character_BP"
     },
     {
       "name": "Shastasaurus",
@@ -5855,7 +6591,8 @@
       "aliases": [
         "Shasta",
         "Shastasaurus"
-      ]
+      ],
+      "blueprint": "/Game/ASA/Dinos/Shastasaurus/Shastasaurus_Character_BP.Shastasaurus_Character_BP"
     },
     {
       "name": "Shinehorn",
@@ -5867,7 +6604,21 @@
       "aliases": [
         "Lantern Goat",
         "Shinehorn"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/Dinos/LanternGoat/LanternGoat_Character_BP.LanternGoat_Character_BP"
+    },
+    {
+      "name": "Silvanor",
+      "className": "ClassicDragon_Grass_Character_BP_C",
+      "category": "Reptiles",
+      "nameTag": "ClassicDragon_Grass",
+      "mod": "ArkPrime",
+      "asa": "yes",
+      "aliases": [
+        "ClassicDragon_Grass",
+        "Silvanor"
+      ],
+      "blueprint": "/Game/Dragontopia/Dragons/Classic/Grass/ClassicDragon_Grass_Character_BP.ClassicDragon_Grass_Character_BP"
     },
     {
       "name": "Sinomacrops",
@@ -5879,7 +6630,8 @@
       "aliases": [
         "Sino",
         "Sinomacrops"
-      ]
+      ],
+      "blueprint": "/Game/LostIsland/Dinos/Sinomacrops/Sinomacrops_Character_BP.Sinomacrops_Character_BP"
     },
     {
       "name": "Skeletal Bronto",
@@ -5891,7 +6643,8 @@
       "aliases": [
         "Bronto",
         "Skeletal Bronto"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Sauropod/Bone_Sauropod_Character_BP.Bone_Sauropod_Character_BP"
     },
     {
       "name": "Skeletal Carnotaurus",
@@ -5903,7 +6656,8 @@
       "aliases": [
         "Elite Carno",
         "Skeletal Carnotaurus"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Carno/Bone_MegaCarno_Character_BP.Bone_MegaCarno_Character_BP"
     },
     {
       "name": "Skeletal Giganotosaurus",
@@ -5915,7 +6669,8 @@
       "aliases": [
         "Gigant",
         "Skeletal Giganotosaurus"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Giganotosaurus/Bone_Gigant_Character_BP.Bone_Gigant_Character_BP"
     },
     {
       "name": "Skeletal Jerboa",
@@ -5927,7 +6682,8 @@
       "aliases": [
         "Jerboa",
         "Skeletal Jerboa"
-      ]
+      ],
+      "blueprint": "/Game/ScorchedEarth/Dinos/Jerboa/Bone_Jerboa_Character_BP.Bone_Jerboa_Character_BP"
     },
     {
       "name": "Skeletal Quetzal",
@@ -5939,7 +6695,8 @@
       "aliases": [
         "Quetz",
         "Skeletal Quetzal"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Quetzalcoatlus/Bone_Quetz_Character_BP.Bone_Quetz_Character_BP"
     },
     {
       "name": "Skeletal Raptor",
@@ -5951,7 +6708,8 @@
       "aliases": [
         "Bone Raptor",
         "Skeletal Raptor"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Raptor/Bone_MegaRaptor_Character_BP.Bone_MegaRaptor_Character_BP"
     },
     {
       "name": "Skeletal Rex",
@@ -5963,7 +6721,8 @@
       "aliases": [
         "Bone Rex",
         "Skeletal Rex"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Rex/Bone_MegaRex_Character_BP.Bone_MegaRex_Character_BP"
     },
     {
       "name": "Skeletal Stego",
@@ -5975,7 +6734,8 @@
       "aliases": [
         "Skeletal Stego",
         "Stego"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Stego/Bone_Stego_Character_BP.Bone_Stego_Character_BP"
     },
     {
       "name": "Skeletal Trike",
@@ -5987,7 +6747,8 @@
       "aliases": [
         "Skeletal Trike",
         "Trike"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Trike/Bone_Trike_Character_BP.Bone_Trike_Character_BP"
     },
     {
       "name": "Snow Owl",
@@ -5999,7 +6760,8 @@
       "aliases": [
         "Owl",
         "Snow Owl"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/Dinos/Owl/Owl_Character_BP.Owl_Character_BP"
     },
     {
       "name": "Snow Owl Ghost",
@@ -6011,7 +6773,8 @@
       "aliases": [
         "Owl",
         "Snow Owl Ghost"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/Dinos/Owl/Ghost_Owl_Character_BP.Ghost_Owl_Character_BP"
     },
     {
       "name": "Solwyn",
@@ -6023,7 +6786,8 @@
       "aliases": [
         "AngelFox",
         "Solwyn"
-      ]
+      ],
+      "blueprint": "/Game/LostColony/Dinos/AngelFox/AngelFox_Character_BP.AngelFox_Character_BP"
     },
     {
       "name": "Spino",
@@ -6035,7 +6799,8 @@
       "aliases": [
         "Spino",
         "Spinosaurus"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Spino/Spino_Character_BP.Spino_Character_BP"
     },
     {
       "name": "Stegosaurus",
@@ -6047,7 +6812,8 @@
       "aliases": [
         "Stego",
         "Stegosaurus"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Stego/Stego_Character_BP.Stego_Character_BP"
     },
     {
       "name": "Stereolepis",
@@ -6059,7 +6825,73 @@
       "aliases": [
         "???",
         "Stereolepis"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Stereolepis/Stereolepis_Character_BP.Stereolepis_Character_BP"
+    },
+    {
+      "name": "Stone Husk",
+      "className": "StoneConstruct_Character_BP_Light_C",
+      "category": "Reptiles",
+      "nameTag": "Stone Construct Light",
+      "mod": "ArkPrime",
+      "asa": "yes",
+      "aliases": [
+        "Stone Construct Light",
+        "Stone Husk"
+      ],
+      "blueprint": "/Game/Dragontopia/Dinos/Bots/StoneConstruct/StoneConstruct_Character_BP_Light.StoneConstruct_Character_BP_Light"
+    },
+    {
+      "name": "Stone Husk",
+      "className": "StoneConstruct_Character_BP_Light_Cannon_C",
+      "category": "Reptiles",
+      "nameTag": "Stone Construct Light",
+      "mod": "ArkPrime",
+      "asa": "yes",
+      "aliases": [
+        "Stone Construct Light",
+        "Stone Husk"
+      ],
+      "blueprint": "/Game/Dragontopia/Dinos/Bots/StoneConstruct/StoneConstruct_Character_BP_Light_Cannon.StoneConstruct_Character_BP_Light_Cannon"
+    },
+    {
+      "name": "Stone Juggernaut",
+      "className": "StoneConstruct_Character_BP_Armored_C",
+      "category": "Reptiles",
+      "nameTag": "Stone Construct Heavy",
+      "mod": "ArkPrime",
+      "asa": "yes",
+      "aliases": [
+        "Stone Construct Heavy",
+        "Stone Juggernaut"
+      ],
+      "blueprint": "/Game/Dragontopia/Dinos/Bots/StoneConstruct/StoneConstruct_Character_BP_Armored.StoneConstruct_Character_BP_Armored"
+    },
+    {
+      "name": "Stone Sentinel",
+      "className": "StoneConstruct_Character_BP_Armored_Flying_Aureliax_C",
+      "category": "Reptiles",
+      "nameTag": "Stone Construct Heavy Flying",
+      "mod": "ArkPrime",
+      "asa": "yes",
+      "aliases": [
+        "Stone Construct Heavy Flying",
+        "Stone Sentinel"
+      ],
+      "blueprint": "/Game/Dragontopia/Dinos/Bots/StoneConstruct/StoneConstruct_Character_BP_Armored_Flying_Aureliax.StoneConstruct_Character_BP_Armored_Flying_Aureliax"
+    },
+    {
+      "name": "Stone Sentinel",
+      "className": "StoneConstruct_Character_BP_Armored_Flying_C",
+      "category": "Reptiles",
+      "nameTag": "Stone Construct Heavy Flying",
+      "mod": "ArkPrime",
+      "asa": "yes",
+      "aliases": [
+        "Stone Construct Heavy Flying",
+        "Stone Sentinel"
+      ],
+      "blueprint": "/Game/Dragontopia/Dinos/Bots/StoneConstruct/StoneConstruct_Character_BP_Armored_Flying.StoneConstruct_Character_BP_Armored_Flying"
     },
     {
       "name": "Subterranean Reaper King",
@@ -6081,7 +6913,8 @@
       "asa": "yes",
       "aliases": [
         "Summoner"
-      ]
+      ],
+      "blueprint": "/Game/Genesis2/Dinos/Summoner/Summoner_Character_BP.Summoner_Character_BP"
     },
     {
       "name": "Super Turkey",
@@ -6092,7 +6925,8 @@
       "asa": "yes",
       "aliases": [
         "Super Turkey"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Dodo/Turkey_Character_BP.Turkey_Character_BP"
     },
     {
       "name": "Surface Reaper King",
@@ -6115,7 +6949,8 @@
       "aliases": [
         "Surface Reaper King Ghost",
         "Xenomorph"
-      ]
+      ],
+      "blueprint": "/Game/Aberration/Dinos/Nameless/Ghost_Xenomorph_Character_BP_Male_Surface.Ghost_Xenomorph_Character_BP_Male_Surface"
     },
     {
       "name": "Takifugu",
@@ -6127,7 +6962,8 @@
       "aliases": [
         "???",
         "Takifugu"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Takifugu/Takifugu_Character_BP.Takifugu_Character_BP"
     },
     {
       "name": "Tapejara",
@@ -6138,7 +6974,8 @@
       "asa": "yes",
       "aliases": [
         "Tapejara"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Tapejara/Tapejara_Character_BP.Tapejara_Character_BP"
     },
     {
       "name": "Tek Giganotosaurus",
@@ -6150,7 +6987,8 @@
       "aliases": [
         "Gigant",
         "Tek Giganotosaurus"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Giganotosaurus/BionicGigant_Character_BP.BionicGigant_Character_BP"
     },
     {
       "name": "Tek Parasaur",
@@ -6162,7 +7000,8 @@
       "aliases": [
         "Para",
         "Tek Parasaur"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Para/BionicPara_Character_BP.BionicPara_Character_BP"
     },
     {
       "name": "Tek Quetzal",
@@ -6174,7 +7013,8 @@
       "aliases": [
         "Quetz",
         "Tek Quetzal"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Quetzalcoatlus/BionicQuetz_Character_BP.BionicQuetz_Character_BP"
     },
     {
       "name": "Tek Raptor",
@@ -6186,7 +7026,8 @@
       "aliases": [
         "Raptor",
         "Tek Raptor"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Raptor/BionicRaptor_Character_BP.BionicRaptor_Character_BP"
     },
     {
       "name": "Tek Rex",
@@ -6198,7 +7039,8 @@
       "aliases": [
         "Rex",
         "Tek Rex"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Rex/BionicRex_Character_BP.BionicRex_Character_BP"
     },
     {
       "name": "Tek Stegosaurus",
@@ -6210,7 +7052,8 @@
       "aliases": [
         "Stego",
         "Tek Stegosaurus"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Stego/BionicStego_Character_BP.BionicStego_Character_BP"
     },
     {
       "name": "Tek Stryder",
@@ -6222,7 +7065,8 @@
       "aliases": [
         "Tek Stryder",
         "TekStrider"
-      ]
+      ],
+      "blueprint": "/Game/Genesis2/Dinos/TekStrider/TekStrider_Character_BP.TekStrider_Character_BP"
     },
     {
       "name": "Tek Triceratops",
@@ -6234,7 +7078,8 @@
       "aliases": [
         "Tek Triceratops",
         "Trike"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Trike/BionicTrike_Character_BP.BionicTrike_Character_BP"
     },
     {
       "name": "Terror Bird",
@@ -6246,7 +7091,8 @@
       "aliases": [
         "Terror Bird",
         "TerrorBird"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/TerrorBird/TerrorBird_Character_BP.TerrorBird_Character_BP"
     },
     {
       "name": "Therizinosaur",
@@ -6258,7 +7104,8 @@
       "aliases": [
         "Therizinosaur",
         "Therizinosaurus"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Therizinosaurus/Therizino_Character_BP.Therizino_Character_BP"
     },
     {
       "name": "Thorny Dragon",
@@ -6270,7 +7117,8 @@
       "aliases": [
         "SpineyLizard",
         "Thorny Dragon"
-      ]
+      ],
+      "blueprint": "/Game/ScorchedEarth/Dinos/SpineyLizard/SpineyLizard_Character_BP.SpineyLizard_Character_BP"
     },
     {
       "name": "Thunnus",
@@ -6282,7 +7130,8 @@
       "aliases": [
         "???",
         "Thunnus"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Thunnus/Thunnus_Character_BP.Thunnus_Character_BP"
     },
     {
       "name": "Thylacoleo",
@@ -6293,7 +7142,8 @@
       "asa": "yes",
       "aliases": [
         "Thylacoleo"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Thylacoleo/Thylacoleo_Character_BP.Thylacoleo_Character_BP"
     },
     {
       "name": "Tidepup",
@@ -6305,7 +7155,8 @@
       "aliases": [
         "Axolotl_Small",
         "Tidepup"
-      ]
+      ],
+      "blueprint": "/Game/Packs/TidesOfFortune/Dinos/Axolotl/Axolotl_Small/Axolotl_Small_Character_BP.Axolotl_Small_Character_BP"
     },
     {
       "name": "Tidepup (Large)",
@@ -6317,7 +7168,8 @@
       "aliases": [
         "Axolotl_Large",
         "Tidepup (Large)"
-      ]
+      ],
+      "blueprint": "/Game/Packs/TidesOfFortune/Dinos/Axolotl/Axolotl_Large/Axolotl_Large_Character_BP.Axolotl_Large_Character_BP"
     },
     {
       "name": "Tiktaalik",
@@ -6329,7 +7181,8 @@
       "aliases": [
         "???",
         "Tiktaalik"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Tiktaalik/Tiktaalik_Character_BP.Tiktaalik_Character_BP"
     },
     {
       "name": "Titanoboa",
@@ -6342,7 +7195,8 @@
         "TitanBoa",
         "Titanboa",
         "Titanoboa"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/BoaFrill/BoaFrill_Character_BP.BoaFrill_Character_BP"
     },
     {
       "name": "Titanomyrma",
@@ -6355,7 +7209,8 @@
         "Ant",
         "Titanomyrma",
         "Titanomyrma Drone"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Ant/Ant_Character_BP.Ant_Character_BP"
     },
     {
       "name": "Titanomyrma",
@@ -6368,7 +7223,8 @@
         "Ant",
         "Titanomyrma",
         "Titanomyrma Soldier"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Ant/FlyingAnt_Character_BP.FlyingAnt_Character_BP"
     },
     {
       "name": "Titanosaur",
@@ -6380,7 +7236,8 @@
       "aliases": [
         "Titan",
         "Titanosaur"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/titanosaur/Titanosaur_Character_BP.Titanosaur_Character_BP"
     },
     {
       "name": "Triceratops",
@@ -6392,7 +7249,8 @@
       "aliases": [
         "Triceratops",
         "Trike"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Trike/Trike_Character_BP.Trike_Character_BP"
     },
     {
       "name": "Tridacna",
@@ -6404,7 +7262,8 @@
       "aliases": [
         "???",
         "Tridacna"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Tridacna/Tridacna_Character_BP.Tridacna_Character_BP"
     },
     {
       "name": "Trilobite",
@@ -6415,7 +7274,8 @@
       "asa": "yes",
       "aliases": [
         "Trilobite"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Trilobite/Trilobite_Character.Trilobite_Character"
     },
     {
       "name": "Troodon",
@@ -6426,7 +7286,8 @@
       "asa": "yes",
       "aliases": [
         "Troodon"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Troodon/Troodon_Character_BP.Troodon_Character_BP"
     },
     {
       "name": "Tropeognathus",
@@ -6437,7 +7298,8 @@
       "asa": "yes",
       "aliases": [
         "Tropeognathus"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Tropeognathus/Tropeognathus_Character_BP.Tropeognathus_Character_BP"
     },
     {
       "name": "Tropical Crystal Wyvern",
@@ -6449,7 +7311,8 @@
       "aliases": [
         "Tropical Crystal Wyvern",
         "Wyvern"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/CrystalWyvern/CrystalWyvern_Character_BP_WS.CrystalWyvern_Character_BP_WS"
     },
     {
       "name": "Turkey",
@@ -6460,7 +7323,8 @@
       "asa": "yes",
       "aliases": [
         "Turkey"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Dodo/TurkeyBase_Character_BP.TurkeyBase_Character_BP"
     },
     {
       "name": "Tusoteuthis",
@@ -6471,7 +7335,8 @@
       "asa": "yes",
       "aliases": [
         "Tusoteuthis"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Tusoteuthis/Tusoteuthis_Character_BP.Tusoteuthis_Character_BP"
     },
     {
       "name": "Umbra",
@@ -6482,7 +7347,8 @@
       "asa": "yes",
       "aliases": [
         "Umbra"
-      ]
+      ],
+      "blueprint": "/Game/Dragontopia/Dragons/Eclipsar/Umbra/Umbra_Character_BP.Umbra_Character_BP"
     },
     {
       "name": "Unicorn",
@@ -6494,7 +7360,8 @@
       "aliases": [
         "Equus",
         "Unicorn"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Equus/Equus_Character_BP_Unicorn.Equus_Character_BP_Unicorn"
     },
     {
       "name": "Veilwyn",
@@ -6506,7 +7373,8 @@
       "aliases": [
         "Veilwyn",
         "YoungIceFox"
-      ]
+      ],
+      "blueprint": "/Game/LostColony/Dinos/YoungIceFox/YoungIceFox_DinoCompanion_Character_BP.YoungIceFox_DinoCompanion_Character_BP"
     },
     {
       "name": "Velonasaur",
@@ -6517,7 +7385,21 @@
       "asa": "yes",
       "aliases": [
         "Velonasaur"
-      ]
+      ],
+      "blueprint": "/Game/Extinction/Dinos/Spindles/Spindles_Character_BP.Spindles_Character_BP"
+    },
+    {
+      "name": "Vitryon",
+      "className": "ClassicDragon_Crystal_Character_BP_C",
+      "category": "Reptiles",
+      "nameTag": "ClassicDragon_Crystal",
+      "mod": "ArkPrime",
+      "asa": "yes",
+      "aliases": [
+        "ClassicDragon_Crystal",
+        "Vitryon"
+      ],
+      "blueprint": "/Game/Dragontopia/Dragons/Classic/Crystal/ClassicDragon_Crystal_Character_BP.ClassicDragon_Crystal_Character_BP"
     },
     {
       "name": "Voidwyrm",
@@ -6529,7 +7411,8 @@
       "aliases": [
         "TekWyvern",
         "Voidwyrm"
-      ]
+      ],
+      "blueprint": "/Game/Genesis2/Dinos/TekWyvern/TekWyvern_Character_BP.TekWyvern_Character_BP"
     },
     {
       "name": "Vulcanite",
@@ -6541,7 +7424,8 @@
       "aliases": [
         "???",
         "Vulcanite"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Vulcanite/Vulcanite_Character_BP.Vulcanite_Character_BP"
     },
     {
       "name": "Vulcanithys",
@@ -6553,7 +7437,8 @@
       "aliases": [
         "???",
         "Vulcanithys"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Vulcanithys/Vulcanithys_Character_BP.Vulcanithys_Character_BP"
     },
     {
       "name": "Vulcanithys (Alpha)",
@@ -6565,7 +7450,8 @@
       "aliases": [
         "???",
         "Vulcanithys (Alpha)"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Vulcanithys/Vulcanithys_Character_BP_Hard.Vulcanithys_Character_BP_Hard"
     },
     {
       "name": "Vulcanithys (Beta)",
@@ -6577,7 +7463,8 @@
       "aliases": [
         "???",
         "Vulcanithys (Beta)"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Vulcanithys/Vulcanithys_Character_BP_Medium.Vulcanithys_Character_BP_Medium"
     },
     {
       "name": "Vulcanithys (Gamma)",
@@ -6589,7 +7476,8 @@
       "aliases": [
         "???",
         "Vulcanithys (Gamma)"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/Vulcanithys/Vulcanithys_Character_BP_Easy.Vulcanithys_Character_BP_Easy"
     },
     {
       "name": "Vulture",
@@ -6600,7 +7488,8 @@
       "asa": "yes",
       "aliases": [
         "Vulture"
-      ]
+      ],
+      "blueprint": "/Game/ScorchedEarth/Dinos/Vulture/Vulture_Character_BP.Vulture_Character_BP"
     },
     {
       "name": "Water Jug Bug",
@@ -6612,7 +7501,8 @@
       "aliases": [
         "Jugbug",
         "Water Jug Bug"
-      ]
+      ],
+      "blueprint": "/Game/ScorchedEarth/Dinos/Jugbug/Jugbug_Water_Character_BP.Jugbug_Water_Character_BP"
     },
     {
       "name": "Water Wyvern",
@@ -6624,7 +7514,8 @@
       "aliases": [
         "???",
         "Water Wyvern"
-      ]
+      ],
+      "blueprint": "/Game/Abyss/Dinos/WaterWyvern/Wyvern_Character_BP_Water.Wyvern_Character_BP_Water"
     },
     {
       "name": "Winter Drakeling",
@@ -6636,7 +7527,8 @@
       "aliases": [
         "ShoulderDragon",
         "Winter Drakeling"
-      ]
+      ],
+      "blueprint": "/Game/ASA/Dinos/ShoulderDragon/ShoulderDragon_Character_BP_Winter.ShoulderDragon_Character_BP_Winter"
     },
     {
       "name": "Woolly Rhino",
@@ -6648,7 +7540,8 @@
       "aliases": [
         "Rhino",
         "Woolly Rhino"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/WoollyRhino/Rhino_Character_BP.Rhino_Character_BP"
     },
     {
       "name": "Wyvern",
@@ -6659,7 +7552,8 @@
       "asa": "yes",
       "aliases": [
         "Wyvern"
-      ]
+      ],
+      "blueprint": "/Game/ScorchedEarth/Dinos/Wyvern/Wyvern_Character_BP_Base.Wyvern_Character_BP_Base"
     },
     {
       "name": "X-Acrocanthosaurus",
@@ -6671,7 +7565,8 @@
       "aliases": [
         "Acro",
         "X-Acrocanthosaurus"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/BiomeVariants/Bog_Acro/Bog_Acrocanthosaurus_Character_BP.Bog_Acrocanthosaurus_Character_BP"
     },
     {
       "name": "X-Allosaurus",
@@ -6683,7 +7578,8 @@
       "aliases": [
         "Allo",
         "X-Allosaurus"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/BiomeVariants/Volcano_Allosaurus/Volcano_Allo_Character_BP.Volcano_Allo_Character_BP"
     },
     {
       "name": "X-Ankylosaurus",
@@ -6695,7 +7591,8 @@
       "aliases": [
         "Anky",
         "X-Ankylosaurus"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/BiomeVariants/Volcano_Ankylosaurus/Volcano_Ankylo_Character_BP.Volcano_Ankylo_Character_BP"
     },
     {
       "name": "X-Archelon",
@@ -6707,7 +7604,8 @@
       "aliases": [
         "Archelon",
         "X-Archelon"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/BiomeVariants/Ocean_Archelon/Ocean_Archelon_Character_BP.Ocean_Archelon_Character_BP"
     },
     {
       "name": "X-Argentavis",
@@ -6719,7 +7617,8 @@
       "aliases": [
         "Argent",
         "X-Argentavis"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/BiomeVariants/Snow_Argentavis/Snow_Argent_Character_BP.Snow_Argent_Character_BP"
     },
     {
       "name": "X-Basilosaurus",
@@ -6731,7 +7630,8 @@
       "aliases": [
         "Basilosaurus",
         "X-Basilosaurus"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/BiomeVariants/Ocean_Basilosaurus/Ocean_Basilosaurus_Character_BP.Ocean_Basilosaurus_Character_BP"
     },
     {
       "name": "X-Concavenator",
@@ -6743,7 +7643,8 @@
       "aliases": [
         "Concavenator",
         "X-Concavenator"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/BiomeVariants/Volcano_Conca/Volcano_Concavenator_Character_BP.Volcano_Concavenator_Character_BP"
     },
     {
       "name": "X-Cryolophosaurus",
@@ -6755,7 +7656,8 @@
       "aliases": [
         "Cryolophosaurus",
         "X-Cryolophosaurus"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/BiomeVariants/Snow_Cryolophosaurus/Snow_Cryolophosaurus_Character_BP.Snow_Cryolophosaurus_Character_BP"
     },
     {
       "name": "X-Deinosuchus",
@@ -6767,7 +7669,8 @@
       "aliases": [
         "Deinosuchus",
         "X-Deinosuchus"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/BiomeVariants/Bog_Deinosuchus/Bog_Deinosuchus_Character_BP.Bog_Deinosuchus_Character_BP"
     },
     {
       "name": "X-Dunkleosteus",
@@ -6779,7 +7682,8 @@
       "aliases": [
         "Dunkle",
         "X-Dunkleosteus"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/BiomeVariants/Ocean_Dunkleosteus/Ocean_Dunkle_Character_BP.Ocean_Dunkle_Character_BP"
     },
     {
       "name": "X-Helicoprion",
@@ -6791,7 +7695,8 @@
       "aliases": [
         "Helicoprion",
         "X-Helicoprion"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/BiomeVariants/Ocean_Helicoprion/Ocean_Helicoprion_Character_BP.Ocean_Helicoprion_Character_BP"
     },
     {
       "name": "X-Ichthyosaurus",
@@ -6803,7 +7708,8 @@
       "aliases": [
         "Dolphin",
         "X-Ichthyosaurus"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/BiomeVariants/Ocean_Dolphin/Ocean_Dolphin_Character_BP.Ocean_Dolphin_Character_BP"
     },
     {
       "name": "X-Megalodon",
@@ -6815,7 +7721,8 @@
       "aliases": [
         "Mega",
         "X-Megalodon"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/BiomeVariants/Ocean_Megalodon/Ocean_Megalodon_Character_BP.Ocean_Megalodon_Character_BP"
     },
     {
       "name": "X-Mosasaurus",
@@ -6827,7 +7734,8 @@
       "aliases": [
         "Mosasaur",
         "X-Mosasaurus"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/BiomeVariants/Ocean_Mosasaurus/Ocean_Mosa_Character_BP.Ocean_Mosa_Character_BP"
     },
     {
       "name": "X-Otter",
@@ -6839,7 +7747,8 @@
       "aliases": [
         "Otter",
         "X-Otter"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/BiomeVariants/Snow_Otter/Snow_Otter_Character_BP.Snow_Otter_Character_BP"
     },
     {
       "name": "X-Paraceratherium",
@@ -6851,7 +7760,8 @@
       "aliases": [
         "Paracer",
         "X-Paraceratherium"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/BiomeVariants/BogParaceratherium/Bog_Paracer_Character_BP.Bog_Paracer_Character_BP"
     },
     {
       "name": "X-Parasaur",
@@ -6863,7 +7773,8 @@
       "aliases": [
         "Para",
         "X-Parasaur"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/BiomeVariants/BogPara/Bog_Para_Character_BP.Bog_Para_Character_BP"
     },
     {
       "name": "X-Raptor",
@@ -6875,7 +7786,8 @@
       "aliases": [
         "Raptor",
         "X-Raptor"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/BiomeVariants/Bog_Raptor/Bog_Raptor_Character_BP.Bog_Raptor_Character_BP"
     },
     {
       "name": "X-Rex",
@@ -6887,7 +7799,8 @@
       "aliases": [
         "Rex",
         "X-Rex"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/BiomeVariants/Volcano_Rex/Volcano_Rex_Character_BP.Volcano_Rex_Character_BP"
     },
     {
       "name": "X-Rock Elemental",
@@ -6899,7 +7812,8 @@
       "aliases": [
         "RockElemental",
         "X-Rock Elemental"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/BiomeVariants/Lava_Golem/Volcano_Golem_Character_BP.Volcano_Golem_Character_BP"
     },
     {
       "name": "X-Sabertooth",
@@ -6911,7 +7825,8 @@
       "aliases": [
         "Sabertooth",
         "X-Sabertooth"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/BiomeVariants/Snow_Saber/Snow_Saber_Character_BP.Snow_Saber_Character_BP"
     },
     {
       "name": "X-Sabertooth Salmon",
@@ -6923,7 +7838,8 @@
       "aliases": [
         "Salmon",
         "X-Sabertooth Salmon"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/BiomeVariants/Lunar_Salmon/Lunar_Salmon_Character_BP.Lunar_Salmon_Character_BP"
     },
     {
       "name": "X-Spino",
@@ -6935,7 +7851,8 @@
       "aliases": [
         "Spino",
         "X-Spino"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/BiomeVariants/Bog_Spino/Bog_Spino_Character_BP.Bog_Spino_Character_BP"
     },
     {
       "name": "X-Tapejara",
@@ -6947,7 +7864,8 @@
       "aliases": [
         "Tapejara",
         "X-Tapejara"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/BiomeVariants/Bog_Tapejara/Bog_Tapejara_Character_BP.Bog_Tapejara_Character_BP"
     },
     {
       "name": "X-Triceratops",
@@ -6959,7 +7877,8 @@
       "aliases": [
         "Trike",
         "X-Triceratops"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/BiomeVariants/Volcano_Trike/Volcano_Trike_Character_BP.Volcano_Trike_Character_BP"
     },
     {
       "name": "X-Woolly Rhino",
@@ -6971,7 +7890,8 @@
       "aliases": [
         "Rhino",
         "X-Woolly Rhino"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/BiomeVariants/Snow_WoollyRhino/Snow_Rhino_Character_BP.Snow_Rhino_Character_BP"
     },
     {
       "name": "X-Xiphactinus",
@@ -6983,7 +7903,8 @@
       "aliases": [
         "X-Xiphactinus",
         "Xiphactinus"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/BiomeVariants/Ocean_Xiphactinus/Ocean_Xiphactinus_Character_BP.Ocean_Xiphactinus_Character_BP"
     },
     {
       "name": "X-Yutyrannus",
@@ -6995,7 +7916,21 @@
       "aliases": [
         "X-Yutyrannus",
         "Yutyrannus"
-      ]
+      ],
+      "blueprint": "/Game/Genesis/Dinos/BiomeVariants/Snow_Yutyrannus/Snow_Yutyrannus_Character_BP.Snow_Yutyrannus_Character_BP"
+    },
+    {
+      "name": "Xeranox",
+      "className": "XWing_Character_BP_C",
+      "category": "Reptiles",
+      "nameTag": "Xwing",
+      "mod": "ArkPrime",
+      "asa": "yes",
+      "aliases": [
+        "Xeranox",
+        "Xwing"
+      ],
+      "blueprint": "/Game/Dragontopia/Dragons/XWing/XWing_Character_BP.XWing_Character_BP"
     },
     {
       "name": "Xiphactinus",
@@ -7007,7 +7942,8 @@
       "aliases": [
         "Xiphactinus",
         "XiphactinusAA"
-      ]
+      ],
+      "blueprint": "/Game/ASA/Dinos/Xiphactinus/Dinos/Xiphactinus_Character_BP_ASA.Xiphactinus_Character_BP_ASA"
     },
     {
       "name": "Yeti",
@@ -7019,7 +7955,8 @@
       "aliases": [
         "Bigfoot",
         "Yeti"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Bigfoot/Yeti_Character_BP.Yeti_Character_BP"
     },
     {
       "name": "Yi Ling",
@@ -7031,7 +7968,8 @@
       "aliases": [
         "Yi Ling",
         "YiLing"
-      ]
+      ],
+      "blueprint": "/Game/ASA/Dinos/YiLing/YiLing_Character_BP.YiLing_Character_BP"
     },
     {
       "name": "Yutyrannus",
@@ -7042,7 +7980,8 @@
       "asa": "yes",
       "aliases": [
         "Yutyrannus"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Yutyrannus/Yutyrannus_Character_BP.Yutyrannus_Character_BP"
     },
     {
       "name": "Zombie Fire Wyvern",
@@ -7054,7 +7993,8 @@
       "aliases": [
         "Wyvern",
         "Zombie Fire Wyvern"
-      ]
+      ],
+      "blueprint": "/Game/ScorchedEarth/Dinos/Wyvern/Wyvern_Character_BP_ZombieFire.Wyvern_Character_BP_ZombieFire"
     },
     {
       "name": "Zombie Lightning Wyvern",
@@ -7066,7 +8006,8 @@
       "aliases": [
         "Wyvern",
         "Zombie Lightning Wyvern"
-      ]
+      ],
+      "blueprint": "/Game/ScorchedEarth/Dinos/Wyvern/Wyvern_Character_BP_ZombieLightning.Wyvern_Character_BP_ZombieLightning"
     },
     {
       "name": "Zombie Poison Wyvern",
@@ -7078,7 +8019,8 @@
       "aliases": [
         "Wyvern",
         "Zombie Poison Wyvern"
-      ]
+      ],
+      "blueprint": "/Game/ScorchedEarth/Dinos/Wyvern/Wyvern_Character_BP_ZombiePoison.Wyvern_Character_BP_ZombiePoison"
     },
     {
       "name": "Zomdodo",
@@ -7090,7 +8032,21 @@
       "aliases": [
         "Dodo",
         "Zomdodo"
-      ]
+      ],
+      "blueprint": "/Game/PrimalEarth/Dinos/Dodo/ZombieDodo_Character_BP.ZombieDodo_Character_BP"
+    },
+    {
+      "name": "Zuffin",
+      "className": "DracoPorcupine_Character_BP_C",
+      "category": "Reptiles",
+      "nameTag": "DracoPorcupine",
+      "mod": "ArkPrime",
+      "asa": "yes",
+      "aliases": [
+        "DracoPorcupine",
+        "Zuffin"
+      ],
+      "blueprint": "/Game/Dragontopia/Dragons/Porcupine/DracoPorcupine_Character_BP.DracoPorcupine_Character_BP"
     }
   ]
 }
