@@ -79,6 +79,8 @@ class JobRunner(
     private val power = PowerSteps(servers, timing) { scope, progress -> report(scope, progress) }
     private val backups = BackupStep(servers, timing, clock)
 
+    // Synchronized, so that two callers cannot both find the scope free.
+    @Synchronized
     override fun run(
         scope: Scope,
         steps: List<Step>,

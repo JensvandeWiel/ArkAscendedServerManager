@@ -66,6 +66,7 @@ class AutomationEngineTest {
 
     private class Recorder : Jobs {
         var busy = false
+        var fails = 0
         val ran = MutableStateFlow(emptyList<Pair<Scope, List<Step>>>())
         override val progress = MutableStateFlow(emptyMap<Scope, JobProgress>())
 
@@ -77,6 +78,10 @@ class AutomationEngineTest {
         ): Boolean {
             if (busy) return false
             ran.value += scope to steps
+            if (fails > 0) {
+                fails--
+                finished(false)
+            }
             return true
         }
 
@@ -98,7 +103,13 @@ class AutomationEngineTest {
             servers = MutableStateFlow(mapOf(server.id to server)),
             powerState = { powerState },
             notify = { _, message, _ -> sent.value += message },
-            timing = AutomationTiming(tick = 1.hours, zone = ZoneOffset.UTC, clock = { now }),
+            timing =
+                AutomationTiming(
+                    tick = 1.hours,
+                    zone = { ZoneOffset.UTC },
+                    clock = { now },
+                    retry = 20.milliseconds,
+                ),
         ) to store
     }
 
@@ -145,6 +156,30 @@ class AutomationEngineTest {
 
         assertEquals(1, jobs.ran.value.size)
     }
+
+    @Test
+    fun `a clock set back does not stall a schedule`() {
+        val (engine, _) = engine(automation("save", Trigger.Every(60), Step.SaveWorld))
+
+        now -= 5.hours.inWholeMilliseconds
+        engine.runDue()
+        engine.runDue()
+
+        assertEquals(1, jobs.ran.value.size)
+    }
+
+    @Test
+    fun `a failed restart is tried again while the server stays crashed`() =
+        runBlocking {
+            engine(automation("restart", Trigger.ServerState(setOf(PowerState.Crashed)), Step.Start))
+            jobs.fails = 1
+            delay(50.milliseconds)
+            powerState.value = PowerState.Running
+            delay(50.milliseconds)
+            powerState.value = PowerState.Crashed
+
+            until { jobs.ran.value.size == 2 }
+        }
 
     @Test
     fun `a new automation waits for its first interval`() {

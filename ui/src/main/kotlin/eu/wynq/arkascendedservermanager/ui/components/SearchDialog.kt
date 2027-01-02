@@ -6,6 +6,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -39,9 +43,14 @@ fun SearchDialog(
 ) {
     ResizableDialogs {
         Dialog(open = true, onClose = onClose, title = title, actions = actions, maxWidth = rem(WIDTH)) {
+            // The dialog's own window gets [query] a frame late, which would put the cursor back at the start.
+            var typed by remember { mutableStateOf(query) }
             Input(
-                query,
-                onQueryChange,
+                typed,
+                {
+                    typed = it
+                    onQueryChange(it)
+                },
                 searchLabel,
                 Modifier.onPreviewKeyEvent {
                     val submit = it.type == KeyEventType.KeyDown && it.key == Key.Enter

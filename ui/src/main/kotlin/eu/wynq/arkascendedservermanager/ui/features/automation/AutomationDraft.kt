@@ -15,6 +15,14 @@ private const val DEFAULT_HOUR = 4
 
 internal enum class TriggerKind { EVERY, DAILY, STATE }
 
+/** The messages suggested for an automation on the clock and for one on a server's state. */
+internal data class DefaultMessages(
+    val clock: String,
+    val state: String,
+) {
+    fun of(kind: TriggerKind) = if (kind == TriggerKind.STATE) state else clock
+}
+
 /** An automation while it is edited: every trigger keeps its own values while another is picked. */
 internal data class AutomationDraft(
     val name: String = "",
@@ -35,6 +43,15 @@ internal data class AutomationDraft(
                 TriggerKind.DAILY -> Trigger.Daily(hour, minute)
                 TriggerKind.STATE -> Trigger.ServerState(states)
             }
+
+    // A message nobody changed follows what sets the automation off.
+    fun withKind(
+        next: TriggerKind,
+        defaults: DefaultMessages,
+    ): AutomationDraft {
+        val suggested = message == defaults.clock || message == defaults.state
+        return copy(kind = next, message = if (suggested) defaults.of(next) else message)
+    }
 
     val isValid: Boolean
         get() {
@@ -68,9 +85,9 @@ internal data class AutomationDraft(
     companion object {
         fun of(
             automation: Automation?,
-            defaultMessage: String,
+            defaults: DefaultMessages,
         ): AutomationDraft {
-            val empty = AutomationDraft(message = defaultMessage)
+            val empty = AutomationDraft(message = defaults.clock)
             if (automation == null) return empty
             val base =
                 empty.copy(
@@ -78,13 +95,20 @@ internal data class AutomationDraft(
                     steps = automation.steps,
                     discord = automation.notification != null,
                     webhookUrl = automation.notification?.webhookUrl.orEmpty(),
-                    message = automation.notification?.message ?: defaultMessage,
+                    message = automation.notification?.message ?: defaults.clock,
                 )
-            return when (val trigger = automation.trigger) {
-                is Trigger.Every -> base.copy(kind = TriggerKind.EVERY, minutes = trigger.minutes)
-                is Trigger.Daily -> base.copy(kind = TriggerKind.DAILY, hour = trigger.hour, minute = trigger.minute)
-                is Trigger.ServerState -> base.copy(kind = TriggerKind.STATE, states = trigger.states)
-            }
+            val draft =
+                when (val trigger = automation.trigger) {
+                    is Trigger.Every -> base.copy(kind = TriggerKind.EVERY, minutes = trigger.minutes)
+                    is Trigger.Daily ->
+                        base.copy(
+                            kind = TriggerKind.DAILY,
+                            hour = trigger.hour,
+                            minute = trigger.minute,
+                        )
+                    is Trigger.ServerState -> base.copy(kind = TriggerKind.STATE, states = trigger.states)
+                }
+            return if (automation.notification == null) draft.copy(message = defaults.of(draft.kind)) else draft
         }
     }
 }

@@ -142,8 +142,10 @@ internal class ConvertToAutomations(
                 scope,
                 Trigger.ServerState(states),
                 notification = Notification(url, "Server {server} changed to {state}"),
-                enabled = flag("sendServerUpdatesToDiscord"),
-            ).takeIf { url.isNotBlank() && states.isNotEmpty() }
+                enabled = flag("sendServerUpdatesToDiscord") && url.isNotBlank() && states.isNotEmpty(),
+            )
+                // A half filled in setup is kept, switched off, so that its URL is not lost.
+                .takeIf { url.isNotBlank() || flag("sendServerUpdatesToDiscord") && states.isNotEmpty() }
 
         return listOfNotNull(restart, discord)
     }

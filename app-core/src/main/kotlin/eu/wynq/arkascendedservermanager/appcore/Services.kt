@@ -53,7 +53,10 @@ fun sharedConfiguration(
 
 fun settingsService(eventBus: DomainEventBus): SettingsApi = SettingsServiceImpl(SettingsRepository, eventBus)
 
-fun clustersService(eventBus: DomainEventBus): ClustersApi = ClustersServiceImpl(ClustersRepository, eventBus)
+fun clustersService(
+    eventBus: DomainEventBus,
+    onClusterDeleted: (String) -> Unit = {},
+): ClustersApi = ClustersServiceImpl(ClustersRepository, eventBus, onClusterDeleted = onClusterDeleted)
 
 fun playerDirectory(): PlayerDirectory = PlayerDirectoryImpl(PlayersRepository)
 

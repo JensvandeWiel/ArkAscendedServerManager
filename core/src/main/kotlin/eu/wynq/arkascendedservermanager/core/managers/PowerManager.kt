@@ -6,7 +6,6 @@ import eu.wynq.arkascendedservermanager.appapi.support.sameMajorMinorPatch
 import eu.wynq.arkascendedservermanager.core.rcon.ArkRconClient
 import eu.wynq.arkascendedservermanager.core.rcon.ArkRconConfig
 import eu.wynq.arkascendedservermanager.core.support.Constants
-import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.z4kn4fein.semver.Version
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -25,8 +24,6 @@ import kotlin.time.Duration.Companion.seconds
 
 @OptIn(kotlin.uuid.ExperimentalUuidApi::class)
 object PowerManager {
-    private val logger = KotlinLogging.logger {}
-
     suspend fun getPowerState(
         server: Server,
         oldState: PowerState = PowerState.Unknown,

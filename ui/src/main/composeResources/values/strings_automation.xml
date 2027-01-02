@@ -37,6 +37,8 @@
     <string name="automation_webhook">Webhook URL</string>
     <string name="automation_discord_hint">{server} and {state} are filled in.</string>
     <string name="automation_discord_default">Server {server} changed to {state}</string>
+    <string name="automation_discord_clock_hint">{automation} is filled in.</string>
+    <string name="automation_discord_clock_default">{automation} ran</string>
     <string name="automation_save">Save</string>
     <string name="automation_every_summary">Every %1$d min</string>
     <string name="automation_daily_summary">Daily at %1$s</string>

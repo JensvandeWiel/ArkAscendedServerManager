@@ -40,8 +40,11 @@ private val BUSY_RETRY = 200.milliseconds
 
 data class AutomationTiming(
     val tick: Duration = 30.seconds,
-    val zone: ZoneId = ZoneId.systemDefault(),
+    // Asked every time, as the system's time zone can change while the manager is open.
+    val zone: () -> ZoneId = ZoneId::systemDefault,
     val clock: () -> Long = System::currentTimeMillis,
+    /** How long after a failed start a crashed server is tried again. */
+    val retry: Duration = 1.minutes,
 )
 
 /** Runs the automations: on the clock, and when a server changes state. */
@@ -65,6 +68,7 @@ class AutomationEngine(
         )
     override val all: StateFlow<List<Automation>> = state.asStateFlow()
     private val watchers = ConcurrentHashMap<Uuid, Job>()
+    private val retries = ConcurrentHashMap<Uuid, Job>()
 
     private val clockJob =
         appScope.launch(dispatcher) {
@@ -98,6 +102,7 @@ class AutomationEngine(
         clockJob.cancel()
         serverJob.cancel()
         watchers.values.forEach { it.cancel() }
+        retries.values.forEach { it.cancel() }
     }
 
     // Asking for the state again makes the power coordinator follow the server as it is configured now.
@@ -133,26 +138,41 @@ class AutomationEngine(
             }
         matching.forEach { send(it, server.profileName, now) }
         val steps = matching.flatMap { it.steps }
-        if (steps.isNotEmpty()) appScope.launch(dispatcher) { runOn(server, steps) }
+        if (steps.isNotEmpty()) appScope.launch(dispatcher) { runOn(server, steps, now) }
     }
 
     private suspend fun runOn(
         server: Server,
         steps: List<Step>,
+        cause: PowerState,
     ) {
         val scope = Scope.Server(server.id.toString())
+        val finished = { ok: Boolean -> if (!ok && cause == PowerState.Crashed) retry(server, steps) }
         val started =
             withTimeoutOrNull(BUSY_LIMIT) {
-                while (!jobs.run(scope, steps, quiet = true)) delay(BUSY_RETRY)
+                while (!jobs.run(scope, steps, quiet = true, finished = finished)) delay(BUSY_RETRY)
                 true
             }
         if (started == null) logger.warn { "${server.profileName} was busy, dropped $steps" }
     }
 
+    // A start that fails leaves the server crashed, which is no new state to react to.
+    private fun retry(
+        server: Server,
+        steps: List<Step>,
+    ) {
+        val next =
+            appScope.launch(dispatcher) {
+                delay(timing.retry)
+                if (powerState(server).value == PowerState.Crashed) runOn(server, steps, PowerState.Crashed)
+            }
+        retries.put(server.id, next)?.cancel()
+    }
+
     internal fun runDue() {
         val now = timing.clock()
         state.value
-            .filter { it.enabled && isDue(it, now) }
+            .filter { it.enabled && isDue(it, now, timing.zone) }
             .groupBy { it.scope }
             .forEach { (scope, due) -> run(scope, due, now) }
     }
@@ -173,37 +193,45 @@ class AutomationEngine(
         }
     }
 
-    private fun isDue(
-        automation: Automation,
-        now: Long,
-    ): Boolean =
-        when (val trigger = automation.trigger) {
-            is Trigger.Every ->
-                trigger.minutes > 0 && now - automation.lastRunMillis >= trigger.minutes.minutes.inWholeMilliseconds
-            is Trigger.Daily -> {
-                val today = Instant.ofEpochMilli(now).atZone(timing.zone)
-                val time =
-                    today
-                        .withHour(trigger.hour)
-                        .withMinute(trigger.minute)
-                        .withSecond(0)
-                        .withNano(0)
-                val at = time.toInstant().toEpochMilli()
-                now >= at && automation.lastRunMillis < at
-            }
-            is Trigger.ServerState -> false
-        }
-
     private fun send(
         automation: Automation,
         about: String,
         now: PowerState?,
     ) {
         val notification = automation.notification ?: return
-        val message = notification.message.replace("{server}", about).replace("{state}", now?.name.orEmpty())
+        val message =
+            notification.message
+                .replace("{automation}", automation.name)
+                .replace("{server}", about)
+                .replace("{state}", now?.name.orEmpty())
         appScope.launch(dispatcher) { notify(notification.webhookUrl, message, now) }
     }
 }
+
+private fun isDue(
+    automation: Automation,
+    now: Long,
+    zone: () -> ZoneId,
+): Boolean =
+    when (val trigger = automation.trigger) {
+        is Trigger.Every -> {
+            val since = now - automation.lastRunMillis
+            // A last run in the future means the clock was set back.
+            trigger.minutes > 0 && (since < 0 || since >= trigger.minutes.minutes.inWholeMilliseconds)
+        }
+        is Trigger.Daily -> {
+            val today = Instant.ofEpochMilli(now).atZone(zone())
+            val time =
+                today
+                    .withHour(trigger.hour)
+                    .withMinute(trigger.minute)
+                    .withSecond(0)
+                    .withNano(0)
+            val at = time.toInstant().toEpochMilli()
+            now >= at && (automation.lastRunMillis < at || automation.lastRunMillis > now)
+        }
+        is Trigger.ServerState -> false
+    }
 
 private fun Scope.contains(server: Server) =
     when (this) {

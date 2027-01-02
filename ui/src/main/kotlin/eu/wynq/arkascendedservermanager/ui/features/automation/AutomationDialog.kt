@@ -4,8 +4,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -18,6 +16,8 @@ import arkascendedservermanager.ui.generated.resources.Res
 import arkascendedservermanager.ui.generated.resources.action_cancel
 import arkascendedservermanager.ui.generated.resources.automation_add_step
 import arkascendedservermanager.ui.generated.resources.automation_discord
+import arkascendedservermanager.ui.generated.resources.automation_discord_clock_default
+import arkascendedservermanager.ui.generated.resources.automation_discord_clock_hint
 import arkascendedservermanager.ui.generated.resources.automation_discord_default
 import arkascendedservermanager.ui.generated.resources.automation_discord_hint
 import arkascendedservermanager.ui.generated.resources.automation_edit
@@ -41,6 +41,7 @@ import arkascendedservermanager.ui.generated.resources.automation_webhook
 import arkascendedservermanager.ui.generated.resources.automation_when
 import com.rotaros.rui.components.Button
 import com.rotaros.rui.components.ButtonVariant
+import com.rotaros.rui.components.Card
 import com.rotaros.rui.components.Dialog
 import com.rotaros.rui.components.Heading
 import com.rotaros.rui.components.HeadingScale
@@ -49,7 +50,6 @@ import com.rotaros.rui.components.Input
 import com.rotaros.rui.components.Menu
 import com.rotaros.rui.components.NumberInput
 import com.rotaros.rui.components.Option
-import com.rotaros.rui.components.ScrollArea
 import com.rotaros.rui.components.Select
 import com.rotaros.rui.components.Switch
 import com.rotaros.rui.components.Text
@@ -69,7 +69,6 @@ import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
 private const val WIDTH = 36f
-private const val HEIGHT = 30f
 private const val NUMBER_WIDTH = 12f
 
 /** The steps that can be added, each with the values it starts with. */
@@ -92,8 +91,12 @@ internal fun AutomationDialog(
     onSave: (Automation) -> Unit,
     onClose: () -> Unit,
 ) {
-    val defaultMessage = stringResource(Res.string.automation_discord_default)
-    var draft by remember(original?.id) { mutableStateOf(AutomationDraft.of(original, defaultMessage)) }
+    val defaults =
+        DefaultMessages(
+            clock = stringResource(Res.string.automation_discord_clock_default),
+            state = stringResource(Res.string.automation_discord_default),
+        )
+    var draft by remember(original?.id) { mutableStateOf(AutomationDraft.of(original, defaults)) }
     val cancel = stringResource(Res.string.action_cancel)
     val save = stringResource(Res.string.automation_save)
     val title = if (original == null) Res.string.automation_new else Res.string.automation_edit
@@ -111,22 +114,21 @@ internal fun AutomationDialog(
                     onSave(draft.toAutomation(scope, original))
                     onClose()
                 },
+                variant = ButtonVariant.Accent,
                 enabled = draft.isValid,
             )
         },
     ) {
-        ScrollArea(Modifier.heightIn(max = rem(HEIGHT))) {
-            Column(Modifier.padding(end = Spacing.medium), verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
-                Input(
-                    draft.name,
-                    { draft = draft.copy(name = it) },
-                    stringResource(Res.string.automation_name),
-                    Modifier.fillMaxWidth(),
-                )
-                TriggerFields(draft) { draft = it }
-                StepFields(draft.steps) { draft = draft.copy(steps = it) }
-                DiscordFields(draft) { draft = it }
-            }
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
+            Input(
+                draft.name,
+                { draft = draft.copy(name = it) },
+                stringResource(Res.string.automation_name),
+                Modifier.fillMaxWidth(),
+            )
+            TriggerFields(draft, defaults) { draft = it }
+            StepFields(draft.steps) { draft = draft.copy(steps = it) }
+            DiscordFields(draft) { draft = it }
         }
     }
 }
@@ -134,6 +136,7 @@ internal fun AutomationDialog(
 @Composable
 private fun TriggerFields(
     draft: AutomationDraft,
+    defaults: DefaultMessages,
     onChange: (AutomationDraft) -> Unit,
 ) {
     val kinds =
@@ -145,7 +148,7 @@ private fun TriggerFields(
     Select(
         kinds,
         draft.kind,
-        { onChange(draft.copy(kind = it)) },
+        { onChange(draft.withKind(it, defaults)) },
         stringResource(Res.string.automation_when),
         Modifier.fillMaxWidth(),
     )
@@ -177,19 +180,18 @@ private fun StepFields(
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
         Heading(stringResource(Res.string.automation_steps), scale = HeadingScale.Sm)
         steps.forEachIndexed { index, step ->
-            Row(
-                Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(Spacing.medium),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text("${index + 1}. ${stringResource(step.label)}", Modifier.weight(1f), scale = TextScale.Sm)
+            // A card keeps a step and its value together; beside the name the value's label put it out of line.
+            Card(Modifier.fillMaxWidth()) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text("${index + 1}. ${stringResource(step.label)}", Modifier.weight(1f), scale = TextScale.Sm)
+                    IconButton(
+                        RuiIcons.X,
+                        remove,
+                        { onChange(steps.filterIndexed { position, _ -> position != index }) },
+                        size = ControlSize.Sm,
+                    )
+                }
                 StepValue(step) { changed -> onChange(steps.toMutableList().also { it[index] = changed }) }
-                IconButton(
-                    RuiIcons.X,
-                    remove,
-                    { onChange(steps.filterIndexed { position, _ -> position != index }) },
-                    size = ControlSize.Sm,
-                )
             }
         }
         Menu(
@@ -220,6 +222,7 @@ private fun StepValue(
                 step.message,
                 { onChange(step.copy(message = it)) },
                 stringResource(Res.string.automation_message),
+                Modifier.fillMaxWidth(),
                 size = ControlSize.Sm,
             )
         Step.Start, Step.SaveWorld -> Unit
@@ -246,8 +249,11 @@ private fun DiscordFields(
                 stringResource(Res.string.automation_message),
                 Modifier.fillMaxWidth(),
             )
+            val state = draft.kind == TriggerKind.STATE
             Text(
-                stringResource(Res.string.automation_discord_hint),
+                stringResource(
+                    if (state) Res.string.automation_discord_hint else Res.string.automation_discord_clock_hint,
+                ),
                 variant = TextVariant.Muted,
                 scale = TextScale.Sm,
             )

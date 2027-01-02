@@ -4,6 +4,8 @@ import eu.wynq.arkascendedservermanager.appapi.PowerState
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlin.uuid.ExperimentalUuidApi
+import kotlin.uuid.Uuid
 
 const val DEFAULT_BACKUPS_KEPT = 5
 
@@ -71,12 +73,29 @@ interface Automations {
     fun shutdown()
 }
 
+/** Removes what belonged to a server or cluster that is gone. */
+fun Automations.deleteFor(scope: Scope) {
+    all.value.filter { it.scope == scope }.forEach { delete(it.id) }
+}
+
+/** A backup made by hand counts for the schedules that only back up. */
+fun Automations.markBackedUp(
+    scope: Scope,
+    atMillis: Long,
+) {
+    all.value
+        .filter { automation -> automation.scope == scope && automation.steps.all { it is Step.Backup } }
+        .filter { it.steps.isNotEmpty() }
+        .forEach { save(it.copy(lastRunMillis = atMillis)) }
+}
+
 /** Gives the server [to] the automations the server [from] has of its own. */
+@OptIn(ExperimentalUuidApi::class)
 fun Automations.copyServer(
     from: String,
     to: String,
 ) {
     all.value.filter { it.scope == Scope.Server(from) }.forEach {
-        save(it.copy(id = "${it.id}-$to", scope = Scope.Server(to), lastRunMillis = 0))
+        save(it.copy(id = Uuid.random().toString(), scope = Scope.Server(to), lastRunMillis = 0))
     }
 }

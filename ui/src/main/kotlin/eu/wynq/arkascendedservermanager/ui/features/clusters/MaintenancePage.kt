@@ -49,6 +49,7 @@ import eu.wynq.arkascendedservermanager.appapi.jobs.Jobs
 import eu.wynq.arkascendedservermanager.appapi.jobs.Scope
 import eu.wynq.arkascendedservermanager.appapi.jobs.Step
 import eu.wynq.arkascendedservermanager.appapi.jobs.backupsKept
+import eu.wynq.arkascendedservermanager.appapi.jobs.markBackedUp
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
@@ -147,7 +148,11 @@ private fun Backups(
         Heading(stringResource(Res.string.maintenance_backups), scale = HeadingScale.Sm)
         Text(stringResource(Res.string.maintenance_backup_hint), variant = TextVariant.Muted, scale = TextScale.Sm)
         ButtonGroup(backup, variant = ButtonVariant.Outline, size = ControlSize.Sm) {
-            Button(backup, { jobs.run(scope, listOf(Step.Backup(all.backupsKept(scope)))) }, enabled = !busy)
+            fun backUp() =
+                jobs.run(scope, listOf(Step.Backup(all.backupsKept(scope)))) { ok ->
+                    if (ok) automations.markBackedUp(scope, System.currentTimeMillis())
+                }
+            Button(backup, { backUp() }, enabled = !busy)
             Button(stringResource(Res.string.clusters_open), { openFolder(jobs.backupFolder(scope)) })
         }
     }

@@ -22,6 +22,7 @@ import arkascendedservermanager.ui.generated.resources.automation_enabled
 import arkascendedservermanager.ui.generated.resources.automation_hint
 import arkascendedservermanager.ui.generated.resources.automation_inherited
 import arkascendedservermanager.ui.generated.resources.automation_new
+import arkascendedservermanager.ui.generated.resources.automation_title
 import com.rotaros.rui.components.Button
 import com.rotaros.rui.components.ButtonVariant
 import com.rotaros.rui.components.IconButton
@@ -58,19 +59,11 @@ internal fun AutomationsPage(
     val wider = all.filter { it.enabled && it.scope in inherited }
 
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                stringResource(Res.string.automation_hint),
-                Modifier.weight(1f),
-                variant = TextVariant.Muted,
-                scale = TextScale.Sm,
-            )
-            Button(stringResource(Res.string.automation_new), { creating = true }, size = ControlSize.Sm)
-        }
+        Header { creating = true }
         if (own.isEmpty()) {
             Text(stringResource(Res.string.automation_empty), variant = TextVariant.Muted)
         } else {
-            ItemList(stringResource(Res.string.automation_new)) {
+            ItemList(stringResource(Res.string.automation_title)) {
                 own.forEachIndexed { index, automation ->
                     AutomationRow(
                         automation,
@@ -108,6 +101,19 @@ internal fun AutomationsPage(
             message = stringResource(Res.string.automation_delete_message),
             confirmLabel = stringResource(Res.string.automation_delete),
         )
+    }
+}
+
+@Composable
+private fun Header(onNew: () -> Unit) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text(
+            stringResource(Res.string.automation_hint),
+            Modifier.weight(1f),
+            variant = TextVariant.Muted,
+            scale = TextScale.Sm,
+        )
+        Button(stringResource(Res.string.automation_new), onNew, variant = ButtonVariant.Accent, size = ControlSize.Sm)
     }
 }
 
