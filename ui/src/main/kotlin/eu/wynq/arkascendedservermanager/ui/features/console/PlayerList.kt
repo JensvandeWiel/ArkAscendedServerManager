@@ -80,7 +80,16 @@ internal fun Players(
     val marked = state.players.filter { it.eosId in ticked }
 
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
-        Filters(filter, { filter = it }, state.players.size, known.count { it.banned }, query) { query = it }
+        Filters(
+            filter,
+            {
+                filter = it
+                ticked = emptySet()
+            },
+            state.players.size,
+            known.count { it.banned },
+            query,
+        ) { query = it }
         if (marked.isNotEmpty()) Bulk(marked, { ticked = emptySet() }) { action = it }
         Row(horizontalArrangement = Arrangement.spacedBy(Spacing.medium)) {
             Column(Modifier.weight(LIST_WEIGHT)) {

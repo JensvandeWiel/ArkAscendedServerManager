@@ -1,0 +1,7 @@
+{
+  "FullName": "AASM RCON Plugin",
+  "Description": "JSON-over-RCON query plugin for ArkAscendedServerManager.",
+  "Version": 0.1,
+  "MinApiVersion": 1.0,
+  "ResourceId": 0
+}

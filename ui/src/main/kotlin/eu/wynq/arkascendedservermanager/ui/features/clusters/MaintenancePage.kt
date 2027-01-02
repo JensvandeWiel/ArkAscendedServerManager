@@ -2,12 +2,14 @@ package eu.wynq.arkascendedservermanager.ui.features.clusters
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import arkascendedservermanager.ui.generated.resources.Res
 import arkascendedservermanager.ui.generated.resources.clusters_open
 import arkascendedservermanager.ui.generated.resources.clusters_save_name
@@ -45,10 +47,13 @@ import com.rotaros.rui.components.TextScale
 import com.rotaros.rui.components.TextVariant
 import com.rotaros.rui.components.Tone
 import com.rotaros.rui.theme.ControlSize
+import com.rotaros.rui.theme.rem
 import eu.wynq.arkascendedservermanager.appapi.ClusterSummaryDto
 import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterMaintenance
 import eu.wynq.arkascendedservermanager.appapi.cluster.MaintenanceProgress
 import eu.wynq.arkascendedservermanager.appapi.cluster.MaintenanceStep
+import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerManager
+import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerType
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
@@ -57,6 +62,7 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
 private const val DEFAULT_WARNING = 10.0
+private const val NUMBER_FIELD_WIDTH = 9f
 private val WHEN = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")
 
 @Composable
@@ -112,12 +118,18 @@ private fun RollingRestart(
     clusterId: String,
     busy: Boolean,
 ) {
-    var warning by remember { mutableStateOf<Double?>(DEFAULT_WARNING) }
+    var warning by remember(clusterId) { mutableStateOf<Double?>(DEFAULT_WARNING) }
     val restart = stringResource(Res.string.maintenance_restart)
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
         Heading(stringResource(Res.string.maintenance_rolling), scale = HeadingScale.Sm)
         Text(stringResource(Res.string.maintenance_restart_hint), variant = TextVariant.Muted, scale = TextScale.Sm)
-        NumberInput(warning, { warning = it }, stringResource(Res.string.maintenance_warning_minutes), min = 0.0)
+        NumberInput(
+            warning,
+            { warning = it },
+            stringResource(Res.string.maintenance_warning_minutes),
+            Modifier.width(rem(NUMBER_FIELD_WIDTH)),
+            min = 0.0,
+        )
         ButtonGroup(restart, variant = ButtonVariant.Outline, size = ControlSize.Sm) {
             Button(restart, { maintenance.restart(clusterId, false, warning?.toInt() ?: 0) }, enabled = !busy)
             Button(
@@ -162,6 +174,7 @@ private fun Backups(
                     clusterId,
                     current.copy(saveEveryMinutes = saveEvery, backupEveryHours = backupEvery, backupsKept = kept),
                 )
+                ToastBannerManager.show(ToastBannerType.SUCCESS, "Backup schedule saved")
             })
             Button(
                 stringResource(Res.string.maintenance_backup_now),
@@ -179,5 +192,11 @@ private fun Count(
     label: String,
     onChange: (Int) -> Unit,
 ) {
-    NumberInput(value.toDouble(), { onChange(it?.toInt() ?: 0) }, label, min = 0.0)
+    NumberInput(
+        value.toDouble(),
+        { onChange(it?.toInt() ?: 0) },
+        label,
+        Modifier.width(rem(NUMBER_FIELD_WIDTH)),
+        min = 0.0,
+    )
 }

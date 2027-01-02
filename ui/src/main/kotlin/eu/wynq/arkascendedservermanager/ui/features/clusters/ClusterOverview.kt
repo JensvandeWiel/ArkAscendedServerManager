@@ -60,6 +60,7 @@ import eu.wynq.arkascendedservermanager.appapi.cluster.IssueKind
 import eu.wynq.arkascendedservermanager.appapi.cluster.clusterHealth
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.appapi.model.isValidGameClusterId
+import eu.wynq.arkascendedservermanager.ui.components.ConfirmationDialog
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -171,9 +172,10 @@ private fun Identity(
             end = {
                 Button(
                     open,
-                    { cluster.directory?.let(::openFolder) },
+                    { cluster.directory?.takeIf(String::isNotBlank)?.let(::openFolder) },
                     variant = ButtonVariant.Ghost,
                     size = ControlSize.Sm,
+                    enabled = !cluster.directory.isNullOrBlank(),
                 )
             },
         )
@@ -209,15 +211,18 @@ private fun IdentityDialog(
                     component.operations.setIdentity(cluster, gameId, folder.trim().ifEmpty { null })
                     onClose()
                 },
+                variant = ButtonVariant.Accent,
                 enabled = isValidGameClusterId(gameId),
             )
         },
     ) {
+        val validId = isValidGameClusterId(gameId)
         Input(
             gameId,
             { gameId = it },
             stringResource(Res.string.clusters_id),
             hint = stringResource(Res.string.cluster_id_hint),
+            error = if (validId) null else stringResource(Res.string.cluster_id_hint),
         )
         Input(
             folder,
@@ -233,15 +238,28 @@ private fun PowerButtons(
     component: ClustersComponent,
     members: List<Server>,
 ) {
+    var confirmingStop by remember { mutableStateOf(false) }
     val start = stringResource(Res.string.cluster_start_all)
+    val stop = stringResource(Res.string.cluster_stop_all)
     Row(
         Modifier.fillMaxWidth().padding(top = Spacing.small),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         ButtonGroup(start, variant = ButtonVariant.Outline, size = ControlSize.Sm) {
             Button(start, { component.operations.startAll(members) })
-            Button(stringResource(Res.string.cluster_stop_all), { component.operations.stopAll(members) })
+            Button(stop, { confirmingStop = true })
             Button(stringResource(Res.string.cluster_update_all), { component.operations.updateAll(members) })
         }
+    }
+    if (confirmingStop) {
+        ConfirmationDialog(
+            onConfirm = {
+                confirmingStop = false
+                component.operations.stopAll(members)
+            },
+            onDismiss = { confirmingStop = false },
+            title = stop,
+            message = "Stop all running servers in this cluster?",
+        )
     }
 }

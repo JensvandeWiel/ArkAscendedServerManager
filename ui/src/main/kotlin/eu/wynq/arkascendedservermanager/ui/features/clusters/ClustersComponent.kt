@@ -32,6 +32,7 @@ import kotlin.uuid.ExperimentalUuidApi
 
 class ClustersComponent(
     componentContext: ComponentContext,
+    val onOpenServer: (kotlin.uuid.Uuid) -> Unit = {},
 ) : ComponentContext by componentContext,
     KoinComponent {
     private val logger = KotlinLogging.logger {}

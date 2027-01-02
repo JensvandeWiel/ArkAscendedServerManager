@@ -186,8 +186,8 @@ private fun SharedTable(
         selectable = true,
         actions = { ticked ->
             ButtonGroup(share, variant = ButtonVariant.Outline, size = ControlSize.Sm) {
-                Button(share, { onShare(ticked) })
-                Button(stop, { onStop(ticked) })
+                Button(share, { onShare(ticked) }, enabled = ticked.isNotEmpty())
+                Button(stop, { onStop(ticked) }, enabled = ticked.isNotEmpty())
             }
         },
         empty = { Text(empty, Modifier.padding(Spacing.medium), variant = TextVariant.Muted) },

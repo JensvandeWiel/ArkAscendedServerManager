@@ -39,6 +39,7 @@ import com.rotaros.rui.components.Text
 import com.rotaros.rui.components.TextScale
 import com.rotaros.rui.components.TextVariant
 import com.rotaros.rui.theme.ControlSize
+import com.rotaros.rui.theme.rem
 import eu.wynq.arkascendedservermanager.appapi.PowerCoordinator
 import eu.wynq.arkascendedservermanager.appapi.PowerState
 import eu.wynq.arkascendedservermanager.appapi.ServersService
@@ -63,6 +64,8 @@ import kotlin.uuid.ExperimentalUuidApi
 private const val NAME_WEIGHT = 1.4f
 private const val ID_WEIGHT = 2f
 private val ONLINE_EVERY = 10.seconds
+
+private const val ACCESS_TABLE_HEIGHT = 32f
 
 private val lists =
     listOf(
@@ -177,6 +180,7 @@ private fun AccessTable(
         filterRow = false,
         empty = { Text(empty, Modifier.padding(Spacing.medium), variant = TextVariant.Muted) },
         mobile = TableMobile.Scroll,
+        maxHeight = rem(ACCESS_TABLE_HEIGHT),
     )
 }
 

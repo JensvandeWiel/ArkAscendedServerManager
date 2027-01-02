@@ -1,10 +1,15 @@
 package eu.wynq.arkascendedservermanager.ui.features.console
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import arkascendedservermanager.ui.generated.resources.Res
 import arkascendedservermanager.ui.generated.resources.action_cancel
 import arkascendedservermanager.ui.generated.resources.console_add_to_tribe
@@ -36,11 +41,13 @@ import com.rotaros.rui.components.Switch
 import com.rotaros.rui.components.Text
 import com.rotaros.rui.components.TextScale
 import com.rotaros.rui.components.TextVariant
+import com.rotaros.rui.theme.rem
 import eu.wynq.arkascendedservermanager.appapi.rcon.OnlinePlayer
 import eu.wynq.arkascendedservermanager.appapi.rcon.PlayerCommands
 import eu.wynq.arkascendedservermanager.appapi.rcon.isSendable
 import eu.wynq.arkascendedservermanager.appapi.rcon.isSendableName
 import eu.wynq.arkascendedservermanager.ui.components.ClassNameCell
+import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
 internal enum class PlayerActionKind {
@@ -234,11 +241,27 @@ private fun GiveItemDialog(
             placeholder = stringResource(Res.string.console_item_placeholder),
         )
         Text(stringResource(Res.string.console_item_hint), variant = TextVariant.Muted, scale = TextScale.Sm)
-        NumberInput(quantity, { quantity = it }, stringResource(Res.string.console_quantity), min = 1.0)
-        NumberInput(quality, { quality = it }, stringResource(Res.string.console_quality), min = 0.0)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.small)) {
+            NumberInput(
+                quantity,
+                { quantity = it },
+                stringResource(Res.string.console_quantity),
+                Modifier.weight(1f),
+                min = 1.0,
+            )
+            NumberInput(
+                quality,
+                { quality = it },
+                stringResource(Res.string.console_quality),
+                Modifier.weight(1f),
+                min = 0.0,
+            )
+        }
         Switch(asBlueprint, { asBlueprint = it }, stringResource(Res.string.console_as_blueprint))
     }
 }
+
+private const val XP_WIDTH = 12f
 
 @Composable
 private fun GiveExperienceDialog(
@@ -260,7 +283,13 @@ private fun GiveExperienceDialog(
         },
         onClose = onClose,
     ) {
-        NumberInput(amount, { amount = it }, stringResource(Res.string.console_xp_amount), min = 1.0)
+        NumberInput(
+            amount,
+            { amount = it },
+            stringResource(Res.string.console_xp_amount),
+            Modifier.width(rem(XP_WIDTH)),
+            min = 1.0,
+        )
     }
 }
 

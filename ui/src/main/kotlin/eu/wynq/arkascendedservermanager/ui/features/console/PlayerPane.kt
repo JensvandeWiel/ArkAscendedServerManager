@@ -51,6 +51,7 @@ import eu.wynq.arkascendedservermanager.appapi.rcon.PlayerCommands
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
+import java.util.Locale
 
 private const val MILLIS_PER_MINUTE = 60_000L
 
@@ -65,6 +66,14 @@ internal fun PlayerPane(
 ) {
     val online = state.players.any { it.eosId == player.eosId }
     val since = state.onlineSince[player.eosId]
+    val pluginPlayer = state.pluginPlayers[player.eosId]
+    val description =
+        buildList {
+            known?.playerIdOn(console.serverId)?.let { add(it.toString()) }
+            pluginPlayer?.let { p ->
+                if (p.tribeId > 0) add(p.tribeName.ifBlank { "Tribe ${p.tribeId}" })
+            }
+        }.joinToString(" · ").ifEmpty { null }
 
     fun ask(kind: PlayerActionKind) = onAction(PlayerAction(kind, listOf(player)))
 
@@ -74,7 +83,7 @@ internal fun PlayerPane(
                 UserCard(
                     player.name,
                     Modifier.weight(1f),
-                    description = known?.playerIdOn(console.serverId)?.toString(),
+                    description = description,
                 )
                 if (online) {
                     val minutes = since?.let { (System.currentTimeMillis() - it) / MILLIS_PER_MINUTE } ?: 0
@@ -84,6 +93,13 @@ internal fun PlayerPane(
                 }
             }
             PlayerId(player)
+            pluginPlayer?.takeIf { online }?.position?.let { pos ->
+                Text(
+                    String.format(Locale.ROOT, "XYZ %.0f, %.0f, %.0f", pos.x, pos.y, pos.z),
+                    variant = TextVariant.Muted,
+                    scale = TextScale.Sm,
+                )
+            }
             if (online) OnlineActions(console, player, ::ask)
             Moderation(online, known?.banned == true, ::ask)
         }
@@ -124,7 +140,17 @@ private fun OnlineActions(
         Button(stringResource(Res.string.console_message), { ask(PlayerActionKind.MESSAGE) })
         Button(stringResource(Res.string.console_give_item), { ask(PlayerActionKind.GIVE_ITEM) })
         Button(stringResource(Res.string.console_give_xp), { ask(PlayerActionKind.GIVE_XP) })
-        Menu(trigger = { IconButton(RuiIcons.Ellipsis, more, it::toggle, variant = ButtonVariant.Accent) }) {
+        Menu(
+            trigger = {
+                IconButton(
+                    RuiIcons.Ellipsis,
+                    more,
+                    it::toggle,
+                    variant = ButtonVariant.Accent,
+                    size = ControlSize.Sm,
+                )
+            },
+        ) {
             MenuItem(rename, { ask(PlayerActionKind.RENAME) })
             MenuItem(tribe, { ask(PlayerActionKind.TRIBE) })
             MenuSeparator()

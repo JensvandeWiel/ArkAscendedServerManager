@@ -38,6 +38,7 @@ import arkascendedservermanager.ui.generated.resources.clusters_name_label
 import arkascendedservermanager.ui.generated.resources.clusters_nav_format
 import arkascendedservermanager.ui.generated.resources.clusters_new
 import arkascendedservermanager.ui.generated.resources.clusters_no_servers
+import arkascendedservermanager.ui.generated.resources.clusters_open
 import arkascendedservermanager.ui.generated.resources.clusters_remove_server
 import arkascendedservermanager.ui.generated.resources.clusters_rename
 import arkascendedservermanager.ui.generated.resources.clusters_rename_title
@@ -263,6 +264,7 @@ private fun MemberRow(
     divider: Boolean,
 ) {
     val powerState by component.getPowerState(server).collectAsState()
+    val open = stringResource(Res.string.clusters_open)
     val remove = stringResource(Res.string.clusters_remove_server)
     ListItem(
         title = server.profileName,
@@ -270,12 +272,20 @@ private fun MemberRow(
         divider = divider,
         start = { StatusDot(powerState.color) },
         end = {
-            Button(
-                remove,
-                { component.members.remove(server) },
-                variant = ButtonVariant.Ghost,
-                size = ControlSize.Sm,
-            )
+            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.small)) {
+                Button(
+                    open,
+                    { component.onOpenServer(server.id) },
+                    variant = ButtonVariant.Outline,
+                    size = ControlSize.Sm,
+                )
+                Button(
+                    remove,
+                    { component.members.remove(server) },
+                    variant = ButtonVariant.Ghost,
+                    size = ControlSize.Sm,
+                )
+            }
         },
     )
 }

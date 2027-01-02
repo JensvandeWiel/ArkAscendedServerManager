@@ -42,10 +42,33 @@ val writeOverseerChecksum =
         checksumFile.set(generatedOverseerResourceDir.map { it.file("Overseer.exe.sha256") })
     }
 
+val hasAsaApiLib =
+    OperatingSystem.current().isWindows &&
+        rootProject.file("plugins/ServerAPI/out_lib/AsaApi.lib").isFile
+
+val cmakeConfig = providers.gradleProperty("cmakeConfig").getOrElse("Release")
+val generatedAasmRconResourceDir = layout.buildDirectory.dir("generated/resources/aasm-rcon-plugin")
+val syncAasmRconPluginResource =
+    tasks.register<Copy>("syncAasmRconPluginResource") {
+        if (hasAsaApiLib) {
+            dependsOn(":plugins:buildPlugin")
+            from(rootProject.layout.projectDirectory.dir("plugins/build/cmake/$cmakeConfig")) {
+                include("AasmRcon.dll", "PluginInfo.json")
+            }
+        }
+        into(generatedAasmRconResourceDir)
+    }
+
 tasks.named<ProcessResources>("processResources") {
     dependsOn(writeOverseerChecksum)
     from(generatedOverseerResourceDir) {
         into("overseer")
+    }
+    if (hasAsaApiLib) {
+        dependsOn(syncAasmRconPluginResource)
+        from(generatedAasmRconResourceDir) {
+            into("plugins/AasmRcon")
+        }
     }
 }
 
