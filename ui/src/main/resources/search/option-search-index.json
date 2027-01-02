@@ -29,83 +29,6 @@
   },
   {
     "tab": "GENERAL",
-    "label": "Auto save period (minutes)",
-    "hint": "Set how often the server will automatically save the game. Setting it to a very low value may impact performance, setting this to 0 will cause constant saving.",
-    "key": "server_details_auto_save_period_label",
-    "source": "SavesSection"
-  },
-  {
-    "tab": "GENERAL",
-    "label": "Custom Live Tuning URL",
-    "hint": "Direct link to the live tuning file.",
-    "key": "server_details_custom_live_tuning_url_label",
-    "source": "ServerOptionsSection"
-  },
-  {
-    "tab": "GENERAL",
-    "label": "Disable BattlEye",
-    "hint": "Disable BattlEye on the server. This will also disable BattlEye on the client.",
-    "key": "server_details_disable_battleye_label",
-    "source": "ServerOptionsSection"
-  },
-  {
-    "tab": "GENERAL",
-    "label": "Disable Custom Cosmetics",
-    "hint": "Disables the Custom Cosmetic system (allowing players to use and display special mods that should only be skins and will be downloaded automatically by the connected clients).",
-    "key": "server_details_disable_custom_cosmetics_label",
-    "source": "ServerOptionsSection"
-  },
-  {
-    "tab": "GENERAL",
-    "label": "Duration (seconds)",
-    "hint": "Set how long the Message of the Day will be shown to players.",
-    "key": "server_details_motd_duration_label",
-    "source": "MotdSection"
-  },
-  {
-    "tab": "GENERAL",
-    "label": "Easter Colors",
-    "hint": "Chance for Easter colors when creatures spawn.",
-    "key": "server_details_easter_colors_label",
-    "source": "ServerOptionsSection"
-  },
-  {
-    "tab": "GENERAL",
-    "label": "Enable idle player kick",
-    "hint": "If enabled, idle players will be kicked from the server after a specified amount of time.",
-    "key": "server_details_idle_player_kick_enabled_label",
-    "source": "ServerOptionsSection"
-  },
-  {
-    "tab": "GENERAL",
-    "label": "Force Respawn Dinos (On server launch)",
-    "hint": "Launch with this command to destroy all wild creatures on server start-up. Note: this will only destroy wild creatures that are not currently tamed.",
-    "key": "server_details_force_respawn_dinos_label",
-    "source": "ServerOptionsSection"
-  },
-  {
-    "tab": "GENERAL",
-    "label": "Idle player kick time (seconds)",
-    "hint": "The amount of time (in seconds) after which idle players will be kicked from the server. This option is only relevant if idle player kick is enabled. (3600 seconds is one hour)",
-    "key": "server_details_idle_player_kick_time_label",
-    "source": "ServerOptionsSection"
-  },
-  {
-    "tab": "GENERAL",
-    "label": "Message",
-    "hint": "This message will be shown to players as a welcome message when they join the server.",
-    "key": "server_details_motd_message_label",
-    "source": "MotdSection"
-  },
-  {
-    "tab": "GENERAL",
-    "label": "No Dinos",
-    "hint": "Prevents wild creatures from being spawned. Enabling this option will make the following options unusable: -NoDinosExceptForcedSpawn, -NoDinosExceptStreamingSpawn, -NoDinosExceptManualSpawn and -NoDinosExceptWaterSpawn.",
-    "key": "server_details_no_dinos_label",
-    "source": "ServerOptionsSection"
-  },
-  {
-    "tab": "GENERAL",
     "label": "Query port",
     "hint": "The port Steam uses to communicate with your server. Default is 27015. Change this and Server Port if you wish to host multiple servers on one machine.",
     "key": "server_details_query_port_label",
@@ -134,13 +57,6 @@
   },
   {
     "tab": "GENERAL",
-    "label": "Server Locale",
-    "hint": "Override the server locale. This does not affect the client locale.",
-    "key": "server_details_server_locale_label",
-    "source": "ServerOptionsSection"
-  },
-  {
-    "tab": "GENERAL",
     "label": "Server name",
     "hint": "Public name of the server",
     "key": "server_details_server_name_label",
@@ -152,27 +68,6 @@
     "hint": null,
     "key": "server_details_server_port_label",
     "source": "PortsSection"
-  },
-  {
-    "tab": "GENERAL",
-    "label": "Slots",
-    "hint": "Sets the maximum number of players which can join this server.",
-    "key": "server_details_slots_label",
-    "source": "ServerOptionsSection"
-  },
-  {
-    "tab": "GENERAL",
-    "label": "Use dynamic config",
-    "hint": "Enables the use of the dynamic config",
-    "key": "server_details_use_dynamic_config_label",
-    "source": "ServerOptionsSection"
-  },
-  {
-    "tab": "GENERAL",
-    "label": "Use event colors",
-    "hint": "Enables event colors.",
-    "key": "server_details_use_event_colors_label",
-    "source": "ServerOptionsSection"
   },
   {
     "tab": "INFO",
@@ -572,34 +467,6 @@
     "hint": "If enabled, this allows non-native creatures tribute downloads on Aberration.",
     "key": "server_details_foreign_dino_downloads_label",
     "source": "TransferSection"
-  },
-  {
-    "tab": "TRANSFERS",
-    "label": "Max Tribute Dino Uploads",
-    "hint": "Limits number of dinosaurs that can be uploaded in a tribute. Default is 20. Range is 20-100.",
-    "key": "server_details_max_tribute_dino_uploads_label",
-    "source": "ClusterTributeSection"
-  },
-  {
-    "tab": "TRANSFERS",
-    "label": "Max Tribute Item Uploads",
-    "hint": "Limits number of items that can be uploaded in a tribute. Default is 50. Range is 50-100.",
-    "key": "server_details_max_tribute_item_uploads_label",
-    "source": "ClusterTributeSection"
-  },
-  {
-    "tab": "TRANSFERS",
-    "label": "Minimum dino re-upload interval (seconds)",
-    "hint": "Cool-down between allowed creature re-uploads, in seconds. 43200 is 12 hours (official servers). Leave unchecked to use ARK's default.",
-    "key": "server_details_minimum_dino_reupload_interval_label",
-    "source": "ClusterTributeSection"
-  },
-  {
-    "tab": "TRANSFERS",
-    "label": "No Transfer From Filtering",
-    "hint": "Prevents ARK Data usage between single player and servers that do not have a cluster ID. Even with a cluster ID set, keep this enabled to fully disable code paths that allow it.",
-    "key": "server_details_no_transfer_from_filtering_label",
-    "source": "ClusterTributeSection"
   },
   {
     "tab": "TRANSFERS",

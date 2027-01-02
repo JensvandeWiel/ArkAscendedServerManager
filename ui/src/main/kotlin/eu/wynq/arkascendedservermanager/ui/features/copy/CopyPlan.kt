@@ -163,14 +163,9 @@ internal fun Field.writes(change: ServerChange): Boolean =
 private val handBuilt: Map<String, ServerDetailsTab> =
     mapOf(
         ServerDetailsTab.GENERAL to
-            "sessionName multiHome autoSavePeriodMinutes rconServerGameLogBuffer rconEnabled rconPort serverPort " +
-            "queryPort kickIdlePlayersPeriod customDynamicConfigUrl customLiveTuningUrl slots culture activeEvent " +
-            "disableCustomCosmetics easterColors enableIdlePlayerKick forceRespawnDinos noBattlEye noDinos " +
-            "useDynamicConfig useEventColors",
+            "sessionName multiHome rconServerGameLogBuffer rconEnabled rconPort serverPort queryPort",
         ServerDetailsTab.ADMIN_AND_SECURITY to "serverPassword adminPassword serverAdminPassword spectatorPassword",
         ServerDetailsTab.MAP_AND_MODS to "map difficultyOffset activeMods activeMapMod",
-        ServerDetailsTab.TRANSFERS to
-            "maxTributeDinos maxTributeItems minimumDinoReuploadInterval noTransferFromFiltering",
     ).flatMap { (tab, names) -> names.split(' ').map { it.lowercase() to tab } }.toMap()
 
 internal fun ServerChange.fallbackTab(): ServerDetailsTab? {

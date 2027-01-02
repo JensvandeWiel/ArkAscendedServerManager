@@ -78,6 +78,8 @@ class SettingCatalogueTest {
             is Field.UnsetSlider -> assertWrites(field.setting, field.max)
             is Field.OptionalInt -> assertWrites(field.setting, field.turnedOnAs)
             is Field.Text -> assertWrites(field.setting, "text")
+            is Field.PlainText -> assertWrites(field.setting, "text")
+            is Field.Choice -> assertWrites(field.setting, field.options.first())
             is Field.OptionalText -> assertWrites(field.setting, field.turnedOnAs)
             is Field.IdList -> assertWrites(field.setting, listOf("1"))
             is Field.Stats -> assertWrites(field.setting, field.turnedOnAs)

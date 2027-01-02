@@ -5,6 +5,7 @@ package eu.wynq.arkascendedservermanager.appapi.catalogue
 import annotations.IniProperty
 import eu.wynq.arkascendedservermanager.appapi.ini.Game
 import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings
+import eu.wynq.arkascendedservermanager.appapi.ini.MessageOfTheDay
 import eu.wynq.arkascendedservermanager.appapi.ini.ServerSettings
 import eu.wynq.arkascendedservermanager.appapi.ini.SessionSettings
 import eu.wynq.arkascendedservermanager.appapi.ini.ShooterGameMode
@@ -113,5 +114,19 @@ fun <V> optionSetting(
     { property.get(it.settings.options) },
     { server, value ->
         server.copy(settings = server.settings.copy(options = server.settings.options.change(value)))
+    },
+)
+
+fun <V> messageSetting(
+    property: KProperty1<MessageOfTheDay, V>,
+    change: MessageOfTheDay.(V) -> MessageOfTheDay,
+) = Setting(
+    property,
+    USER_INI,
+    iniKey(property),
+    { property.get(it.gameUserSettings.messageOfTheDay) },
+    { server, value ->
+        val gus = server.gameUserSettings
+        server.copy(gameUserSettings = gus.copy(messageOfTheDay = gus.messageOfTheDay.change(value)))
     },
 )

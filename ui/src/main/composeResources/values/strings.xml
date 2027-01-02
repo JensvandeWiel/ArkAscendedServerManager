@@ -1,6 +1,4 @@
 <resources>
-    <string name="server_details_active_event_label">Active Event</string>
-    <string name="server_details_active_event_hint">The active event used by the server. Leave blank to disable it.</string>
     <string name="setting_unusual_value">Unusual value</string>
     <string name="server_save_failed">Could not save: %1$s</string>
 </resources>

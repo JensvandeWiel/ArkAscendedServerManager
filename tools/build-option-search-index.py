@@ -44,7 +44,6 @@ TAB_BY_SECTION = {
     "MapAndModsSection.kt": "MAP_AND_MODS",
     "ClusterSection.kt": "TRANSFERS",
     "TransferSection.kt": "TRANSFERS",
-    "ClusterTributeSection.kt": "TRANSFERS",
 }
 STRING_REF = re.compile(r"Res\.string\.([A-Za-z0-9_]+)")
 LABEL_KEY = re.compile(r"^(.+)_label$")

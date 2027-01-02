@@ -5,6 +5,8 @@ import eu.wynq.arkascendedservermanager.appapi.model.Server
 
 /** The settings pages that are built from the catalogue. */
 enum class SettingCategory {
+    GENERAL,
+    TRANSFERS,
     MANAGEMENT,
     ENVIRONMENT,
     RULES,
@@ -115,6 +117,24 @@ sealed interface Field {
         override val label: String,
         override val hint: String? = null,
         val multiline: Boolean = false,
+        override val enabledWhen: ((Server) -> Boolean)? = null,
+    ) : Field
+
+    /** Text that is always there. */
+    data class PlainText(
+        override val setting: Setting<String>,
+        override val label: String,
+        override val hint: String? = null,
+        val multiline: Boolean = false,
+        override val enabledWhen: ((Server) -> Boolean)? = null,
+    ) : Field
+
+    /** One of [options], or none. */
+    data class Choice(
+        override val setting: Setting<String?>,
+        override val label: String,
+        override val hint: String? = null,
+        val options: List<String>,
         override val enabledWhen: ((Server) -> Boolean)? = null,
     ) : Field
 

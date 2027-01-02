@@ -13,14 +13,10 @@ import eu.wynq.arkascendedservermanager.ui.components.LazyOptionList
 import eu.wynq.arkascendedservermanager.ui.components.LocalOptionSearchNavigation
 import eu.wynq.arkascendedservermanager.ui.components.LocalPageTitle
 import eu.wynq.arkascendedservermanager.ui.features.server.general.ClusterSection
-import eu.wynq.arkascendedservermanager.ui.features.server.general.ClusterTributeSection
 import eu.wynq.arkascendedservermanager.ui.features.server.general.MapAndModsSection
-import eu.wynq.arkascendedservermanager.ui.features.server.general.MotdSection
 import eu.wynq.arkascendedservermanager.ui.features.server.general.NameSection
 import eu.wynq.arkascendedservermanager.ui.features.server.general.PasswordsSection
 import eu.wynq.arkascendedservermanager.ui.features.server.general.PortsSection
-import eu.wynq.arkascendedservermanager.ui.features.server.general.SavesSection
-import eu.wynq.arkascendedservermanager.ui.features.server.general.ServerOptionsSection
 import eu.wynq.arkascendedservermanager.ui.features.server.general.TransferSection
 import eu.wynq.arkascendedservermanager.ui.features.server.search.customTabSearchIndex
 import eu.wynq.arkascendedservermanager.ui.helpers.getPowerStateLabel
@@ -35,9 +31,6 @@ internal val customSections: Map<ServerDetailsTab, List<CustomSection>> =
             listOf(
                 "NameSection" to { component -> NameSection(component) },
                 "PortsSection" to { component -> PortsSection(component) },
-                "ServerOptionsSection" to { component -> ServerOptionsSection(component) },
-                "MotdSection" to { component -> MotdSection(component) },
-                "SavesSection" to { component -> SavesSection(component) },
             ),
         ServerDetailsTab.ADMIN_AND_SECURITY to
             listOf("PasswordsSection" to { component -> PasswordsSection(component) }),
@@ -47,7 +40,6 @@ internal val customSections: Map<ServerDetailsTab, List<CustomSection>> =
             listOf(
                 "ClusterSection" to { component -> ClusterSection(component) },
                 "TransferSection" to { component -> TransferSection(component) },
-                "ClusterTributeSection" to { component -> ClusterTributeSection(component) },
             ),
     )
 

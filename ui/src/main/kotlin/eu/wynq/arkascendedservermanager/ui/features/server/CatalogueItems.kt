@@ -16,9 +16,9 @@ import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.ui.components.CheckboxSectionHeader
 import eu.wynq.arkascendedservermanager.ui.components.FormCheckboxField
 import eu.wynq.arkascendedservermanager.ui.components.FormFloatSliderField
-import eu.wynq.arkascendedservermanager.ui.components.FormNullableTextField
 import eu.wynq.arkascendedservermanager.ui.components.FormOptionalSliderField
 import eu.wynq.arkascendedservermanager.ui.components.FormOptionalTextField
+import eu.wynq.arkascendedservermanager.ui.components.FormSelectField
 import eu.wynq.arkascendedservermanager.ui.components.FormSliderField
 import eu.wynq.arkascendedservermanager.ui.components.FormTextField
 import eu.wynq.arkascendedservermanager.ui.components.FormTextarea
@@ -203,25 +203,22 @@ private fun TextualField(
 ) {
     when (field) {
         is Field.Text ->
-            if (field.multiline) {
-                FormTextarea(
-                    value = field.setting.get(server).orEmpty(),
-                    onValueChange = { component.change(field.setting, it.ifEmpty { null }) },
-                    label = field.label,
-                    hint = field.hint,
-                    enabled = enabled,
-                    error = error,
-                )
-            } else {
-                FormNullableTextField(
-                    value = field.setting.get(server),
-                    onValueChange = { component.change(field.setting, it) },
-                    label = field.label,
-                    hint = field.hint,
-                    enabled = enabled,
-                    error = error,
-                )
+            TextEntry(field, field.setting.get(server).orEmpty(), field.multiline, enabled, error) {
+                component.change(field.setting, it.ifEmpty { null })
             }
+        is Field.PlainText ->
+            TextEntry(field, field.setting.get(server), field.multiline, enabled, error) {
+                component.change(field.setting, it)
+            }
+        is Field.Choice ->
+            FormSelectField(
+                value = field.setting.get(server),
+                onValueChange = { component.change(field.setting, it) },
+                options = field.options,
+                optionLabel = { it.orEmpty() },
+                label = field.label,
+                hint = field.hint,
+            )
         is Field.OptionalText ->
             FormOptionalTextField(
                 value = field.setting.get(server),
@@ -243,6 +240,22 @@ private fun TextualField(
             )
         is Field.PowerEvents -> PowerEventRow(component, server, field, enabled)
         else -> error("${field::class.simpleName} is not drawn as a single row")
+    }
+}
+
+@Composable
+private fun TextEntry(
+    field: Field,
+    value: String,
+    multiline: Boolean,
+    enabled: Boolean,
+    error: Boolean,
+    onChange: (String) -> Unit,
+) {
+    if (multiline) {
+        FormTextarea(value, onChange, label = field.label, hint = field.hint, enabled = enabled, error = error)
+    } else {
+        FormTextField(value, onChange, label = field.label, hint = field.hint, enabled = enabled, error = error)
     }
 }
 
