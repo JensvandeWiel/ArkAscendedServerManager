@@ -20,7 +20,6 @@
 |settings.administration.serverIp | Server ip = null -> x
 |settings.administration.ip | Ip = null -> x
 |settings.administration.serverPlatform | Server platform = null -> x
-|settings.administration.restartAfterCrash | Restart after crash = false -> true
 |settings.options.exclusiveJoin | Exclusive join = false -> true
 |settings.options.enableIdlePlayerKick | Enable idle player kick = false -> true
 |settings.options.noTransferFromFiltering | No transfer from filtering = true -> false

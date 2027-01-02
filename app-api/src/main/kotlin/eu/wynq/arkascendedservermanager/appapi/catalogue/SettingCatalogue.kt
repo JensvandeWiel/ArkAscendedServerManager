@@ -6,7 +6,6 @@ import eu.wynq.arkascendedservermanager.appapi.catalogue.pages.chatAndHudSetting
 import eu.wynq.arkascendedservermanager.appapi.catalogue.pages.dinoSettings
 import eu.wynq.arkascendedservermanager.appapi.catalogue.pages.environmentSettings
 import eu.wynq.arkascendedservermanager.appapi.catalogue.pages.generalSettings
-import eu.wynq.arkascendedservermanager.appapi.catalogue.pages.managementSettings
 import eu.wynq.arkascendedservermanager.appapi.catalogue.pages.playerSettings
 import eu.wynq.arkascendedservermanager.appapi.catalogue.pages.rulesSettings
 import eu.wynq.arkascendedservermanager.appapi.catalogue.pages.structuresAndItemsSettings
@@ -17,7 +16,6 @@ val settingCatalogue: List<CategorySettings> =
     listOf(
         generalSettings,
         transferSettings,
-        managementSettings,
         environmentSettings,
         rulesSettings,
         playerSettings,

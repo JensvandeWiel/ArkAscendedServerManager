@@ -4,17 +4,14 @@ import eu.wynq.arkascendedservermanager.appapi.catalogue.settingCatalogue
 import eu.wynq.arkascendedservermanager.ui.components.searchKey
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerDetailsTab
 import eu.wynq.arkascendedservermanager.ui.features.server.customSections
-import eu.wynq.arkascendedservermanager.ui.features.server.powerEventStates
 import eu.wynq.arkascendedservermanager.ui.features.server.settingSearchIndex
 import eu.wynq.arkascendedservermanager.ui.features.server.tablesSearchItems
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class OptionSearchIndexTest {
-    private val stateLabels = powerEventStates.associateWith { "State ${it.name}" }
-    private val entries = buildOptionSearchEntries(stateLabels)
+    private val entries = buildOptionSearchEntries()
 
     @Test
     fun `every stat group keeps its own stat entries`() {
@@ -24,17 +21,9 @@ class OptionSearchIndexTest {
     }
 
     @Test
-    fun `power state entries are formatted`() {
-        assertFalse(entries.any { "%1\$s" in it.label || it.hint?.contains("%1\$s") == true })
-        stateLabels.values.forEach { state ->
-            assertTrue(entries.any { it.label == "Send \"$state\" updates" }, state)
-        }
-    }
-
-    @Test
     fun `every catalogue entry has a lazy item position`() {
         settingCatalogue.forEach { page ->
-            val index = settingSearchIndex(page, stateLabels)
+            val index = settingSearchIndex(page)
             entries.filter { it.tab.name == page.category.name && it.source == null }.forEach { entry ->
                 assertTrue(searchKey(entry.label, entry.group) in index, "${entry.tab} ${entry.label}")
             }

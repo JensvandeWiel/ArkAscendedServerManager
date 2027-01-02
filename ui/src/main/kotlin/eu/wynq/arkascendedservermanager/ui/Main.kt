@@ -41,9 +41,12 @@ import eu.wynq.arkascendedservermanager.appapi.ServerInfoService
 import eu.wynq.arkascendedservermanager.appapi.ServersService
 import eu.wynq.arkascendedservermanager.appapi.SettingsApi
 import eu.wynq.arkascendedservermanager.appapi.access.AccessLists
-import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterMaintenance
 import eu.wynq.arkascendedservermanager.appapi.cluster.SharedConfiguration
+import eu.wynq.arkascendedservermanager.appapi.jobs.Automations
 import eu.wynq.arkascendedservermanager.appapi.jobs.Jobs
+import eu.wynq.arkascendedservermanager.appapi.jobs.Scope
+import eu.wynq.arkascendedservermanager.appapi.jobs.copyServer
+import eu.wynq.arkascendedservermanager.appapi.jobs.deleteFor
 import eu.wynq.arkascendedservermanager.appapi.rcon.ChatLog
 import eu.wynq.arkascendedservermanager.appapi.rcon.PlayerDirectory
 import eu.wynq.arkascendedservermanager.appapi.rcon.RconService
@@ -59,7 +62,7 @@ import eu.wynq.arkascendedservermanager.appcore.ResourceCatalogApi
 import eu.wynq.arkascendedservermanager.appcore.ServerActionPolicyImpl
 import eu.wynq.arkascendedservermanager.appcore.ServerInfoServiceImpl
 import eu.wynq.arkascendedservermanager.appcore.accessLists
-import eu.wynq.arkascendedservermanager.appcore.clusterMaintenance
+import eu.wynq.arkascendedservermanager.appcore.automations
 import eu.wynq.arkascendedservermanager.appcore.clustersService
 import eu.wynq.arkascendedservermanager.appcore.jobs.JobRunner
 import eu.wynq.arkascendedservermanager.appcore.jobs.JobServers
@@ -95,6 +98,7 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.KoinApplication
 import org.koin.compose.koinInject
+import org.koin.core.module.Module
 import org.koin.dsl.koinConfiguration
 import org.koin.dsl.module
 
@@ -210,8 +214,8 @@ private fun ReadyAppContent(
         DisposableEffect(chatLog) { onDispose { chatLog.shutdown() } }
         val accessLists = koinInject<AccessLists>()
         DisposableEffect(accessLists) { onDispose { accessLists.shutdown() } }
-        val maintenance = koinInject<ClusterMaintenance>()
-        DisposableEffect(maintenance) { onDispose { maintenance.shutdown() } }
+        val automations = koinInject<Automations>()
+        DisposableEffect(automations) { onDispose { automations.shutdown() } }
         val jobs = koinInject<Jobs>()
         DisposableEffect(jobs) { onDispose { jobs.shutdown() } }
         LifecycleController(lifecycle, windowState)
@@ -239,10 +243,7 @@ internal fun buildAppModule(
         val reach = JobServers({ servers.servers.value.values }, powerCoordinator, get(), rconService)
         JobRunner(appScope, reach, { AppBootstrap.backupDirectory() })
     }
-    single<ClusterMaintenance> {
-        val servers = get<ServersService>()
-        clusterMaintenance(appScope, get()) { servers.servers.value.values }
-    }
+    single<Automations> { automations(appScope, get(), get(), powerCoordinator, eventBus) }
     single<ChatLog> {
         val servers = get<ServersService>()
         ChatLogImpl(
@@ -261,13 +262,6 @@ internal fun buildAppModule(
     single { appScope }
     single { eventBus }
     single<PowerCoordinator> { powerCoordinator }
-    single<ServersService> {
-        serversService(eventBus) { id ->
-            powerCoordinator.removeServer(id)
-            rconService.disconnect(id)
-            metricsCoordinator.removeServer(id)
-        }
-    }
     single<SettingsApi> { settingsService(eventBus) }
     single<InstallCoordinator> {
         InstallCoordinatorImpl(
@@ -278,11 +272,35 @@ internal fun buildAppModule(
         )
     }
     single<SharedConfiguration> { sharedConfiguration(get(), get(), get()) }
-    single<ClustersApi> { clustersService(eventBus) }
+    clustersAndServers(eventBus, powerCoordinator, rconService, metricsCoordinator)
     single<ServerInfoService> { ServerInfoServiceImpl() }
     single<ServerActionPolicy> { ServerActionPolicyImpl() }
     single<CatalogApi> { ResourceCatalogApi() }
     single<LogTailPort> { FileLogTailPort() }
+}
+
+// What goes takes its automations with it.
+private fun Module.clustersAndServers(
+    eventBus: DomainEventBus,
+    powerCoordinator: PowerCoordinator,
+    rconService: RconService,
+    metricsCoordinator: MetricsCoordinator,
+) {
+    single<ServersService> {
+        serversService(
+            eventBus,
+            onServerDeleted = { id ->
+                powerCoordinator.removeServer(id)
+                rconService.disconnect(id)
+                metricsCoordinator.removeServer(id)
+                get<Automations>().deleteFor(Scope.Server(id.toString()))
+            },
+            onServerCloned = { from, to -> get<Automations>().copyServer(from.toString(), to.toString()) },
+        )
+    }
+    single<ClustersApi> {
+        clustersService(eventBus, onClusterDeleted = { get<Automations>().deleteFor(Scope.Cluster(it)) })
+    }
 }
 
 fun main() {

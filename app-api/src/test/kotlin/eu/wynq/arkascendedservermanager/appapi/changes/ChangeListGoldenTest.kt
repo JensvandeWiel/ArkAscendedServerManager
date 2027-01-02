@@ -20,11 +20,7 @@ class ChangeListGoldenTest {
             id = Uuid.parse("00000000-0000-0000-0000-000000000001"),
             profileName = golden,
             installationLocation = "C:\\$golden",
-            // The launch line has no place for the manager's own switches, so one is set here.
-            settings =
-                Settings.fromStartupScriptString(folder.resolve("startup.bat").readText()).let {
-                    it.copy(administration = it.administration.copy(restartAfterCrash = golden == "changed"))
-                },
+            settings = Settings.fromStartupScriptString(folder.resolve("startup.bat").readText()),
             gameUserSettings =
                 ConfigCodec.deserializeGameUserSettings(folder.resolve("GameUserSettings.ini").readText()).getOrThrow(),
             game = ConfigCodec.deserializeGame(folder.resolve("Game.ini").readText()).getOrThrow(),

@@ -22,7 +22,6 @@ import eu.wynq.arkascendedservermanager.ui.components.SearchDialog
 import eu.wynq.arkascendedservermanager.ui.features.server.search.OptionSearchEntry
 import eu.wynq.arkascendedservermanager.ui.features.server.search.buildOptionSearchEntries
 import eu.wynq.arkascendedservermanager.ui.features.server.search.filterOptionSearchEntries
-import eu.wynq.arkascendedservermanager.ui.helpers.getPowerStateLabel
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -36,9 +35,8 @@ fun OptionSearchDialog(
     val categories = settingsGroups.flatMap { it.categories }.associate { (tab, title) -> tab to stringResource(title) }
     val sections = ServerSection.entries.associateWith { stringResource(it.title) }
     val tabLabels =
-        ServerDetailsTab.entries.associateWith { categories[it.shownOn] ?: sections.getValue(it.section) }
-    val stateLabels = powerEventStates.associateWith { getPowerStateLabel(it) }
-    val entries = remember(stateLabels) { buildOptionSearchEntries(stateLabels) }
+        ServerDetailsTab.entries.associateWith { categories[it] ?: sections.getValue(it.section) }
+    val entries = remember { buildOptionSearchEntries() }
     val filtered =
         remember(query, tabLabels, entries, isChanged) {
             // Before anything is typed, the list starts with what this server changed.

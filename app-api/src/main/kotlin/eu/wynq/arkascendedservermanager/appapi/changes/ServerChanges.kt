@@ -28,8 +28,6 @@ fun serverChanges(
 private val managerOnly =
     listOf(
         "profileName",
-        "settings.administration.restartAfterCrash",
-        "settings.administration.sendServerUpdates",
         CLUSTER,
     )
 

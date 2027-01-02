@@ -15,7 +15,6 @@
 |settings.administration.serverIp | ADVANCED_AND_LAUNCH | Server IP | identity=true | inverted=false
 |settings.administration.ip | ADVANCED_AND_LAUNCH | ip flag | identity=true | inverted=false
 |settings.administration.serverPlatform | ADVANCED_AND_LAUNCH | Allowed platforms | identity=false | inverted=false
-|settings.administration.restartAfterCrash | GENERAL | Restart after crash | identity=false | inverted=false
 |settings.options.exclusiveJoin | ADVANCED_AND_LAUNCH | Exclusive join | identity=false | inverted=false
 |settings.options.enableIdlePlayerKick | GENERAL | Enable idle player kick | identity=false | inverted=false
 |settings.options.noTransferFromFiltering | TRANSFERS | No Transfer From Filtering | identity=false | inverted=false

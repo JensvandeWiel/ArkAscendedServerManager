@@ -49,6 +49,4 @@
     <string name="show_passwords">Show passwords</string>
     <string name="settings_changed">Changed</string>
     <string name="review_revert">Revert</string>
-    <string name="power_events_label">Send updates for</string>
-    <string name="power_events_hint">The server states that post to the webhook.</string>
 </resources>

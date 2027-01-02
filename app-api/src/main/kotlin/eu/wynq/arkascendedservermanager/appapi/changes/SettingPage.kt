@@ -20,8 +20,7 @@ enum class SettingPage {
     ;
 
     companion object {
-        /** Management is shown on the general page; every other category is a page of its own. */
-        fun of(category: SettingCategory): SettingPage =
-            if (category == SettingCategory.MANAGEMENT) GENERAL else valueOf(category.name)
+        /** Every category of the catalogue is a page of its own. */
+        fun of(category: SettingCategory): SettingPage = valueOf(category.name)
     }
 }

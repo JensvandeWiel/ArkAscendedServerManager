@@ -1,6 +1,5 @@
 package eu.wynq.arkascendedservermanager.core.golden
 
-import eu.wynq.arkascendedservermanager.appapi.PowerState
 import eu.wynq.arkascendedservermanager.appapi.ini.Game
 import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings
 import eu.wynq.arkascendedservermanager.appapi.ini.ShooterGameMode
@@ -82,7 +81,6 @@ class ConfigGoldenTest {
                             changeAll(Administration(adminPassword = "admin")).copy(
                                 culture = "nl",
                                 mods = listOf("111", "222"),
-                                sendServerUpdatesEvents = setOf(PowerState.Running, PowerState.Crashed),
                             ),
                         options = changeAll(Options()).copy(passiveMods = listOf("333")),
                     ),

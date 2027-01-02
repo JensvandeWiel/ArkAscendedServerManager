@@ -2,6 +2,7 @@ package eu.wynq.arkascendedservermanager.ui.features.clusters
 
 import androidx.compose.runtime.Composable
 import arkascendedservermanager.ui.generated.resources.Res
+import arkascendedservermanager.ui.generated.resources.automation_title
 import arkascendedservermanager.ui.generated.resources.cluster_page_chat
 import arkascendedservermanager.ui.generated.resources.cluster_page_maintenance
 import arkascendedservermanager.ui.generated.resources.cluster_page_overview
@@ -10,6 +11,7 @@ import arkascendedservermanager.ui.generated.resources.cluster_page_shared
 import arkascendedservermanager.ui.generated.resources.cluster_page_transfers
 import eu.wynq.arkascendedservermanager.appapi.ClusterSummaryDto
 import eu.wynq.arkascendedservermanager.appapi.jobs.Scope
+import eu.wynq.arkascendedservermanager.ui.features.automation.AutomationsPage
 import eu.wynq.arkascendedservermanager.ui.features.players.PlayersAccess
 import org.jetbrains.compose.resources.StringResource
 
@@ -54,6 +56,12 @@ val features: List<Feature> =
             "chat",
             Res.string.cluster_page_chat,
             cluster = { component, cluster -> ClusterChatPage(component, cluster) },
+        ),
+        Feature(
+            "automation",
+            Res.string.automation_title,
+            allServers = { AutomationsPage(Scope.Manager) },
+            cluster = { _, cluster -> AutomationsPage(Scope.Cluster(cluster.id), inherited = listOf(Scope.Manager)) },
         ),
         Feature(
             "maintenance",

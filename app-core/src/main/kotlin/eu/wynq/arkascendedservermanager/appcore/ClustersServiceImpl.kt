@@ -19,6 +19,7 @@ class ClustersServiceImpl(
     private val repository: ClusterStore,
     private val eventBus: DomainEventBus = DomainEventBus(),
     loadOnInit: Boolean = true,
+    private val onClusterDeleted: (String) -> Unit = {},
 ) : ClustersApi {
     private val logger = KotlinLogging.logger {}
     private var domain: Map<String, Cluster> = emptyMap()
@@ -64,7 +65,10 @@ class ClustersServiceImpl(
 
     override fun deleteCluster(clusterId: String): Result<Unit> =
         withCluster(clusterId, "delete") { cluster ->
-            repository.deleteCluster(cluster).onSuccess { publish(domain - clusterId) }
+            repository.deleteCluster(cluster).onSuccess {
+                publish(domain - clusterId)
+                onClusterDeleted(clusterId)
+            }
         }
 
     override fun updateCluster(

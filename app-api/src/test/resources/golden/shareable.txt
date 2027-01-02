@@ -7,10 +7,6 @@
 |settings.administration.customNotificationUrl | Custom notification url = x
 |settings.administration.serverPlatform | Server platform = x
 |settings.administration.extraArgs | Extra args = null
-|settings.administration.restartAfterCrash | Restart after crash = true
-|settings.administration.sendServerUpdatesToDiscord | Send server updates to discord = false
-|settings.administration.sendServerUpdatesWebhookUrl | Send server updates webhook url = null
-|settings.administration.sendServerUpdatesEvents | Send server updates events = 
 |settings.options.exclusiveJoin | Exclusive join = true
 |settings.options.enableIdlePlayerKick | Enable idle player kick = true
 |settings.options.oldConsole | Old console = true
