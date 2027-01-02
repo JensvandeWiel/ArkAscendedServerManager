@@ -762,7 +762,9 @@ def main() -> int:
     lines.append(
         "- `status=missing-unknown` options are candidates for an experimental group; do not ship them as normal settings."
     )
-    lines.append("- Table options are tracked in `docs/server-configuration-parity-plan.md` (Tables).")
+    lines.append(
+        "- Table options are tracked in `docs/server-configuration-parity-plan.md` (Tables)."
+    )
     lines.append(
         "- Stale `implemented` flags are expected until phase 0 finishes; the scraper preserves them."
     )
