@@ -26,6 +26,10 @@ object ClustersTable : UuidTable("clusters") {
     val gameId = varchar("game_id", 255)
     val folder = varchar("folder", 255).nullable()
     val shared = json<SharedSettings>("shared", sharedJson).nullable()
+    val saveEveryMinutes = integer("save_every_minutes").default(0)
+    val backupEveryHours = integer("backup_every_hours").default(0)
+    val backupsKept = integer("backups_kept").default(5)
+    val lastBackup = long("last_backup").default(0)
 }
 
 class ClusterEntity(

@@ -27,6 +27,9 @@ import eu.wynq.arkascendedservermanager.appapi.SettingsDto
 import eu.wynq.arkascendedservermanager.appapi.access.AccessEntry
 import eu.wynq.arkascendedservermanager.appapi.access.AccessKind
 import eu.wynq.arkascendedservermanager.appapi.access.AccessLists
+import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterMaintenance
+import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterSchedule
+import eu.wynq.arkascendedservermanager.appapi.cluster.MaintenanceProgress
 import eu.wynq.arkascendedservermanager.appapi.ini.Game
 import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings
 import eu.wynq.arkascendedservermanager.appapi.ini.tables.ClassMultiplier
@@ -351,6 +354,7 @@ class ScreenshotTest {
             single<PlayerDirectory> { FakePlayers() }
             single<ChatLog> { FakeChat() }
             single<AccessLists> { FakeAccess() }
+            single<ClusterMaintenance> { FakeMaintenance() }
             single<ServerConfigUiService> { ResourceServerConfigUiService }
         }
 
@@ -487,6 +491,31 @@ class ScreenshotTest {
             eosId: String,
             clusterId: String?,
         ) = Unit
+
+        override fun shutdown() = Unit
+    }
+
+    private class FakeMaintenance : ClusterMaintenance {
+        override val progress = MutableStateFlow(emptyMap<String, MaintenanceProgress>())
+
+        override fun schedule(clusterId: String) = ClusterSchedule()
+
+        override fun saveSchedule(
+            clusterId: String,
+            schedule: ClusterSchedule,
+        ) = Unit
+
+        override fun restart(
+            clusterId: String,
+            update: Boolean,
+            warningMinutes: Int,
+        ) = Unit
+
+        override fun cancel(clusterId: String) = Unit
+
+        override fun backupNow(clusterId: String) = Unit
+
+        override fun backupFolder(clusterId: String) = "C:\\AASM\\backups"
 
         override fun shutdown() = Unit
     }

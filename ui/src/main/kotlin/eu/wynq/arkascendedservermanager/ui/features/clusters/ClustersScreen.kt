@@ -19,6 +19,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import arkascendedservermanager.ui.generated.resources.Res
 import arkascendedservermanager.ui.generated.resources.action_cancel
+import arkascendedservermanager.ui.generated.resources.cluster_page_chat
+import arkascendedservermanager.ui.generated.resources.cluster_page_maintenance
 import arkascendedservermanager.ui.generated.resources.cluster_page_overview
 import arkascendedservermanager.ui.generated.resources.cluster_page_players
 import arkascendedservermanager.ui.generated.resources.cluster_page_shared
@@ -116,6 +118,8 @@ private val pageTitles =
         ClusterPage.SHARED to Res.string.cluster_page_shared,
         ClusterPage.TRANSFERS to Res.string.cluster_page_transfers,
         ClusterPage.PLAYERS to Res.string.cluster_page_players,
+        ClusterPage.CHAT to Res.string.cluster_page_chat,
+        ClusterPage.MAINTENANCE to Res.string.cluster_page_maintenance,
     )
 
 @Composable
@@ -180,6 +184,8 @@ private fun ClusterDetail(
                 ClusterPage.SHARED -> SharedSettingsPage(component, cluster)
                 ClusterPage.TRANSFERS -> TransfersPage(component, cluster)
                 ClusterPage.PLAYERS -> PlayersAccess(cluster.id)
+                ClusterPage.CHAT -> ClusterChatPage(component, cluster)
+                ClusterPage.MAINTENANCE -> MaintenancePage(cluster)
             }
         }
     }

@@ -23,6 +23,10 @@ object AppBootstrap {
         AppHttpClient.close()
     }
 
+    /** Where cluster backups go: a ackups folder in the data path. */
+    fun backupDirectory(): Path =
+        Path.of(SettingsRepository.getDataPath().getOrDefault(PathHelper.getAppPath()), "backups")
+
     fun chatLogDirectory(): Path = Path.of(PathHelper.getAppPath(), "chat")
 
     /** False on a first start, before [migrateDatabase] has run. H2 adds the extension itself. */
