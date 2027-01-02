@@ -29,10 +29,13 @@ import eu.wynq.arkascendedservermanager.appapi.access.AccessLists
 import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterConfiguration
 import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterMaintenance
 import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterSchedule
-import eu.wynq.arkascendedservermanager.appapi.cluster.MaintenanceProgress
 import eu.wynq.arkascendedservermanager.appapi.ini.Game
 import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings
 import eu.wynq.arkascendedservermanager.appapi.ini.tables.ClassMultiplier
+import eu.wynq.arkascendedservermanager.appapi.jobs.JobProgress
+import eu.wynq.arkascendedservermanager.appapi.jobs.Jobs
+import eu.wynq.arkascendedservermanager.appapi.jobs.Scope
+import eu.wynq.arkascendedservermanager.appapi.jobs.Step
 import eu.wynq.arkascendedservermanager.appapi.model.Cluster
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.appapi.rcon.ChatLog
@@ -47,9 +50,10 @@ import eu.wynq.arkascendedservermanager.appapi.support.ConfigCodec
 import eu.wynq.arkascendedservermanager.appcore.ClusterConfigurationImpl
 import eu.wynq.arkascendedservermanager.appcore.ResourceCatalogApi
 import eu.wynq.arkascendedservermanager.appcore.ServerActionPolicyImpl
-import eu.wynq.arkascendedservermanager.ui.features.clusters.ClusterPage
 import eu.wynq.arkascendedservermanager.ui.features.clusters.ClustersComponent
 import eu.wynq.arkascendedservermanager.ui.features.clusters.ClustersScreen
+import eu.wynq.arkascendedservermanager.ui.features.clusters.clusterFeatures
+import eu.wynq.arkascendedservermanager.ui.features.clusters.clusterOverview
 import eu.wynq.arkascendedservermanager.ui.features.console.ConsoleTab
 import eu.wynq.arkascendedservermanager.ui.features.copy.CopySettingsDialog
 import eu.wynq.arkascendedservermanager.ui.features.onboarding.Onboarding
@@ -315,10 +319,10 @@ class ScreenshotTest {
         output: File,
         context: () -> DefaultComponentContext,
     ) {
-        ClusterPage.entries.forEach { page ->
+        clusterFeatures.forEach { page ->
             val component = ClustersComponent(context())
             component.show(page)
-            val name = if (page == ClusterPage.OVERVIEW) "clusters" else "clusters-${page.name.lowercase()}"
+            val name = if (page == clusterOverview) "clusters" else "clusters-${page.id}"
             shot(output, name) { ClustersScreen(component) }
         }
         shot(output, "players") { PlayersScreen() }
@@ -356,6 +360,7 @@ class ScreenshotTest {
             single<ChatLog> { FakeChat() }
             single<AccessLists> { FakeAccess() }
             single<ClusterMaintenance> { FakeMaintenance() }
+            single<Jobs> { FakeJobs() }
         }
 
     /** One server in each power state, for the tints of the list. */
@@ -496,8 +501,6 @@ class ScreenshotTest {
     }
 
     private class FakeMaintenance : ClusterMaintenance {
-        override val progress = MutableStateFlow(emptyMap<String, MaintenanceProgress>())
-
         override fun schedule(clusterId: String) = ClusterSchedule()
 
         override fun saveSchedule(
@@ -505,17 +508,24 @@ class ScreenshotTest {
             schedule: ClusterSchedule,
         ) = Unit
 
-        override fun restart(
-            clusterId: String,
-            update: Boolean,
-            warningMinutes: Int,
-        ) = Unit
-
-        override fun cancel(clusterId: String) = Unit
-
         override fun backupNow(clusterId: String) = Unit
 
-        override fun backupFolder(clusterId: String) = "C:\\AASM\\backups"
+        override fun shutdown() = Unit
+    }
+
+    private class FakeJobs : Jobs {
+        override val progress = MutableStateFlow(emptyMap<Scope, JobProgress>())
+
+        override fun run(
+            scope: Scope,
+            steps: List<Step>,
+            quiet: Boolean,
+            finished: (Boolean) -> Unit,
+        ) = false
+
+        override fun cancel(scope: Scope) = Unit
+
+        override fun backupFolder(scope: Scope) = "C:\\AASM\\backups"
 
         override fun shutdown() = Unit
     }

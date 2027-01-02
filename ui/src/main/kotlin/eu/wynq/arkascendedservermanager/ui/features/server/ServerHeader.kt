@@ -100,7 +100,7 @@ private fun ServerTitle(component: ServerComponent) {
 @Composable
 private fun ServerState(component: ServerComponent) {
     val model by component.model.subscribeAsState()
-    val powerState by component.serverPowerState.collectAsState()
+    val powerState by component.power.serverPowerState.collectAsState()
     val hasUpdate =
         model.isInstalled == true &&
             UpdateStatus.Available in
@@ -123,7 +123,7 @@ private fun ServerState(component: ServerComponent) {
             Message(stringResource(Res.string.header_update_available), tone = Tone.Warning)
         }
         model.initialServer?.let { saved ->
-            val applied by remember(saved.id) { component.appliedConfig(saved) }.collectAsState()
+            val applied by remember(saved.id) { component.power.appliedConfig(saved) }.collectAsState()
             RestartPendingMessage(pendingRestartCount(applied, saved, powerState))
         }
     }
@@ -132,12 +132,12 @@ private fun ServerState(component: ServerComponent) {
 @Composable
 private fun PowerButtons(component: ServerComponent) {
     val model by component.model.subscribeAsState()
-    val powerState by component.serverPowerState.collectAsState()
-    val installStatus by component.installStatus.collectAsState()
+    val powerState by component.power.serverPowerState.collectAsState()
+    val installStatus by component.installation.installStatus.collectAsState()
     val server = model.server ?: model.initialServer ?: return
-    val canStart = component.canStartServer(server, powerState, installStatus)
-    val canStop = component.canStopServer(powerState, installStatus)
-    val canKill = component.canKillServer(powerState, installStatus)
+    val canStart = component.power.canStartServer(server, powerState, installStatus)
+    val canStop = component.power.canStopServer(powerState, installStatus)
+    val canKill = component.power.canKillServer(powerState, installStatus)
     val up = powerState in listOf(PowerState.Running, PowerState.Starting, PowerState.Stopping)
     val variant = if (up) ButtonVariant.Outline else ButtonVariant.Accent
     val actions = stringResource(Res.string.header_power_actions)
@@ -145,21 +145,21 @@ private fun PowerButtons(component: ServerComponent) {
     val kill = stringResource(Res.string.header_force_kill)
     ButtonGroup(actions, variant = variant, size = ControlSize.Sm) {
         if (up) {
-            Button(stop, component::stopServer, enabled = canStop)
+            Button(stop, component.power::stopServer, enabled = canStop)
         } else {
-            Button(stringResource(Res.string.header_start), component::startServer, enabled = canStart)
+            Button(stringResource(Res.string.header_start), component.power::startServer, enabled = canStart)
         }
         Menu(trigger = { IconButton(RuiIcons.ChevronDown, actions, it::toggle, variant = variant) }) {
-            if (!up) MenuItem(stop, component::stopServer, enabled = canStop)
-            MenuItem(kill, component::killServer, enabled = canKill, tone = Tone.Error)
+            if (!up) MenuItem(stop, component.power::stopServer, enabled = canStop)
+            MenuItem(kill, component.power::killServer, enabled = canKill, tone = Tone.Error)
         }
     }
 }
 
 @Composable
 private fun MoreMenu(component: ServerComponent) {
-    val powerState by component.serverPowerState.collectAsState()
-    val installStatus by component.installStatus.collectAsState()
+    val powerState by component.power.serverPowerState.collectAsState()
+    val installStatus by component.installation.installStatus.collectAsState()
     val more = stringResource(Res.string.header_more_actions)
     val openFolder = stringResource(Res.string.server_details_open_directory)
     val clone = stringResource(Res.string.action_clone_server)
@@ -173,16 +173,16 @@ private fun MoreMenu(component: ServerComponent) {
     val source = model.initialServer
     if (copying && source != null) CopySettingsDialog(source.id, emptySet()) { copying = false }
     Menu(trigger = { IconButton(RuiIcons.Ellipsis, more, it::toggle, size = ControlSize.Sm) }) {
-        MenuItem(openFolder, { component.openServerDir() })
+        MenuItem(openFolder, { component.installation.openServerDir() })
         MenuItem(clone, component::cloneServer)
         // Saving an edited page afterwards would undo what was copied onto it.
         MenuItem(copy, { copying = true }, enabled = servers.size > 1 && !model.isDirty())
         MenuItem(
             validate,
-            component::startInstall,
-            enabled = component.canUpdateOrInstallServer(powerState, installStatus),
+            component.installation::startInstall,
+            enabled = component.installation.canUpdateOrInstallServer(powerState, installStatus),
         )
-        MenuItem(refresh, { component.refreshInfo() })
+        MenuItem(refresh, { component.installation.refreshInfo() })
         MenuSeparator()
         MenuItem(delete, component::openDeleteDialog, tone = Tone.Error)
     }

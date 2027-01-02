@@ -62,7 +62,7 @@ internal fun Performance(component: ServerComponent) {
         component.model
             .subscribeAsState()
             .value.initialServer ?: return
-    val history by remember(server) { component.metrics(server) }.collectAsState()
+    val history by remember(server) { component.power.metrics(server) }.collectAsState()
     var range by rememberSaveable { mutableStateOf(Range.QUARTER) }
     val title = stringResource(Res.string.performance_title)
 
@@ -105,7 +105,7 @@ private fun Figures(
             .value.initialServer
             ?.settings
             ?.administration ?: return
-    val capacity = component.capacity
+    val capacity = component.power.capacity
 
     Row(horizontalArrangement = Arrangement.spacedBy(Spacing.large)) {
         Figure(
