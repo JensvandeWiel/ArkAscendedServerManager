@@ -155,6 +155,7 @@ private fun parseScalarValue(
 ): Any? =
     when (parameter.type.classifier) {
         Int::class -> raw.toIntOrNull() ?: MissingParsedValue
+        Float::class -> raw.toFloatOrNull() ?: MissingParsedValue
         String::class -> if (parameter.type.isMarkedNullable) raw.takeIf { it.isNotBlank() } else raw
         Boolean::class -> raw.toBooleanOrNull() ?: MissingParsedValue
         else -> raw

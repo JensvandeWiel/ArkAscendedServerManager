@@ -3,7 +3,6 @@
 package eu.wynq.arkascendedservermanager.ui.features.copy
 
 import eu.wynq.arkascendedservermanager.appapi.model.Server
-import eu.wynq.arkascendedservermanager.appapi.server.Administration
 import eu.wynq.arkascendedservermanager.appapi.server.Settings
 import eu.wynq.arkascendedservermanager.appapi.support.ConfigCodec
 import eu.wynq.arkascendedservermanager.appcore.ResourceServerConfigUiService
@@ -25,7 +24,11 @@ class ChangeListGoldenTest {
             id = Uuid.parse("00000000-0000-0000-0000-000000000001"),
             profileName = golden,
             installationLocation = "C:\\$golden",
-            settings = Settings(Administration(adminPassword = "admin")),
+            // The launch line has no place for the manager's own switches, so one is set here.
+            settings =
+                Settings.fromStartupScriptString(folder.resolve("startup.bat").readText()).let {
+                    it.copy(administration = it.administration.copy(restartAfterCrash = golden == "changed"))
+                },
             gameUserSettings =
                 ConfigCodec.deserializeGameUserSettings(folder.resolve("GameUserSettings.ini").readText()).getOrThrow(),
             game = ConfigCodec.deserializeGame(folder.resolve("Game.ini").readText()).getOrThrow(),
@@ -40,7 +43,7 @@ class ChangeListGoldenTest {
         assertGolden(
             "changes.txt",
             serverChanges(defaults, changed).map {
-                "${it.settingId} = ${it.old ?: it.oldCount} -> ${it.new ?: it.newCount}"
+                "${it.settingId} | ${it.name} = ${it.old ?: it.oldCount} -> ${it.new ?: it.newCount}"
             },
         )
         assertGolden(
@@ -49,7 +52,12 @@ class ChangeListGoldenTest {
                 "${it.id} | ${it.tab} | ${it.label} | identity=${it.identity} | inverted=${it.inverted}"
             },
         )
-        assertGolden("shareable.txt", shareableSettings(listOf(changed, defaults)).map { it.settingId })
+        assertGolden(
+            "shareable.txt",
+            shareableSettings(
+                listOf(changed, defaults),
+            ).map { "${it.settingId} | ${it.name} = ${it.new ?: it.newCount}" },
+        )
     }
 
     private fun assertGolden(

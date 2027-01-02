@@ -21,7 +21,13 @@ import eu.wynq.arkascendedservermanager.appapi.server.Options
 import eu.wynq.arkascendedservermanager.appapi.server.Settings
 import eu.wynq.arkascendedservermanager.appapi.support.ConfigCodec
 import eu.wynq.arkascendedservermanager.core.files.makeStartupScriptString
+import eu.wynq.arkascendedservermanager.core.files.saveGameToInstall
+import eu.wynq.arkascendedservermanager.core.files.saveGusToInstall
+import eu.wynq.arkascendedservermanager.core.managers.InstallManager
+import eu.wynq.arkascendedservermanager.core.support.Constants
 import java.io.File
+import java.nio.file.Files
+import kotlin.io.path.readText
 import kotlin.reflect.KProperty1
 import kotlin.reflect.full.memberProperties
 import kotlin.reflect.full.primaryConstructor
@@ -34,7 +40,7 @@ private const val ROOT = """C:\ark\golden"""
 
 /**
  * Pins what is written to disk, so that refactoring cannot change it unnoticed. To accept an intended change,
- * delete the file under `src/test/resources/golden`, run the test twice and review the diff.
+ * delete the files under `src/test/resources/golden`, run the tests until they pass and review the diff.
  */
 @OptIn(ExperimentalUuidApi::class)
 class ConfigGoldenTest {
@@ -126,30 +132,55 @@ class ConfigGoldenTest {
 
     private fun Server.withUnknownKeys(): Server {
         val gusText =
-            ConfigCodec.serializeGameUserSettings(gameUserSettings) +
+            gameUserSettings.text().replace(
+                "[ServerSettings]",
+                listOf("[ServerSettings]", "ModKey=1").joinToString("\n"),
+            ) +
                 listOf("", "[MyMod]", "SpawnBoost=2", "").joinToString("\n")
-        val gameText = ConfigCodec.serializeGame(game) + listOf("", "[MyGameMod]", "Loot=3", "").joinToString("\n")
+        val mode = "[/Script/ShooterGame.ShooterGameMode]"
+        val gameText =
+            game.text().replace(mode, listOf(mode, "ModLootKey=2").joinToString("\n")) +
+                listOf("", "[MyGameMod]", "Loot=3", "").joinToString("\n")
+        check("ModKey=1" in gusText && "ModLootKey=2" in gameText)
         return copy(
             gameUserSettings = ConfigCodec.deserializeGameUserSettings(gusText).getOrThrow(),
             game = ConfigCodec.deserializeGame(gameText).getOrThrow(),
         )
     }
 
+    // Saved the way the app saves, and compared with what landed on disk.
     private fun assertGoldenServer(
         name: String,
         server: Server,
     ) {
-        val gus = ConfigCodec.serializeGameUserSettings(server.gameUserSettings)
-        val game = ConfigCodec.serializeGame(server.game)
-        assertGolden("$name/GameUserSettings.ini", gus)
-        assertGolden("$name/Game.ini", game)
-        assertGolden("$name/startup.bat", server.makeStartupScriptString())
+        val root = Files.createTempDirectory("aasm-golden")
+        try {
+            val installed = server.copy(installationLocation = root.toString())
+            installed.saveGusToInstall().getOrThrow()
+            installed.saveGameToInstall().getOrThrow()
+            InstallManager.createStartupScript(installed).getOrThrow()
 
-        val reloadedGus = ConfigCodec.deserializeGameUserSettings(gus).getOrThrow()
-        val reloadedGame = ConfigCodec.deserializeGame(game).getOrThrow()
-        assertEquals(gus.lines(), ConfigCodec.serializeGameUserSettings(reloadedGus).lines())
-        assertEquals(game.lines(), ConfigCodec.serializeGame(reloadedGame).lines())
+            val gus = root.resolve(Constants.GAME_USER_SETTINGS_PATH).readText()
+            val game = root.resolve(Constants.GAME_PATH).readText()
+            // The script escapes the backslashes of its paths.
+            val script = root.resolve(Constants.STARTUP_SCRIPT_PATH).readText()
+            assertGolden("$name/GameUserSettings.ini", gus)
+            assertGolden("$name/Game.ini", game)
+            assertGolden("$name/startup.bat", script.replace(root.toString().replace("""\""", """\\"""), "<ROOT>"))
+
+            assertEquals(
+                server.gameUserSettings.text(),
+                ConfigCodec.deserializeGameUserSettings(gus).getOrThrow().text(),
+            )
+            assertEquals(server.game.text(), ConfigCodec.deserializeGame(game).getOrThrow().text())
+        } finally {
+            root.toFile().deleteRecursively()
+        }
     }
+
+    private fun GameUserSettings.text() = ConfigCodec.serializeGameUserSettings(this)
+
+    private fun Game.text() = ConfigCodec.serializeGame(this)
 
     private fun assertGolden(
         name: String,
@@ -161,8 +192,10 @@ class ConfigGoldenTest {
             file.writeText(actual)
             error("Wrote the missing golden file $file; review it and run again")
         }
-        assertEquals(file.readText().lines(), actual.lines(), "$name changed")
+        assertEquals(file.readText().unix(), actual.unix(), "$name changed")
     }
+
+    private fun String.unix() = replace("\r\n", "\n")
 
     /** [value] with every number, switch and text moved away from what it is. */
     private fun <T : Any> changeAll(value: T): T {
@@ -177,7 +210,9 @@ class ConfigGoldenTest {
                     Int::class -> (current as Int? ?: 6) + 1
                     Float::class -> (current as Float? ?: 1f) + 0.5f
                     String::class -> (current as String?).orEmpty() + "x"
-                    else -> current
+                    // Lists, sets and tables are filled in by hand.
+                    List::class, Set::class, Map::class -> current
+                    else -> error("Teach the golden test about ${parameter.name}: ${parameter.type}")
                 }
             }
         return constructor.callBy(arguments)

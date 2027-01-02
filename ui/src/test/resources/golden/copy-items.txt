@@ -1,3 +1,63 @@
+|settings.administration.map | MAP_AND_MODS | Map | identity=true | inverted=false
+|settings.administration.serverPort | GENERAL | Server port | identity=true | inverted=false
+|settings.administration.queryPort | GENERAL | Query port | identity=true | inverted=false
+|settings.administration.rconEnabled | GENERAL | RCON enabled | identity=false | inverted=false
+|settings.administration.rconPort | GENERAL | RCON port | identity=true | inverted=false
+|settings.administration.serverPassword | ADMIN_AND_SECURITY | Server password | identity=true | inverted=false
+|settings.administration.adminPassword | ADMIN_AND_SECURITY | Admin password | identity=true | inverted=false
+|settings.administration.slots | GENERAL | Slots | identity=false | inverted=false
+|settings.administration.culture | GENERAL | Culture | identity=false | inverted=false
+|settings.administration.activeEvent | GENERAL | Active event | identity=false | inverted=false
+|settings.administration.gbUsageToForceRestart | ADVANCED_AND_LAUNCH | Memory guard | identity=false | inverted=false
+|settings.administration.maxNumOfSaveBackups | ADVANCED_AND_LAUNCH | Max save backups | identity=false | inverted=false
+|settings.administration.altSaveDirectoryName | ADVANCED_AND_LAUNCH | Alternate save directory | identity=true | inverted=false
+|settings.administration.customNotificationUrl | ADVANCED_AND_LAUNCH | Custom notification URL | identity=false | inverted=false
+|settings.administration.serverIp | ADVANCED_AND_LAUNCH | Server IP | identity=true | inverted=false
+|settings.administration.ip | ADVANCED_AND_LAUNCH | ip flag | identity=true | inverted=false
+|settings.administration.serverPlatform | ADVANCED_AND_LAUNCH | Allowed platforms | identity=false | inverted=false
+|settings.administration.restartAfterCrash | GENERAL | Restart after crash | identity=false | inverted=false
+|settings.options.exclusiveJoin | ADVANCED_AND_LAUNCH | Exclusive join | identity=false | inverted=false
+|settings.options.enableIdlePlayerKick | GENERAL | Enable idle player kick | identity=false | inverted=false
+|settings.options.noTransferFromFiltering | TRANSFERS | No transfer from filtering | identity=false | inverted=false
+|settings.options.useDynamicConfig | GENERAL | Use dynamic config | identity=false | inverted=false
+|settings.options.noBattlEye | GENERAL | No BattlEye | identity=false | inverted=false
+|settings.options.noDinos | GENERAL | No dinos | identity=false | inverted=false
+|settings.options.disableCustomCosmetics | GENERAL | Disable custom cosmetics | identity=false | inverted=false
+|settings.options.easterColors | GENERAL | Easter colors | identity=false | inverted=false
+|settings.options.forceRespawnDinos | GENERAL | Force respawn dinos | identity=false | inverted=false
+|settings.options.useEventColors | GENERAL | Use event colors | identity=false | inverted=false
+|settings.options.autoDestroyStructures | STRUCTURES_AND_ITEMS | Enable auto-destroy structures flag | identity=false | inverted=false
+|settings.options.useItemDupeCheck | ADMIN_AND_SECURITY | Item dupe check | identity=false | inverted=false
+|settings.options.forceDupeLog | ADMIN_AND_SECURITY | Force dupe log | identity=false | inverted=false
+|settings.options.disableDupeLogDeletes | ADMIN_AND_SECURITY | Disable dupe log deletes | identity=false | inverted=false
+|settings.options.ignoreDupedItems | ADMIN_AND_SECURITY | Ignore duped items | identity=false | inverted=false
+|settings.options.noUnderMeshChecking | ADMIN_AND_SECURITY | Disable under-mesh checking | identity=false | inverted=false
+|settings.options.noUnderMeshKilling | ADMIN_AND_SECURITY | Disable under-mesh killing | identity=false | inverted=false
+|settings.options.serverGameLog | ADVANCED_AND_LAUNCH | Server game log | identity=false | inverted=false
+|settings.options.serverGameLogIncludeTribeLogs | ADVANCED_AND_LAUNCH | Include tribe logs | identity=false | inverted=false
+|settings.options.serverRconOutputTribeLogs | ADVANCED_AND_LAUNCH | RCON tribe logs | identity=false | inverted=false
+|settings.options.log | ADVANCED_AND_LAUNCH | Write ARK log file | identity=false | inverted=false
+|settings.options.useStore | ADVANCED_AND_LAUNCH | Use store save format | identity=false | inverted=false
+|settings.options.convertToStore | ADVANCED_AND_LAUNCH | Convert to store | identity=false | inverted=false
+|settings.options.noWildBabies | ADVANCED_AND_LAUNCH | No wild babies | identity=false | inverted=false
+|settings.options.noAi | ADVANCED_AND_LAUNCH | Disable creature AI | identity=false | inverted=false
+|settings.options.noSound | ADVANCED_AND_LAUNCH | Disable sound | identity=false | inverted=false
+|settings.options.oneThread | ADVANCED_AND_LAUNCH | Single thread | identity=false | inverted=false
+|settings.options.noPerfThreads | ADVANCED_AND_LAUNCH | Disable performance threads | identity=false | inverted=false
+|settings.options.forceUsePerfThreads | ADVANCED_AND_LAUNCH | Force performance threads | identity=false | inverted=false
+|settings.options.disableInOneRangeScaling | ADVANCED_AND_LAUNCH | Disable replication range scaling | identity=false | inverted=false
+|settings.options.alwaysTickDedicatedSkeletalMeshes | ADVANCED_AND_LAUNCH | Always tick skeletal meshes | identity=false | inverted=false
+|settings.options.noHangDetection | ADVANCED_AND_LAUNCH | Disable hang detection | identity=false | inverted=false
+|settings.options.preventHibernation | ADVANCED_AND_LAUNCH | Prevent hibernation | identity=false | inverted=false
+|settings.options.noDinosExceptForcedSpawn | ADVANCED_AND_LAUNCH | No dinos except forced spawns | identity=false | inverted=false
+|settings.options.noDinosExceptStreamingSpawn | ADVANCED_AND_LAUNCH | No dinos except streaming spawns | identity=false | inverted=false
+|settings.options.noDinosExceptManualSpawn | ADVANCED_AND_LAUNCH | No dinos except manual spawns | identity=false | inverted=false
+|settings.options.noDinosExceptWaterSpawn | ADVANCED_AND_LAUNCH | No dinos except water spawns | identity=false | inverted=false
+|settings.options.nitradoQueryPort | ADVANCED_AND_LAUNCH | Nitrado query port | identity=true | inverted=false
+|settings.options.multiHome | ADVANCED_AND_LAUNCH | Enable multihome | identity=true | inverted=false
+|settings.options.stasisKeepControllers | ADVANCED_AND_LAUNCH | Keep stasis controllers | identity=false | inverted=false
+|settings.options.passiveMods | ADVANCED_AND_LAUNCH | Passive mods (CurseForge IDs) | identity=false | inverted=false
+|settings.options.forceAllowCaveFlyers | RULES | Force allow cave flyers | identity=false | inverted=false
 GameUserSettings.ini|[SessionSettings] SessionName | GENERAL | Session name | identity=true | inverted=false
 GameUserSettings.ini|[MessageOfTheDay] Duration | GENERAL | Duration | identity=false | inverted=false
 GameUserSettings.ini|[MessageOfTheDay] Message | GENERAL | Message | identity=false | inverted=false
@@ -128,6 +188,7 @@ GameUserSettings.ini|[ServerSettings] BadWordListURL | CHAT_AND_HUD | Bad word l
 GameUserSettings.ini|[ServerSettings] BadWordWhiteListURL | CHAT_AND_HUD | Bad word whitelist URL | identity=false | inverted=false
 GameUserSettings.ini|[ServerSettings] AdminListURL | ADMIN_AND_SECURITY | Admin list URL | identity=false | inverted=false
 GameUserSettings.ini|[ServerSettings] CosmeticWhitelistOverride | ADMIN_AND_SECURITY | Cosmetic whitelist override URL | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] ModKey | CONFIG_EDITOR | [ServerSettings] ModKey | identity=false | inverted=false
 GameUserSettings.ini|[MyMod] SpawnBoost | CONFIG_EDITOR | [MyMod] SpawnBoost | identity=false | inverted=false
 Game.ini|[/Script/ShooterGame.ShooterGameMode] GenericXPMultiplier | ENVIRONMENT | Generic XP Multiplier | identity=false | inverted=false
 Game.ini|[/Script/ShooterGame.ShooterGameMode] CraftXPMultiplier | ENVIRONMENT | Craft XP Multiplier | identity=false | inverted=false
@@ -236,4 +297,5 @@ Game.ini|[/Script/ShooterGame.ShooterGameMode] PerLevelStatsMultiplier_DinoTamed
 Game.ini|[/Script/ShooterGame.ShooterGameMode] PerLevelStatsMultiplier_DinoTamed_Affinity[8] | TABLES | Per level stats multiplier_dino tamed_affinity[8] | identity=false | inverted=false
 Game.ini|[/Script/ShooterGame.ShooterGameMode] PerLevelStatsMultiplier_DinoWild[0] | TABLES | Per level stats multiplier_dino wild[0] | identity=false | inverted=false
 Game.ini|[/Script/ShooterGame.ShooterGameMode] PerLevelStatsMultiplier_DinoWild[8] | TABLES | Per level stats multiplier_dino wild[8] | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] ModLootKey | CONFIG_EDITOR | [/Script/ShooterGame.ShooterGameMode] ModLootKey | identity=false | inverted=false
 Game.ini|[MyGameMod] Loot | CONFIG_EDITOR | [MyGameMod] Loot | identity=false | inverted=false
