@@ -13,10 +13,10 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlin.uuid.ExperimentalUuidApi
 
 private const val MASK = "••••"
-const val CLUSTER = "cluster"
+internal const val CLUSTER = "cluster"
 const val GAME = "Game.ini"
 const val USER = "GameUserSettings.ini"
-val serverJson = Json { encodeDefaults = true }
+internal val serverJson = Json { encodeDefaults = true }
 private val separateKeys = setOf("gameUserSettings", "game", CLUSTER)
 
 fun serverChanges(
@@ -109,10 +109,10 @@ fun humanize(name: String): String =
         .replace("battl eye", "BattlEye")
         .replace("rcon", "RCON", ignoreCase = true)
 
-fun String.isSection() = startsWith("[") && endsWith("]")
+internal fun String.isSection() = startsWith("[") && endsWith("]")
 
 /** Each `section key` of the text with its values, in order. */
-fun iniValues(ini: String): Map<String, List<String>> {
+internal fun iniValues(ini: String): Map<String, List<String>> {
     var section = ""
     val values = LinkedHashMap<String, MutableList<String>>()
     ini.lineSequence().map(String::trim).forEach { line ->

@@ -74,3 +74,15 @@ fun shareFrom(
         } ?: bare
     return SharedSettings(shared?.keys.orEmpty() + keys, template)
 }
+
+/** The shared settings [edited] overrides and [saved] did not. */
+fun newOverrides(
+    saved: Server,
+    edited: Server,
+    shared: SharedSettings,
+): List<ServerChange> {
+    // Joining or leaving a cluster is not an edit of its settings.
+    if (saved.cluster?.id != edited.cluster?.id) return emptyList()
+    val before = overriddenSettings(saved, shared).map { it.settingId }.toSet()
+    return overriddenSettings(edited, shared).filterNot { it.settingId in before }
+}

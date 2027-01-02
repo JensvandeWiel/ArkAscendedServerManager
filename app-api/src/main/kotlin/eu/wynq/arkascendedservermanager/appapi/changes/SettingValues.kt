@@ -4,7 +4,7 @@ import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.appapi.support.ConfigCodec
 
 /** Every setting [server] has a value for, whether or not it differs from anything. */
-fun settingValues(server: Server): List<ServerChange> {
+internal fun settingValues(server: Server): List<ServerChange> {
     val profile =
         profileValues(server).map { (key, value) ->
             ServerChange(null, humanize(key.substringAfterLast('.')), value, value, key = key)

@@ -2,44 +2,21 @@
 
 package eu.wynq.arkascendedservermanager.ui.features.clusters
 
-import eu.wynq.arkascendedservermanager.appapi.ClusterSummaryDto
 import eu.wynq.arkascendedservermanager.appapi.InstallCoordinator
 import eu.wynq.arkascendedservermanager.appapi.PowerCoordinator
 import eu.wynq.arkascendedservermanager.appapi.PowerState
 import eu.wynq.arkascendedservermanager.appapi.ServerInfoService
-import eu.wynq.arkascendedservermanager.appapi.changes.overriddenSettings
-import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterConfiguration
-import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterFacts
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerManager
 import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerType
-import java.io.File
 import kotlin.uuid.ExperimentalUuidApi
 
-/** A cluster's checks and its power buttons. */
+/** A cluster's power buttons. */
 class ClusterOperations(
     private val info: ServerInfoService,
     private val power: PowerCoordinator,
     private val installs: InstallCoordinator,
-    private val configuration: ClusterConfiguration,
 ) {
-    /** Reads the disk, so not for the UI thread. */
-    fun facts(
-        cluster: ClusterSummaryDto,
-        members: List<Server>,
-    ): ClusterFacts {
-        val found = members.associate { it.id to info.readInstallationInfo(it) }
-        return ClusterFacts(
-            folderExists = cluster.directory?.let { File(it).isDirectory } ?: true,
-            outdatedScripts = found.filterValues { it.scriptOutdated }.keys,
-            versions = found.mapValues { it.value.version },
-            overrides =
-                configuration.shared(cluster.id)?.let { current ->
-                    members.associate { member -> member.id to overriddenSettings(member, current).map { it.name } }
-                } ?: emptyMap(),
-        )
-    }
-
     fun startAll(members: List<Server>) {
         val eligible =
             members.filter {

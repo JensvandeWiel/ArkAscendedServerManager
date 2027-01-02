@@ -26,8 +26,11 @@ interface ClusterConfiguration {
 
     fun removeMember(server: Server)
 
-    /** False for the issues only the user can decide on. */
-    fun canFix(issue: ClusterIssue): Boolean
+    /** Reads the disk, so not for the UI thread. */
+    fun facts(
+        cluster: ClusterSummaryDto,
+        members: List<Server>,
+    ): ClusterFacts
 
     fun fix(
         cluster: ClusterSummaryDto,

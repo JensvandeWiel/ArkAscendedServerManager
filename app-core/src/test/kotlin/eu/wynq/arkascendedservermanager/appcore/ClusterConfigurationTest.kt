@@ -3,6 +3,7 @@
 package eu.wynq.arkascendedservermanager.appcore
 
 import eu.wynq.arkascendedservermanager.appapi.ClusterSummaryDto
+import eu.wynq.arkascendedservermanager.appapi.ServerInfoService
 import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterIssue
 import eu.wynq.arkascendedservermanager.appapi.cluster.IssueKind
 import eu.wynq.arkascendedservermanager.appapi.ini.Game
@@ -50,7 +51,7 @@ class ClusterConfigurationTest {
         val members = listOf(server("a"), server("b"), server("c"))
         val servers = ServersServiceImpl(Servers(members.toMutableList()), DomainEventBus())
         val clusters = ClustersServiceImpl(NoClusters(), DomainEventBus())
-        val configuration = ClusterConfigurationImpl(clusters, servers)
+        val configuration = ClusterConfigurationImpl(clusters, servers, unused<ServerInfoService>())
         val cluster = ClusterSummaryDto(id = Uuid.random().toString(), name = "Main")
 
         configuration.fix(cluster, ClusterIssue(IssueKind.PORT_CLASH, members))

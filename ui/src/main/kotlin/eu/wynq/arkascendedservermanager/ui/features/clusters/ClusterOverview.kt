@@ -109,7 +109,7 @@ private fun Health(
     val issues by produceState<List<ClusterIssue>?>(null, cluster, members, checked) {
         value =
             withContext(Dispatchers.IO) {
-                clusterHealth(members, all, component.operations.facts(cluster, members))
+                clusterHealth(members, all, component.configuration.facts(cluster, members))
             }
     }
     val found = issues.orEmpty()
@@ -123,7 +123,7 @@ private fun Health(
                 description = listOf(about, issue.detail).filter { it.isNotEmpty() }.joinToString(": "),
                 tone = Tone.Warning,
                 actions =
-                    if (component.configuration.canFix(issue)) {
+                    if (issue.kind.fixable) {
                         {
                             Button(
                                 fix,

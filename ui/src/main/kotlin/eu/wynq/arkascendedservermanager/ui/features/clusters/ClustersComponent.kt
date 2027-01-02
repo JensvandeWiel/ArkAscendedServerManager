@@ -52,7 +52,7 @@ class ClustersComponent(
     val configuration: ClusterConfiguration by inject()
 
     val operations by lazy {
-        ClusterOperations(serverInfoService, powerCoordinator, installCoordinator, configuration)
+        ClusterOperations(serverInfoService, powerCoordinator, installCoordinator)
     }
 
     init {

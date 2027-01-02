@@ -8,16 +8,19 @@ import eu.wynq.arkascendedservermanager.appapi.server.portClashes
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
-enum class IssueKind {
+enum class IssueKind(
+    /** False for what only the user can decide on. */
+    val fixable: Boolean = true,
+) {
     TRANSFERS_BLOCKED,
     PORT_CLASH,
     FOLDER_MISSING,
     SCRIPT_OUTDATED,
     RCON_OFF,
-    ADMIN_PASSWORD_EMPTY,
+    ADMIN_PASSWORD_EMPTY(fixable = false),
     SETTINGS_OVERRIDDEN,
-    MODS_DIFFER,
-    VERSIONS_DIFFER,
+    MODS_DIFFER(fixable = false),
+    VERSIONS_DIFFER(fixable = false),
 }
 
 /** Something that keeps a cluster from working, and the members it is about. */

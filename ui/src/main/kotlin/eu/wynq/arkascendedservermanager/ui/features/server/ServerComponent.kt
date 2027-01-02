@@ -31,7 +31,7 @@ import eu.wynq.arkascendedservermanager.appapi.SettingsApi
 import eu.wynq.arkascendedservermanager.appapi.UpdateStatus
 import eu.wynq.arkascendedservermanager.appapi.access.AccessLists
 import eu.wynq.arkascendedservermanager.appapi.changes.ServerChange
-import eu.wynq.arkascendedservermanager.appapi.changes.overriddenSettings
+import eu.wynq.arkascendedservermanager.appapi.changes.newOverrides
 import eu.wynq.arkascendedservermanager.appapi.changes.revertChange
 import eu.wynq.arkascendedservermanager.appapi.changes.settingId
 import eu.wynq.arkascendedservermanager.appapi.changes.shareFrom
@@ -234,16 +234,10 @@ class ServerComponent(
     /** The shared settings the edited server would newly override. */
     fun newOverrides(): List<ServerChange> {
         val shared = clusterShared()
-        val edited = _model.value.server
         val saved = _model.value.initialServer
-        // Joining or leaving a cluster is not an edit of its settings.
-        val comparable = edited != null && saved != null && saved.cluster?.id == edited.cluster?.id
-        return if (shared == null || !comparable) {
-            emptyList()
-        } else {
-            val before = overriddenSettings(checkNotNull(saved), shared).map { it.settingId }.toSet()
-            overriddenSettings(checkNotNull(edited), shared).filterNot { it.settingId in before }
-        }
+        val edited = _model.value.server
+        if (shared == null || saved == null || edited == null) return emptyList()
+        return newOverrides(saved, edited, shared)
     }
 
     /** Saves, and makes the edited values of [changes] the cluster's. */

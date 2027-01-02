@@ -271,7 +271,7 @@ internal fun buildAppModule(
             eventBus = eventBus,
         )
     }
-    single<ClusterConfiguration> { ClusterConfigurationImpl(get(), get()) }
+    single<ClusterConfiguration> { ClusterConfigurationImpl(get(), get(), get()) }
     single<ClustersApi> { clustersService(eventBus) }
     single<ServerInfoService> { ServerInfoServiceImpl() }
     single<ServerActionPolicy> { ServerActionPolicyImpl() }

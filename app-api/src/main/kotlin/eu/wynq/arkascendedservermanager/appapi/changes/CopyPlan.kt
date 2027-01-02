@@ -96,7 +96,7 @@ fun copyItems(
                 page =
                     SettingPage.CONFIG_EDITOR.takeIf { isCustom }
                         ?: match?.let { SettingPage.of(it.first) }
-                        ?: change.fallbackTab(),
+                        ?: change.fallbackPage(),
                 label = if (isCustom) change.key else field?.label?.takeUnless { '%' in it } ?: humanize(change.name),
                 identity = change.isIdentity(),
                 inverted = (field as? Field.Toggle)?.inverted == true,
@@ -157,9 +157,9 @@ private val handBuilt: Map<String, SettingPage> =
             "sessionName multiHome rconServerGameLogBuffer rconEnabled rconPort serverPort queryPort",
         SettingPage.ADMIN_AND_SECURITY to "serverPassword adminPassword serverAdminPassword spectatorPassword",
         SettingPage.MAP_AND_MODS to "map difficultyOffset activeMods activeMapMod",
-    ).flatMap { (tab, names) -> names.split(' ').map { it.lowercase() to tab } }.toMap()
+    ).flatMap { (page, names) -> names.split(' ').map { it.lowercase() to page } }.toMap()
 
-internal fun ServerChange.fallbackTab(): SettingPage? {
+internal fun ServerChange.fallbackPage(): SettingPage? {
     val written = if (file == null) key.substringAfterLast('.') else name
     return when {
         file == GAME -> SettingPage.TABLES

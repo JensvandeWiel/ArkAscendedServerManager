@@ -4,10 +4,13 @@ package eu.wynq.arkascendedservermanager.appcore
 
 import eu.wynq.arkascendedservermanager.appapi.ClusterSummaryDto
 import eu.wynq.arkascendedservermanager.appapi.ClustersApi
+import eu.wynq.arkascendedservermanager.appapi.ServerInfoService
 import eu.wynq.arkascendedservermanager.appapi.ServersService
 import eu.wynq.arkascendedservermanager.appapi.changes.applyShared
 import eu.wynq.arkascendedservermanager.appapi.changes.followShared
+import eu.wynq.arkascendedservermanager.appapi.changes.overriddenSettings
 import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterConfiguration
+import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterFacts
 import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterIssue
 import eu.wynq.arkascendedservermanager.appapi.cluster.IssueKind
 import eu.wynq.arkascendedservermanager.appapi.cluster.SharedSettings
@@ -21,6 +24,7 @@ import kotlin.uuid.ExperimentalUuidApi
 class ClusterConfigurationImpl(
     private val clusters: ClustersApi,
     private val servers: ServersService,
+    private val info: ServerInfoService,
 ) : ClusterConfiguration {
     override fun shared(clusterId: String): SharedSettings? = clusters.sharedSettings(clusterId)
 
@@ -54,8 +58,26 @@ class ClusterConfigurationImpl(
 
     override fun removeMember(server: Server) = servers.move(server.copy(cluster = null).withoutOwnCluster(), clusters)
 
-    override fun canFix(issue: ClusterIssue) =
-        issue.kind !in setOf(IssueKind.ADMIN_PASSWORD_EMPTY, IssueKind.MODS_DIFFER, IssueKind.VERSIONS_DIFFER)
+    override fun facts(
+        cluster: ClusterSummaryDto,
+        members: List<Server>,
+    ): ClusterFacts {
+        val found = members.associate { it.id to info.readInstallationInfo(it) }
+        val current = shared(cluster.id)
+        return ClusterFacts(
+            folderExists = cluster.directory?.let { File(it).isDirectory } ?: true,
+            outdatedScripts = found.filterValues { it.scriptOutdated }.keys,
+            versions = found.mapValues { it.value.version },
+            overrides =
+                current
+                    ?.let {
+                        members.associate { member ->
+                            member.id to
+                                overriddenSettings(member, it).map { c -> c.name }
+                        }
+                    }.orEmpty(),
+        )
+    }
 
     override fun fix(
         cluster: ClusterSummaryDto,
@@ -135,7 +157,7 @@ private fun ServersService.separatePorts(clashing: List<Server>) {
     moving.forEach { server ->
         val administration = server.settings.administration.withFreePorts(taken)
         taken += administration
-        change(server) { administration }
+        updateServer(server.copy(settings = server.settings.copy(administration = administration)))
     }
 }
 
