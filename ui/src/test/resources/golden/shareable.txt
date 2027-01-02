@@ -1,0 +1,293 @@
+|settings.administration.rconEnabled
+|settings.administration.slots
+|settings.administration.culture
+|settings.administration.activeEvent
+|settings.administration.gbUsageToForceRestart
+|settings.administration.maxNumOfSaveBackups
+|settings.administration.customNotificationUrl
+|settings.administration.serverPlatform
+|settings.administration.extraArgs
+|settings.administration.restartAfterCrash
+|settings.administration.sendServerUpdatesToDiscord
+|settings.administration.sendServerUpdatesWebhookUrl
+|settings.administration.sendServerUpdatesEvents
+|settings.administration.locales
+|settings.options.exclusiveJoin
+|settings.options.enableIdlePlayerKick
+|settings.options.oldConsole
+|settings.options.noGameAnalytics
+|settings.options.noTransferFromFiltering
+|settings.options.useDynamicConfig
+|settings.options.noBattlEye
+|settings.options.noDinos
+|settings.options.disableCustomCosmetics
+|settings.options.easterColors
+|settings.options.forceRespawnDinos
+|settings.options.useEventColors
+|settings.options.autoDestroyStructures
+|settings.options.useItemDupeCheck
+|settings.options.forceDupeLog
+|settings.options.disableDupeLogDeletes
+|settings.options.ignoreDupedItems
+|settings.options.noUnderMeshChecking
+|settings.options.noUnderMeshKilling
+|settings.options.serverGameLog
+|settings.options.serverGameLogIncludeTribeLogs
+|settings.options.serverRconOutputTribeLogs
+|settings.options.log
+|settings.options.useStore
+|settings.options.convertToStore
+|settings.options.noWildBabies
+|settings.options.noAi
+|settings.options.noSound
+|settings.options.oneThread
+|settings.options.noPerfThreads
+|settings.options.forceUsePerfThreads
+|settings.options.disableInOneRangeScaling
+|settings.options.alwaysTickDedicatedSkeletalMeshes
+|settings.options.noHangDetection
+|settings.options.preventHibernation
+|settings.options.noDinosExceptForcedSpawn
+|settings.options.noDinosExceptStreamingSpawn
+|settings.options.noDinosExceptManualSpawn
+|settings.options.noDinosExceptWaterSpawn
+|settings.options.stasisKeepControllers
+|settings.options.passiveMods
+|settings.options.forceAllowCaveFlyers
+GameUserSettings.ini|[MessageOfTheDay] Duration
+GameUserSettings.ini|[MessageOfTheDay] Message
+GameUserSettings.ini|[ServerSettings] AutoSavePeriodMinutes
+GameUserSettings.ini|[ServerSettings] ActiveMods
+GameUserSettings.ini|[ServerSettings] ActiveMapMod
+GameUserSettings.ini|[ServerSettings] DifficultyOffset
+GameUserSettings.ini|[ServerSettings] KickIdlePlayersPeriod
+GameUserSettings.ini|[ServerSettings] RCONServerGameLogBuffer
+GameUserSettings.ini|[ServerSettings] CrossARKAllowForeignDinoDownloads
+GameUserSettings.ini|[ServerSettings] NoTributeDownloads
+GameUserSettings.ini|[ServerSettings] PreventDownloadDinos
+GameUserSettings.ini|[ServerSettings] PreventDownloadItems
+GameUserSettings.ini|[ServerSettings] PreventDownloadSurvivors
+GameUserSettings.ini|[ServerSettings] PreventUploadDinos
+GameUserSettings.ini|[ServerSettings] PreventUploadItems
+GameUserSettings.ini|[ServerSettings] PreventUploadSurvivors
+GameUserSettings.ini|[ServerSettings] MaxTributeDinos
+GameUserSettings.ini|[ServerSettings] MaxTributeItems
+GameUserSettings.ini|[ServerSettings] MinimumDinoReuploadInterval
+GameUserSettings.ini|[ServerSettings] TributeCharacterExpirationSeconds
+GameUserSettings.ini|[ServerSettings] TributeDinoExpirationSeconds
+GameUserSettings.ini|[ServerSettings] TributeItemExpirationSeconds
+GameUserSettings.ini|[ServerSettings] BanListURL
+GameUserSettings.ini|[ServerSettings] CustomDynamicConfigUrl
+GameUserSettings.ini|[ServerSettings] CustomLiveTuningUrl
+GameUserSettings.ini|[ServerSettings] TamingSpeedMultiplier
+GameUserSettings.ini|[ServerSettings] HarvestAmountMultiplier
+GameUserSettings.ini|[ServerSettings] ResourcesRespawnPeriodMultiplier
+GameUserSettings.ini|[ServerSettings] ClampResourceHarvestDamage
+GameUserSettings.ini|[ServerSettings] HarvestHealthMultiplier
+GameUserSettings.ini|[ServerSettings] DayCycleSpeedScale
+GameUserSettings.ini|[ServerSettings] DayTimeSpeedScale
+GameUserSettings.ini|[ServerSettings] NightTimeSpeedScale
+GameUserSettings.ini|[ServerSettings] DisableWeatherFog
+GameUserSettings.ini|[ServerSettings] ClampItemSpoilingTimes
+GameUserSettings.ini|[ServerSettings] ServerHardcore
+GameUserSettings.ini|[ServerSettings] EnableExtraStructurePreventionVolumes
+GameUserSettings.ini|[ServerSettings] serverPVE
+GameUserSettings.ini|[ServerSettings] AllowCaveBuildingPvE
+GameUserSettings.ini|[ServerSettings] AllowCaveBuildingPvP
+GameUserSettings.ini|[ServerSettings] PreventOfflinePvP
+GameUserSettings.ini|[ServerSettings] PreventOfflinePvPInterval
+GameUserSettings.ini|[ServerSettings] PreventMateBoost
+GameUserSettings.ini|[ServerSettings] AllowMultipleAttachedC4
+GameUserSettings.ini|[ServerSettings] ForceAllStructureLocking
+GameUserSettings.ini|[ServerSettings] PvEAllowStructuresAtSupplyDrops
+GameUserSettings.ini|[ServerSettings] PvPDinoDecay
+GameUserSettings.ini|[ServerSettings] PvEDinoDecayPeriodMultiplier
+GameUserSettings.ini|[ServerSettings] DisableDinoDecayPvE
+GameUserSettings.ini|[ServerSettings] AllowFlyingStaminaRecovery
+GameUserSettings.ini|[ServerSettings] IgnorePVPMountedWeaponryRestrictions
+GameUserSettings.ini|[ServerSettings] AllowCrateSpawnsOnTopOfStructures
+GameUserSettings.ini|[ServerSettings] EnableCryoSicknessPVE
+GameUserSettings.ini|[ServerSettings] RandomSupplyCratePoints
+GameUserSettings.ini|[ServerSettings] StructureResistanceMultiplier
+GameUserSettings.ini|[ServerSettings] StructurePreventResourceRadiusMultiplier
+GameUserSettings.ini|[ServerSettings] TheMaxStructuresInRange
+GameUserSettings.ini|[ServerSettings] IgnoreLimitMaxStructuresInRangeTypeFlag
+GameUserSettings.ini|[ServerSettings] PerPlatformMaxStructuresMultiplier
+GameUserSettings.ini|[ServerSettings] PlatformSaddleBuildAreaBoundsMultiplier
+GameUserSettings.ini|[ServerSettings] OverrideStructurePlatformPrevention
+GameUserSettings.ini|[ServerSettings] AlwaysAllowStructurePickup
+GameUserSettings.ini|[ServerSettings] StructurePickupTimeAfterPlacement
+GameUserSettings.ini|[ServerSettings] StructurePickupHoldDuration
+GameUserSettings.ini|[ServerSettings] DisableStructureDecayPvE
+GameUserSettings.ini|[ServerSettings] PvEStructureDecayPeriodMultiplier
+GameUserSettings.ini|[ServerSettings] PvPStructureDecay
+GameUserSettings.ini|[ServerSettings] AutoDestroyOldStructuresMultiplier
+GameUserSettings.ini|[ServerSettings] ItemStackSizeMultiplier
+GameUserSettings.ini|[ServerSettings] ClampItemStats
+GameUserSettings.ini|[ServerSettings] MaxPlatformSaddleStructureLimit
+GameUserSettings.ini|[ServerSettings] AdminLogging
+GameUserSettings.ini|[ServerSettings] globalVoiceChat
+GameUserSettings.ini|[ServerSettings] ProximityChat
+GameUserSettings.ini|[ServerSettings] ServerCrosshair
+GameUserSettings.ini|[ServerSettings] ShowMapPlayerLocation
+GameUserSettings.ini|[ServerSettings] AllowThirdPersonPlayer
+GameUserSettings.ini|[ServerSettings] AllowHitMarkers
+GameUserSettings.ini|[ServerSettings] AllowHideDamageSourceFromLogs
+GameUserSettings.ini|[ServerSettings] ShowFloatingDamageText
+GameUserSettings.ini|[ServerSettings] ServerForceNoHUD
+GameUserSettings.ini|[ServerSettings] DisablePvEGamma
+GameUserSettings.ini|[ServerSettings] EnablePvPGamma
+GameUserSettings.ini|[ServerSettings] PreventSpawnAnimations
+GameUserSettings.ini|[ServerSettings] DontAlwaysNotifyPlayerJoined
+GameUserSettings.ini|[ServerSettings] BadWordListURL
+GameUserSettings.ini|[ServerSettings] BadWordWhiteListURL
+GameUserSettings.ini|[ServerSettings] AdminListURL
+GameUserSettings.ini|[ServerSettings] CosmeticWhitelistOverride
+GameUserSettings.ini|[ServerSettings] UseCharacterTracker
+GameUserSettings.ini|[ServerSettings] UpdateAllowedCheatersInterval
+GameUserSettings.ini|[ServerSettings] ServerEnableMeshChecking
+GameUserSettings.ini|[ServerSettings] EnableMeshBitingProtection
+GameUserSettings.ini|[ServerSettings] TribeNameChangeCooldown
+GameUserSettings.ini|[ServerSettings] PreventTribeAlliances
+GameUserSettings.ini|[ServerSettings] PreventDiseases
+GameUserSettings.ini|[ServerSettings] NonPermanentDiseases
+GameUserSettings.ini|[ServerSettings] AllowFlyerCarryPvE
+GameUserSettings.ini|[ServerSettings] XPMultiplier
+GameUserSettings.ini|[ServerSettings] PlayerDamageMultiplier
+GameUserSettings.ini|[ServerSettings] PlayerResistanceMultiplier
+GameUserSettings.ini|[ServerSettings] OverrideOfficialDifficulty
+GameUserSettings.ini|[ServerSettings] OxygenSwimSpeedStatMultiplier
+GameUserSettings.ini|[ServerSettings] ImplantSuicideCD
+GameUserSettings.ini|[ServerSettings] PlayerCharacterWaterDrainMultiplier
+GameUserSettings.ini|[ServerSettings] PlayerCharacterFoodDrainMultiplier
+GameUserSettings.ini|[ServerSettings] PlayerCharacterStaminaDrainMultiplier
+GameUserSettings.ini|[ServerSettings] PlayerCharacterHealthRecoveryMultiplier
+GameUserSettings.ini|[ServerSettings] AllowRaidDinoFeeding
+GameUserSettings.ini|[ServerSettings] DinoCharacterHealthRecoveryMultiplier
+GameUserSettings.ini|[ServerSettings] DinoCharacterStaminaDrainMultiplier
+GameUserSettings.ini|[ServerSettings] DinoDamageMultiplier
+GameUserSettings.ini|[ServerSettings] DinoResistanceMultiplier
+GameUserSettings.ini|[ServerSettings] MaxPersonalTamedDinos
+GameUserSettings.ini|[ServerSettings] MaxTamedDinos
+GameUserSettings.ini|[ServerSettings] RaidDinoCharacterFoodDrainMultiplier
+GameUserSettings.ini|[ServerSettings] DinoCharacterFoodDrainMultiplier
+GameUserSettings.ini|[ServerSettings] ForceGachaUnhappyInCaves
+GameUserSettings.ini|[ServerSettings] DisableImprintDinoBuff
+GameUserSettings.ini|[ServerSettings] AllowAnyoneBabyImprintCuddle
+GameUserSettings.ini|[ServerSettings] AllowCryoFridgeOnSaddle
+GameUserSettings.ini|[ServerSettings] DisableCryopodEnemyCheck
+GameUserSettings.ini|[ServerSettings] DisableCryopodFridgeRequirement
+GameUserSettings.ini|[ServerSettings] DestroyTamesOverTheSoftTameLimit
+GameUserSettings.ini|[ServerSettings] MaxTamedDinos_SoftTameLimit
+GameUserSettings.ini|[ServerSettings] MaxTamedDinos_SoftTameLimit_CountdownForDeletionDuration
+GameUserSettings.ini|[ServerSettings] TamedDinoDamageMultiplier
+GameUserSettings.ini|[ServerSettings] TamedDinoResistanceMultiplier
+GameUserSettings.ini|[MyMod] SpawnBoost
+Game.ini|[/Script/ShooterGame.ShooterGameMode] GenericXPMultiplier
+Game.ini|[/Script/ShooterGame.ShooterGameMode] CraftXPMultiplier
+Game.ini|[/Script/ShooterGame.ShooterGameMode] HarvestXPMultiplier
+Game.ini|[/Script/ShooterGame.ShooterGameMode] KillXPMultiplier
+Game.ini|[/Script/ShooterGame.ShooterGameMode] SpecialXPMultiplier
+Game.ini|[/Script/ShooterGame.ShooterGameMode] ResourceNoReplenishRadiusPlayers
+Game.ini|[/Script/ShooterGame.ShooterGameMode] ResourceNoReplenishRadiusStructures
+Game.ini|[/Script/ShooterGame.ShooterGameMode] BaseTemperatureMultiplier
+Game.ini|[/Script/ShooterGame.ShooterGameMode] GlobalSpoilingTimeMultiplier
+Game.ini|[/Script/ShooterGame.ShooterGameMode] GlobalItemDecompositionTimeMultiplier
+Game.ini|[/Script/ShooterGame.ShooterGameMode] GlobalPoweredBatteryDurabilityDecreasePerSecond
+Game.ini|[/Script/ShooterGame.ShooterGameMode] FuelConsumptionIntervalMultiplier
+Game.ini|[/Script/ShooterGame.ShooterGameMode] FishingLootQualityMultiplier
+Game.ini|[/Script/ShooterGame.ShooterGameMode] SupplyCrateLootQualityMultiplier
+Game.ini|[/Script/ShooterGame.ShooterGameMode] GlobalCorpseDecompositionTimeMultiplier
+Game.ini|[/Script/ShooterGame.ShooterGameMode] CropDecaySpeedMultiplier
+Game.ini|[/Script/ShooterGame.ShooterGameMode] CropGrowthSpeedMultiplier
+Game.ini|[/Script/ShooterGame.ShooterGameMode] LayEggIntervalMultiplier
+Game.ini|[/Script/ShooterGame.ShooterGameMode] MatingIntervalMultiplier
+Game.ini|[/Script/ShooterGame.ShooterGameMode] MatingSpeedMultiplier
+Game.ini|[/Script/ShooterGame.ShooterGameMode] EggHatchSpeedMultiplier
+Game.ini|[/Script/ShooterGame.ShooterGameMode] BabyMatureSpeedMultiplier
+Game.ini|[/Script/ShooterGame.ShooterGameMode] BabyFoodConsumptionSpeedMultiplier
+Game.ini|[/Script/ShooterGame.ShooterGameMode] BabyImprintAmountMultiplier
+Game.ini|[/Script/ShooterGame.ShooterGameMode] BabyImprintingStatScaleMultiplier
+Game.ini|[/Script/ShooterGame.ShooterGameMode] BabyCuddleIntervalMultiplier
+Game.ini|[/Script/ShooterGame.ShooterGameMode] BabyCuddleGracePeriodMultiplier
+Game.ini|[/Script/ShooterGame.ShooterGameMode] BabyCuddleLoseImprintQualitySpeedMultiplier
+Game.ini|[/Script/ShooterGame.ShooterGameMode] DestroyTamesOverLevelClamp
+Game.ini|[/Script/ShooterGame.ShooterGameMode] bUseDinoLevelUpAnimations
+Game.ini|[/Script/ShooterGame.ShooterGameMode] PoopIntervalMultiplier
+Game.ini|[/Script/ShooterGame.ShooterGameMode] HairGrowthSpeedMultiplier
+Game.ini|[/Script/ShooterGame.ShooterGameMode] bDisableFriendlyFire
+Game.ini|[/Script/ShooterGame.ShooterGameMode] bPvEDisableFriendlyFire
+Game.ini|[/Script/ShooterGame.ShooterGameMode] bDisableLootCrates
+Game.ini|[/Script/ShooterGame.ShooterGameMode] bUseSingleplayerSettings
+Game.ini|[/Script/ShooterGame.ShooterGameMode] bShowCreativeMode
+Game.ini|[/Script/ShooterGame.ShooterGameMode] bAllowUnlimitedRespecs
+Game.ini|[/Script/ShooterGame.ShooterGameMode] bAllowSpeedLeveling
+Game.ini|[/Script/ShooterGame.ShooterGameMode] bAllowFlyerSpeedLeveling
+Game.ini|[/Script/ShooterGame.ShooterGameMode] bIgnoreStructuresPreventionVolumes
+Game.ini|[/Script/ShooterGame.ShooterGameMode] bDisableStructurePlacementCollision
+Game.ini|[/Script/ShooterGame.ShooterGameMode] bDisablePhotoMode
+Game.ini|[/Script/ShooterGame.ShooterGameMode] PhotoModeRangeLimit
+Game.ini|[/Script/ShooterGame.ShooterGameMode] TribeSlotReuseCooldown
+Game.ini|[/Script/ShooterGame.ShooterGameMode] MaxNumberOfPlayersInTribe
+Game.ini|[/Script/ShooterGame.ShooterGameMode] MaxAlliancesPerTribe
+Game.ini|[/Script/ShooterGame.ShooterGameMode] MaxTribesPerAlliance
+Game.ini|[/Script/ShooterGame.ShooterGameMode] bPvEAllowTribeWar
+Game.ini|[/Script/ShooterGame.ShooterGameMode] bPvEAllowTribeWarCancel
+Game.ini|[/Script/ShooterGame.ShooterGameMode] bAllowCustomRecipes
+Game.ini|[/Script/ShooterGame.ShooterGameMode] CustomRecipeEffectivenessMultiplier
+Game.ini|[/Script/ShooterGame.ShooterGameMode] CustomRecipeSkillMultiplier
+Game.ini|[/Script/ShooterGame.ShooterGameMode] bDisableWirelessCrafting
+Game.ini|[/Script/ShooterGame.ShooterGameMode] bDisableWirelessCraftingForDinos
+Game.ini|[/Script/ShooterGame.ShooterGameMode] bDisableWirelessCraftingForPlayers
+Game.ini|[/Script/ShooterGame.ShooterGameMode] bDisableWirelessCraftingForStructures
+Game.ini|[/Script/ShooterGame.ShooterGameMode] WirelessCraftingRangeOverride
+Game.ini|[/Script/ShooterGame.ShooterGameMode] LimitGeneratorsNum
+Game.ini|[/Script/ShooterGame.ShooterGameMode] LimitGeneratorsRange
+Game.ini|[/Script/ShooterGame.ShooterGameMode] bHardLimitTurretsInRange
+Game.ini|[/Script/ShooterGame.ShooterGameMode] bLimitTurretsInRange
+Game.ini|[/Script/ShooterGame.ShooterGameMode] LimitTurretsNum
+Game.ini|[/Script/ShooterGame.ShooterGameMode] LimitTurretsRange
+Game.ini|[/Script/ShooterGame.ShooterGameMode] PlayerHarvestingDamageMultiplier
+Game.ini|[/Script/ShooterGame.ShooterGameMode] CraftingSkillBonusMultiplier
+Game.ini|[/Script/ShooterGame.ShooterGameMode] MaxFallSpeedMultiplier
+Game.ini|[/Script/ShooterGame.ShooterGameMode] PlayerBaseStatMultipliers[0]
+Game.ini|[/Script/ShooterGame.ShooterGameMode] PlayerBaseStatMultipliers[8]
+Game.ini|[/Script/ShooterGame.ShooterGameMode] ItemStatClamps[1]
+Game.ini|[/Script/ShooterGame.ShooterGameMode] MutagenLevelBoost[0]
+Game.ini|[/Script/ShooterGame.ShooterGameMode] MutagenLevelBoost_Bred[1]
+Game.ini|[/Script/ShooterGame.ShooterGameMode] PerLevelStatsMultiplier_Player[0]
+Game.ini|[/Script/ShooterGame.ShooterGameMode] PerLevelStatsMultiplier_Player[8]
+Game.ini|[/Script/ShooterGame.ShooterGameMode] DinoHarvestingDamageMultiplier
+Game.ini|[/Script/ShooterGame.ShooterGameMode] DinoTurretDamageMultiplier
+Game.ini|[/Script/ShooterGame.ShooterGameMode] DinoClassDamageMultipliers
+Game.ini|[/Script/ShooterGame.ShooterGameMode] DinoClassResistanceMultipliers
+Game.ini|[/Script/ShooterGame.ShooterGameMode] TamedDinoClassDamageMultipliers
+Game.ini|[/Script/ShooterGame.ShooterGameMode] TamedDinoClassResistanceMultipliers
+Game.ini|[/Script/ShooterGame.ShooterGameMode] TamedDinoClassSpeedMultipliers
+Game.ini|[/Script/ShooterGame.ShooterGameMode] TamedDinoClassStaminaMultipliers
+Game.ini|[/Script/ShooterGame.ShooterGameMode] HarvestResourceItemAmountClassMultipliers
+Game.ini|[/Script/ShooterGame.ShooterGameMode] DinoSpawnWeightMultipliers
+Game.ini|[/Script/ShooterGame.ShooterGameMode] NPCReplacements
+Game.ini|[/Script/ShooterGame.ShooterGameMode] PreventBreedingForClassNames
+Game.ini|[/Script/ShooterGame.ShooterGameMode] PreventDinoTameClassNames
+Game.ini|[/Script/ShooterGame.ShooterGameMode] OverrideNamedEngramEntries
+Game.ini|[/Script/ShooterGame.ShooterGameMode] OverrideEngramEntries
+Game.ini|[/Script/ShooterGame.ShooterGameMode] EngramEntryAutoUnlocks
+Game.ini|[/Script/ShooterGame.ShooterGameMode] CheatTeleportLocations
+Game.ini|[/Script/ShooterGame.ShooterGameMode] ConfigOverrideItemMaxQuantity
+Game.ini|[/Script/ShooterGame.ShooterGameMode] OverridePlayerLevelEngramPoints
+Game.ini|[/Script/ShooterGame.ShooterGameMode] ExcludeItemIndices
+Game.ini|[/Script/ShooterGame.ShooterGameMode] PassiveTameIntervalMultiplier
+Game.ini|[/Script/ShooterGame.ShooterGameMode] TamedDinoCharacterFoodDrainMultiplier
+Game.ini|[/Script/ShooterGame.ShooterGameMode] TamedDinoTorporDrainMultiplier
+Game.ini|[/Script/ShooterGame.ShooterGameMode] WildDinoCharacterFoodDrainMultiplier
+Game.ini|[/Script/ShooterGame.ShooterGameMode] WildDinoTorporDrainMultiplier
+Game.ini|[/Script/ShooterGame.ShooterGameMode] PerLevelStatsMultiplier_DinoTamed[0]
+Game.ini|[/Script/ShooterGame.ShooterGameMode] PerLevelStatsMultiplier_DinoTamed[8]
+Game.ini|[/Script/ShooterGame.ShooterGameMode] PerLevelStatsMultiplier_DinoTamed_Add[0]
+Game.ini|[/Script/ShooterGame.ShooterGameMode] PerLevelStatsMultiplier_DinoTamed_Add[8]
+Game.ini|[/Script/ShooterGame.ShooterGameMode] PerLevelStatsMultiplier_DinoTamed_Affinity[0]
+Game.ini|[/Script/ShooterGame.ShooterGameMode] PerLevelStatsMultiplier_DinoTamed_Affinity[8]
+Game.ini|[/Script/ShooterGame.ShooterGameMode] PerLevelStatsMultiplier_DinoWild[0]
+Game.ini|[/Script/ShooterGame.ShooterGameMode] PerLevelStatsMultiplier_DinoWild[8]
+Game.ini|[MyGameMod] Loot

@@ -1,0 +1,1 @@
+start "Golden (Managed by Ark Ascended Server Manager)" "C:\\ark\\golden\\ShooterGame\\Binaries\\Win64\\Overseer.exe" TheIsland_WP?Port=7777?QueryPort=27015?RCONEnabled=True?RCONPort=27020?ServerAdminPassword=admin -WinLiveMaxPlayers=70 -clusterid=golden-cluster -ClusterDirOverride="C:\shared data" -OldConsole -NoGameAnalytics -NoTransferFromFiltering -mods=
