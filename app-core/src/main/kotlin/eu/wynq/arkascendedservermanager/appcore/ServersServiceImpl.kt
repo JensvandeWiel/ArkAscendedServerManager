@@ -107,11 +107,15 @@ class ServersServiceImpl(
 
     // A server that was already broken on disk can still be renamed or moved, but nothing may break it further.
     private fun checkNothingBroke(server: Server): Result<Unit> {
-        val before = servers.value[server.id]?.issues().orEmpty()
+        val before =
+            servers.value[server.id]
+                ?.issues()
+                ?.errors
+                .orEmpty()
         val broken = server.issues().errors - before.toSet()
         if (broken.isEmpty()) return Result.success(Unit)
         val names = broken.joinToString { it.property.name }
-        return Result.failure(IllegalArgumentException("These settings cannot be saved: $names"))
+        return Result.failure(IllegalArgumentException("${server.profileName} has invalid values for $names"))
     }
 
     override fun cloneServer(server: Server): Result<Server> =

@@ -23,6 +23,7 @@ import com.rotaros.rui.components.Badge
 import com.rotaros.rui.components.Button
 import com.rotaros.rui.components.ButtonVariant
 import com.rotaros.rui.components.IconButton
+import com.rotaros.rui.components.Message
 import com.rotaros.rui.components.Separator
 import com.rotaros.rui.components.Text
 import com.rotaros.rui.components.TextVariant
@@ -52,7 +53,7 @@ fun SettingRow(
                 Text(label, variant = TextVariant.Small)
                 hint?.let { Hint(it) }
                 if (LocalSettingWarning.current) {
-                    Badge(stringResource(Res.string.setting_unusual_value), tone = Tone.Warning)
+                    Message(stringResource(Res.string.setting_unusual_value), tone = Tone.Warning)
                 }
                 LocalClusterMarks.current[label]?.let { ClusterMarkLine(it) }
                 LocalSettingReset.current?.let {

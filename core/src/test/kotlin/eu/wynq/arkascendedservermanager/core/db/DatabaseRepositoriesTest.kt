@@ -14,6 +14,7 @@ import eu.wynq.arkascendedservermanager.core.support.Constants
 import org.flywaydb.core.Flyway
 import org.jetbrains.exposed.v1.jdbc.Database
 import org.jetbrains.exposed.v1.jdbc.transactions.TransactionManager
+import java.io.File
 import java.nio.file.Files
 import java.nio.file.Path
 import kotlin.io.path.createDirectories
@@ -227,6 +228,21 @@ class DatabaseRepositoriesTest {
         )
 
         assertFalse(ServersRepository.importServer(serverDir.toString()).getOrThrow().asaApi)
+    }
+
+    @Test
+    fun `saveServer writes the launch script, and changes nothing when it cannot`() {
+        val created = ServersRepository.createServer().getOrThrow()
+        val script = File(created.installationLocation, Constants.STARTUP_SCRIPT_PATH)
+        val renamed = created.copy(profileName = "Renamed")
+
+        ServersRepository.saveServer(renamed).getOrThrow()
+        assertTrue("Renamed" in script.readText())
+
+        script.delete()
+        script.mkdirs()
+        assertTrue(ServersRepository.saveServer(created.copy(profileName = "Again")).isFailure)
+        assertEquals("Renamed", ServersRepository.getServer(created.id).getOrThrow().profileName)
     }
 
     @Test

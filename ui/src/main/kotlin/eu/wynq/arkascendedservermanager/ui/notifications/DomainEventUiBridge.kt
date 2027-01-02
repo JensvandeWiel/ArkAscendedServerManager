@@ -8,6 +8,7 @@ import arkascendedservermanager.ui.generated.resources.server_install_toast_succ
 import arkascendedservermanager.ui.generated.resources.server_power_kill_failed
 import arkascendedservermanager.ui.generated.resources.server_power_start_failed
 import arkascendedservermanager.ui.generated.resources.server_power_stop_failed
+import arkascendedservermanager.ui.generated.resources.server_save_failed
 import eu.wynq.arkascendedservermanager.appapi.DomainEvent
 import eu.wynq.arkascendedservermanager.appapi.DomainEvents
 import eu.wynq.arkascendedservermanager.appapi.PowerOperation
@@ -78,9 +79,14 @@ object DomainEventUiBridge {
                                 }
                             Triple(ToastBannerType.ERROR, message, null)
                         }
+                        is DomainEvent.ServerOperationFailed -> {
+                            // The other operations say so where they were started; a save can start in many places.
+                            if (event.operation != "update") return@collect
+                            val reason = event.reason ?: unknown
+                            Triple(ToastBannerType.ERROR, getString(Res.string.server_save_failed, reason), null)
+                        }
                         is DomainEvent.WebhookFailed,
                         is DomainEvent.SettingsSaveFailed,
-                        is DomainEvent.ServerOperationFailed,
                         is DomainEvent.ClusterOperationFailed,
                         -> return@collect
                     }
