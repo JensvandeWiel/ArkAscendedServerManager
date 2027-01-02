@@ -174,6 +174,7 @@ object ServersRepository : ServerStore {
         runCatching {
             server.saveGusToInstall().getOrThrow()
             server.saveGameToInstall().getOrThrow()
+            InstallManager.createStartupScript(server).getOrThrow()
             transaction {
                 ServerEntity.findById(server.id)?.let { entity ->
                     server.applyTo(entity)

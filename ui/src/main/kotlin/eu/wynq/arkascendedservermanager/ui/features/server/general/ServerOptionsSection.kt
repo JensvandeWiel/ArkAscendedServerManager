@@ -32,7 +32,9 @@ import arkascendedservermanager.ui.generated.resources.server_details_use_event_
 import arkascendedservermanager.ui.generated.resources.server_details_use_event_colors_label
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import eu.wynq.arkascendedservermanager.appapi.ini.ServerSettings
+import eu.wynq.arkascendedservermanager.appapi.server.Administration
 import eu.wynq.arkascendedservermanager.appapi.server.defaultValueString
+import eu.wynq.arkascendedservermanager.appapi.validation.cultures
 import eu.wynq.arkascendedservermanager.ui.components.FormCheckboxField
 import eu.wynq.arkascendedservermanager.ui.components.FormNullableTextField
 import eu.wynq.arkascendedservermanager.ui.components.FormOptionalTextField
@@ -40,6 +42,7 @@ import eu.wynq.arkascendedservermanager.ui.components.FormSelectField
 import eu.wynq.arkascendedservermanager.ui.components.FormSliderField
 import eu.wynq.arkascendedservermanager.ui.components.FormToggleableNullableTextField
 import eu.wynq.arkascendedservermanager.ui.components.SectionHeader
+import eu.wynq.arkascendedservermanager.ui.components.Validated
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerComponent
 import org.jetbrains.compose.resources.stringResource
 
@@ -86,45 +89,43 @@ fun ServerOptionsSection(component: ServerComponent) {
             label = idlePlayerKickEnabledLabel,
             hint = idlePlayerKickEnabledHint,
         )
-        FormSliderField(
-            value = gameUserSettings.serverSettings.kickIdlePlayersPeriod,
-            onValueChange = { newValue ->
-                component.updateServerGameUserSettings {
-                    it.copy(serverSettings = it.serverSettings.copy(kickIdlePlayersPeriod = newValue))
-                }
-            },
-            label = stringResource(Res.string.server_details_idle_player_kick_time_label),
-            valueRange = 0..7200,
-            hint = idlePlayerKickTimeHint,
-            allowOutsideRange = true,
-            showManualInput = true,
-            enabled = settings.options.enableIdlePlayerKick,
-            error =
-                if (settings.options.enableIdlePlayerKick) {
-                    !gameUserSettings.serverSettings
-                        .validateKickIdlePlayersPeriod()
-                } else {
-                    false
+        Validated(ServerSettings::kickIdlePlayersPeriod) { error ->
+            FormSliderField(
+                value = gameUserSettings.serverSettings.kickIdlePlayersPeriod,
+                onValueChange = { newValue ->
+                    component.updateServerGameUserSettings {
+                        it.copy(serverSettings = it.serverSettings.copy(kickIdlePlayersPeriod = newValue))
+                    }
                 },
-        )
-        FormToggleableNullableTextField(
-            value = gameUserSettings.serverSettings.customDynamicConfigUrl,
-            onValueChange = { newValue: String? ->
-                component.updateServerGameUserSettings {
-                    it.copy(serverSettings = it.serverSettings.copy(customDynamicConfigUrl = newValue))
-                }
-            },
-            enabled = settings.options.useDynamicConfig,
-            onEnabledChange = { newValue ->
-                component.updateServerOptions {
-                    it.copy(useDynamicConfig = newValue)
-                }
-            },
-            label = useDynamicConfigLabel,
-            hint = useDynamicConfigHint,
-            fieldHint = customDynamicConfigUrlHint,
-            error = !gameUserSettings.serverSettings.validateCustomDynamicConfigUrl(),
-        )
+                label = stringResource(Res.string.server_details_idle_player_kick_time_label),
+                valueRange = 0..7200,
+                hint = idlePlayerKickTimeHint,
+                allowOutsideRange = true,
+                showManualInput = true,
+                enabled = settings.options.enableIdlePlayerKick,
+                error = error && settings.options.enableIdlePlayerKick,
+            )
+        }
+        Validated(ServerSettings::customDynamicConfigUrl) { error ->
+            FormToggleableNullableTextField(
+                value = gameUserSettings.serverSettings.customDynamicConfigUrl,
+                onValueChange = { newValue: String? ->
+                    component.updateServerGameUserSettings {
+                        it.copy(serverSettings = it.serverSettings.copy(customDynamicConfigUrl = newValue))
+                    }
+                },
+                enabled = settings.options.useDynamicConfig,
+                onEnabledChange = { newValue ->
+                    component.updateServerOptions {
+                        it.copy(useDynamicConfig = newValue)
+                    }
+                },
+                label = useDynamicConfigLabel,
+                hint = useDynamicConfigHint,
+                fieldHint = customDynamicConfigUrlHint,
+                error = error,
+            )
+        }
         FormOptionalTextField(
             value = gameUserSettings.serverSettings.customLiveTuningUrl,
             onValueChange = { newValue ->
@@ -139,34 +140,39 @@ fun ServerOptionsSection(component: ServerComponent) {
             label = customLiveTuningUrlLabel,
             hint = customLiveTuningUrlHint,
         )
-        FormSliderField(
-            value = settings.administration.slots,
-            onValueChange = { newValue ->
-                component.updateServerAdministrationSettings {
-                    it.copy(slots = newValue)
-                }
-            },
-            label = slotsLabel,
-            valueRange = 1..250,
-            error = !settings.administration.validateSlots(),
-            hint = slotsHint,
-            allowOutsideRange = true,
-            showManualInput = true,
-        )
-        FormSelectField(
-            value = settings.administration.culture,
-            onValueChange = { newValue ->
-                component.updateServerAdministrationSettings {
-                    it.copy(culture = newValue)
-                }
-            },
-            options = settings.administration.locales,
-            optionLabel = { localeOption ->
-                localeOption ?: ""
-            },
-            label = serverLocaleLabel,
-            hint = serverLocaleHint,
-        )
+        Validated(Administration::slots) { error ->
+            FormSliderField(
+                value = settings.administration.slots,
+                onValueChange = { newValue ->
+                    component.updateServerAdministrationSettings {
+                        it.copy(slots = newValue)
+                    }
+                },
+                label = slotsLabel,
+                valueRange = 1..250,
+                error = error,
+                hint = slotsHint,
+                allowOutsideRange = true,
+                showManualInput = true,
+            )
+        }
+        Validated(Administration::culture) { error ->
+            FormSelectField(
+                value = settings.administration.culture,
+                onValueChange = { newValue ->
+                    component.updateServerAdministrationSettings {
+                        it.copy(culture = newValue)
+                    }
+                },
+                options = cultures.toList(),
+                optionLabel = { localeOption ->
+                    localeOption ?: ""
+                },
+                label = serverLocaleLabel,
+                hint = serverLocaleHint,
+                error = error,
+            )
+        }
         FormCheckboxField(
             settings.options.noBattlEye,
             onCheckedChange = { newValue ->
@@ -227,16 +233,18 @@ fun ServerOptionsSection(component: ServerComponent) {
             label = useEventColorsLabel,
             hint = useEventColorsHint,
         )
-        FormNullableTextField(
-            value = settings.administration.activeEvent,
-            onValueChange = { newValue ->
-                component.updateServerAdministrationSettings {
-                    it.copy(activeEvent = newValue?.trim())
-                }
-            },
-            label = activeEventLabel,
-            hint = activeEventHint,
-            error = !settings.administration.validateActiveEvent(),
-        )
+        Validated(Administration::activeEvent) { error ->
+            FormNullableTextField(
+                value = settings.administration.activeEvent,
+                onValueChange = { newValue ->
+                    component.updateServerAdministrationSettings {
+                        it.copy(activeEvent = newValue?.trim())
+                    }
+                },
+                label = activeEventLabel,
+                hint = activeEventHint,
+                error = error,
+            )
+        }
     }
 }

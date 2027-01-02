@@ -13,7 +13,6 @@ import eu.wynq.arkascendedservermanager.appapi.server.ServerOptionAccess
 import eu.wynq.arkascendedservermanager.appapi.server.Settings
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import kotlin.uuid.ExperimentalUuidApi
@@ -67,10 +66,6 @@ class ServerConfigUiSchemaTest {
         val updated = ServerOptionAccess.writeValue(server, field.file, field.section, field.field, mutated)
         val readBack = ServerOptionAccess.readValue(updated, field.file, field.section, field.field)
         assertEquals(mutated, readBack, "round-trip failed for ${field.id}")
-        assertTrue(
-            ServerOptionAccess.validateOption(server, field.file, field.section, field.validator),
-            "${field.validator} rejects the default of ${field.id}",
-        )
     }
 
     private val fields
@@ -83,26 +78,12 @@ class ServerConfigUiSchemaTest {
         assertEquals("20", byField.getValue("maxNumOfSaveBackups").defaultValue)
         val banList = byField.getValue("banListUrl")
         assertEquals("https://cdn2.arkdedicated.com/asa/BanList.txt", banList.defaultValue)
-        assertEquals("validateBanListUrl", banList.validator)
 
         fields.forEach { field ->
             assertFalse(field.id.endsWith(":dup_drop"), field.id)
             val default = field.defaultValue.orEmpty()
             assertFalse(default.matches(Regex("-?[0-9.]+[fF]")) || default.endsWith("()"), "${field.id}: $default")
         }
-    }
-
-    @Test
-    fun `unknown validator names fail loudly and invalid values are rejected`() {
-        val server = sampleServer()
-        assertFailsWith<IllegalStateException> {
-            ServerOptionAccess.validateOption(server, "GameUserSettings.ini", "ServerSettings", "validateTypo")
-        }
-        val invalid =
-            ServerOptionAccess.writeValue(server, "GameUserSettings.ini", "ServerSettings", "banListUrl", "nope")
-        assertFalse(
-            ServerOptionAccess.validateOption(invalid, "GameUserSettings.ini", "ServerSettings", "validateBanListUrl"),
-        )
     }
 
     private fun mutatedValueFor(

@@ -73,7 +73,6 @@ data class OptionUiFieldDto(
     val enabledWhenNotNull: Boolean = false,
     val invertEnabled: Boolean = false,
     val invertValue: Boolean = false,
-    val validator: String? = null,
     val unsure: Boolean = false,
     val stats: List<StatUiFieldDto> = emptyList(),
 )

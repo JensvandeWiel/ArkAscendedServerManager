@@ -605,8 +605,6 @@ class ScreenshotTest {
 
         override fun getCurrentOverseerVersion(server: Server): Version? = null
 
-        override fun createStartupScript(server: Server) = Result.success(Unit)
-
         override fun isApiInstalled(server: Server) = false
 
         override fun isOverseerInstalled(server: Server) = false

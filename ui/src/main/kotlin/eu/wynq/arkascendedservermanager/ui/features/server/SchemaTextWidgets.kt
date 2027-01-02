@@ -20,6 +20,7 @@ internal fun renderText(
     server: Server,
     field: OptionUiFieldDto,
     enabled: Boolean,
+    error: Boolean,
 ) {
     FormTextField(
         value = ServerOptionAccess.readString(server, field.file, field.section, field.field),
@@ -27,7 +28,7 @@ internal fun renderText(
         label = field.label,
         hint = field.hint,
         enabled = enabled,
-        error = isFieldInvalid(server, field),
+        error = error,
     )
 }
 
@@ -37,6 +38,7 @@ internal fun renderOptionalText(
     server: Server,
     field: OptionUiFieldDto,
     enabled: Boolean,
+    error: Boolean,
 ) {
     val modelDefault = ServerOptionAccess.defaultOptionValue(field.file, field.section, field.field)
     val defaultVal = optionalTextDefault(field, modelDefault)
@@ -47,7 +49,7 @@ internal fun renderOptionalText(
         label = field.label,
         hint = field.hint,
         enabled = enabled,
-        error = isFieldInvalid(server, field),
+        error = error,
     )
 }
 
@@ -57,6 +59,7 @@ internal fun renderNullableText(
     server: Server,
     field: OptionUiFieldDto,
     enabled: Boolean,
+    error: Boolean,
 ) {
     FormNullableTextField(
         value = ServerOptionAccess.readNullableString(server, field.file, field.section, field.field),
@@ -64,7 +67,7 @@ internal fun renderNullableText(
         label = field.label,
         hint = field.hint,
         enabled = enabled,
-        error = isFieldInvalid(server, field),
+        error = error,
     )
 }
 
@@ -74,6 +77,7 @@ internal fun renderTextarea(
     server: Server,
     field: OptionUiFieldDto,
     enabled: Boolean,
+    error: Boolean,
 ) {
     FormTextarea(
         value = ServerOptionAccess.readString(server, field.file, field.section, field.field),
@@ -81,7 +85,7 @@ internal fun renderTextarea(
         label = field.label,
         hint = field.hint,
         enabled = enabled,
-        error = isFieldInvalid(server, field),
+        error = error,
     )
 }
 
@@ -91,6 +95,7 @@ internal fun renderStringList(
     server: Server,
     field: OptionUiFieldDto,
     enabled: Boolean,
+    error: Boolean,
 ) {
     val raw = ServerOptionAccess.readValue(server, field.file, field.section, field.field)
     val current = (raw as? List<*>)?.filterIsInstance<String>().orEmpty()

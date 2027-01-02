@@ -24,12 +24,15 @@ import com.rotaros.rui.components.Button
 import com.rotaros.rui.components.ButtonVariant
 import com.rotaros.rui.components.Tone
 import com.rotaros.rui.theme.ControlSize
+import eu.wynq.arkascendedservermanager.appapi.ini.ServerSettings
 import eu.wynq.arkascendedservermanager.appapi.model.Server
+import eu.wynq.arkascendedservermanager.appapi.server.Administration
 import eu.wynq.arkascendedservermanager.appapi.server.portClashes
 import eu.wynq.arkascendedservermanager.appapi.server.withFreePorts
 import eu.wynq.arkascendedservermanager.ui.components.CheckboxSectionHeader
 import eu.wynq.arkascendedservermanager.ui.components.FormTextField
 import eu.wynq.arkascendedservermanager.ui.components.SectionHeader
+import eu.wynq.arkascendedservermanager.ui.components.Validated
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerComponent
 import org.jetbrains.compose.resources.stringResource
 
@@ -50,35 +53,38 @@ fun PortsSection(component: ServerComponent) {
     model.server?.run {
         SectionHeader(portsGroupLabel)
         PortClashAlert(component, this)
-        FormTextField(
-            value = settings.administration.serverPort.toString(),
-            onValueChange = { newValue ->
-                val port = newValue.toIntOrNull()
-                if (port != null) {
-                    component.updateServerAdministrationSettings {
-                        it.copy(serverPort = port)
+        Validated(Administration::serverPort) { error ->
+            FormTextField(
+                value = settings.administration.serverPort.toString(),
+                onValueChange = { newValue ->
+                    val port = newValue.toIntOrNull()
+                    if (port != null) {
+                        component.updateServerAdministrationSettings {
+                            it.copy(serverPort = port)
+                        }
                     }
-                }
-            },
-            label = serverPortLabel,
-            hint = stringResource(Res.string.server_details_game_port_hint, settings.administration.peerPort),
-            error =
-                !settings.administration.validateServerPort() || !settings.administration.validatePeerPort(),
-        )
-        FormTextField(
-            value = settings.administration.queryPort.toString(),
-            onValueChange = { newValue ->
-                val port = newValue.toIntOrNull()
-                if (port != null) {
-                    component.updateServerAdministrationSettings {
-                        it.copy(queryPort = port)
+                },
+                label = serverPortLabel,
+                hint = stringResource(Res.string.server_details_game_port_hint, settings.administration.peerPort),
+                error = error,
+            )
+        }
+        Validated(Administration::queryPort) { error ->
+            FormTextField(
+                value = settings.administration.queryPort.toString(),
+                onValueChange = { newValue ->
+                    val port = newValue.toIntOrNull()
+                    if (port != null) {
+                        component.updateServerAdministrationSettings {
+                            it.copy(queryPort = port)
+                        }
                     }
-                }
-            },
-            label = queryPortLabel,
-            hint = queryPortHint,
-            error = !settings.administration.validateQueryPort(),
-        )
+                },
+                label = queryPortLabel,
+                hint = queryPortHint,
+                error = error,
+            )
+        }
         CheckboxSectionHeader(
             checked = settings.administration.rconEnabled,
             onCheckedChange = { enabled ->
@@ -89,41 +95,40 @@ fun PortsSection(component: ServerComponent) {
             label = rconLabel,
             hint = rconHint,
         )
-        FormTextField(
-            value = settings.administration.rconPort.toString(),
-            onValueChange = { newValue ->
-                val port = newValue.toIntOrNull()
-                if (port != null) {
-                    component.updateServerAdministrationSettings {
-                        it.copy(rconPort = port)
+        Validated(Administration::rconPort) { error ->
+            FormTextField(
+                value = settings.administration.rconPort.toString(),
+                onValueChange = { newValue ->
+                    val port = newValue.toIntOrNull()
+                    if (port != null) {
+                        component.updateServerAdministrationSettings {
+                            it.copy(rconPort = port)
+                        }
                     }
-                }
-            },
-            label = rconPortLabel,
-            hint = rconPortHint,
-            error =
-                if (settings.administration.rconEnabled) {
-                    !settings.administration.validateRconPort()
-                } else {
-                    false
                 },
-            enabled = settings.administration.rconEnabled,
-        )
-        FormTextField(
-            value = gameUserSettings.serverSettings.rconServerGameLogBuffer.toString(),
-            onValueChange = { newValue: String ->
-                val buffer = newValue.toIntOrNull()
-                if (buffer != null) {
-                    component.updateServerGameUserSettings {
-                        it.copy(serverSettings = it.serverSettings.copy(rconServerGameLogBuffer = buffer))
+                label = rconPortLabel,
+                hint = rconPortHint,
+                error = error && settings.administration.rconEnabled,
+                enabled = settings.administration.rconEnabled,
+            )
+        }
+        Validated(ServerSettings::rconServerGameLogBuffer) { error ->
+            FormTextField(
+                value = gameUserSettings.serverSettings.rconServerGameLogBuffer.toString(),
+                onValueChange = { newValue: String ->
+                    val buffer = newValue.toIntOrNull()
+                    if (buffer != null) {
+                        component.updateServerGameUserSettings {
+                            it.copy(serverSettings = it.serverSettings.copy(rconServerGameLogBuffer = buffer))
+                        }
                     }
-                }
-            },
-            label = rconServerGameLogBufferLabel,
-            hint = rconServerGameLogBufferHint,
-            error = !gameUserSettings.serverSettings.validateRconServerGameLogBuffer(),
-            enabled = settings.administration.rconEnabled,
-        )
+                },
+                label = rconServerGameLogBufferLabel,
+                hint = rconServerGameLogBufferHint,
+                error = error,
+                enabled = settings.administration.rconEnabled,
+            )
+        }
     }
 }
 

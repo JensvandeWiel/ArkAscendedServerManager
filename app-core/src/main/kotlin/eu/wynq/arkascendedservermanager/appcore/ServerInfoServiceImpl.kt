@@ -39,8 +39,6 @@ class ServerInfoServiceImpl : ServerInfoService {
     override fun getCurrentOverseerVersion(server: Server): io.github.z4kn4fein.semver.Version? =
         AsaApiInstallManager.getOverseerVersion(server)
 
-    override fun createStartupScript(server: Server): Result<Unit> = InstallManager.createStartupScript(server)
-
     override fun isApiInstalled(server: Server): Boolean = AsaApiInstallManager.isInstalled(server)
 
     override fun isOverseerInstalled(server: Server): Boolean = AsaApiInstallManager.isOverseerInstalled(server)

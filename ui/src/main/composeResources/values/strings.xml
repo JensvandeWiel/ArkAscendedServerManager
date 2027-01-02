@@ -1,4 +1,5 @@
 <resources>
     <string name="server_details_active_event_label">Active Event</string>
     <string name="server_details_active_event_hint">The active event used by the server. Leave blank to disable it.</string>
+    <string name="setting_unusual_value">Outside the documented range</string>
 </resources>

@@ -15,6 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import arkascendedservermanager.ui.generated.resources.Res
+import arkascendedservermanager.ui.generated.resources.setting_unusual_value
 import arkascendedservermanager.ui.generated.resources.shared_mark
 import arkascendedservermanager.ui.generated.resources.shared_mark_overridden
 import arkascendedservermanager.ui.generated.resources.shared_mark_use
@@ -50,6 +51,9 @@ fun SettingRow(
             Column(Modifier.weight(1f)) {
                 Text(label, variant = TextVariant.Small)
                 hint?.let { Hint(it) }
+                if (LocalSettingWarning.current) {
+                    Badge(stringResource(Res.string.setting_unusual_value), tone = Tone.Warning)
+                }
                 LocalClusterMarks.current[label]?.let { ClusterMarkLine(it) }
                 LocalSettingReset.current?.let {
                     Button(it.label, it.reset, variant = ButtonVariant.Ghost, size = ControlSize.Xs)

@@ -7,7 +7,6 @@ import arkascendedservermanager.ui.generated.resources.console_failed
 import arkascendedservermanager.ui.generated.resources.console_partly_failed
 import arkascendedservermanager.ui.generated.resources.console_sent
 import arkascendedservermanager.ui.generated.resources.console_sent_all
-import arkascendedservermanager.ui.generated.resources.server_save_startup_script_failed
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.value.MutableValue
 import com.arkivanov.decompose.value.Value
@@ -223,7 +222,7 @@ class ServerComponent(
         _model.update { it.copy(deleteDialogOpen = false) }
     }
 
-    private val sharedOperations by lazy { SharedOperations(clustersService, serversService, serverInfoService) }
+    private val sharedOperations by lazy { SharedOperations(clustersService, serversService) }
 
     fun clusterShared(): SharedSettings? =
         _model.value.server
@@ -399,23 +398,13 @@ class ServerComponent(
 
     fun saveServer() {
         _model.value.server?.let { currentServer ->
-            val saveResult = serversService.updateServer(currentServer)
-            if (saveResult.isFailure) return
+            if (serversService.updateServer(currentServer).isFailure) return
 
             if (currentServer.cluster != _model.value.initialServer?.cluster) {
                 logger.info {
                     "Server ${currentServer.profileName} (${currentServer.id}) cluster changed, refreshing cluster list"
                 }
                 clustersService.loadClusters()
-            }
-
-            // Stay dirty when the script cannot be written, so Save can be retried.
-            serverInfoService.createStartupScript(currentServer).onFailure { throwable ->
-                logger.error(throwable) {
-                    "Failed to create startup script for ${currentServer.profileName} (${currentServer.id})"
-                }
-                showStartupScriptError(currentServer.profileName, throwable.message.orEmpty())
-                return
             }
 
             _model.update { state -> state.copy(initialServer = currentServer, drafts = emptyMap()) }
@@ -447,18 +436,6 @@ class ServerComponent(
             }
         withContext(Dispatchers.Main) {
             ToastBannerManager.show(type = type, text = text)
-        }
-    }
-
-    private fun showStartupScriptError(
-        profileName: String,
-        reason: String,
-    ) {
-        appScope.launch {
-            val text = getString(Res.string.server_save_startup_script_failed, profileName, reason)
-            withContext(Dispatchers.Main) {
-                ToastBannerManager.show(type = ToastBannerType.ERROR, text = text, timeoutMillis = null)
-            }
         }
     }
 

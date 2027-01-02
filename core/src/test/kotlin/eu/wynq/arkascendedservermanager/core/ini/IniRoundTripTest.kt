@@ -108,13 +108,6 @@ class IniRoundTripTest {
     }
 
     @Test
-    fun `ActiveMods validation accepts ids and rejects spaces`() {
-        assertTrue(ServerSettings(activeMods = emptyList()).validateActiveMods())
-        assertTrue(ServerSettings(activeMods = listOf(111, 222)).validateActiveMods())
-        assertFalse(ServerSettings(activeMods = listOf(-1)).validateActiveMods())
-    }
-
-    @Test
     fun `ASA defaults are applied to new profiles`() {
         assertEquals(15, ServerSettings().tribeNameChangeCooldown)
         assertTrue(ServerSettings().allowCaveBuildingPvP)
@@ -172,33 +165,6 @@ class IniRoundTripTest {
         val parsed = IniSerializer.deserialize<Game>(IniSerializer.serialize(Game(shooterGameMode = mode)))
 
         assertEquals(mode, parsed.shooterGameMode)
-    }
-
-    @Test
-    fun `existing validation rules reject bad values`() {
-        assertFalse(Administration(serverPort = 0).validate())
-        assertFalse(Administration(serverPort = 65535).validate()) // peer port overflows
-        assertFalse(Administration(adminPassword = "").validate())
-        assertFalse(Administration(slots = 0).validate())
-        assertFalse(Administration(mods = listOf("abc")).validate())
-        assertFalse(Administration(culture = "xx").validate())
-        assertFalse(Administration(activeEvent = "Two Words").validate())
-        assertTrue(Administration().validate())
-
-        assertFalse(ServerSettings(autoSavePeriodMinutes = -1).validate())
-        assertFalse(ServerSettings(kickIdlePlayersPeriod = -1).validate())
-        assertFalse(ServerSettings(maxTributeDinos = 10).validate())
-        assertFalse(ServerSettings(maxTributeItems = 10).validate())
-        assertFalse(ServerSettings(banListUrl = "not-a-url").validate())
-        assertFalse(ServerSettings(badWordListUrl = "not-a-url").validateBadWordListUrl())
-        assertFalse(ServerSettings(badWordWhiteListUrl = "not-a-url").validateBadWordWhiteListUrl())
-        assertFalse(ServerSettings(adminListUrl = "not-a-url").validateAdminListUrl())
-        assertFalse(ServerSettings(cosmeticWhitelistOverride = "not-a-url").validateCosmeticWhitelistOverride())
-        assertFalse(ServerSettings(updateAllowedCheatersInterval = -1.0f).validateUpdateAllowedCheatersInterval())
-        assertFalse(ServerSettings(structureResistanceMultiplier = -1.0f).validate())
-        assertFalse(ServerSettings(theMaxStructuresInRange = -1).validate())
-        assertFalse(ShooterGameMode(limitTurretsNum = -1).validate())
-        assertTrue(ServerSettings().validate())
     }
 
     @Test

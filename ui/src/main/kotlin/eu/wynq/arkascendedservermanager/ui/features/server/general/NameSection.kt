@@ -6,8 +6,10 @@ import arkascendedservermanager.ui.generated.resources.server_details_group_iden
 import arkascendedservermanager.ui.generated.resources.server_details_server_name_hint
 import arkascendedservermanager.ui.generated.resources.server_details_server_name_label
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
+import eu.wynq.arkascendedservermanager.appapi.ini.SessionSettings
 import eu.wynq.arkascendedservermanager.ui.components.FormTextField
 import eu.wynq.arkascendedservermanager.ui.components.SectionHeader
+import eu.wynq.arkascendedservermanager.ui.components.Validated
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerComponent
 import org.jetbrains.compose.resources.stringResource
 
@@ -19,16 +21,18 @@ fun NameSection(component: ServerComponent) {
 
     model.server?.run {
         SectionHeader(stringResource(Res.string.server_details_group_identity))
-        FormTextField(
-            value = gameUserSettings.sessionSettings.sessionName,
-            onValueChange = { newValue ->
-                component.updateServerGameUserSettings {
-                    it.copy(sessionSettings = it.sessionSettings.copy(sessionName = newValue))
-                }
-            },
-            label = serverNameLabel,
-            hint = serverNameHint,
-            error = !gameUserSettings.sessionSettings.validateSessionName(),
-        )
+        Validated(SessionSettings::sessionName) { error ->
+            FormTextField(
+                value = gameUserSettings.sessionSettings.sessionName,
+                onValueChange = { newValue ->
+                    component.updateServerGameUserSettings {
+                        it.copy(sessionSettings = it.sessionSettings.copy(sessionName = newValue))
+                    }
+                },
+                label = serverNameLabel,
+                hint = serverNameHint,
+                error = error,
+            )
+        }
     }
 }

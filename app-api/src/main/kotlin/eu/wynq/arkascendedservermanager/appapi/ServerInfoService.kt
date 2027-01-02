@@ -21,8 +21,6 @@ interface ServerInfoService {
 
     fun getCurrentOverseerVersion(server: Server): Version?
 
-    fun createStartupScript(server: Server): Result<Unit>
-
     fun isApiInstalled(server: Server): Boolean
 
     fun isOverseerInstalled(server: Server): Boolean

@@ -12,7 +12,6 @@ import annotations.WithIgnored
 import eu.wynq.arkascendedservermanager.appapi.server.DefaultInt
 import eu.wynq.arkascendedservermanager.appapi.server.DefaultString
 import eu.wynq.arkascendedservermanager.appapi.support.Unsure
-import eu.wynq.arkascendedservermanager.appapi.support.isValidUrl
 import kotlinx.serialization.Serializable
 
 @IniSection("SessionSettings")
@@ -24,13 +23,7 @@ data class SessionSettings(
     @Unsure
     @OmitIfNull
     val multiHome: String? = null,
-) {
-    fun validate() = validateSessionName() && validateMultiHome()
-
-    fun validateSessionName() = sessionName.isNotBlank()
-
-    fun validateMultiHome() = multiHome == null || multiHome.isNotBlank()
-}
+)
 
 @IniSection("MessageOfTheDay")
 @Serializable
@@ -39,9 +32,7 @@ data class MessageOfTheDay(
     val duration: Int = 20,
     @IniProperty("Message")
     val message: String = "",
-) {
-    fun validate() = duration >= 0 // Message is optional
-}
+)
 
 @IniSection("ServerSettings")
 @Serializable
@@ -341,114 +332,7 @@ data class ServerSettings(
     @IniProperty("TamedDinoResistanceMultiplier")
     @Unsure
     val tamedDinoResistanceMultiplier: Float = 1.0f,
-) {
-    fun validateAutoSavePeriodMinutes() = autoSavePeriodMinutes >= 0
-
-    fun validateActiveMods() = activeMods.all { it > 0 }
-
-    fun validateActiveMapMod() = activeMapMod == null || activeMapMod > 0
-
-    fun validateDifficultyOffset() = difficultyOffset >= 0.0f
-
-    fun validateStructureMultipliers() =
-        structureResistanceMultiplier >= 0 &&
-            structurePreventResourceRadiusMultiplier >= 0 &&
-            perPlatformMaxStructuresMultiplier >= 0 &&
-            platformSaddleBuildAreaBoundsMultiplier >= 0
-
-    fun validateStructureLimits() = theMaxStructuresInRange >= 0 && maxPlatformSaddleStructureLimit >= 0
-
-    fun validateStructurePickup() = structurePickupTimeAfterPlacement >= 0 && structurePickupHoldDuration >= 0
-
-    fun validateStructureDecay() = pvEStructureDecayPeriodMultiplier >= 0 && autoDestroyOldStructuresMultiplier >= 0
-
-    fun validateItemStack() = itemStackSizeMultiplier >= 0
-
-    fun validateDinoFoodDrain() = dinoCharacterFoodDrainMultiplier >= 0
-
-    fun validateSoftTameLimits() =
-        maxTamedDinosSoftTameLimit >= 0 && maxTamedDinosSoftTameLimitCountdownForDeletionDuration >= 0
-
-    fun validatePreventOfflinePvPInterval() = preventOfflinePvPInterval >= 0
-
-    fun validatePveDinoDecayPeriodMultiplier() = pveDinoDecayPeriodMultiplier >= 0
-
-    fun validateOverrideOfficialDifficulty() = overrideOfficialDifficulty >= 0
-
-    fun validateOxygenSwimSpeed() = oxygenSwimSpeedStatMultiplier >= 0
-
-    fun validateImplantSuicideCd() = implantSuicideCd >= 0
-
-    fun validateKickIdlePlayersPeriod() = kickIdlePlayersPeriod >= 0
-
-    fun validateMinimumDinoReuploadInterval() = minimumDinoReuploadInterval == null || minimumDinoReuploadInterval >= 0
-
-    fun validateTributeExpirations() =
-        listOf(
-            tributeCharacterExpirationSeconds,
-            tributeDinoExpirationSeconds,
-            tributeItemExpirationSeconds,
-        ).all { it == null || it >= 0 }
-
-    fun validateRconServerGameLogBuffer() = rconServerGameLogBuffer >= 0
-
-    fun validateMaxTributeDinos() = maxTributeDinos >= 20 && maxTributeDinos <= 100
-
-    fun validateMaxTributeItems() = maxTributeItems >= 50 && maxTributeItems <= 100
-
-    fun validateBanListUrl() = banListUrl == null || (banListUrl.isNotBlank() && banListUrl.isValidUrl())
-
-    fun validateBadWordListUrl() =
-        badWordListUrl == null || (badWordListUrl.isNotBlank() && badWordListUrl.isValidUrl())
-
-    fun validateBadWordWhiteListUrl() =
-        badWordWhiteListUrl == null || (badWordWhiteListUrl.isNotBlank() && badWordWhiteListUrl.isValidUrl())
-
-    fun validateAdminListUrl() = adminListUrl == null || (adminListUrl.isNotBlank() && adminListUrl.isValidUrl())
-
-    fun validateCosmeticWhitelistOverride() =
-        cosmeticWhitelistOverride == null ||
-            (cosmeticWhitelistOverride.isNotBlank() && cosmeticWhitelistOverride.isValidUrl())
-
-    fun validateUpdateAllowedCheatersInterval() = updateAllowedCheatersInterval >= 0
-
-    fun validateCustomDynamicConfigUrl() =
-        customDynamicConfigUrl == null || (customDynamicConfigUrl.isNotBlank() && customDynamicConfigUrl.isValidUrl())
-
-    fun validateTribeNameChangeCooldown() = tribeNameChangeCooldown >= 0
-
-    fun validate() =
-        validateAutoSavePeriodMinutes() &&
-            validateActiveMods() &&
-            validateActiveMapMod() &&
-            validateDifficultyOffset() &&
-            validateStructureMultipliers() &&
-            validateStructureLimits() &&
-            validateStructurePickup() &&
-            validateStructureDecay() &&
-            validateItemStack() &&
-            validateDinoFoodDrain() &&
-            validateSoftTameLimits() &&
-            validatePreventOfflinePvPInterval() &&
-            validatePveDinoDecayPeriodMultiplier() &&
-            validateOverrideOfficialDifficulty() &&
-            validateOxygenSwimSpeed() &&
-            validateImplantSuicideCd() &&
-            validateKickIdlePlayersPeriod() &&
-            validateRconServerGameLogBuffer() &&
-            validateMaxTributeDinos() &&
-            validateMaxTributeItems() &&
-            validateBanListUrl() &&
-            validateBadWordListUrl() &&
-            validateBadWordWhiteListUrl() &&
-            validateAdminListUrl() &&
-            validateCosmeticWhitelistOverride() &&
-            validateUpdateAllowedCheatersInterval() &&
-            validateCustomDynamicConfigUrl() &&
-            validateTribeNameChangeCooldown() &&
-            validateMinimumDinoReuploadInterval() &&
-            validateTributeExpirations()
-}
+)
 
 @IniSerializable
 @Serializable
@@ -467,8 +351,6 @@ data class GameUserSettings(
                 sessionSettings = SessionSettings("$name Server hosted by JensvandeWiel/ArkAscendedServerManager"),
             )
     }
-
-    fun validate() = sessionSettings.validate() && messageOfTheDay.validate() && serverSettings.validate()
 
     /**
      * Older profiles stored mods on the launch line. Move them to [ServerSettings.activeMods]

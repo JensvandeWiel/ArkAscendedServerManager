@@ -1,7 +1,6 @@
 package eu.wynq.arkascendedservermanager.ui.features.server
 
 import eu.wynq.arkascendedservermanager.appapi.OptionWidgetDto
-import eu.wynq.arkascendedservermanager.appapi.server.Administration
 import eu.wynq.arkascendedservermanager.appcore.ResourceServerConfigUiService
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -27,7 +26,6 @@ class SchemaWidgetValuesTest {
         assertEquals(35.0f, nextCheckboxHeaderValue(header, null, true))
         assertNull(nextCheckboxHeaderValue(header, 35.0f, false))
         assertEquals(35.0f, floatSliderValue(slider, null, 0.0f))
-        assertTrue(Administration(gbUsageToForceRestart = 35.0f).validateGbUsageToForceRestart())
     }
 
     @Test
