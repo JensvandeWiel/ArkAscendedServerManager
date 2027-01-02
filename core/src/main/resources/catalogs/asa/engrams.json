@@ -1,7 +1,7 @@
 {
   "source": "https://ark.wiki.gg/wiki/Engram_class_names",
-  "generatedAt": "2026-10-24",
-  "count": 746,
+  "generatedAt": "2027-01-02",
+  "count": 747,
   "entries": [
     {
       "name": "Absorbent Substrate",
@@ -1990,6 +1990,17 @@
       "asa": "yes",
       "aliases": [
         "Embryo Incubator"
+      ]
+    },
+    {
+      "name": "Enigmasaur Saddle",
+      "className": "EngramEntry_Saddle_Chameleon_C",
+      "category": "Engrams",
+      "nameTag": null,
+      "mod": "ArkPrime",
+      "asa": "yes",
+      "aliases": [
+        "Enigmasaur Saddle"
       ]
     },
     {

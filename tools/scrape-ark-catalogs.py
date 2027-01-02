@@ -98,6 +98,11 @@ def class_from_blueprint(blueprint: str) -> str:
     return f"{match.group(1)}_C" if match else ""
 
 
+def blueprint_path(blueprint: str) -> str | None:
+    match = re.search(r"/Game/[A-Za-z0-9_./+-]+", blueprint)
+    return match.group(0) if match else None
+
+
 def mod_from_blueprint(blueprint: str) -> str:
     match = re.search(r"/Game/Mods/([^/]+)/", blueprint)
     return match.group(1) if match else "ArkPrime"
@@ -137,6 +142,7 @@ def parse_creatures() -> list[dict[str, Any]]:
             "category": category or None,
             "nameTag": name_tag or None,
             "mod": mod_from_blueprint(blueprint),
+            "blueprint": blueprint_path(blueprint),
             "asa": "yes",
             "aliases": sorted({name, name_tag} - {"", None}),
         }
@@ -191,6 +197,7 @@ def parse_items() -> list[dict[str, Any]]:
                 "category": category,
                 "nameTag": None,
                 "mod": mod_from_blueprint(blueprint),
+                "blueprint": blueprint_path(blueprint),
                 # The item-ID page is not ASA-specific.  Keep the entry but let
                 # the UI show it as unverified in ASA.
                 "asa": "unknown",
@@ -258,6 +265,8 @@ def merge(
             "asa": entry.get("asa", "unknown"),
             "aliases": sorted(aliases),
         }
+        if entry.get("blueprint"):
+            merged[class_name]["blueprint"] = entry["blueprint"]
 
     return sorted(
         merged.values(), key=lambda item: (item["name"].lower(), item["className"].lower())

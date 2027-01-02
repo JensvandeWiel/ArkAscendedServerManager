@@ -42,6 +42,7 @@ fun ClassNameCell(
     modifier: Modifier = Modifier,
     entryValue: (CatalogEntry) -> String = { it.className },
     title: String = stringResource(Res.string.server_details_tables_catalog_title),
+    placeholder: String = stringResource(Res.string.server_details_tables_class_required),
 ) {
     var dialogOpen by remember { mutableStateOf(false) }
 
@@ -64,7 +65,7 @@ fun ClassNameCell(
             label = title,
             modifier = Modifier.weight(1f),
             hideLabel = true,
-            placeholder = stringResource(Res.string.server_details_tables_class_required),
+            placeholder = placeholder,
             size = ControlSize.Sm,
         )
         IconButton(

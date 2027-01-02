@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import arkascendedservermanager.ui.generated.resources.Res
 import arkascendedservermanager.ui.generated.resources.server_details_find_settings
 import arkascendedservermanager.ui.generated.resources.server_section_config_files
+import arkascendedservermanager.ui.generated.resources.server_section_console
 import arkascendedservermanager.ui.generated.resources.server_section_overview
 import arkascendedservermanager.ui.generated.resources.server_section_settings
 import arkascendedservermanager.ui.generated.resources.server_section_tables
@@ -54,6 +55,7 @@ enum class ServerSection(
     SETTINGS(Res.string.server_section_settings),
     TABLES(Res.string.server_section_tables),
     CONFIG_FILES(Res.string.server_section_config_files),
+    CONSOLE(Res.string.server_section_console),
 }
 
 val ServerDetailsTab.section: ServerSection
@@ -62,6 +64,7 @@ val ServerDetailsTab.section: ServerSection
             ServerDetailsTab.INFO -> ServerSection.OVERVIEW
             ServerDetailsTab.TABLES -> ServerSection.TABLES
             ServerDetailsTab.CONFIG_EDITOR -> ServerSection.CONFIG_FILES
+            ServerDetailsTab.CONSOLE -> ServerSection.CONSOLE
             else -> ServerSection.SETTINGS
         }
 

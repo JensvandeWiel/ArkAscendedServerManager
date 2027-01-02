@@ -35,21 +35,29 @@ import eu.wynq.arkascendedservermanager.appapi.InstallCoordinator
 import eu.wynq.arkascendedservermanager.appapi.LogTailPort
 import eu.wynq.arkascendedservermanager.appapi.MetricsCoordinator
 import eu.wynq.arkascendedservermanager.appapi.PowerCoordinator
+import eu.wynq.arkascendedservermanager.appapi.PowerState
 import eu.wynq.arkascendedservermanager.appapi.ServerActionPolicy
 import eu.wynq.arkascendedservermanager.appapi.ServerConfigUiService
 import eu.wynq.arkascendedservermanager.appapi.ServerInfoService
 import eu.wynq.arkascendedservermanager.appapi.ServersService
 import eu.wynq.arkascendedservermanager.appapi.SettingsApi
+import eu.wynq.arkascendedservermanager.appapi.rcon.ChatLog
+import eu.wynq.arkascendedservermanager.appapi.rcon.PlayerDirectory
+import eu.wynq.arkascendedservermanager.appapi.rcon.RconService
 import eu.wynq.arkascendedservermanager.appcore.AppBootstrap
+import eu.wynq.arkascendedservermanager.appcore.ChatLogImpl
 import eu.wynq.arkascendedservermanager.appcore.ClustersServiceImpl
 import eu.wynq.arkascendedservermanager.appcore.DomainEventBus
 import eu.wynq.arkascendedservermanager.appcore.ExposedClusterRepositoryPort
+import eu.wynq.arkascendedservermanager.appcore.ExposedPlayerRepositoryPort
 import eu.wynq.arkascendedservermanager.appcore.ExposedServerRepositoryPort
 import eu.wynq.arkascendedservermanager.appcore.ExposedSettingsRepositoryPort
 import eu.wynq.arkascendedservermanager.appcore.FileLogTailPort
 import eu.wynq.arkascendedservermanager.appcore.InstallCoordinatorImpl
 import eu.wynq.arkascendedservermanager.appcore.MetricsCoordinatorImpl
+import eu.wynq.arkascendedservermanager.appcore.PlayerDirectoryImpl
 import eu.wynq.arkascendedservermanager.appcore.PowerCoordinatorImpl
+import eu.wynq.arkascendedservermanager.appcore.RconServiceImpl
 import eu.wynq.arkascendedservermanager.appcore.ResourceCatalogApi
 import eu.wynq.arkascendedservermanager.appcore.ResourceServerConfigUiService
 import eu.wynq.arkascendedservermanager.appcore.ServerActionPolicyImpl
@@ -83,6 +91,7 @@ import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.KoinApplication
+import org.koin.compose.koinInject
 import org.koin.dsl.koinConfiguration
 import org.koin.dsl.module
 
@@ -176,21 +185,26 @@ private fun ReadyAppContent(
             PowerCoordinatorImpl(appScope = appScope, eventBus = eventBus)
         }
     val metricsCoordinator = remember(appScope) { MetricsCoordinatorImpl(appScope) }
+    val rconService = remember { RconServiceImpl() }
     DisposableEffect(eventBus, appScope, powerCoordinator) {
         val bridgeJob = DomainEventUiBridge.bind(eventBus, appScope)
         onDispose {
             bridgeJob.cancel()
             powerCoordinator.shutdown()
             metricsCoordinator.shutdown()
+            rconService.shutdown()
             AppBootstrap.shutdown()
         }
     }
     val appModule =
         remember(appScope, eventBus, powerCoordinator) {
-            buildAppModule(appScope, eventBus, powerCoordinator, metricsCoordinator)
+            buildAppModule(appScope, eventBus, powerCoordinator, metricsCoordinator, rconService)
         }
 
     KoinApplication(configuration = koinConfiguration { modules(appModule) }) {
+        // Asked for here so that chat is recorded from the start, not from the first look at it.
+        val chatLog = koinInject<ChatLog>()
+        DisposableEffect(chatLog) { onDispose { chatLog.shutdown() } }
         LifecycleController(lifecycle, windowState)
         MainWindow(windowState = windowState, rootComponent = rootComponent, exitApplication = exitApplication)
     }
@@ -201,7 +215,24 @@ internal fun buildAppModule(
     eventBus: DomainEventBus,
     powerCoordinator: PowerCoordinator,
     metricsCoordinator: MetricsCoordinator = MetricsCoordinatorImpl(appScope),
+    rconService: RconService = RconServiceImpl(),
 ) = module {
+    single<RconService> { rconService }
+    single<PlayerDirectory> { PlayerDirectoryImpl(ExposedPlayerRepositoryPort()) }
+    single<ChatLog> {
+        val servers = get<ServersService>()
+        ChatLogImpl(
+            appScope = appScope,
+            rcon = rconService,
+            running = {
+                servers.servers.value.values.filter {
+                    it.settings.administration.rconEnabled &&
+                        powerCoordinator.getPowerState(it).value == PowerState.Running
+                }
+            },
+            directory = AppBootstrap.chatLogDirectory(),
+        )
+    }
     single { metricsCoordinator }
     single { appScope }
     single { eventBus }
@@ -212,6 +243,7 @@ internal fun buildAppModule(
             eventBus = eventBus,
             onServerDeleted = { id ->
                 powerCoordinator.removeServer(id)
+                rconService.disconnect(id)
                 metricsCoordinator.removeServer(id)
             },
         )

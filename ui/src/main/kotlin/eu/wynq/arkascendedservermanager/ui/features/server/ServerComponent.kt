@@ -3,6 +3,10 @@
 package eu.wynq.arkascendedservermanager.ui.features.server
 
 import arkascendedservermanager.ui.generated.resources.Res
+import arkascendedservermanager.ui.generated.resources.console_failed
+import arkascendedservermanager.ui.generated.resources.console_partly_failed
+import arkascendedservermanager.ui.generated.resources.console_sent
+import arkascendedservermanager.ui.generated.resources.console_sent_all
 import arkascendedservermanager.ui.generated.resources.server_save_startup_script_failed
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.value.MutableValue
@@ -10,6 +14,7 @@ import com.arkivanov.decompose.value.Value
 import com.arkivanov.decompose.value.update
 import com.arkivanov.essenty.lifecycle.doOnDestroy
 import com.rotaros.rui.terminal.LogBuffer
+import eu.wynq.arkascendedservermanager.appapi.CatalogApi
 import eu.wynq.arkascendedservermanager.appapi.ClusterSummaryDto
 import eu.wynq.arkascendedservermanager.appapi.ClustersApi
 import eu.wynq.arkascendedservermanager.appapi.HostCapacity
@@ -28,10 +33,15 @@ import eu.wynq.arkascendedservermanager.appapi.UpdateStatus
 import eu.wynq.arkascendedservermanager.appapi.ini.Game
 import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings
 import eu.wynq.arkascendedservermanager.appapi.model.Server
+import eu.wynq.arkascendedservermanager.appapi.rcon.ChatLog
+import eu.wynq.arkascendedservermanager.appapi.rcon.PlayerDirectory
+import eu.wynq.arkascendedservermanager.appapi.rcon.RconService
 import eu.wynq.arkascendedservermanager.appapi.server.Administration
 import eu.wynq.arkascendedservermanager.appapi.server.Options
 import eu.wynq.arkascendedservermanager.appapi.server.Settings
 import eu.wynq.arkascendedservermanager.appapi.support.sameMajorMinorPatch
+import eu.wynq.arkascendedservermanager.ui.features.console.CommandOutcome
+import eu.wynq.arkascendedservermanager.ui.features.console.ConsoleController
 import eu.wynq.arkascendedservermanager.ui.features.root.UnsavedChanges
 import eu.wynq.arkascendedservermanager.ui.helpers.AppBuildInfo
 import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerManager
@@ -72,6 +82,7 @@ enum class ServerDetailsTab {
     ADVANCED_AND_LAUNCH,
     CHAT_AND_HUD,
     CONFIG_EDITOR,
+    CONSOLE,
     MAP_AND_MODS,
     TRANSFERS,
 }
@@ -95,6 +106,26 @@ class ServerComponent(
     private val actionPolicy: ServerActionPolicy by inject()
     private val logTailPort: LogTailPort by inject()
     private val metricsCoordinator: MetricsCoordinator by inject()
+    private val rconService: RconService by inject()
+    private val playerDirectory: PlayerDirectory by inject()
+    private val chatLog: ChatLog by inject()
+    private val catalogApi: CatalogApi by inject()
+
+    val console by lazy {
+        ConsoleController(
+            rcon = rconService,
+            directory = playerDirectory,
+            chatLog = chatLog,
+            catalog = catalogApi,
+            scope = appScope,
+            server = { _model.value.initialServer },
+            allServers = {
+                serversService.servers.value.values
+                    .toList()
+            },
+            report = ::reportCommand,
+        )
+    }
 
     val installStatus: StateFlow<InstallProgressSnapshot> = installCoordinator.getProgress(serverId)
     private val _model = MutableValue(ServerModel())
@@ -393,6 +424,25 @@ class ServerComponent(
                 logJob = null
                 log.clear()
             }
+        }
+    }
+
+    private suspend fun reportCommand(outcome: CommandOutcome) {
+        val (type, text) =
+            when {
+                outcome.failed.isEmpty() && outcome.total == 1 ->
+                    ToastBannerType.SUCCESS to getString(Res.string.console_sent, outcome.action)
+                outcome.failed.isEmpty() ->
+                    ToastBannerType.SUCCESS to getString(Res.string.console_sent_all, outcome.action, outcome.total)
+                outcome.total == 1 ->
+                    ToastBannerType.ERROR to
+                        getString(Res.string.console_failed, outcome.action, outcome.reason.orEmpty())
+                else ->
+                    ToastBannerType.WARNING to
+                        getString(Res.string.console_partly_failed, outcome.action, outcome.failed.joinToString())
+            }
+        withContext(Dispatchers.Main) {
+            ToastBannerManager.show(type = type, text = text)
         }
     }
 
