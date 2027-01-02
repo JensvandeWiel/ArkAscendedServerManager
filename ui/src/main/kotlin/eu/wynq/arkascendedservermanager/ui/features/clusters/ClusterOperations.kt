@@ -17,11 +17,8 @@ import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.appapi.server.withFreePorts
 import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerManager
 import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerType
-import io.github.oshai.kotlinlogging.KotlinLogging
 import java.io.File
 import kotlin.uuid.ExperimentalUuidApi
-
-private val logger = KotlinLogging.logger {}
 
 /** What is done to all of a cluster at once: its checks, their fixes and the power buttons. */
 class ClusterOperations(
@@ -61,7 +58,7 @@ class ClusterOperations(
             IssueKind.TRANSFERS_BLOCKED ->
                 issue.servers.forEach { server ->
                     val ini = server.gameUserSettings
-                    save(
+                    servers.updateServer(
                         server.copy(
                             gameUserSettings = ini.copy(serverSettings = ini.serverSettings.allowingTransfers()),
                         ),
@@ -70,11 +67,11 @@ class ClusterOperations(
             IssueKind.PORT_CLASH -> separatePorts(issue.servers)
             IssueKind.SETTINGS_OVERRIDDEN -> shared.useClusterValues(cluster.id, issue.servers)
             IssueKind.FOLDER_MISSING -> cluster.directory?.let { File(it).mkdirs() }
-            IssueKind.SCRIPT_OUTDATED -> issue.servers.forEach(::writeScript)
+            IssueKind.SCRIPT_OUTDATED -> issue.servers.forEach { servers.updateServer(it) }
             IssueKind.RCON_OFF ->
                 issue.servers.forEach { server ->
                     val administration = server.settings.administration.copy(rconEnabled = true)
-                    save(server.copy(settings = server.settings.copy(administration = administration)))
+                    servers.updateServer(server.copy(settings = server.settings.copy(administration = administration)))
                 }
             IssueKind.ADMIN_PASSWORD_EMPTY, IssueKind.MODS_DIFFER, IssueKind.VERSIONS_DIFFER -> Unit
         }
@@ -92,7 +89,7 @@ class ClusterOperations(
         clashing.drop(1).forEach { server ->
             val administration = server.settings.administration.withFreePorts(taken)
             taken += administration
-            save(server.copy(settings = server.settings.copy(administration = administration)))
+            servers.updateServer(server.copy(settings = server.settings.copy(administration = administration)))
         }
     }
 
@@ -105,18 +102,7 @@ class ClusterOperations(
             servers.loadServers()
             servers.servers.value.values
                 .filter { it.cluster?.id?.toString() == cluster.id }
-                .forEach(::writeScript)
-        }
-    }
-
-    private fun save(server: Server) {
-        servers.updateServer(server).onSuccess { writeScript(server) }
-    }
-
-    private fun writeScript(server: Server) {
-        info.createStartupScript(server).onFailure {
-            logger.error(it) { "Failed to create startup script for ${server.profileName} (${server.id})" }
-            ToastBannerManager.show(ToastBannerType.ERROR, "${server.profileName}: ${it.message}")
+                .forEach { servers.updateServer(it) }
         }
     }
 

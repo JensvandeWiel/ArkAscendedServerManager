@@ -8,9 +8,11 @@ import arkascendedservermanager.ui.generated.resources.server_details_motd_durat
 import arkascendedservermanager.ui.generated.resources.server_details_motd_message_hint
 import arkascendedservermanager.ui.generated.resources.server_details_motd_message_label
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
+import eu.wynq.arkascendedservermanager.appapi.ini.MessageOfTheDay
 import eu.wynq.arkascendedservermanager.ui.components.FormSliderField
 import eu.wynq.arkascendedservermanager.ui.components.FormTextarea
 import eu.wynq.arkascendedservermanager.ui.components.SectionHeader
+import eu.wynq.arkascendedservermanager.ui.components.Validated
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerComponent
 import org.jetbrains.compose.resources.stringResource
 
@@ -34,21 +36,22 @@ fun MotdSection(component: ServerComponent) {
             },
             label = motdMessageLabel,
             hint = motdMessageHint,
-            error = !gameUserSettings.messageOfTheDay.validate(),
         )
-        FormSliderField(
-            value = gameUserSettings.messageOfTheDay.duration,
-            onValueChange = { newValue ->
-                component.updateServerGameUserSettings {
-                    it.copy(messageOfTheDay = it.messageOfTheDay.copy(duration = newValue))
-                }
-            },
-            label = motdDurationLabel,
-            valueRange = 0..120,
-            hint = motdDurationHint,
-            allowOutsideRange = true,
-            showManualInput = true,
-            error = !gameUserSettings.messageOfTheDay.validate(),
-        )
+        Validated(MessageOfTheDay::duration) { error ->
+            FormSliderField(
+                value = gameUserSettings.messageOfTheDay.duration,
+                onValueChange = { newValue ->
+                    component.updateServerGameUserSettings {
+                        it.copy(messageOfTheDay = it.messageOfTheDay.copy(duration = newValue))
+                    }
+                },
+                label = motdDurationLabel,
+                valueRange = 0..120,
+                hint = motdDurationHint,
+                allowOutsideRange = true,
+                showManualInput = true,
+                error = error,
+            )
+        }
     }
 }

@@ -24,6 +24,7 @@ import eu.wynq.arkascendedservermanager.ui.components.FormFloatSliderField
 import eu.wynq.arkascendedservermanager.ui.components.LocalOptionSearchGroup
 import eu.wynq.arkascendedservermanager.ui.components.LocalSettingReset
 import eu.wynq.arkascendedservermanager.ui.components.SettingRow
+import eu.wynq.arkascendedservermanager.ui.components.Validated
 import eu.wynq.arkascendedservermanager.ui.components.optionHeaderText
 import eu.wynq.arkascendedservermanager.ui.components.optionRow
 import eu.wynq.arkascendedservermanager.ui.components.searchKey
@@ -97,7 +98,9 @@ private fun LazyListScope.renderSchemaField(
         else -> {
             optionRow(key = field.id, contentType = field.widget.name) {
                 CompositionLocalProvider(LocalSettingReset provides settingReset(component, server, field)) {
-                    renderSingleSchemaField(component, server, field, isFieldEnabled(server, field))
+                    Validated({ it.name == field.field }) { error ->
+                        renderSingleSchemaField(component, server, field, isFieldEnabled(server, field), error)
+                    }
                 }
             }
         }
@@ -110,18 +113,19 @@ private fun renderSingleSchemaField(
     server: Server,
     field: OptionUiFieldDto,
     enabled: Boolean,
+    error: Boolean,
 ) {
     when (field.widget) {
-        OptionWidgetDto.CHECKBOX -> renderCheckbox(component, server, field, enabled)
-        OptionWidgetDto.CHECKBOX_HEADER -> renderCheckboxHeader(component, server, field, enabled)
-        OptionWidgetDto.INT_SLIDER -> renderIntSlider(component, server, field, enabled)
-        OptionWidgetDto.FLOAT_SLIDER -> renderFloatSlider(component, server, field, enabled)
-        OptionWidgetDto.OPTIONAL_INT_SLIDER -> renderOptionalIntSlider(component, server, field, enabled)
-        OptionWidgetDto.TEXT -> renderText(component, server, field, enabled)
-        OptionWidgetDto.OPTIONAL_TEXT -> renderOptionalText(component, server, field, enabled)
-        OptionWidgetDto.NULLABLE_TEXT -> renderNullableText(component, server, field, enabled)
-        OptionWidgetDto.TEXTAREA -> renderTextarea(component, server, field, enabled)
-        OptionWidgetDto.STRING_LIST -> renderStringList(component, server, field, enabled)
+        OptionWidgetDto.CHECKBOX -> renderCheckbox(component, server, field, enabled, error)
+        OptionWidgetDto.CHECKBOX_HEADER -> renderCheckboxHeader(component, server, field, enabled, error)
+        OptionWidgetDto.INT_SLIDER -> renderIntSlider(component, server, field, enabled, error)
+        OptionWidgetDto.FLOAT_SLIDER -> renderFloatSlider(component, server, field, enabled, error)
+        OptionWidgetDto.OPTIONAL_INT_SLIDER -> renderOptionalIntSlider(component, server, field, enabled, error)
+        OptionWidgetDto.TEXT -> renderText(component, server, field, enabled, error)
+        OptionWidgetDto.OPTIONAL_TEXT -> renderOptionalText(component, server, field, enabled, error)
+        OptionWidgetDto.NULLABLE_TEXT -> renderNullableText(component, server, field, enabled, error)
+        OptionWidgetDto.TEXTAREA -> renderTextarea(component, server, field, enabled, error)
+        OptionWidgetDto.STRING_LIST -> renderStringList(component, server, field, enabled, error)
         else -> Text(field.label)
     }
 }

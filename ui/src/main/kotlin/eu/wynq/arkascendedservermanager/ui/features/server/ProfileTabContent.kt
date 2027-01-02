@@ -14,9 +14,11 @@ import arkascendedservermanager.ui.generated.resources.server_details_installati
 import arkascendedservermanager.ui.generated.resources.server_details_profile_name_label
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.rotaros.rui.components.ScrollArea
+import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.ui.components.FormCheckboxField
 import eu.wynq.arkascendedservermanager.ui.components.FormTextField
 import eu.wynq.arkascendedservermanager.ui.components.SectionHeader
+import eu.wynq.arkascendedservermanager.ui.components.Validated
 import eu.wynq.arkascendedservermanager.ui.components.optionScrollState
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
@@ -41,27 +43,31 @@ fun ProfileTabContent(component: ServerComponent) {
         ) {
             model.server?.run {
                 SectionHeader(profileGroupLabel)
-                FormTextField(
-                    value = profileName,
-                    onValueChange = { newValue ->
-                        component.updateServer {
-                            it.copy(profileName = newValue)
-                        }
-                    },
-                    label = profileNameLabel,
-                    error = !validateProfileName(),
-                )
-                FormTextField(
-                    value = installationLocation,
-                    onValueChange = { newValue ->
-                        component.updateServer {
-                            it.copy(installationLocation = newValue)
-                        }
-                    },
-                    label = installationPathLabel,
-                    hint = installationPathHint,
-                    error = !validateInstallationLocation(),
-                )
+                Validated(Server::profileName) { error ->
+                    FormTextField(
+                        value = profileName,
+                        onValueChange = { newValue ->
+                            component.updateServer {
+                                it.copy(profileName = newValue)
+                            }
+                        },
+                        label = profileNameLabel,
+                        error = error,
+                    )
+                }
+                Validated(Server::installationLocation) { error ->
+                    FormTextField(
+                        value = installationLocation,
+                        onValueChange = { newValue ->
+                            component.updateServer {
+                                it.copy(installationLocation = newValue)
+                            }
+                        },
+                        label = installationPathLabel,
+                        hint = installationPathHint,
+                        error = error,
+                    )
+                }
                 FormCheckboxField(
                     asaApi,
                     onCheckedChange = { newValue ->

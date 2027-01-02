@@ -16,14 +16,10 @@ import arkascendedservermanager.ui.generated.resources.review_entries_format
 import arkascendedservermanager.ui.generated.resources.review_revert
 import arkascendedservermanager.ui.generated.resources.review_title
 import arkascendedservermanager.ui.generated.resources.review_unset
-import arkascendedservermanager.ui.generated.resources.save_bar_invalid
 import arkascendedservermanager.ui.generated.resources.save_bar_invalid_in
 import arkascendedservermanager.ui.generated.resources.save_bar_unsaved
 import arkascendedservermanager.ui.generated.resources.save_bar_unsaved_many
 import arkascendedservermanager.ui.generated.resources.save_bar_unsaved_one
-import arkascendedservermanager.ui.generated.resources.server_section_settings
-import arkascendedservermanager.ui.generated.resources.server_section_tables
-import arkascendedservermanager.ui.generated.resources.settings_category_installation
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.rotaros.rui.components.Button
 import com.rotaros.rui.components.ButtonVariant
@@ -32,12 +28,12 @@ import com.rotaros.rui.components.ListItem
 import com.rotaros.rui.components.ScrollArea
 import com.rotaros.rui.theme.ControlSize
 import com.rotaros.rui.theme.rem
-import eu.wynq.arkascendedservermanager.appapi.model.Server
+import eu.wynq.arkascendedservermanager.appapi.validation.errors
+import eu.wynq.arkascendedservermanager.appapi.validation.issues
 import eu.wynq.arkascendedservermanager.ui.components.ResizableDialogs
 import eu.wynq.arkascendedservermanager.ui.components.SaveBar
 import eu.wynq.arkascendedservermanager.ui.components.dialogListHeight
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
-import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
 private const val REVIEW_WIDTH = 44f
@@ -70,18 +66,13 @@ internal fun ServerSaveBar(component: ServerComponent) {
         onDiscard = component::discardChanges,
         problem =
             model.iniError()
-                ?: invalidPlaces(edited)
-                    .takeIf { !model.isValid() }
-                    ?.let { places ->
-                        if (places.isEmpty()) {
-                            stringResource(Res.string.save_bar_invalid)
-                        } else {
-                            stringResource(
-                                Res.string.save_bar_invalid_in,
-                                places.map { stringResource(it) }.joinToString(),
-                            )
-                        }
-                    },
+                ?: edited
+                    .issues()
+                    .errors
+                    .map { humanize(it.property.name) }
+                    .distinct()
+                    .takeIf { it.isNotEmpty() }
+                    ?.let { stringResource(Res.string.save_bar_invalid_in, it.joinToString()) },
         onReview = { reviewing = true },
     )
 
@@ -159,15 +150,3 @@ private fun shown(
         "false" -> "off"
         else -> value
     }
-
-/** The parts of the server page that hold something that cannot be saved. */
-private fun invalidPlaces(server: Server): List<StringResource> =
-    listOfNotNull(
-        Res.string.settings_category_installation.takeIf {
-            !server.validateProfileName() || !server.validateInstallationLocation()
-        },
-        Res.string.server_section_settings.takeIf {
-            !server.settings.validate() || !server.gameUserSettings.validate()
-        },
-        Res.string.server_section_tables.takeIf { !server.game.validate() },
-    )

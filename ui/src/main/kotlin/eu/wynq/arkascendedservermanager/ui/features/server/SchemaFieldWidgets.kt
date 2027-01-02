@@ -32,6 +32,7 @@ internal fun renderCheckbox(
     server: Server,
     field: OptionUiFieldDto,
     enabled: Boolean,
+    error: Boolean,
 ) {
     val rawValue = ServerOptionAccess.readBoolean(server, field.file, field.section, field.field)
     val checked = if (field.invertValue) !rawValue else rawValue
@@ -52,9 +53,9 @@ internal fun renderCheckboxHeader(
     server: Server,
     field: OptionUiFieldDto,
     enabled: Boolean,
+    error: Boolean,
 ) {
     val raw = ServerOptionAccess.readValue(server, field.file, field.section, field.field)
-    val error = isFieldInvalid(server, field)
     CheckboxSectionHeader(
         checked = isCheckboxHeaderChecked(field, raw),
         onCheckedChange = { next ->
@@ -72,6 +73,7 @@ internal fun renderIntSlider(
     server: Server,
     field: OptionUiFieldDto,
     enabled: Boolean,
+    error: Boolean,
 ) {
     val minVal = field.min?.toInt() ?: DEFAULT_INT_MIN
     val maxVal = field.max?.toInt() ?: DEFAULT_INT_MAX
@@ -85,7 +87,7 @@ internal fun renderIntSlider(
         showManualInput = field.showManualInput,
         allowOutsideRange = field.allowOutsideRange,
         enabled = enabled,
-        error = isFieldInvalid(server, field),
+        error = error,
     )
 }
 
@@ -95,6 +97,7 @@ internal fun renderFloatSlider(
     server: Server,
     field: OptionUiFieldDto,
     enabled: Boolean,
+    error: Boolean,
 ) {
     val minVal = field.min ?: DEFAULT_FLOAT_MIN
     val maxVal = field.max ?: DEFAULT_FLOAT_MAX
@@ -109,7 +112,7 @@ internal fun renderFloatSlider(
         showManualInput = field.showManualInput,
         allowOutsideRange = field.allowOutsideRange,
         enabled = enabled,
-        error = isFieldInvalid(server, field),
+        error = error,
     )
 }
 
@@ -119,6 +122,7 @@ internal fun renderOptionalIntSlider(
     server: Server,
     field: OptionUiFieldDto,
     enabled: Boolean,
+    error: Boolean,
 ) {
     val minVal = field.min?.toInt() ?: DEFAULT_INT_MIN
     val maxVal = field.max?.toInt() ?: DEFAULT_INT_MAX
@@ -135,14 +139,9 @@ internal fun renderOptionalIntSlider(
         showManualInput = field.showManualInput,
         allowOutsideRange = field.allowOutsideRange,
         enabled = enabled,
-        error = isFieldInvalid(server, field),
+        error = error,
     )
 }
-
-internal fun isFieldInvalid(
-    server: Server,
-    field: OptionUiFieldDto,
-): Boolean = !ServerOptionAccess.validateOption(server, field.file, field.section, field.validator)
 
 private const val DEFAULT_INT_MIN = 0
 private const val DEFAULT_INT_MAX = 100

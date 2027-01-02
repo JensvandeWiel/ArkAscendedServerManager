@@ -18,6 +18,7 @@ import eu.wynq.arkascendedservermanager.ui.components.FormCheckboxField
 import eu.wynq.arkascendedservermanager.ui.components.FormOptionalSliderField
 import eu.wynq.arkascendedservermanager.ui.components.FormSliderField
 import eu.wynq.arkascendedservermanager.ui.components.SectionHeader
+import eu.wynq.arkascendedservermanager.ui.components.Validated
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerComponent
 import org.jetbrains.compose.resources.stringResource
 
@@ -48,48 +49,57 @@ fun ClusterTributeSection(component: ServerComponent) {
             label = noTransferFromFilteringLabel,
             hint = noTransferFromFilteringHint,
         )
-        FormSliderField(
-            gameUserSettings.serverSettings.maxTributeDinos,
-            onValueChange = { newValue ->
-                component.updateServerGameUserSettings {
-                    it.copy(serverSettings = it.serverSettings.copy(maxTributeDinos = newValue))
-                }
-            },
-            label = maxTributeDinoUploadsLabel,
-            valueRange = 20..100,
-            hint = maxTributeDinoUploadsHint,
-            allowOutsideRange = false,
-            showManualInput = true,
-        )
-        FormSliderField(
-            gameUserSettings.serverSettings.maxTributeItems,
-            onValueChange = { newValue ->
-                component.updateServerGameUserSettings {
-                    it.copy(serverSettings = it.serverSettings.copy(maxTributeItems = newValue))
-                }
-            },
-            label = maxTributeItemUploadsLabel,
-            valueRange = 50..100,
-            hint = maxTributeItemUploadsHint,
-            allowOutsideRange = false,
-            showManualInput = true,
-        )
-        FormOptionalSliderField(
-            value = gameUserSettings.serverSettings.minimumDinoReuploadInterval,
-            onValueChange = { newValue ->
-                component.updateServerGameUserSettings {
-                    it.copy(serverSettings = it.serverSettings.copy(minimumDinoReuploadInterval = newValue))
-                }
-            },
-            defaultValue =
-                checkNotNull(ServerSettings::minimumDinoReuploadInterval.defaultValueInt) {
-                    "Missing default for minimumDinoReuploadInterval"
+        Validated(ServerSettings::maxTributeDinos) { error ->
+            FormSliderField(
+                gameUserSettings.serverSettings.maxTributeDinos,
+                onValueChange = { newValue ->
+                    component.updateServerGameUserSettings {
+                        it.copy(serverSettings = it.serverSettings.copy(maxTributeDinos = newValue))
+                    }
                 },
-            label = minimumDinoReuploadIntervalLabel,
-            hint = minimumDinoReuploadIntervalHint,
-            valueRange = 0..86_400,
-            allowOutsideRange = true,
-            showManualInput = true,
-        )
+                label = maxTributeDinoUploadsLabel,
+                valueRange = 20..100,
+                hint = maxTributeDinoUploadsHint,
+                allowOutsideRange = true,
+                showManualInput = true,
+                error = error,
+            )
+        }
+        Validated(ServerSettings::maxTributeItems) { error ->
+            FormSliderField(
+                gameUserSettings.serverSettings.maxTributeItems,
+                onValueChange = { newValue ->
+                    component.updateServerGameUserSettings {
+                        it.copy(serverSettings = it.serverSettings.copy(maxTributeItems = newValue))
+                    }
+                },
+                label = maxTributeItemUploadsLabel,
+                valueRange = 50..100,
+                hint = maxTributeItemUploadsHint,
+                allowOutsideRange = true,
+                showManualInput = true,
+                error = error,
+            )
+        }
+        Validated(ServerSettings::minimumDinoReuploadInterval) { error ->
+            FormOptionalSliderField(
+                value = gameUserSettings.serverSettings.minimumDinoReuploadInterval,
+                onValueChange = { newValue ->
+                    component.updateServerGameUserSettings {
+                        it.copy(serverSettings = it.serverSettings.copy(minimumDinoReuploadInterval = newValue))
+                    }
+                },
+                defaultValue =
+                    checkNotNull(ServerSettings::minimumDinoReuploadInterval.defaultValueInt) {
+                        "Missing default for minimumDinoReuploadInterval"
+                    },
+                label = minimumDinoReuploadIntervalLabel,
+                hint = minimumDinoReuploadIntervalHint,
+                valueRange = 0..86_400,
+                allowOutsideRange = true,
+                showManualInput = true,
+                error = error,
+            )
+        }
     }
 }

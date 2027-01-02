@@ -237,7 +237,6 @@
     <string name="server_details_tables_catalog_search">Search by name, name tag or class name</string>
     <string name="server_details_tables_catalog_custom">Use custom class</string>
     <string name="server_details_tables_catalog_cancel">Cancel</string>
-    <string name="server_save_startup_script_failed">Failed to write the startup script for %1$s: %2$s</string>
     <string name="server_details_open_directory">Open server directory</string>
     <string name="server_details_group_identity">Identity</string>
     <string name="server_details_group_passwords">Passwords</string>

@@ -48,9 +48,9 @@ class ClustersComponent(
     val clusters = clustersService.clusters
     val servers = serversService.servers
 
-    val members = ClusterMembers(clustersService, serversService, serverInfoService)
+    val members = ClusterMembers(clustersService, serversService)
 
-    val shared by lazy { SharedOperations(clustersService, serversService, serverInfoService) }
+    val shared by lazy { SharedOperations(clustersService, serversService) }
 
     val operations by lazy {
         ClusterOperations(

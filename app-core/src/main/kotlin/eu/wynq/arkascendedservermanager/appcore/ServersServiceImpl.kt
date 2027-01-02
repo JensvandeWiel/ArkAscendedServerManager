@@ -6,6 +6,8 @@ import eu.wynq.arkascendedservermanager.appapi.DomainEvent
 import eu.wynq.arkascendedservermanager.appapi.NewServer
 import eu.wynq.arkascendedservermanager.appapi.ServersService
 import eu.wynq.arkascendedservermanager.appapi.model.Server
+import eu.wynq.arkascendedservermanager.appapi.validation.errors
+import eu.wynq.arkascendedservermanager.appapi.validation.issues
 import eu.wynq.arkascendedservermanager.core.db.repositories.ServerStore
 import io.github.oshai.kotlinlogging.KotlinLogging
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -92,8 +94,8 @@ class ServersServiceImpl(
             }
 
     override fun updateServer(server: Server): Result<Unit> =
-        repository
-            .saveServer(server)
+        checkNothingBroke(server)
+            .mapCatching { repository.saveServer(server).getOrThrow() }
             .onSuccess {
                 _servers.value = _servers.value + (server.id to server)
                 _error.value = null
@@ -102,6 +104,19 @@ class ServersServiceImpl(
                 _error.value = cause.message
                 eventBus.emit(DomainEvent.ServerOperationFailed("update", server.id.toString(), cause.message))
             }
+
+    // A server that was already broken on disk can still be renamed or moved, but nothing may break it further.
+    private fun checkNothingBroke(server: Server): Result<Unit> {
+        val before =
+            servers.value[server.id]
+                ?.issues()
+                ?.errors
+                .orEmpty()
+        val broken = server.issues().errors - before.toSet()
+        if (broken.isEmpty()) return Result.success(Unit)
+        val names = broken.joinToString { it.property.name }
+        return Result.failure(IllegalArgumentException("${server.profileName} has invalid values for $names"))
+    }
 
     override fun cloneServer(server: Server): Result<Server> =
         repository

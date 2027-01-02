@@ -83,8 +83,7 @@
               "unsure": false,
               "enabledWhenFile": "LaunchArgs",
               "enabledWhenSection": "Administration",
-              "enabledWhenField": "sendServerUpdatesToDiscord",
-              "validator": "validateSendServerUpdatesWebhookUrl"
+              "enabledWhenField": "sendServerUpdatesToDiscord"
             }
           ]
         },
@@ -619,8 +618,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Inline",
-              "unsure": false,
-              "validator": "validateOverrideOfficialDifficulty"
+              "unsure": false
             }
           ]
         },
@@ -644,8 +642,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Inline",
-              "unsure": true,
-              "validator": "validateEnvironmentExtras"
+              "unsure": true
             },
             {
               "id": "environment:/Script/ShooterGame.ShooterGameMode:supplyCrateLootQualityMultiplier",
@@ -663,8 +660,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Inline",
-              "unsure": true,
-              "validator": "validateEnvironmentExtras"
+              "unsure": true
             },
             {
               "id": "environment:/Script/ShooterGame.ShooterGameMode:fuelConsumptionIntervalMultiplier",
@@ -682,8 +678,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Inline",
-              "unsure": true,
-              "validator": "validateEnvironmentExtras"
+              "unsure": true
             },
             {
               "id": "environment:/Script/ShooterGame.ShooterGameMode:globalPoweredBatteryDurabilityDecreasePerSecond",
@@ -701,8 +696,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Inline",
-              "unsure": true,
-              "validator": "validateEnvironmentExtras"
+              "unsure": true
             }
           ]
         }
@@ -928,8 +922,7 @@
               "unsure": false,
               "enabledWhenFile": "GameUserSettings.ini",
               "enabledWhenSection": "ServerSettings",
-              "enabledWhenField": "preventOfflinePvP",
-              "validator": "validatePreventOfflinePvPInterval"
+              "enabledWhenField": "preventOfflinePvP"
             }
           ]
         },
@@ -1210,8 +1203,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": true,
-              "validator": "validateMaxNumberOfPlayersInTribe"
+              "unsure": true
             },
             {
               "id": "rules:ServerSettings:tribeNameChangeCooldown",
@@ -1229,8 +1221,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false,
-              "validator": "validateTribeNameChangeCooldown"
+              "unsure": false
             },
             {
               "id": "rules:/Script/ShooterGame.ShooterGameMode:tribeSlotReuseCooldown",
@@ -1248,8 +1239,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": true,
-              "validator": "validateTribeSlotReuseCooldown"
+              "unsure": true
             },
             {
               "id": "rules:ServerSettings:preventTribeAlliances",
@@ -1290,8 +1280,7 @@
               "enabledWhenFile": "GameUserSettings.ini",
               "enabledWhenSection": "ServerSettings",
               "enabledWhenField": "preventTribeAlliances",
-              "invertEnabled": true,
-              "validator": "validateMaxAlliancesPerTribe"
+              "invertEnabled": true
             },
             {
               "id": "rules:/Script/ShooterGame.ShooterGameMode:maxTribesPerAlliance",
@@ -1313,8 +1302,7 @@
               "enabledWhenFile": "GameUserSettings.ini",
               "enabledWhenSection": "ServerSettings",
               "enabledWhenField": "preventTribeAlliances",
-              "invertEnabled": true,
-              "validator": "validateMaxTribesPerAlliance"
+              "invertEnabled": true
             },
             {
               "id": "rules:/Script/ShooterGame.ShooterGameMode:pveAllowTribeWar",
@@ -1458,8 +1446,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false,
-              "validator": "validatePveDinoDecayPeriodMultiplier"
+              "unsure": false
             },
             {
               "id": "rules:ServerSettings:pvpDinoDecay",
@@ -1802,8 +1789,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Inline",
-              "unsure": false,
-              "validator": "validateOxygenSwimSpeed"
+              "unsure": false
             },
             {
               "id": "player:ServerSettings:implantSuicideCd",
@@ -1821,8 +1807,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Inline",
-              "unsure": false,
-              "validator": "validateImplantSuicideCd"
+              "unsure": false
             }
           ]
         },
@@ -2119,8 +2104,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false,
-              "validator": "validateSoftTameLimits"
+              "unsure": false
             },
             {
               "id": "dino_settings:ServerSettings:maxTamedDinosSoftTameLimitCountdownForDeletionDuration",
@@ -2138,8 +2122,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false,
-              "validator": "validateSoftTameLimits"
+              "unsure": false
             },
             {
               "id": "dino_settings:ServerSettings:destroyTamesOverTheSoftTameLimit",
@@ -2175,8 +2158,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false,
-              "validator": "validateDestroyTamesOverLevelClamp"
+              "unsure": false
             }
           ]
         },
@@ -2452,8 +2434,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false,
-              "validator": "validateDinoFoodDrain"
+              "unsure": false
             },
             {
               "id": "dino_settings:ServerSettings:allowAnyoneBabyImprintCuddle",
@@ -2531,8 +2512,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false,
-              "validator": "validateBreedingMultipliers"
+              "unsure": false
             },
             {
               "id": "dino_settings:/Script/ShooterGame.ShooterGameMode:matingSpeedMultiplier",
@@ -2550,8 +2530,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false,
-              "validator": "validateBreedingMultipliers"
+              "unsure": false
             },
             {
               "id": "dino_settings:/Script/ShooterGame.ShooterGameMode:eggHatchSpeedMultiplier",
@@ -2569,8 +2548,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false,
-              "validator": "validateBreedingMultipliers"
+              "unsure": false
             },
             {
               "id": "dino_settings:/Script/ShooterGame.ShooterGameMode:babyMatureSpeedMultiplier",
@@ -2588,8 +2566,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false,
-              "validator": "validateBreedingMultipliers"
+              "unsure": false
             },
             {
               "id": "dino_settings:/Script/ShooterGame.ShooterGameMode:babyFoodConsumptionSpeedMultiplier",
@@ -2607,8 +2584,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false,
-              "validator": "validateBreedingMultipliers"
+              "unsure": false
             },
             {
               "id": "dino_settings:/Script/ShooterGame.ShooterGameMode:babyImprintAmountMultiplier",
@@ -2626,8 +2602,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false,
-              "validator": "validateBreedingMultipliers"
+              "unsure": false
             },
             {
               "id": "dino_settings:/Script/ShooterGame.ShooterGameMode:babyImprintingStatScaleMultiplier",
@@ -2645,8 +2620,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false,
-              "validator": "validateBreedingMultipliers"
+              "unsure": false
             },
             {
               "id": "dino_settings:/Script/ShooterGame.ShooterGameMode:babyCuddleIntervalMultiplier",
@@ -2664,8 +2638,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false,
-              "validator": "validateBreedingMultipliers"
+              "unsure": false
             },
             {
               "id": "dino_settings:/Script/ShooterGame.ShooterGameMode:babyCuddleGracePeriodMultiplier",
@@ -2683,8 +2656,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false,
-              "validator": "validateBreedingMultipliers"
+              "unsure": false
             },
             {
               "id": "dino_settings:/Script/ShooterGame.ShooterGameMode:babyCuddleLoseImprintQualitySpeedMultiplier",
@@ -2702,8 +2674,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false,
-              "validator": "validateBreedingMultipliers"
+              "unsure": false
             }
           ]
         },
@@ -3200,8 +3171,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false,
-              "validator": "validateStructureMultipliers"
+              "unsure": false
             },
             {
               "id": "structures_and_items:ServerSettings:structurePreventResourceRadiusMultiplier",
@@ -3219,8 +3189,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false,
-              "validator": "validateStructureMultipliers"
+              "unsure": false
             },
             {
               "id": "structures_and_items:ServerSettings:theMaxStructuresInRange",
@@ -3238,8 +3207,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false,
-              "validator": "validateStructureLimits"
+              "unsure": false
             },
             {
               "id": "structures_and_items:ServerSettings:ignoreLimitMaxStructuresInRangeTypeFlag",
@@ -3281,8 +3249,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false,
-              "validator": "validateStructureMultipliers"
+              "unsure": false
             },
             {
               "id": "structures_and_items:ServerSettings:platformSaddleBuildAreaBoundsMultiplier",
@@ -3300,8 +3267,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false,
-              "validator": "validateStructureMultipliers"
+              "unsure": false
             },
             {
               "id": "structures_and_items:ServerSettings:maxPlatformSaddleStructureLimit",
@@ -3319,8 +3285,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": true,
-              "validator": "validateStructureLimits"
+              "unsure": true
             },
             {
               "id": "structures_and_items:ServerSettings:overrideStructurePlatformPrevention",
@@ -3380,8 +3345,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false,
-              "validator": "validateStructurePickup"
+              "unsure": false
             },
             {
               "id": "structures_and_items:ServerSettings:structurePickupHoldDuration",
@@ -3399,8 +3363,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false,
-              "validator": "validateStructurePickup"
+              "unsure": false
             }
           ]
         },
@@ -3442,8 +3405,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": true,
-              "validator": "validateStructureDecay"
+              "unsure": true
             },
             {
               "id": "structures_and_items:ServerSettings:pvPStructureDecay",
@@ -3479,8 +3441,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": true,
-              "validator": "validateStructureDecay"
+              "unsure": true
             },
             {
               "id": "structures_and_items:Options:autoDestroyStructures",
@@ -3558,8 +3519,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": true,
-              "validator": "validateTurrets"
+              "unsure": true
             },
             {
               "id": "structures_and_items:/Script/ShooterGame.ShooterGameMode:limitTurretsRange",
@@ -3577,8 +3537,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": true,
-              "validator": "validateTurrets"
+              "unsure": true
             }
           ]
         },
@@ -3620,8 +3579,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false,
-              "validator": "validateItemStack"
+              "unsure": false
             }
           ]
         },
@@ -3717,8 +3675,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false,
-              "validator": "validateWirelessCrafting"
+              "unsure": false
             }
           ]
         },
@@ -3742,8 +3699,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false,
-              "validator": "validateGenerators"
+              "unsure": false
             },
             {
               "id": "structures_and_items:/Script/ShooterGame.ShooterGameMode:limitGeneratorsRange",
@@ -3761,8 +3717,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false,
-              "validator": "validateGenerators"
+              "unsure": false
             }
           ]
         }
@@ -3793,8 +3748,7 @@
               "showManualInput": false,
               "allowOutsideRange": false,
               "labelPosition": "Inline",
-              "unsure": false,
-              "validator": "validateBanListUrl"
+              "unsure": false
             },
             {
               "id": "admin_and_security:ServerSettings:adminListUrl",
@@ -3812,8 +3766,7 @@
               "showManualInput": false,
               "allowOutsideRange": false,
               "labelPosition": "Inline",
-              "unsure": false,
-              "validator": "validateAdminListUrl"
+              "unsure": false
             },
             {
               "id": "admin_and_security:ServerSettings:cosmeticWhitelistOverride",
@@ -3831,8 +3784,7 @@
               "showManualInput": false,
               "allowOutsideRange": false,
               "labelPosition": "Inline",
-              "unsure": false,
-              "validator": "validateCosmeticWhitelistOverride"
+              "unsure": false
             }
           ]
         },
@@ -3952,8 +3904,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false,
-              "validator": "validateUpdateAllowedCheatersInterval"
+              "unsure": false
             }
           ]
         },
@@ -4290,8 +4241,7 @@
               "showManualInput": false,
               "allowOutsideRange": false,
               "labelPosition": "Inline",
-              "unsure": false,
-              "validator": "validateGbUsageToForceRestart"
+              "unsure": false
             },
             {
               "id": "advanced_and_launch:Administration:gbUsageToForceRestart",
@@ -4313,8 +4263,7 @@
               "enabledWhenFile": "LaunchArgs",
               "enabledWhenSection": "Administration",
               "enabledWhenField": "gbUsageToForceRestart",
-              "enabledWhenNotNull": true,
-              "validator": "validateGbUsageToForceRestart"
+              "enabledWhenNotNull": true
             },
             {
               "id": "advanced_and_launch:Options:noHangDetection",
@@ -4410,8 +4359,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Inline",
-              "unsure": true,
-              "validator": "validateMaxNumOfSaveBackups"
+              "unsure": true
             },
             {
               "id": "advanced_and_launch:Administration:altSaveDirectoryName",
@@ -4429,8 +4377,7 @@
               "showManualInput": false,
               "allowOutsideRange": false,
               "labelPosition": "Inline",
-              "unsure": false,
-              "validator": "validateAltSaveDirectoryName"
+              "unsure": false
             }
           ]
         },
@@ -4571,8 +4518,7 @@
               "unsure": true,
               "enabledWhenFile": "LaunchArgs",
               "enabledWhenSection": "Options",
-              "enabledWhenField": "multiHome",
-              "validator": "validateMultiHome"
+              "enabledWhenField": "multiHome"
             },
             {
               "id": "advanced_and_launch:Administration:serverIp",
@@ -4590,8 +4536,7 @@
               "showManualInput": false,
               "allowOutsideRange": false,
               "labelPosition": "Inline",
-              "unsure": false,
-              "validator": "validateServerIp"
+              "unsure": false
             },
             {
               "id": "advanced_and_launch:Administration:ip",
@@ -4609,8 +4554,7 @@
               "showManualInput": false,
               "allowOutsideRange": false,
               "labelPosition": "Inline",
-              "unsure": false,
-              "validator": "validateIp"
+              "unsure": false
             },
             {
               "id": "advanced_and_launch:Administration:serverPlatform",
@@ -4628,8 +4572,7 @@
               "showManualInput": false,
               "allowOutsideRange": false,
               "labelPosition": "Inline",
-              "unsure": false,
-              "validator": "validateServerPlatform"
+              "unsure": false
             },
             {
               "id": "advanced_and_launch:Options:nitradoQueryPort",
@@ -4695,8 +4638,7 @@
               "showManualInput": false,
               "allowOutsideRange": false,
               "labelPosition": "Inline",
-              "unsure": false,
-              "validator": "validateCustomNotificationUrl"
+              "unsure": false
             }
           ]
         },
@@ -4829,8 +4771,7 @@
               "showManualInput": false,
               "allowOutsideRange": false,
               "labelPosition": "Inline",
-              "unsure": false,
-              "validator": "validateBadWordListUrl"
+              "unsure": false
             },
             {
               "id": "chat_and_hud:ServerSettings:badWordWhiteListUrl",
@@ -4848,8 +4789,7 @@
               "showManualInput": false,
               "allowOutsideRange": false,
               "labelPosition": "Inline",
-              "unsure": false,
-              "validator": "validateBadWordWhiteListUrl"
+              "unsure": false
             }
           ]
         },
@@ -5083,8 +5023,7 @@
               "showManualInput": true,
               "allowOutsideRange": true,
               "labelPosition": "Above",
-              "unsure": false,
-              "validator": "validatePhotoModeRangeLimit"
+              "unsure": false
             }
           ]
         }

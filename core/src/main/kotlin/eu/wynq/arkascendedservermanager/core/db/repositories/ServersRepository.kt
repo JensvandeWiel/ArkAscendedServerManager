@@ -172,6 +172,8 @@ object ServersRepository : ServerStore {
 
     override fun saveServer(server: Server): Result<Unit> =
         runCatching {
+            // The script goes first: when it cannot be written, nothing else has changed yet.
+            InstallManager.createStartupScript(server).getOrThrow()
             server.saveGusToInstall().getOrThrow()
             server.saveGameToInstall().getOrThrow()
             transaction {

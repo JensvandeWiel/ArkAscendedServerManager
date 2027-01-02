@@ -41,8 +41,10 @@ import com.rotaros.rui.components.Text
 import eu.wynq.arkascendedservermanager.appapi.ServerConfigUiSchemaDto
 import eu.wynq.arkascendedservermanager.appapi.ServerConfigUiService
 import eu.wynq.arkascendedservermanager.appapi.TabRendererDto
+import eu.wynq.arkascendedservermanager.appapi.validation.issues
 import eu.wynq.arkascendedservermanager.ui.components.ConfirmationDialog
 import eu.wynq.arkascendedservermanager.ui.components.LocalContentToEdge
+import eu.wynq.arkascendedservermanager.ui.components.LocalIssues
 import eu.wynq.arkascendedservermanager.ui.components.LocalOptionSearchNavigation
 import eu.wynq.arkascendedservermanager.ui.components.OptionSearchNavigation
 import eu.wynq.arkascendedservermanager.ui.features.console.ConsoleContent
@@ -149,7 +151,10 @@ private fun ServerBody(
             val section = selectedTab.section
             val banner = section == ServerSection.SETTINGS || section == ServerSection.TABLES
             ClusterSharedSettings(component, uiSchema, banner) {
-                ServerActiveTabBody(component, model, error, selectedTab, uiSchema, optionSearchNavigation)
+                val issues = remember(model.server) { model.server?.issues().orEmpty() }
+                CompositionLocalProvider(LocalIssues provides issues) {
+                    ServerActiveTabBody(component, model, error, selectedTab, uiSchema, optionSearchNavigation)
+                }
             }
         }
     }

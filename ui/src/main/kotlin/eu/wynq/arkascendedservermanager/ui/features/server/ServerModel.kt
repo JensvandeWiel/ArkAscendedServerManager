@@ -2,6 +2,7 @@ package eu.wynq.arkascendedservermanager.ui.features.server
 
 import eu.wynq.arkascendedservermanager.appapi.UpdateStatus
 import eu.wynq.arkascendedservermanager.appapi.model.Server
+import eu.wynq.arkascendedservermanager.appapi.validation.canBeSaved
 
 enum class IniFile(
     val fileName: String,
@@ -45,7 +46,7 @@ data class ServerModel(
 
     fun isDirty() = server != initialServer || iniError() != null
 
-    fun isValid() = server != null && server.validate()
+    fun isValid() = server?.canBeSaved == true
 
     fun canSave() = isValid() && isDirty() && iniError() == null
 }

@@ -2,7 +2,6 @@ package eu.wynq.arkascendedservermanager.appapi.server
 
 import eu.wynq.arkascendedservermanager.appapi.PowerState
 import eu.wynq.arkascendedservermanager.appapi.support.Unsure
-import eu.wynq.arkascendedservermanager.appapi.support.isValidUrl
 import kotlinx.serialization.Serializable
 import kotlin.random.Random
 
@@ -29,8 +28,6 @@ data class Settings(
     val administration: Administration = Administration(),
     val options: Options = Options(),
 ) {
-    fun validate() = administration.validate() && options.validate()
-
     fun toStartupScriptArguments(): List<String> =
         administration.toStartupScriptArguments() + options.getEnabledOptions()
 
@@ -105,100 +102,6 @@ data class Administration(
     val sendServerUpdatesWebhookUrl: String? = null,
     val sendServerUpdatesEvents: Set<PowerState> = emptySet(),
 ) {
-    fun validate() =
-        validateServerPassword() &&
-            validateAdminPassword() &&
-            validateSlots() &&
-            validateMods() &&
-            validateMap() &&
-            validateQueryPort() &&
-            validatePeerPort() &&
-            validateRconPort() &&
-            validateServerPort() &&
-            validateCulture() &&
-            validateSendServerUpdatesWebhookUrl() &&
-            validateActiveEvent() &&
-            validateGbUsageToForceRestart() &&
-            validateMaxNumOfSaveBackups() &&
-            validateCustomNotificationUrl() &&
-            validateServerIp() &&
-            validateIp() &&
-            validateServerPlatform() &&
-            validateAltSaveDirectoryName()
-
-    fun validateServerPassword() = serverPassword == null || serverPassword.isNotBlank()
-
-    fun validateAdminPassword() = adminPassword.isNotBlank()
-
-    fun validateSlots() = slots > 0
-
-    fun validateMods() =
-        mods.all { mod ->
-            mod.isNotBlank() && mod.isNumeric()
-        }
-
-    fun validateMap() = map.isNotBlank()
-
-    fun validateQueryPort() = queryPort in 1..65535
-
-    fun validatePeerPort() = peerPort in 1..65535 && peerPort == serverPort + 1
-
-    fun validateRconPort() = rconPort in 1..65535
-
-    fun validateServerPort() = serverPort in 1..65535
-
-    fun validateCulture() = culture == null || culture.isNotBlank() && locales.contains(culture)
-
-    fun validateActiveEvent() = activeEvent == null || activeEvent.isNotBlank() && activeEvent.split(" ").size == 1
-
-    fun validateGbUsageToForceRestart() = gbUsageToForceRestart == null || gbUsageToForceRestart >= 0
-
-    fun validateMaxNumOfSaveBackups() = maxNumOfSaveBackups == null || maxNumOfSaveBackups >= 0
-
-    fun validateCustomNotificationUrl() =
-        customNotificationUrl == null || (customNotificationUrl.isNotBlank() && customNotificationUrl.isValidUrl())
-
-    fun validateServerIp() = serverIp == null || serverIp.isNotBlank()
-
-    fun validateIp() = ip == null || ip.isNotBlank()
-
-    fun validateServerPlatform() = serverPlatform == null || serverPlatform.isNotBlank()
-
-    fun validateAltSaveDirectoryName() = altSaveDirectoryName == null || altSaveDirectoryName.isNotBlank()
-
-    fun validateSendServerUpdatesWebhookUrl() =
-        sendServerUpdatesWebhookUrl == null ||
-            sendServerUpdatesWebhookUrl.isNotBlank() &&
-            sendServerUpdatesWebhookUrl.isValidUrl()
-
-    val locales =
-        listOf(
-            "ca",
-            "cs",
-            "da",
-            "de",
-            "en",
-            "es",
-            "eu",
-            "fi",
-            "fr",
-            "hu",
-            "it",
-            "ja",
-            "ka",
-            "ko",
-            "nl",
-            "pl",
-            "pt_BR",
-            "ru",
-            "sv",
-            "th",
-            "tr",
-            "zh",
-            "zh-Hans-CN",
-            "zh-TW",
-        )
-
     val peerPort: Int
         get() = serverPort + 1
 
@@ -341,8 +244,6 @@ data class Options(
     @field:ArgOption(name = "ForceAllowCaveFlyers", kind = ArgKind.FLAG, order = 50)
     val forceAllowCaveFlyers: Boolean = false,
 ) {
-    fun validate() = true
-
     fun getEnabledOptions(): List<String> = buildStartupArguments(this)
 
     companion object {

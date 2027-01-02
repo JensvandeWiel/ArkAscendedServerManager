@@ -173,10 +173,4 @@ class ServerIoTest {
         assertTrue(saved.contains("SomeFutureModKey=keep-me"))
         assertTrue(saved.contains("ActiveMods=111"))
     }
-
-    @Test
-    fun `validate accepts a complete profile and rejects a blank name`() {
-        assertTrue(server().validate())
-        assertFalse(server().copy(profileName = "").validate())
-    }
 }

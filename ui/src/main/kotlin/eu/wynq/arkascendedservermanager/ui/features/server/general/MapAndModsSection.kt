@@ -38,7 +38,9 @@ import com.rotaros.rui.components.Text
 import com.rotaros.rui.components.TextScale
 import com.rotaros.rui.components.TextVariant
 import com.rotaros.rui.theme.ControlSize
+import eu.wynq.arkascendedservermanager.appapi.ini.ServerSettings
 import eu.wynq.arkascendedservermanager.appapi.model.Server
+import eu.wynq.arkascendedservermanager.appapi.server.Administration
 import eu.wynq.arkascendedservermanager.ui.components.DataTable
 import eu.wynq.arkascendedservermanager.ui.components.DataTableColumn
 import eu.wynq.arkascendedservermanager.ui.components.FormFloatSliderField
@@ -46,6 +48,7 @@ import eu.wynq.arkascendedservermanager.ui.components.FormSelectField
 import eu.wynq.arkascendedservermanager.ui.components.FormTextField
 import eu.wynq.arkascendedservermanager.ui.components.SectionHeader
 import eu.wynq.arkascendedservermanager.ui.components.SettingRow
+import eu.wynq.arkascendedservermanager.ui.components.Validated
 import eu.wynq.arkascendedservermanager.ui.components.optionSearchAnchor
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerComponent
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
@@ -76,19 +79,22 @@ fun MapAndModsSection(component: ServerComponent) {
             .value.server ?: return
 
     MapFields(component)
-    FormFloatSliderField(
-        value = server.gameUserSettings.serverSettings.difficultyOffset,
-        onValueChange = { next ->
-            component.updateServerGameUserSettings {
-                it.copy(serverSettings = it.serverSettings.copy(difficultyOffset = next))
-            }
-        },
-        label = stringResource(Res.string.server_details_difficulty_offset_label),
-        hint = stringResource(Res.string.server_details_difficulty_offset_hint),
-        valueRange = 0.01f..10.0f,
-        allowOutsideRange = true,
-        showManualInput = true,
-    )
+    Validated(ServerSettings::difficultyOffset) { error ->
+        FormFloatSliderField(
+            value = server.gameUserSettings.serverSettings.difficultyOffset,
+            onValueChange = { next ->
+                component.updateServerGameUserSettings {
+                    it.copy(serverSettings = it.serverSettings.copy(difficultyOffset = next))
+                }
+            },
+            label = stringResource(Res.string.server_details_difficulty_offset_label),
+            hint = stringResource(Res.string.server_details_difficulty_offset_hint),
+            valueRange = 0.01f..10.0f,
+            allowOutsideRange = true,
+            showManualInput = true,
+            error = error,
+        )
+    }
     ModList(component)
 }
 
@@ -149,23 +155,27 @@ private fun ModdedMapFields(
     setMap: (String) -> Unit,
     setMapMod: (Int?) -> Unit,
 ) {
-    FormTextField(
-        value = server.settings.administration.map,
-        onValueChange = setMap,
-        label = stringResource(Res.string.server_details_map_label),
-        hint = stringResource(Res.string.server_details_map_hint),
-        error = !server.settings.administration.validateMap(),
-    )
-    FormTextField(
-        value =
-            server.gameUserSettings.serverSettings.activeMapMod
-                ?.toString()
-                .orEmpty(),
-        onValueChange = { next -> setMapMod(next.trim().toIntOrNull()?.takeIf { it > 0 }) },
-        label = stringResource(Res.string.server_details_active_map_mod_label),
-        hint = stringResource(Res.string.server_details_active_map_mod_hint),
-        error = !server.gameUserSettings.serverSettings.validateActiveMapMod(),
-    )
+    Validated(Administration::map) { error ->
+        FormTextField(
+            value = server.settings.administration.map,
+            onValueChange = setMap,
+            label = stringResource(Res.string.server_details_map_label),
+            hint = stringResource(Res.string.server_details_map_hint),
+            error = error,
+        )
+    }
+    Validated(ServerSettings::activeMapMod) { error ->
+        FormTextField(
+            value =
+                server.gameUserSettings.serverSettings.activeMapMod
+                    ?.toString()
+                    .orEmpty(),
+            onValueChange = { next -> setMapMod(next.trim().toIntOrNull()?.takeIf { it > 0 }) },
+            label = stringResource(Res.string.server_details_active_map_mod_label),
+            hint = stringResource(Res.string.server_details_active_map_mod_hint),
+            error = error,
+        )
+    }
 }
 
 /** The mods in order of priority; `-mods=` on the launch line follows this list. */

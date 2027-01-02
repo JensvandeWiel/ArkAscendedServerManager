@@ -4,7 +4,6 @@ package eu.wynq.arkascendedservermanager.appapi.model
 
 import eu.wynq.arkascendedservermanager.appapi.ini.Game
 import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings
-import eu.wynq.arkascendedservermanager.appapi.isValidPath
 import eu.wynq.arkascendedservermanager.appapi.server.Settings
 import kotlinx.serialization.Serializable
 import kotlin.uuid.ExperimentalUuidApi
@@ -20,15 +19,4 @@ data class Server(
     val gameUserSettings: GameUserSettings,
     val game: Game,
     val cluster: Cluster? = null,
-) {
-    fun validate() =
-        validateProfileName() &&
-            settings.validate() &&
-            validateInstallationLocation() &&
-            gameUserSettings.validate() &&
-            game.validate()
-
-    fun validateProfileName() = profileName.isNotBlank()
-
-    fun validateInstallationLocation() = isValidPath(installationLocation)
-}
+)

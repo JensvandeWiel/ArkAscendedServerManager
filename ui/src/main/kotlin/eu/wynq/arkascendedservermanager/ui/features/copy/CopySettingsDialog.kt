@@ -76,7 +76,6 @@ import com.rotaros.rui.theme.rem
 import eu.wynq.arkascendedservermanager.appapi.PowerCoordinator
 import eu.wynq.arkascendedservermanager.appapi.PowerState
 import eu.wynq.arkascendedservermanager.appapi.ServerConfigUiService
-import eu.wynq.arkascendedservermanager.appapi.ServerInfoService
 import eu.wynq.arkascendedservermanager.appapi.ServersService
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.ui.components.LocalContentToEdge
@@ -118,7 +117,6 @@ fun CopySettingsDialog(
     onClose: () -> Unit,
 ) {
     val serversService = koinInject<ServersService>()
-    val infoService = koinInject<ServerInfoService>()
     val schema = koinInject<ServerConfigUiService>().schema
     val servers by serversService.servers.collectAsState()
     var choice by remember { mutableStateOf(Choice(sourceId, targetIds - sourceId)) }
@@ -148,7 +146,7 @@ fun CopySettingsDialog(
                 Button(
                     confirm,
                     {
-                        saveCopies(serversService, infoService, changed.map { applyCopy(source, it, chosen) })
+                        saveCopies(serversService, changed.map { applyCopy(source, it, chosen) })
                         onClose()
                     },
                     variant = ButtonVariant.Accent,

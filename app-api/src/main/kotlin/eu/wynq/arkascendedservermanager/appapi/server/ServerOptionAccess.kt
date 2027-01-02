@@ -69,17 +69,6 @@ object ServerOptionAccess {
         section: String,
         field: String,
     ): Any? = readValue(defaultServer, file, section, field)
-
-    fun validateOption(
-        server: Server,
-        file: String,
-        section: String,
-        validatorName: String?,
-    ): Boolean {
-        if (validatorName.isNullOrBlank()) return true
-        val validator = optionValidators[validatorName] ?: error("Unknown option validator '$validatorName'")
-        return validator(resolveOptionTarget(server, file, section))
-    }
 }
 
 fun ServerOptionAccess.readBoolean(

@@ -6,7 +6,9 @@ import eu.wynq.arkascendedservermanager.appapi.DomainEvent
 import eu.wynq.arkascendedservermanager.appapi.NewServer
 import eu.wynq.arkascendedservermanager.appapi.ini.Game
 import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings
+import eu.wynq.arkascendedservermanager.appapi.ini.ServerSettings
 import eu.wynq.arkascendedservermanager.appapi.model.Server
+import eu.wynq.arkascendedservermanager.appapi.server.Administration
 import eu.wynq.arkascendedservermanager.appapi.server.Settings
 import eu.wynq.arkascendedservermanager.core.db.repositories.ServerStore
 import kotlinx.coroutines.flow.first
@@ -136,4 +138,31 @@ class ServersServiceTest {
             assertEquals("db offline", service.error.value)
             assertTrue(captured is DomainEvent.ServerOperationFailed)
         }
+
+    @Test
+    fun `a save that breaks a setting is refused`() {
+        val repo = FakeServerRepo()
+        val server = fakeServer()
+        repo.items.add(server)
+        val service = ServersServiceImpl(repo, DomainEventBus())
+        val broken = server.copy(settings = server.settings.copy(administration = Administration(adminPassword = "")))
+
+        assertTrue(service.updateServer(broken).isFailure)
+        assertEquals(server, repo.items.single())
+    }
+
+    @Test
+    fun `a server that was already broken can still be saved, and unusual values never block`() {
+        val repo = FakeServerRepo()
+        val server = fakeServer().copy(settings = Settings(Administration(adminPassword = "")))
+        repo.items.add(server)
+        val service = ServersServiceImpl(repo, DomainEventBus())
+        val unusual = ServerSettings(maxTributeDinos = 500)
+
+        val renamed =
+            server.copy(profileName = "Renamed", gameUserSettings = GameUserSettings(serverSettings = unusual))
+
+        assertTrue(service.updateServer(renamed).isSuccess)
+        assertEquals("Renamed", repo.items.single().profileName)
+    }
 }
