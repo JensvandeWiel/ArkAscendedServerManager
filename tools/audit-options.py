@@ -42,8 +42,7 @@ CLI_FILE = (
 )
 UI_DIR = REPO_ROOT / "ui/src/main/kotlin/eu/wynq/arkascendedservermanager/ui"
 CATALOGUE_DIR = (
-    REPO_ROOT
-    / "app-api/src/main/kotlin/eu/wynq/arkascendedservermanager/appapi/catalogue/pages"
+    REPO_ROOT / "app-api/src/main/kotlin/eu/wynq/arkascendedservermanager/appapi/catalogue/pages"
 )
 
 CLASS_LOCATIONS = {
