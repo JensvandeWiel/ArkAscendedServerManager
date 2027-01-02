@@ -37,7 +37,6 @@ import eu.wynq.arkascendedservermanager.appapi.MetricsCoordinator
 import eu.wynq.arkascendedservermanager.appapi.PowerCoordinator
 import eu.wynq.arkascendedservermanager.appapi.PowerState
 import eu.wynq.arkascendedservermanager.appapi.ServerActionPolicy
-import eu.wynq.arkascendedservermanager.appapi.ServerConfigUiService
 import eu.wynq.arkascendedservermanager.appapi.ServerInfoService
 import eu.wynq.arkascendedservermanager.appapi.ServersService
 import eu.wynq.arkascendedservermanager.appapi.SettingsApi
@@ -56,7 +55,6 @@ import eu.wynq.arkascendedservermanager.appcore.MetricsCoordinatorImpl
 import eu.wynq.arkascendedservermanager.appcore.PowerCoordinatorImpl
 import eu.wynq.arkascendedservermanager.appcore.RconServiceImpl
 import eu.wynq.arkascendedservermanager.appcore.ResourceCatalogApi
-import eu.wynq.arkascendedservermanager.appcore.ResourceServerConfigUiService
 import eu.wynq.arkascendedservermanager.appcore.ServerActionPolicyImpl
 import eu.wynq.arkascendedservermanager.appcore.ServerInfoServiceImpl
 import eu.wynq.arkascendedservermanager.appcore.accessLists
@@ -275,7 +273,6 @@ internal fun buildAppModule(
     single<ServerInfoService> { ServerInfoServiceImpl() }
     single<ServerActionPolicy> { ServerActionPolicyImpl() }
     single<CatalogApi> { ResourceCatalogApi() }
-    single<ServerConfigUiService> { ResourceServerConfigUiService }
     single<LogTailPort> { FileLogTailPort() }
 }
 

@@ -2,8 +2,8 @@
 
 package eu.wynq.arkascendedservermanager.ui.features.copy
 
-import eu.wynq.arkascendedservermanager.appapi.OptionUiFieldDto
-import eu.wynq.arkascendedservermanager.appapi.ServerConfigUiSchemaDto
+import eu.wynq.arkascendedservermanager.appapi.catalogue.Field
+import eu.wynq.arkascendedservermanager.appapi.catalogue.settingCatalogue
 import eu.wynq.arkascendedservermanager.appapi.ini.Game
 import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings
 import eu.wynq.arkascendedservermanager.appapi.model.Server
@@ -22,7 +22,6 @@ import kotlin.uuid.Uuid
 
 private const val ADMINISTRATION = "settings.administration."
 private const val OPTIONS = "settings.options."
-private const val LAUNCH_FILE = "LaunchArgs"
 
 /** What belongs to one server only, or is managed elsewhere. */
 private val neverCopied =
@@ -86,11 +85,10 @@ data class CopyItem(
 fun copyItems(
     source: Server,
     targets: List<Server>,
-    schema: ServerConfigUiSchemaDto,
 ): List<CopyItem> {
     val fields =
-        schema.tabs.flatMap { tab ->
-            tab.sections.flatMap { section -> (listOfNotNull(section.toggle) + section.fields).map { tab.id to it } }
+        settingCatalogue.flatMap { page ->
+            page.sections.flatMap { section -> section.fields.map { page.category.name to it } }
         }
     val custom = (targets + source).flatMap { customKeys(it) }.toSet()
     return targets
@@ -110,7 +108,7 @@ fun copyItems(
                         ?: change.fallbackTab(),
                 label = if (isCustom) change.key else field?.label?.takeUnless { '%' in it } ?: humanize(change.name),
                 identity = change.isIdentity(),
-                inverted = field?.invertValue == true,
+                inverted = (field as? Field.Toggle)?.inverted == true,
                 changes = found.toMap(),
             )
         }
@@ -158,12 +156,8 @@ internal fun ServerChange.isCopyable(): Boolean =
 internal fun ServerChange.isIdentity(): Boolean =
     if (file == null) key in identityProfileKeys else file != GAME && name in identityIniNames
 
-internal fun OptionUiFieldDto.writes(change: ServerChange): Boolean =
-    if (change.file == null) {
-        this.file == LAUNCH_FILE && change.key == "settings.${section.lowercase()}.${this.field}"
-    } else {
-        this.file == change.file && this.key == change.name
-    }
+internal fun Field.writes(change: ServerChange): Boolean =
+    setting.file == change.file && setting.key == (if (change.file == null) change.key else change.name)
 
 /** Where the sections built by hand, which the schema does not list, show their values. */
 private val handBuilt: Map<String, ServerDetailsTab> =

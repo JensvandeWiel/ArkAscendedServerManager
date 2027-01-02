@@ -18,14 +18,12 @@ import com.rotaros.rui.components.ButtonVariant
 import com.rotaros.rui.components.ListItem
 import com.rotaros.rui.components.Text
 import com.rotaros.rui.components.TextVariant
-import eu.wynq.arkascendedservermanager.appapi.ServerConfigUiService
 import eu.wynq.arkascendedservermanager.ui.components.SearchDialog
 import eu.wynq.arkascendedservermanager.ui.features.server.search.OptionSearchEntry
 import eu.wynq.arkascendedservermanager.ui.features.server.search.buildOptionSearchEntries
 import eu.wynq.arkascendedservermanager.ui.features.server.search.filterOptionSearchEntries
 import eu.wynq.arkascendedservermanager.ui.helpers.getPowerStateLabel
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
 
 @Composable
 fun OptionSearchDialog(
@@ -39,9 +37,8 @@ fun OptionSearchDialog(
     val sections = ServerSection.entries.associateWith { stringResource(it.title) }
     val tabLabels =
         ServerDetailsTab.entries.associateWith { categories[it.shownOn] ?: sections.getValue(it.section) }
-    val uiSchema = koinInject<ServerConfigUiService>().schema
     val stateLabels = powerEventStates.associateWith { getPowerStateLabel(it) }
-    val entries = remember(uiSchema, stateLabels) { buildOptionSearchEntries(uiSchema, stateLabels) }
+    val entries = remember(stateLabels) { buildOptionSearchEntries(stateLabels) }
     val filtered =
         remember(query, tabLabels, entries, isChanged) {
             // Before anything is typed, the list starts with what this server changed.

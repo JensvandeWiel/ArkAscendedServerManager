@@ -19,7 +19,6 @@ import eu.wynq.arkascendedservermanager.appapi.NewServer
 import eu.wynq.arkascendedservermanager.appapi.PowerCoordinator
 import eu.wynq.arkascendedservermanager.appapi.PowerState
 import eu.wynq.arkascendedservermanager.appapi.ServerActionPolicy
-import eu.wynq.arkascendedservermanager.appapi.ServerConfigUiService
 import eu.wynq.arkascendedservermanager.appapi.ServerInfoService
 import eu.wynq.arkascendedservermanager.appapi.ServersService
 import eu.wynq.arkascendedservermanager.appapi.SettingsApi
@@ -45,7 +44,6 @@ import eu.wynq.arkascendedservermanager.appapi.rcon.RconService
 import eu.wynq.arkascendedservermanager.appapi.server.Settings
 import eu.wynq.arkascendedservermanager.appapi.support.ConfigCodec
 import eu.wynq.arkascendedservermanager.appcore.ResourceCatalogApi
-import eu.wynq.arkascendedservermanager.appcore.ResourceServerConfigUiService
 import eu.wynq.arkascendedservermanager.appcore.ServerActionPolicyImpl
 import eu.wynq.arkascendedservermanager.ui.features.clusters.ClusterPage
 import eu.wynq.arkascendedservermanager.ui.features.clusters.ClustersComponent
@@ -355,7 +353,6 @@ class ScreenshotTest {
             single<ChatLog> { FakeChat() }
             single<AccessLists> { FakeAccess() }
             single<ClusterMaintenance> { FakeMaintenance() }
-            single<ServerConfigUiService> { ResourceServerConfigUiService }
         }
 
     /** One server in each power state, for the tints of the list. */

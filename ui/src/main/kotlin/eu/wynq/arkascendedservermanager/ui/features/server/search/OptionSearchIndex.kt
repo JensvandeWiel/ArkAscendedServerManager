@@ -1,9 +1,8 @@
 package eu.wynq.arkascendedservermanager.ui.features.server.search
 
-import eu.wynq.arkascendedservermanager.appapi.OptionWidgetDto
 import eu.wynq.arkascendedservermanager.appapi.PowerState
-import eu.wynq.arkascendedservermanager.appapi.ServerConfigUiSchemaDto
-import eu.wynq.arkascendedservermanager.appapi.TabRendererDto
+import eu.wynq.arkascendedservermanager.appapi.catalogue.Field
+import eu.wynq.arkascendedservermanager.appapi.catalogue.settingCatalogue
 import eu.wynq.arkascendedservermanager.ui.components.searchKey
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerDetailsTab
 import eu.wynq.arkascendedservermanager.ui.features.server.powerEventStates
@@ -62,35 +61,35 @@ internal fun customTabSearchIndex(
     }
 
 /**
- * Combined search index: schema-driven tabs come directly from `server-config-ui.json`,
- * while custom tabs (General, Tables, etc.) contribute their entries from `option-search-index.json`.
+ * Combined search index: the catalogue's pages, plus the entries of the hand-written tabs from
+ * `option-search-index.json`.
  */
-internal fun buildOptionSearchEntries(
-    schema: ServerConfigUiSchemaDto,
-    stateLabels: Map<PowerState, String>,
-): List<OptionSearchEntry> {
-    val schemaTabs =
-        schema.tabs
-            .filter { it.renderer == TabRendererDto.SCHEMA }
-    val schemaEntries =
-        schemaTabs.flatMap { tabSchema ->
-            val tab = ServerDetailsTab.entries.firstOrNull { it.name == tabSchema.id } ?: return@flatMap emptyList()
-            tabSchema.sections.flatMap { it.fields }.flatMap { field ->
-                if (field.widget == OptionWidgetDto.POWER_STATE_EVENTS) {
+internal fun buildOptionSearchEntries(stateLabels: Map<PowerState, String>): List<OptionSearchEntry> {
+    val catalogueEntries =
+        settingCatalogue.flatMap { page ->
+            val tab = ServerDetailsTab.valueOf(page.category.name)
+            page.sections.flatMap { it.fields }.flatMap { field ->
+                if (field is Field.PowerEvents) {
                     powerEventStates.map { state ->
                         val name = stateLabels[state] ?: state.name
                         OptionSearchEntry(tab, field.label.format(name), field.hint?.format(name))
                     }
                 } else {
                     listOf(OptionSearchEntry(tab, field.label, field.hint)) +
-                        field.stats.map { stat ->
-                            OptionSearchEntry(tab, stat.label, stat.hint, context = field.label, group = field.id)
+                        (field as? Field.Stats)?.stats.orEmpty().map { stat ->
+                            OptionSearchEntry(
+                                tab,
+                                stat.label,
+                                stat.hint,
+                                context = field.label,
+                                group = field.setting.key,
+                            )
                         }
                 }
             }
         }
-    val schemaTabIds = schemaTabs.map { it.id }.toSet()
-    return (schemaEntries + customSearchEntries.filter { it.tab.name !in schemaTabIds })
+    val catalogueTabs = settingCatalogue.map { it.category.name }.toSet()
+    return (catalogueEntries + customSearchEntries.filter { it.tab.name !in catalogueTabs })
         .distinctBy { Triple(it.tab, it.group, it.label) }
         .sortedWith(compareBy({ it.tab.name }, { it.label.lowercase() }, { it.context.orEmpty() }))
 }

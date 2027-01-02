@@ -8,7 +8,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
-import eu.wynq.arkascendedservermanager.appapi.ServerTabSchemaDto
+import eu.wynq.arkascendedservermanager.appapi.catalogue.CategorySettings
 import eu.wynq.arkascendedservermanager.ui.components.LazyOptionList
 import eu.wynq.arkascendedservermanager.ui.components.LocalOptionSearchNavigation
 import eu.wynq.arkascendedservermanager.ui.components.LocalPageTitle
@@ -55,13 +55,13 @@ internal val customSections: Map<ServerDetailsTab, List<CustomSection>> =
 internal val ServerDetailsTab.shownOn: ServerDetailsTab
     get() = if (this == ServerDetailsTab.MANAGEMENT) ServerDetailsTab.GENERAL else this
 
-/** One settings category: its hand-written sections, then the options of its [schemas]. */
+/** One settings category: its hand-written sections, then the options of its [pages]. */
 @OptIn(ExperimentalUuidApi::class)
 @Composable
 internal fun CategoryContent(
     component: ServerComponent,
     tab: ServerDetailsTab,
-    schemas: List<ServerTabSchemaDto>,
+    pages: List<CategorySettings>,
 ) {
     val server =
         component.model
@@ -70,9 +70,9 @@ internal fun CategoryContent(
     val navigation = LocalOptionSearchNavigation.current
     var changedOnly by remember(tab) { mutableStateOf(false) }
     // Taken when the filter is turned on, so that an option does not vanish while it is being edited.
-    val shownIds =
+    val changed =
         remember(tab, changedOnly) {
-            if (changedOnly) changedFieldIds(server, schemas) else null
+            if (changedOnly) changedFields(server, pages) else null
         }
     // A search result may be filtered out, so a search turns the filter off.
     var seenToken by remember(tab) { mutableStateOf(navigation?.targetToken ?: 0) }
@@ -82,7 +82,7 @@ internal fun CategoryContent(
     }
 
     val sections = if (changedOnly) emptyList() else customSections[tab].orEmpty()
-    val shown = schemas.map { it.onlyFields(shownIds) }
+    val shown = pages.map { it.only(changed) }
     val stateLabels = powerEventStates.associateWith { getPowerStateLabel(it) }
     val searchIndex =
         remember(tab, shown, stateLabels) {
@@ -93,9 +93,9 @@ internal fun CategoryContent(
                     putAll(customTabSearchIndex(ServerDetailsTab.GENERAL) { names.indexOf(it.source) })
                     putAll(customTabSearchIndex(tab) { names.indexOf(it.source) })
                 }
-                shown.forEach { schema ->
-                    schemaSearchIndex(schema, stateLabels).forEach { (name, item) -> put(name, item + offset) }
-                    offset += schemaItemCount(schema)
+                shown.forEach { page ->
+                    settingSearchIndex(page, stateLabels).forEach { (name, item) -> put(name, item + offset) }
+                    offset += settingItemCount(page)
                 }
             }
         }
@@ -112,7 +112,7 @@ internal fun CategoryContent(
                 sections.forEach { (name, section) ->
                     item(key = name) { section(component) }
                 }
-                shown.forEach { schema -> schemaItems(component, server, schema) }
+                shown.forEach { settingItems(component, server, it) }
             }
         }
     }

@@ -38,9 +38,7 @@ import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.rotaros.rui.components.Option
 import com.rotaros.rui.components.TabList
 import com.rotaros.rui.components.Text
-import eu.wynq.arkascendedservermanager.appapi.ServerConfigUiSchemaDto
-import eu.wynq.arkascendedservermanager.appapi.ServerConfigUiService
-import eu.wynq.arkascendedservermanager.appapi.TabRendererDto
+import eu.wynq.arkascendedservermanager.appapi.catalogue.settingCatalogue
 import eu.wynq.arkascendedservermanager.appapi.validation.issues
 import eu.wynq.arkascendedservermanager.ui.components.ConfirmationDialog
 import eu.wynq.arkascendedservermanager.ui.components.LocalContentToEdge
@@ -50,7 +48,6 @@ import eu.wynq.arkascendedservermanager.ui.components.OptionSearchNavigation
 import eu.wynq.arkascendedservermanager.ui.features.console.ConsoleContent
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.koinInject
 import kotlin.uuid.ExperimentalUuidApi
 
 @Composable
@@ -60,7 +57,6 @@ fun ServerScreen(component: ServerComponent) {
     val selectedTab by component.selectedTab.subscribeAsState()
     var optionSearchOpen by remember { mutableStateOf(false) }
     val optionSearchNavigation = remember { OptionSearchNavigation() }
-    val uiSchema = koinInject<ServerConfigUiService>().schema
 
     LaunchedEffect(selectedTab) {
         optionSearchNavigation.scrollState.scrollTo(0)
@@ -69,7 +65,7 @@ fun ServerScreen(component: ServerComponent) {
         }
     }
 
-    ServerDialogs(model, uiSchema, component, optionSearchOpen, optionSearchNavigation) { optionSearchOpen = false }
+    ServerDialogs(model, component, optionSearchOpen, optionSearchNavigation) { optionSearchOpen = false }
 
     var settingsTab by remember { mutableStateOf(ServerDetailsTab.GENERAL) }
     if (selectedTab.section == ServerSection.SETTINGS) settingsTab = selectedTab
@@ -87,7 +83,7 @@ fun ServerScreen(component: ServerComponent) {
         Spacer(Modifier.height(Spacing.medium))
         ServerTabs(component, selectedTab, settingsTab)
         CompositionLocalProvider(LocalContentToEdge provides !model.isDirty()) {
-            ServerBody(component, model, error, selectedTab, uiSchema, optionSearchNavigation, Modifier.weight(1f)) {
+            ServerBody(component, model, error, selectedTab, optionSearchNavigation, Modifier.weight(1f)) {
                 optionSearchOpen = true
             }
         }
@@ -126,7 +122,6 @@ private fun ServerBody(
     model: ServerModel,
     error: String?,
     selectedTab: ServerDetailsTab,
-    uiSchema: ServerConfigUiSchemaDto,
     optionSearchNavigation: OptionSearchNavigation,
     modifier: Modifier,
     onSearch: () -> Unit,
@@ -150,10 +145,10 @@ private fun ServerBody(
         ) {
             val section = selectedTab.section
             val banner = section == ServerSection.SETTINGS || section == ServerSection.TABLES
-            ClusterSharedSettings(component, uiSchema, banner) {
+            ClusterSharedSettings(component, banner) {
                 val issues = remember(model.server) { model.server?.issues().orEmpty() }
                 CompositionLocalProvider(LocalIssues provides issues) {
-                    ServerActiveTabBody(component, model, error, selectedTab, uiSchema, optionSearchNavigation)
+                    ServerActiveTabBody(component, model, error, selectedTab, optionSearchNavigation)
                 }
             }
         }
@@ -163,7 +158,6 @@ private fun ServerBody(
 @Composable
 private fun ServerDialogs(
     model: ServerModel,
-    schema: ServerConfigUiSchemaDto,
     component: ServerComponent,
     optionSearchOpen: Boolean,
     optionSearchNavigation: OptionSearchNavigation,
@@ -185,8 +179,8 @@ private fun ServerDialogs(
                 onDismissSearch()
             },
             onDismiss = onDismissSearch,
-            currentValue = currentValues(model.server, schema),
-            isChanged = changedSettings(model.server, schema),
+            currentValue = currentValues(model.server),
+            isChanged = changedSettings(model.server),
         )
     }
 }
@@ -197,7 +191,6 @@ private fun ServerActiveTabBody(
     model: ServerModel,
     error: String?,
     selectedTab: ServerDetailsTab,
-    uiSchema: ServerConfigUiSchemaDto,
     optionSearchNavigation: OptionSearchNavigation,
 ) {
     val loadedServer = model.initialServer
@@ -220,10 +213,7 @@ private fun ServerActiveTabBody(
                     CategoryContent(
                         component,
                         selectedTab,
-                        uiSchema.tabs.filter { schema ->
-                            schema.renderer == TabRendererDto.SCHEMA &&
-                                ServerDetailsTab.valueOf(schema.id).shownOn == selectedTab
-                        },
+                        settingCatalogue.filter { ServerDetailsTab.valueOf(it.category.name).shownOn == selectedTab },
                     )
             }
         }

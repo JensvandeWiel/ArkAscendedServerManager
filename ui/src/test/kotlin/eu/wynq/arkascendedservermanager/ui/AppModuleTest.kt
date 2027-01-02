@@ -7,7 +7,6 @@ import eu.wynq.arkascendedservermanager.appapi.LogTailPort
 import eu.wynq.arkascendedservermanager.appapi.MetricsCoordinator
 import eu.wynq.arkascendedservermanager.appapi.PowerCoordinator
 import eu.wynq.arkascendedservermanager.appapi.ServerActionPolicy
-import eu.wynq.arkascendedservermanager.appapi.ServerConfigUiService
 import eu.wynq.arkascendedservermanager.appapi.ServerInfoService
 import eu.wynq.arkascendedservermanager.appapi.ServersService
 import eu.wynq.arkascendedservermanager.appapi.SettingsApi
@@ -45,7 +44,6 @@ class AppModuleTest {
                 MetricsCoordinator::class,
                 PowerCoordinator::class,
                 ServerActionPolicy::class,
-                ServerConfigUiService::class,
                 ServerInfoService::class,
                 ServersService::class,
                 SettingsApi::class,
