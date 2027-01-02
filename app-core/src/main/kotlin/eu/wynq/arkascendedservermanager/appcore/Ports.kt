@@ -7,6 +7,7 @@ import eu.wynq.arkascendedservermanager.appapi.InstallProgressSnapshot
 import eu.wynq.arkascendedservermanager.appapi.LogTailPort
 import eu.wynq.arkascendedservermanager.appapi.NewServer
 import eu.wynq.arkascendedservermanager.appapi.PowerState
+import eu.wynq.arkascendedservermanager.appapi.cluster.SharedSettings
 import eu.wynq.arkascendedservermanager.appapi.model.Cluster
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.core.db.models.Settings
@@ -77,6 +78,13 @@ interface ClusterRepositoryPort {
     fun saveCluster(cluster: Cluster): Result<Unit>
 
     fun deleteCluster(cluster: Cluster): Result<Unit>
+
+    fun getShared(clusterId: Uuid): Result<SharedSettings?> = Result.success(null)
+
+    fun saveShared(
+        clusterId: Uuid,
+        shared: SharedSettings,
+    ): Result<Unit> = Result.success(Unit)
 }
 
 class ExposedClusterRepositoryPort : ClusterRepositoryPort {
@@ -87,6 +95,13 @@ class ExposedClusterRepositoryPort : ClusterRepositoryPort {
     override fun saveCluster(cluster: Cluster): Result<Unit> = ClustersRepository.saveCluster(cluster)
 
     override fun deleteCluster(cluster: Cluster): Result<Unit> = ClustersRepository.deleteCluster(cluster)
+
+    override fun getShared(clusterId: Uuid): Result<SharedSettings?> = ClustersRepository.getShared(clusterId)
+
+    override fun saveShared(
+        clusterId: Uuid,
+        shared: SharedSettings,
+    ): Result<Unit> = ClustersRepository.saveShared(clusterId, shared)
 }
 
 interface SettingsRepositoryPort {

@@ -14,17 +14,24 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
+import arkascendedservermanager.ui.generated.resources.Res
+import arkascendedservermanager.ui.generated.resources.shared_mark
+import arkascendedservermanager.ui.generated.resources.shared_mark_overridden
+import arkascendedservermanager.ui.generated.resources.shared_mark_use
+import com.rotaros.rui.components.Badge
 import com.rotaros.rui.components.Button
 import com.rotaros.rui.components.ButtonVariant
 import com.rotaros.rui.components.IconButton
 import com.rotaros.rui.components.Separator
 import com.rotaros.rui.components.Text
 import com.rotaros.rui.components.TextVariant
+import com.rotaros.rui.components.Tone
 import com.rotaros.rui.components.Tooltip
 import com.rotaros.rui.icons.RuiIcons
 import com.rotaros.rui.theme.ControlSize
 import com.rotaros.rui.theme.RuiTheme
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
+import org.jetbrains.compose.resources.stringResource
 
 /** One setting: what it is on the left, its control on the right. */
 @Composable
@@ -43,6 +50,7 @@ fun SettingRow(
             Column(Modifier.weight(1f)) {
                 Text(label, variant = TextVariant.Small)
                 hint?.let { Hint(it) }
+                LocalClusterMarks.current[label]?.let { ClusterMarkLine(it) }
                 LocalSettingReset.current?.let {
                     Button(it.label, it.reset, variant = ButtonVariant.Ghost, size = ControlSize.Xs)
                 }
@@ -50,6 +58,26 @@ fun SettingRow(
             Column(Modifier.weight(1f).optionSearchFocus(label)) { control() }
         }
         Separator()
+    }
+}
+
+@Composable
+private fun ClusterMarkLine(mark: ClusterMark) {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(Spacing.small),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (mark.overridden) {
+            Badge(stringResource(Res.string.shared_mark_overridden), tone = Tone.Warning)
+            Button(
+                stringResource(Res.string.shared_mark_use),
+                mark.useCluster,
+                variant = ButtonVariant.Ghost,
+                size = ControlSize.Xs,
+            )
+        } else {
+            Badge(stringResource(Res.string.shared_mark))
+        }
     }
 }
 

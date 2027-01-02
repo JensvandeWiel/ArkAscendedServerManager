@@ -5,6 +5,7 @@ package eu.wynq.arkascendedservermanager.appcore
 import eu.wynq.arkascendedservermanager.appapi.ClusterSummaryDto
 import eu.wynq.arkascendedservermanager.appapi.ClustersApi
 import eu.wynq.arkascendedservermanager.appapi.DomainEvent
+import eu.wynq.arkascendedservermanager.appapi.cluster.SharedSettings
 import eu.wynq.arkascendedservermanager.appapi.model.Cluster
 import eu.wynq.arkascendedservermanager.appapi.model.isValidGameClusterId
 import io.github.oshai.kotlinlogging.KotlinLogging
@@ -78,6 +79,16 @@ class ClustersServiceImpl(
                 repository.saveCluster(cluster.copy(gameId = gameId, folder = folder)).onSuccess { loadClusters() }
             }
         }
+
+    override fun sharedSettings(clusterId: String): SharedSettings? {
+        val cluster = findCluster(clusterId) ?: return null
+        return repository.getShared(cluster.id).onFailure { fail("read", clusterId, it) }.getOrNull()
+    }
+
+    override fun saveSharedSettings(
+        clusterId: String,
+        shared: SharedSettings,
+    ): Result<Unit> = withCluster(clusterId, "update") { repository.saveShared(it.id, shared) }
 
     private fun withCluster(
         clusterId: String,

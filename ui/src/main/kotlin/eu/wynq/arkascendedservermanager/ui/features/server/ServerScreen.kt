@@ -146,7 +146,11 @@ private fun ServerBody(
                     },
             verticalArrangement = Arrangement.spacedBy(Spacing.small),
         ) {
-            ServerActiveTabBody(component, model, error, selectedTab, uiSchema, optionSearchNavigation)
+            val section = selectedTab.section
+            val banner = section == ServerSection.SETTINGS || section == ServerSection.TABLES
+            ClusterSharedSettings(component, uiSchema, banner) {
+                ServerActiveTabBody(component, model, error, selectedTab, uiSchema, optionSearchNavigation)
+            }
         }
     }
 }

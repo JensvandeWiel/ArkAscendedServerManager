@@ -49,7 +49,7 @@ private val identityProfileKeys =
         "serverIp",
         "ip",
         "altSaveDirectoryName",
-    ).map { ADMINISTRATION + it } + (OPTIONS + "multiHome")
+    ).map { ADMINISTRATION + it } + listOf(OPTIONS + "multiHome", OPTIONS + "nitradoQueryPort")
 
 private val identityIniNames =
     setOf(
@@ -148,17 +148,17 @@ fun applyCopy(
     return changes.fold(target) { server, change -> revertChange(source, server, change) }
 }
 
-private fun ServerChange.isCopyable(): Boolean =
+internal fun ServerChange.isCopyable(): Boolean =
     if (file == null) {
         key !in neverCopied
     } else {
         graphicsSections.none { key.startsWith(it) }
     }
 
-private fun ServerChange.isIdentity(): Boolean =
+internal fun ServerChange.isIdentity(): Boolean =
     if (file == null) key in identityProfileKeys else file != GAME && name in identityIniNames
 
-private fun OptionUiFieldDto.writes(change: ServerChange): Boolean =
+internal fun OptionUiFieldDto.writes(change: ServerChange): Boolean =
     if (change.file == null) {
         this.file == LAUNCH_FILE && change.key == "settings.${section.lowercase()}.${this.field}"
     } else {
@@ -179,7 +179,7 @@ private val handBuilt: Map<String, ServerDetailsTab> =
             "maxTributeDinos maxTributeItems minimumDinoReuploadInterval noTransferFromFiltering",
     ).flatMap { (tab, names) -> names.split(' ').map { it.lowercase() to tab } }.toMap()
 
-private fun ServerChange.fallbackTab(): ServerDetailsTab? {
+internal fun ServerChange.fallbackTab(): ServerDetailsTab? {
     val written = if (file == null) key.substringAfterLast('.') else name
     return when {
         file == GAME -> ServerDetailsTab.TABLES

@@ -15,6 +15,7 @@ enum class IssueKind {
     SCRIPT_OUTDATED,
     RCON_OFF,
     ADMIN_PASSWORD_EMPTY,
+    SETTINGS_OVERRIDDEN,
     MODS_DIFFER,
     VERSIONS_DIFFER,
 }
@@ -31,6 +32,8 @@ data class ClusterFacts(
     val folderExists: Boolean = true,
     val outdatedScripts: Set<Uuid> = emptySet(),
     val versions: Map<Uuid, String?> = emptyMap(),
+    /** The shared settings each member has a value of its own for. */
+    val overrides: Map<Uuid, List<String>> = emptyMap(),
 )
 
 /** [all] holds every managed server, as a port clash with a server outside the cluster matters too. */
@@ -78,7 +81,17 @@ fun clusterHealth(
             it.settings.administration.adminPassword
                 .isBlank()
         },
+        overridden(members, facts),
         ClusterIssue(IssueKind.MODS_DIFFER, members).takeIf { differingMods },
         ClusterIssue(IssueKind.VERSIONS_DIFFER, members, versions.joinToString()).takeIf { versions.size > 1 },
     )
+}
+
+private fun overridden(
+    members: List<Server>,
+    facts: ClusterFacts,
+): ClusterIssue? {
+    val servers = members.filter { facts.overrides[it.id].orEmpty().isNotEmpty() }
+    val names = servers.flatMap { facts.overrides.getValue(it.id) }.distinct()
+    return ClusterIssue(IssueKind.SETTINGS_OVERRIDDEN, servers, names.joinToString()).takeIf { servers.isNotEmpty() }
 }
