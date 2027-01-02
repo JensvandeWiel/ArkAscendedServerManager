@@ -231,7 +231,7 @@ internal fun Members(
                 )
             },
         ) {
-            others.forEach { server -> AddServerItem(server) { component.members.add(cluster, server) } }
+            others.forEach { server -> AddServerItem(server) { component.configuration.addMember(cluster, server) } }
         }
     }
     if (members.isEmpty()) {
@@ -281,7 +281,7 @@ private fun MemberRow(
                 )
                 Button(
                     remove,
-                    { component.members.remove(server) },
+                    { component.configuration.removeMember(server) },
                     variant = ButtonVariant.Ghost,
                     size = ControlSize.Sm,
                 )

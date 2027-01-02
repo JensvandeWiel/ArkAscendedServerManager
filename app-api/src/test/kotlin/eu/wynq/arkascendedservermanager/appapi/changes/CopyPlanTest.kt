@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalUuidApi::class)
 
-package eu.wynq.arkascendedservermanager.ui.features.copy
+package eu.wynq.arkascendedservermanager.appapi.changes
 
 import eu.wynq.arkascendedservermanager.appapi.ini.Game
 import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings
@@ -8,7 +8,6 @@ import eu.wynq.arkascendedservermanager.appapi.ini.tables.ClassMultiplier
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.appapi.server.Settings
 import eu.wynq.arkascendedservermanager.appapi.support.ConfigCodec
-import eu.wynq.arkascendedservermanager.ui.features.server.ServerDetailsTab
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -53,8 +52,8 @@ class CopyPlanTest {
         val items = copyItems(source, listOf(target))
 
         val taming = items.single { it.id.endsWith("TamingSpeedMultiplier") }
-        assertEquals(ServerDetailsTab.ENVIRONMENT, taming.tab)
-        assertEquals(ServerDetailsTab.GENERAL, items.single { it.id.endsWith("SessionName") }.tab)
+        assertEquals(SettingPage.ENVIRONMENT, taming.page)
+        assertEquals(SettingPage.GENERAL, items.single { it.id.endsWith("SessionName") }.page)
         assertTrue(items.single { it.id.endsWith("SessionName") }.identity)
         assertTrue(items.single { it.id.endsWith("serverPort") }.identity)
         assertTrue(items.none { it.id.endsWith("installationLocation") || it.id.endsWith("profileName") })
@@ -71,7 +70,7 @@ class CopyPlanTest {
         val modded = source.copy(game = ConfigCodec.deserializeGame(text).getOrThrow())
 
         val items = copyItems(modded, listOf(target))
-        val custom = items.single { it.tab == ServerDetailsTab.CONFIG_EDITOR }
+        val custom = items.single { it.page == SettingPage.CONFIG_EDITOR }
 
         assertEquals("[MyMod] SpawnBoost", custom.label)
         assertTrue("SpawnBoost=2" in ConfigCodec.serializeGame(applyCopy(modded, target, listOf(custom)).game))

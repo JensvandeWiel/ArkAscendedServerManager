@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalUuidApi::class)
 
-package eu.wynq.arkascendedservermanager.ui.features.server
+package eu.wynq.arkascendedservermanager.appapi.changes
 
 import eu.wynq.arkascendedservermanager.appapi.ini.Game
 import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings

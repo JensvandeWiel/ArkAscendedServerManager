@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalUuidApi::class)
 
-package eu.wynq.arkascendedservermanager.ui.features.clusters
+package eu.wynq.arkascendedservermanager.appapi.changes
 
 import eu.wynq.arkascendedservermanager.appapi.ini.Game
 import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings
@@ -14,7 +14,7 @@ import kotlin.uuid.Uuid
 
 private const val XP = "GameUserSettings.ini|[ServerSettings] XPMultiplier"
 
-class SharedLogicTest {
+class SharedSettingsLogicTest {
     private fun server(
         name: String,
         xp: Float,

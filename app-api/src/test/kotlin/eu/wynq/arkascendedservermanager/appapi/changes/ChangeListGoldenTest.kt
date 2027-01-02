@@ -1,13 +1,10 @@
 @file:OptIn(ExperimentalUuidApi::class)
 
-package eu.wynq.arkascendedservermanager.ui.features.copy
+package eu.wynq.arkascendedservermanager.appapi.changes
 
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.appapi.server.Settings
 import eu.wynq.arkascendedservermanager.appapi.support.ConfigCodec
-import eu.wynq.arkascendedservermanager.ui.features.clusters.settingId
-import eu.wynq.arkascendedservermanager.ui.features.clusters.shareableSettings
-import eu.wynq.arkascendedservermanager.ui.features.server.serverChanges
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -48,7 +45,7 @@ class ChangeListGoldenTest {
         assertGolden(
             "copy-items.txt",
             copyItems(changed, listOf(defaults)).map {
-                "${it.id} | ${it.tab} | ${it.label} | identity=${it.identity} | inverted=${it.inverted}"
+                "${it.id} | ${it.page} | ${it.label} | identity=${it.identity} | inverted=${it.inverted}"
             },
         )
         assertGolden(

@@ -76,11 +76,14 @@ import com.rotaros.rui.theme.rem
 import eu.wynq.arkascendedservermanager.appapi.PowerCoordinator
 import eu.wynq.arkascendedservermanager.appapi.PowerState
 import eu.wynq.arkascendedservermanager.appapi.ServersService
+import eu.wynq.arkascendedservermanager.appapi.changes.CopyItem
+import eu.wynq.arkascendedservermanager.appapi.changes.ServerChange
+import eu.wynq.arkascendedservermanager.appapi.changes.applyCopy
+import eu.wynq.arkascendedservermanager.appapi.changes.copyItems
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.ui.components.LocalContentToEdge
 import eu.wynq.arkascendedservermanager.ui.components.ResizableDialogs
 import eu.wynq.arkascendedservermanager.ui.components.SidePanel
-import eu.wynq.arkascendedservermanager.ui.features.server.ServerChange
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerDetailsTab
 import eu.wynq.arkascendedservermanager.ui.features.server.categoryTitle
 import eu.wynq.arkascendedservermanager.ui.features.server.settingsGroups
@@ -236,7 +239,7 @@ private fun Differences(
 ) {
     val order = settingsGroups.flatMap { group -> group.categories.map { it.first } }
     val matching = items.filter { it.label.contains(choice.query.trim(), ignoreCase = true) }
-    val grouped = matching.groupBy { it.tab }.toList()
+    val grouped = matching.groupBy { item -> item.page?.let { ServerDetailsTab.valueOf(it.name) } }.toList()
     // Tables and what has no page come last, in that order.
     val categories =
         grouped.sortedBy { (tab, _) ->

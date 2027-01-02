@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalUuidApi::class)
 
-package eu.wynq.arkascendedservermanager.ui.features.server
+package eu.wynq.arkascendedservermanager.appapi.changes
 
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.appapi.support.ConfigCodec
@@ -13,10 +13,10 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlin.uuid.ExperimentalUuidApi
 
 private const val MASK = "••••"
-internal const val CLUSTER = "cluster"
-internal const val GAME = "Game.ini"
-internal const val USER = "GameUserSettings.ini"
-internal val serverJson = Json { encodeDefaults = true }
+const val CLUSTER = "cluster"
+const val GAME = "Game.ini"
+const val USER = "GameUserSettings.ini"
+val serverJson = Json { encodeDefaults = true }
 private val separateKeys = setOf("gameUserSettings", "game", CLUSTER)
 
 fun serverChanges(
@@ -101,7 +101,7 @@ private fun MutableMap<String, String?>.flatten(
     }
 }
 
-internal fun humanize(name: String): String =
+fun humanize(name: String): String =
     name
         .replace(Regex("([a-z0-9])([A-Z])"), "$1 $2")
         .lowercase()
@@ -109,10 +109,10 @@ internal fun humanize(name: String): String =
         .replace("battl eye", "BattlEye")
         .replace("rcon", "RCON", ignoreCase = true)
 
-internal fun String.isSection() = startsWith("[") && endsWith("]")
+fun String.isSection() = startsWith("[") && endsWith("]")
 
 /** Each `section key` of the text with its values, in order. */
-internal fun iniValues(ini: String): Map<String, List<String>> {
+fun iniValues(ini: String): Map<String, List<String>> {
     var section = ""
     val values = LinkedHashMap<String, MutableList<String>>()
     ini.lineSequence().map(String::trim).forEach { line ->

@@ -27,8 +27,9 @@ import com.rotaros.rui.components.Text
 import com.rotaros.rui.components.TextScale
 import com.rotaros.rui.components.TextVariant
 import eu.wynq.arkascendedservermanager.appapi.ClusterSummaryDto
+import eu.wynq.arkascendedservermanager.appapi.changes.USER
+import eu.wynq.arkascendedservermanager.appapi.changes.shareFrom
 import eu.wynq.arkascendedservermanager.appapi.ini.ServerSettings
-import eu.wynq.arkascendedservermanager.ui.features.server.USER
 import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerManager
 import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerType
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
@@ -102,7 +103,7 @@ internal fun TransfersPage(
         Text(stringResource(Res.string.shared_need_members), variant = TextVariant.Muted)
         return
     }
-    val shared = remember(cluster.id) { component.shared.shared(cluster.id) }
+    val shared = remember(cluster.id) { component.configuration.shared(cluster.id) }
     // The cluster's values where it has them, else the first member's.
     var values by remember(cluster.id, shared) {
         mutableStateOf((shared?.template ?: first).gameUserSettings.serverSettings)
@@ -124,7 +125,7 @@ internal fun TransfersPage(
                 val ini = template.gameUserSettings
                 val source = first.copy(gameUserSettings = ini.copy(serverSettings = values))
                 val ids = transferKeys.map { "$USER|[ServerSettings] ${it.key}" }.toSet()
-                component.shared.share(cluster.id, shareFrom(shared, source, ids))
+                component.configuration.share(cluster.id, shareFrom(shared, source, ids))
                 ToastBannerManager.show(ToastBannerType.SUCCESS, "Transfer settings applied")
             },
         )

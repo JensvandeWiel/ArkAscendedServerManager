@@ -22,13 +22,13 @@ import com.rotaros.rui.components.Dialog
 import com.rotaros.rui.components.Tone
 import com.rotaros.rui.theme.ControlSize
 import eu.wynq.arkascendedservermanager.appapi.catalogue.settingCatalogue
+import eu.wynq.arkascendedservermanager.appapi.changes.applyShared
+import eu.wynq.arkascendedservermanager.appapi.changes.overriddenSettings
+import eu.wynq.arkascendedservermanager.appapi.changes.settingId
+import eu.wynq.arkascendedservermanager.appapi.changes.shareableSettings
+import eu.wynq.arkascendedservermanager.appapi.changes.writes
 import eu.wynq.arkascendedservermanager.ui.components.ClusterMark
 import eu.wynq.arkascendedservermanager.ui.components.LocalClusterMarks
-import eu.wynq.arkascendedservermanager.ui.features.clusters.applyShared
-import eu.wynq.arkascendedservermanager.ui.features.clusters.overriddenSettings
-import eu.wynq.arkascendedservermanager.ui.features.clusters.settingId
-import eu.wynq.arkascendedservermanager.ui.features.clusters.shareableSettings
-import eu.wynq.arkascendedservermanager.ui.features.copy.writes
 import org.jetbrains.compose.resources.stringResource
 import kotlin.uuid.ExperimentalUuidApi
 

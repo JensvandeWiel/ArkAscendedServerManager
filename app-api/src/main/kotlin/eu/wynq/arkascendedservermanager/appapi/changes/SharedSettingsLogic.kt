@@ -1,13 +1,7 @@
-package eu.wynq.arkascendedservermanager.ui.features.clusters
+package eu.wynq.arkascendedservermanager.appapi.changes
 
 import eu.wynq.arkascendedservermanager.appapi.cluster.SharedSettings
 import eu.wynq.arkascendedservermanager.appapi.model.Server
-import eu.wynq.arkascendedservermanager.ui.features.copy.isCopyable
-import eu.wynq.arkascendedservermanager.ui.features.copy.isIdentity
-import eu.wynq.arkascendedservermanager.ui.features.server.ServerChange
-import eu.wynq.arkascendedservermanager.ui.features.server.revertChange
-import eu.wynq.arkascendedservermanager.ui.features.server.serverChanges
-import eu.wynq.arkascendedservermanager.ui.features.server.settingValues
 
 /** How a setting is named in [SharedSettings.keys]. */
 val ServerChange.settingId: String get() = "${file.orEmpty()}|$key"

@@ -30,6 +30,12 @@ import eu.wynq.arkascendedservermanager.appapi.ServersService
 import eu.wynq.arkascendedservermanager.appapi.SettingsApi
 import eu.wynq.arkascendedservermanager.appapi.UpdateStatus
 import eu.wynq.arkascendedservermanager.appapi.access.AccessLists
+import eu.wynq.arkascendedservermanager.appapi.changes.ServerChange
+import eu.wynq.arkascendedservermanager.appapi.changes.overriddenSettings
+import eu.wynq.arkascendedservermanager.appapi.changes.revertChange
+import eu.wynq.arkascendedservermanager.appapi.changes.settingId
+import eu.wynq.arkascendedservermanager.appapi.changes.shareFrom
+import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterConfiguration
 import eu.wynq.arkascendedservermanager.appapi.cluster.SharedSettings
 import eu.wynq.arkascendedservermanager.appapi.ini.Game
 import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings
@@ -40,10 +46,6 @@ import eu.wynq.arkascendedservermanager.appapi.rcon.RconService
 import eu.wynq.arkascendedservermanager.appapi.server.Administration
 import eu.wynq.arkascendedservermanager.appapi.server.Options
 import eu.wynq.arkascendedservermanager.appapi.support.sameMajorMinorPatch
-import eu.wynq.arkascendedservermanager.ui.features.clusters.SharedOperations
-import eu.wynq.arkascendedservermanager.ui.features.clusters.overriddenSettings
-import eu.wynq.arkascendedservermanager.ui.features.clusters.settingId
-import eu.wynq.arkascendedservermanager.ui.features.clusters.shareFrom
 import eu.wynq.arkascendedservermanager.ui.features.console.CommandOutcome
 import eu.wynq.arkascendedservermanager.ui.features.console.ConsoleController
 import eu.wynq.arkascendedservermanager.ui.features.root.UnsavedChanges
@@ -222,12 +224,12 @@ class ServerComponent(
         _model.update { it.copy(deleteDialogOpen = false) }
     }
 
-    private val sharedOperations by lazy { SharedOperations(clustersService, serversService) }
+    private val clusterConfiguration: ClusterConfiguration by inject()
 
     fun clusterShared(): SharedSettings? =
         _model.value.server
             ?.cluster
-            ?.let { sharedOperations.shared(it.id.toString()) }
+            ?.let { clusterConfiguration.shared(it.id.toString()) }
 
     /** The shared settings the edited server would newly override. */
     fun newOverrides(): List<ServerChange> {
@@ -252,7 +254,7 @@ class ServerComponent(
         val cluster = edited?.cluster
         if (cluster != null && !_model.value.isDirty()) {
             val ids = changes.map { it.settingId }.toSet()
-            sharedOperations.share(cluster.id.toString(), shareFrom(shared, edited, ids))
+            clusterConfiguration.share(cluster.id.toString(), shareFrom(shared, edited, ids))
         }
     }
 

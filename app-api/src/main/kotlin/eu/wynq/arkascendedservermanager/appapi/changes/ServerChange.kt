@@ -1,4 +1,4 @@
-package eu.wynq.arkascendedservermanager.ui.features.server
+package eu.wynq.arkascendedservermanager.appapi.changes
 
 /**
  * One value that differs between the saved and the edited server. [file] is null for settings of the manager itself,

@@ -46,9 +46,13 @@ import com.rotaros.rui.components.TextVariant
 import com.rotaros.rui.theme.ControlSize
 import com.rotaros.rui.theme.rem
 import eu.wynq.arkascendedservermanager.appapi.ClusterSummaryDto
+import eu.wynq.arkascendedservermanager.appapi.changes.ServerChange
+import eu.wynq.arkascendedservermanager.appapi.changes.overriddenSettings
+import eu.wynq.arkascendedservermanager.appapi.changes.settingId
+import eu.wynq.arkascendedservermanager.appapi.changes.shareFrom
+import eu.wynq.arkascendedservermanager.appapi.changes.shareableSettings
 import eu.wynq.arkascendedservermanager.appapi.cluster.SharedSettings
 import eu.wynq.arkascendedservermanager.appapi.model.Server
-import eu.wynq.arkascendedservermanager.ui.features.server.ServerChange
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 import kotlin.uuid.ExperimentalUuidApi
@@ -77,7 +81,7 @@ internal fun SharedSettingsPage(
         return
     }
     var revision by remember(cluster.id) { mutableStateOf(0) }
-    val shared = remember(cluster.id, revision, members) { component.shared.shared(cluster.id) }
+    val shared = remember(cluster.id, revision, members) { component.configuration.shared(cluster.id) }
     var sourceId by remember(cluster.id) { mutableStateOf(members.first().id) }
     var onlyShared by remember { mutableStateOf(false) }
     val source = members.firstOrNull { it.id == sourceId } ?: members.first()
@@ -113,11 +117,11 @@ internal fun SharedSettingsPage(
         SharedTable(
             rows.filter { !onlyShared || it.setting.settingId in shared?.keys.orEmpty() },
             onShare = {
-                component.shared.share(cluster.id, shareFrom(shared, source, it))
+                component.configuration.share(cluster.id, shareFrom(shared, source, it))
                 revision++
             },
             onStop = {
-                component.shared.unshare(cluster.id, it)
+                component.configuration.unshare(cluster.id, it)
                 revision++
             },
         )

@@ -123,12 +123,12 @@ private fun Health(
                 description = listOf(about, issue.detail).filter { it.isNotEmpty() }.joinToString(": "),
                 tone = Tone.Warning,
                 actions =
-                    if (component.operations.canFix(issue)) {
+                    if (component.configuration.canFix(issue)) {
                         {
                             Button(
                                 fix,
                                 {
-                                    component.operations.fix(cluster, issue)
+                                    component.configuration.fix(cluster, issue)
                                     checked++
                                 },
                                 variant = ButtonVariant.Outline,
@@ -208,7 +208,7 @@ private fun IdentityDialog(
             Button(
                 save,
                 {
-                    component.operations.setIdentity(cluster, gameId, folder.trim().ifEmpty { null })
+                    component.configuration.setIdentity(cluster, gameId, folder.trim().ifEmpty { null })
                     onClose()
                 },
                 variant = ButtonVariant.Accent,
