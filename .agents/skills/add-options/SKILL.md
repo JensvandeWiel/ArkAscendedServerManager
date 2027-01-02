@@ -49,12 +49,10 @@ val fieldName: Type = defaultValue,
 - Perform the conversion (e.g., `value / 60` and `newval * 60`) strictly within the UI layer (`ui/src/main/kotlin/features/server/` files).
 
 ## 4. Add validation
-If the info tells about certain limits or its required etc add validation functions, make sure to update the main validation function of the section when adding field validation.
+Rules live in `app-api/.../appapi/validation/Rules.kt`, one list per model class. Use `required` only for a value that stops the server from starting or writes a broken entry; use `expected` (or `atLeastZero`, `url`, `filledIn`) for a documented range, which warns without blocking.
 
-**Validation pattern**:
 ```kotlin
-fun validateFieldName() = fieldName >= 0  // or any other condition
-fun validate() = validateFieldName() && /* existing validators */
+expected(ServerSettings::fieldName) { it in 0..100 },
 ```
 
 ## 5. Select field type
