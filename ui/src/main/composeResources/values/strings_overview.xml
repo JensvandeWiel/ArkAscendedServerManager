@@ -24,7 +24,6 @@
     <string name="overview_component_actions">Install and update actions</string>
     <string name="overview_check_again">Check again</string>
     <string name="overview_validate">Validate files</string>
-    <string name="overview_install_failed">Installation failed</string>
     <string name="overview_setup">Setup</string>
     <string name="overview_map">Map</string>
     <string name="overview_ports">Ports</string>

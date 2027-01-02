@@ -77,6 +77,7 @@ import eu.wynq.arkascendedservermanager.ui.features.root.RootScreen
 import eu.wynq.arkascendedservermanager.ui.helpers.AppBuildInfo
 import eu.wynq.arkascendedservermanager.ui.helpers.UpdateChannelStore
 import eu.wynq.arkascendedservermanager.ui.notifications.DomainEventUiBridge
+import eu.wynq.arkascendedservermanager.ui.notifications.JobToasts
 import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerManager
 import eu.wynq.arkascendedservermanager.ui.startup.DownloadingUpdateDialog
 import eu.wynq.arkascendedservermanager.ui.startup.StartupErrorDialog
@@ -220,6 +221,7 @@ private fun ReadyAppContent(
         DisposableEffect(automations) { onDispose { automations.shutdown() } }
         val jobs = koinInject<Jobs>()
         DisposableEffect(jobs) { onDispose { jobs.shutdown() } }
+        JobToasts(jobs)
         LifecycleController(lifecycle, windowState)
         MainWindow(windowState = windowState, rootComponent = rootComponent, exitApplication = exitApplication)
     }

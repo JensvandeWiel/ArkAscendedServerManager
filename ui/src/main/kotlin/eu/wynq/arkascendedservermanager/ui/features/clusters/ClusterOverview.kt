@@ -113,7 +113,7 @@ private fun Health(
             }
     }
     val found = issues.orEmpty()
-    if (issues?.isEmpty() == true) Alert(stringResource(Res.string.cluster_healthy), tone = Tone.Success)
+    if (issues?.isEmpty() == true) Text(stringResource(Res.string.cluster_healthy), variant = TextVariant.Muted)
     val fix = stringResource(Res.string.cluster_issue_fix)
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
         found.forEach { issue ->

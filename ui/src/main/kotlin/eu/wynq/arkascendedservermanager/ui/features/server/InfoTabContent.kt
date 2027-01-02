@@ -26,7 +26,6 @@ import arkascendedservermanager.ui.generated.resources.overview_components
 import arkascendedservermanager.ui.generated.resources.overview_edit
 import arkascendedservermanager.ui.generated.resources.overview_enable_api
 import arkascendedservermanager.ui.generated.resources.overview_game
-import arkascendedservermanager.ui.generated.resources.overview_install_failed
 import arkascendedservermanager.ui.generated.resources.overview_logs_need_api
 import arkascendedservermanager.ui.generated.resources.overview_map
 import arkascendedservermanager.ui.generated.resources.overview_map_format
@@ -58,7 +57,6 @@ import arkascendedservermanager.ui.generated.resources.server_details_progress_v
 import arkascendedservermanager.ui.generated.resources.server_details_server_port_label
 import arkascendedservermanager.ui.generated.resources.server_details_version_value_format
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
-import com.rotaros.rui.components.Alert
 import com.rotaros.rui.components.Button
 import com.rotaros.rui.components.ButtonGroup
 import com.rotaros.rui.components.ButtonVariant
@@ -238,13 +236,8 @@ private fun InstallState(status: InstallProgressSnapshot) {
         InstallProgressSnapshot.InstallingApi ->
             InstallProgress(stringResource(Res.string.server_details_progress_installing_api), null)
         is InstallProgressSnapshot.InstallingGame -> GameProgress(status)
-        is InstallProgressSnapshot.Failed ->
-            Alert(
-                title = stringResource(Res.string.overview_install_failed),
-                description = status.reason,
-                tone = Tone.Error,
-            )
-        InstallProgressSnapshot.Done, InstallProgressSnapshot.Idle -> Unit
+        // A toast says when and why an install failed.
+        is InstallProgressSnapshot.Failed, InstallProgressSnapshot.Done, InstallProgressSnapshot.Idle -> Unit
     }
 }
 

@@ -31,7 +31,6 @@ import eu.wynq.arkascendedservermanager.appapi.jobs.Jobs
 import eu.wynq.arkascendedservermanager.appapi.jobs.Scope
 import eu.wynq.arkascendedservermanager.appapi.jobs.Step
 import eu.wynq.arkascendedservermanager.ui.features.backups.BackupList
-import eu.wynq.arkascendedservermanager.ui.features.backups.JobProgressAlert
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
@@ -45,7 +44,6 @@ internal fun MaintenancePage(scope: Scope) {
     val all by jobs.progress.collectAsState()
     val progress = all[scope]
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.large)) {
-        progress?.let { JobProgressAlert(it) { jobs.cancel(scope) } }
         RollingRestart(jobs, scope, progress?.isBusy == true)
         BackupList(scope)
     }

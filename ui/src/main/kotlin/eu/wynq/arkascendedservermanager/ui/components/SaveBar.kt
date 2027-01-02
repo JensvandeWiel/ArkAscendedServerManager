@@ -8,6 +8,7 @@ import arkascendedservermanager.ui.generated.resources.save_bar_review
 import arkascendedservermanager.ui.generated.resources.save_bar_save
 import com.rotaros.rui.components.Alert
 import com.rotaros.rui.components.Button
+import com.rotaros.rui.components.ButtonGroup
 import com.rotaros.rui.components.ButtonVariant
 import com.rotaros.rui.components.Tone
 import com.rotaros.rui.theme.ControlSize
@@ -34,8 +35,10 @@ fun SaveBar(
         tone = Tone.Warning,
         actions = {
             Button(save, onSave, variant = ButtonVariant.Accent, size = ControlSize.Sm, enabled = canSave)
-            Button(discard, onDiscard, variant = ButtonVariant.Outline, size = ControlSize.Sm)
-            onReview?.let { Button(review, it, variant = ButtonVariant.Ghost, size = ControlSize.Sm) }
+            ButtonGroup(discard, variant = ButtonVariant.Outline, size = ControlSize.Sm) {
+                Button(discard, onDiscard)
+                onReview?.let { Button(review, it) }
+            }
         },
     )
 }

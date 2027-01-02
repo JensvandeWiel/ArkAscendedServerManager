@@ -24,6 +24,7 @@ import arkascendedservermanager.ui.generated.resources.automation_inherited
 import arkascendedservermanager.ui.generated.resources.automation_new
 import arkascendedservermanager.ui.generated.resources.automation_title
 import com.rotaros.rui.components.Button
+import com.rotaros.rui.components.ButtonGroup
 import com.rotaros.rui.components.ButtonVariant
 import com.rotaros.rui.components.IconButton
 import com.rotaros.rui.components.ItemList
@@ -147,18 +148,17 @@ private fun AutomationRow(
                     hideLabel = true,
                     size = ControlSize.Sm,
                 )
-                Button(
-                    stringResource(Res.string.automation_edit),
-                    onEdit,
-                    variant = ButtonVariant.Outline,
-                    size = ControlSize.Sm,
-                )
-                IconButton(
-                    RuiIcons.Trash2,
-                    stringResource(Res.string.automation_delete),
-                    onDelete,
-                    size = ControlSize.Sm,
-                )
+                val edit = stringResource(Res.string.automation_edit)
+                ButtonGroup(edit, variant = ButtonVariant.Outline, size = ControlSize.Sm) {
+                    Button(edit, onEdit)
+                    IconButton(
+                        RuiIcons.Trash2,
+                        stringResource(Res.string.automation_delete),
+                        onDelete,
+                        variant = ButtonVariant.Outline,
+                        size = ControlSize.Sm,
+                    )
+                }
             }
         },
     )

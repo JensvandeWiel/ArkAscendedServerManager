@@ -15,7 +15,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import arkascendedservermanager.ui.generated.resources.Res
 import arkascendedservermanager.ui.generated.resources.backup_before_restore
@@ -66,11 +65,14 @@ import eu.wynq.arkascendedservermanager.appapi.jobs.markBackedUp
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.ui.components.ConfirmationDialog
 import eu.wynq.arkascendedservermanager.ui.features.clusters.openFolder
+import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerManager
+import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerType
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
+import java.io.IOException
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -125,12 +127,8 @@ internal fun BackupList(scope: Scope) {
                 if (ok) automations.markBackedUp(scope, System.currentTimeMillis())
             }
         }
-        // The page shows the job of its own scope, unless that is a single server.
-        members.map { Scope.Server(it.id.toString()) }.forEach { own ->
-            progress[own]?.let { JobProgressAlert(it) { jobs.cancel(own) } }
-        }
         BackupTable(entries, members.size > 1, busy, { pending = Pending(it, delete = false) }, {
-            backups.keep(it.backup, !it.backup.kept)
+            reportingFailure { backups.keep(it.backup, !it.backup.kept) }
             changes++
         }) { pending = Pending(it, delete = true) }
     }
@@ -139,13 +137,22 @@ internal fun BackupList(scope: Scope) {
         Confirm(asked, { pending = null }) {
             val entry = asked.entry
             if (asked.delete) {
-                backups.delete(entry.backup)
+                reportingFailure { backups.delete(entry.backup) }
                 changes++
             } else {
                 jobs.run(Scope.Server(entry.server.id.toString()), listOf(Step.Restore(entry.backup.id)))
             }
             pending = null
         }
+    }
+}
+
+// A file that is open elsewhere cannot be renamed or removed.
+private fun reportingFailure(change: () -> Unit) {
+    try {
+        change()
+    } catch (e: IOException) {
+        ToastBannerManager.show(ToastBannerType.ERROR, e.message ?: e.toString(), timeoutMillis = null)
     }
 }
 
@@ -230,33 +237,25 @@ private fun Actions(
     val power = koinInject<PowerCoordinator>()
     val state by remember(entry.server) { power.getPowerState(entry.server) }.collectAsState()
     val stopped = state == PowerState.Stopped || state == PowerState.Crashed
-    Row(
-        Modifier.fillMaxWidth().padding(end = Spacing.small),
-        horizontalArrangement = Arrangement.spacedBy(Spacing.small, Alignment.End),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Button(
-            stringResource(Res.string.backup_restore),
-            onRestore,
-            variant = ButtonVariant.Outline,
-            size = ControlSize.Sm,
-            enabled = stopped && !busy,
-        )
-        if (!entry.backup.shared) {
-            Button(
-                stringResource(if (entry.backup.kept) Res.string.backup_unkeep else Res.string.backup_keep),
-                onKeep,
-                variant = ButtonVariant.Outline,
-                size = ControlSize.Sm,
-                enabled = !busy,
-            )
-            IconButton(
-                RuiIcons.Trash2,
-                stringResource(Res.string.backup_delete),
-                onDelete,
-                size = ControlSize.Sm,
-                enabled = !busy,
-            )
+    Row(Modifier.fillMaxWidth().padding(end = Spacing.small), horizontalArrangement = Arrangement.End) {
+        val restore = stringResource(Res.string.backup_restore)
+        ButtonGroup(restore, variant = ButtonVariant.Outline, size = ControlSize.Sm) {
+            Button(restore, onRestore, enabled = stopped && !busy)
+            if (!entry.backup.shared) {
+                Button(
+                    stringResource(if (entry.backup.kept) Res.string.backup_unkeep else Res.string.backup_keep),
+                    onKeep,
+                    enabled = !busy,
+                )
+                IconButton(
+                    RuiIcons.Trash2,
+                    stringResource(Res.string.backup_delete),
+                    onDelete,
+                    variant = ButtonVariant.Outline,
+                    size = ControlSize.Sm,
+                    enabled = !busy,
+                )
+            }
         }
     }
 }
