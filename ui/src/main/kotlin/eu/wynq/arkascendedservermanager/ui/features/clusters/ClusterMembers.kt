@@ -25,7 +25,9 @@ class ClusterMembers(
         server: Server,
     ) {
         val found = clustersService.findCluster(cluster.id) ?: return
-        move(server.copy(cluster = found).withoutOwnCluster())
+        val joined = server.copy(cluster = found).withoutOwnCluster()
+        // A new member takes what the cluster shares.
+        move(clustersService.sharedSettings(cluster.id)?.let { applyShared(joined, it) } ?: joined)
     }
 
     fun remove(server: Server) {

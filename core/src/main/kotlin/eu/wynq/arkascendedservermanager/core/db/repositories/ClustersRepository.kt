@@ -3,6 +3,7 @@
 package eu.wynq.arkascendedservermanager.core.db.repositories
 
 import com.oblac.nomen.Nomen
+import eu.wynq.arkascendedservermanager.appapi.cluster.SharedSettings
 import eu.wynq.arkascendedservermanager.appapi.model.Cluster
 import eu.wynq.arkascendedservermanager.core.db.models.ClusterEntity
 import eu.wynq.arkascendedservermanager.core.db.models.applyTo
@@ -58,6 +59,22 @@ object ClustersRepository {
 
             transaction {
                 ClusterEntity.findById(cluster.id)?.delete()
+            }
+        }
+
+    fun getShared(clusterId: Uuid): Result<SharedSettings?> =
+        runCatching {
+            transaction { ClusterEntity.findById(clusterId)?.shared }
+        }
+
+    fun saveShared(
+        clusterId: Uuid,
+        shared: SharedSettings,
+    ): Result<Unit> =
+        runCatching {
+            transaction {
+                val entity = ClusterEntity.findById(clusterId) ?: error("Cluster not found")
+                entity.shared = shared
             }
         }
 

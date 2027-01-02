@@ -30,6 +30,7 @@ class ClusterOperations(
     private val info: ServerInfoService,
     private val power: PowerCoordinator,
     private val installs: InstallCoordinator,
+    private val shared: SharedOperations,
 ) {
     /** Reads the disk, so not for the UI thread. */
     fun facts(
@@ -41,6 +42,10 @@ class ClusterOperations(
             folderExists = cluster.directory?.let { File(it).isDirectory } ?: true,
             outdatedScripts = found.filterValues { it.scriptOutdated }.keys,
             versions = found.mapValues { it.value.version },
+            overrides =
+                shared.shared(cluster.id)?.let { current ->
+                    members.associate { member -> member.id to overriddenSettings(member, current).map { it.name } }
+                } ?: emptyMap(),
         )
     }
 
@@ -63,6 +68,7 @@ class ClusterOperations(
                     )
                 }
             IssueKind.PORT_CLASH -> separatePorts(issue.servers)
+            IssueKind.SETTINGS_OVERRIDDEN -> shared.useClusterValues(cluster.id, issue.servers)
             IssueKind.FOLDER_MISSING -> cluster.directory?.let { File(it).mkdirs() }
             IssueKind.SCRIPT_OUTDATED -> issue.servers.forEach(::writeScript)
             IssueKind.RCON_OFF ->

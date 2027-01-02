@@ -41,6 +41,7 @@ import eu.wynq.arkascendedservermanager.appapi.support.ConfigCodec
 import eu.wynq.arkascendedservermanager.appcore.ResourceCatalogApi
 import eu.wynq.arkascendedservermanager.appcore.ResourceServerConfigUiService
 import eu.wynq.arkascendedservermanager.appcore.ServerActionPolicyImpl
+import eu.wynq.arkascendedservermanager.ui.features.clusters.ClusterPage
 import eu.wynq.arkascendedservermanager.ui.features.clusters.ClustersComponent
 import eu.wynq.arkascendedservermanager.ui.features.clusters.ClustersScreen
 import eu.wynq.arkascendedservermanager.ui.features.console.ConsoleTab
@@ -110,7 +111,7 @@ class ScreenshotTest {
             stopKoin()
             shootCopyDialog(output, server)
             startKoin { modules(fakeModule(server)) }
-            shot(output, "clusters") { ClustersScreen(ClustersComponent(context())) }
+            shootClusters(output, context)
             shot(output, "dialog-new-server") {
                 ServersScreen(ServersComponent(context(), onOpenServer = {}))
                 NewServerDialog("C:\\AASM", { false }, {}, {})
@@ -301,6 +302,18 @@ class ScreenshotTest {
         return game.copy(
             shooterGameMode = game.shooterGameMode.copy(harvestResourceItemAmountClassMultipliers = rows),
         )
+    }
+
+    private fun shootClusters(
+        output: File,
+        context: () -> DefaultComponentContext,
+    ) {
+        ClusterPage.entries.forEach { page ->
+            val component = ClustersComponent(context())
+            component.show(page)
+            val name = if (page == ClusterPage.OVERVIEW) "clusters" else "clusters-${page.name.lowercase()}"
+            shot(output, name) { ClustersScreen(component) }
+        }
     }
 
     private fun shootConsole(

@@ -49,6 +49,7 @@ private const val AROUND_REVIEW = 12f
 internal fun ServerSaveBar(component: ServerComponent) {
     val model by component.model.subscribeAsState()
     var reviewing by remember { mutableStateOf(false) }
+    var sharedChanges by remember { mutableStateOf(emptyList<ServerChange>()) }
     val saved = model.initialServer
     val edited = model.server
     if (saved == null || edited == null || !model.isDirty()) return
@@ -62,7 +63,10 @@ internal fun ServerSaveBar(component: ServerComponent) {
                 else -> stringResource(Res.string.save_bar_unsaved_many, changes.size)
             },
         canSave = model.canSave(),
-        onSave = component::saveServer,
+        onSave = {
+            sharedChanges = component.newOverrides()
+            if (sharedChanges.isEmpty()) component.saveServer()
+        },
         onDiscard = component::discardChanges,
         problem =
             model.iniError()
@@ -82,6 +86,21 @@ internal fun ServerSaveBar(component: ServerComponent) {
     )
 
     if (reviewing) ReviewDialog(changes, component::revert) { reviewing = false }
+    if (sharedChanges.isNotEmpty()) {
+        SharedChangeDialog(
+            cluster = edited.cluster?.name.orEmpty(),
+            names = sharedChanges.map { it.name },
+            onOverride = {
+                component.saveServer()
+                sharedChanges = emptyList()
+            },
+            onChangeCluster = {
+                component.saveForCluster(sharedChanges)
+                sharedChanges = emptyList()
+            },
+            onClose = { sharedChanges = emptyList() },
+        )
+    }
 }
 
 @Composable

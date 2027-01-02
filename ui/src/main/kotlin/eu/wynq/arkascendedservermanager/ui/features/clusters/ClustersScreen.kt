@@ -20,6 +20,8 @@ import androidx.compose.ui.Modifier
 import arkascendedservermanager.ui.generated.resources.Res
 import arkascendedservermanager.ui.generated.resources.action_cancel
 import arkascendedservermanager.ui.generated.resources.cluster_page_overview
+import arkascendedservermanager.ui.generated.resources.cluster_page_shared
+import arkascendedservermanager.ui.generated.resources.cluster_page_transfers
 import arkascendedservermanager.ui.generated.resources.clusters_add_server
 import arkascendedservermanager.ui.generated.resources.clusters_create
 import arkascendedservermanager.ui.generated.resources.clusters_delete
@@ -106,7 +108,12 @@ fun ClustersScreen(component: ClustersComponent) {
     }
 }
 
-private val pageTitles = mapOf(ClusterPage.OVERVIEW to Res.string.cluster_page_overview)
+private val pageTitles =
+    mapOf(
+        ClusterPage.OVERVIEW to Res.string.cluster_page_overview,
+        ClusterPage.SHARED to Res.string.cluster_page_shared,
+        ClusterPage.TRANSFERS to Res.string.cluster_page_transfers,
+    )
 
 @Composable
 private fun ClusterNav(
@@ -167,6 +174,8 @@ private fun ClusterDetail(
         Column(Modifier.padding(top = Spacing.medium, bottom = Spacing.medium)) {
             when (page) {
                 ClusterPage.OVERVIEW -> ClusterOverview(component, cluster)
+                ClusterPage.SHARED -> SharedSettingsPage(component, cluster)
+                ClusterPage.TRANSFERS -> TransfersPage(component, cluster)
             }
         }
     }

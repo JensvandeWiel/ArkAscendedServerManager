@@ -27,6 +27,7 @@ import arkascendedservermanager.ui.generated.resources.cluster_identity
 import arkascendedservermanager.ui.generated.resources.cluster_issue_fix
 import arkascendedservermanager.ui.generated.resources.cluster_issue_folder
 import arkascendedservermanager.ui.generated.resources.cluster_issue_mods
+import arkascendedservermanager.ui.generated.resources.cluster_issue_overridden
 import arkascendedservermanager.ui.generated.resources.cluster_issue_password
 import arkascendedservermanager.ui.generated.resources.cluster_issue_ports
 import arkascendedservermanager.ui.generated.resources.cluster_issue_rcon
@@ -75,6 +76,7 @@ private val issueTexts =
         IssueKind.SCRIPT_OUTDATED to Res.string.cluster_issue_script,
         IssueKind.RCON_OFF to Res.string.cluster_issue_rcon,
         IssueKind.ADMIN_PASSWORD_EMPTY to Res.string.cluster_issue_password,
+        IssueKind.SETTINGS_OVERRIDDEN to Res.string.cluster_issue_overridden,
         IssueKind.MODS_DIFFER to Res.string.cluster_issue_mods,
         IssueKind.VERSIONS_DIFFER to Res.string.cluster_issue_versions,
     )

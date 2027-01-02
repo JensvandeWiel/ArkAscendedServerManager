@@ -2,20 +2,30 @@
 
 package eu.wynq.arkascendedservermanager.core.db.models
 
+import eu.wynq.arkascendedservermanager.appapi.cluster.SharedSettings
 import eu.wynq.arkascendedservermanager.appapi.model.Cluster
 import eu.wynq.arkascendedservermanager.core.db.models.ServerEntity
 import eu.wynq.arkascendedservermanager.core.db.models.ServersTable
+import kotlinx.serialization.json.Json
 import org.jetbrains.exposed.v1.core.dao.id.EntityID
 import org.jetbrains.exposed.v1.core.dao.id.UuidTable
 import org.jetbrains.exposed.v1.dao.UuidEntity
 import org.jetbrains.exposed.v1.dao.UuidEntityClass
+import org.jetbrains.exposed.v1.json.json
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
+
+private val sharedJson =
+    Json {
+        encodeDefaults = true
+        ignoreUnknownKeys = true
+    }
 
 object ClustersTable : UuidTable("clusters") {
     val name = varchar("name", 255)
     val gameId = varchar("game_id", 255)
     val folder = varchar("folder", 255).nullable()
+    val shared = json<SharedSettings>("shared", sharedJson).nullable()
 }
 
 class ClusterEntity(
@@ -26,6 +36,7 @@ class ClusterEntity(
     var name by ClustersTable.name
     var gameId by ClustersTable.gameId
     var folder by ClustersTable.folder
+    var shared by ClustersTable.shared
     val servers by ServerEntity optionalReferrersOn ServersTable.cluster
 }
 

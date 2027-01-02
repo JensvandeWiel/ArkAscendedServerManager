@@ -30,6 +30,7 @@ import eu.wynq.arkascendedservermanager.appapi.ServerInfoService
 import eu.wynq.arkascendedservermanager.appapi.ServersService
 import eu.wynq.arkascendedservermanager.appapi.SettingsApi
 import eu.wynq.arkascendedservermanager.appapi.UpdateStatus
+import eu.wynq.arkascendedservermanager.appapi.cluster.SharedSettings
 import eu.wynq.arkascendedservermanager.appapi.ini.Game
 import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings
 import eu.wynq.arkascendedservermanager.appapi.model.Server
@@ -40,6 +41,10 @@ import eu.wynq.arkascendedservermanager.appapi.server.Administration
 import eu.wynq.arkascendedservermanager.appapi.server.Options
 import eu.wynq.arkascendedservermanager.appapi.server.Settings
 import eu.wynq.arkascendedservermanager.appapi.support.sameMajorMinorPatch
+import eu.wynq.arkascendedservermanager.ui.features.clusters.SharedOperations
+import eu.wynq.arkascendedservermanager.ui.features.clusters.overriddenSettings
+import eu.wynq.arkascendedservermanager.ui.features.clusters.settingId
+import eu.wynq.arkascendedservermanager.ui.features.clusters.shareFrom
 import eu.wynq.arkascendedservermanager.ui.features.console.CommandOutcome
 import eu.wynq.arkascendedservermanager.ui.features.console.ConsoleController
 import eu.wynq.arkascendedservermanager.ui.features.root.UnsavedChanges
@@ -214,6 +219,40 @@ class ServerComponent(
 
     fun onDeletionDialogDismissed() {
         _model.update { it.copy(deleteDialogOpen = false) }
+    }
+
+    private val sharedOperations by lazy { SharedOperations(clustersService, serversService, serverInfoService) }
+
+    fun clusterShared(): SharedSettings? =
+        _model.value.server
+            ?.cluster
+            ?.let { sharedOperations.shared(it.id.toString()) }
+
+    /** The shared settings the edited server would newly override. */
+    fun newOverrides(): List<ServerChange> {
+        val shared = clusterShared()
+        val edited = _model.value.server
+        val saved = _model.value.initialServer
+        // Joining or leaving a cluster is not an edit of its settings.
+        val comparable = edited != null && saved != null && saved.cluster?.id == edited.cluster?.id
+        return if (shared == null || !comparable) {
+            emptyList()
+        } else {
+            val before = overriddenSettings(checkNotNull(saved), shared).map { it.settingId }.toSet()
+            overriddenSettings(checkNotNull(edited), shared).filterNot { it.settingId in before }
+        }
+    }
+
+    /** Saves, and makes the edited values of [changes] the cluster's. */
+    fun saveForCluster(changes: List<ServerChange>) {
+        val shared = clusterShared() ?: return
+        val edited = _model.value.server
+        saveServer()
+        val cluster = edited?.cluster
+        if (cluster != null && !_model.value.isDirty()) {
+            val ids = changes.map { it.settingId }.toSet()
+            sharedOperations.share(cluster.id.toString(), shareFrom(shared, edited, ids))
+        }
     }
 
     fun updateServerCluster(selected: ClusterSummaryDto?) {

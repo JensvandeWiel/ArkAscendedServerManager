@@ -82,7 +82,7 @@ private fun profileChanges(
         .map { ServerChange(null, humanize(it.substringAfterLast('.')), before[it], after[it], key = it) }
 }
 
-private fun profileValues(server: Server): Map<String, String?> =
+internal fun profileValues(server: Server): Map<String, String?> =
     buildMap {
         val root = serverJson.encodeToJsonElement(Server.serializer(), server) as JsonObject
         root.filterKeys { it !in separateKeys }.forEach { (key, value) -> flatten(key, value) }

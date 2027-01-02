@@ -1,5 +1,6 @@
 package eu.wynq.arkascendedservermanager.appapi
 
+import eu.wynq.arkascendedservermanager.appapi.cluster.SharedSettings
 import eu.wynq.arkascendedservermanager.appapi.model.Cluster
 import kotlinx.coroutines.flow.StateFlow
 
@@ -24,6 +25,14 @@ interface ClustersApi {
     ): Result<Unit>
 
     fun deleteCluster(clusterId: String): Result<Unit>
+
+    /** Null while the cluster shares nothing. */
+    fun sharedSettings(clusterId: String): SharedSettings? = null
+
+    fun saveSharedSettings(
+        clusterId: String,
+        shared: SharedSettings,
+    ): Result<Unit> = Result.success(Unit)
 
     /** [folder] null keeps the cluster's data under the data path. */
     fun updateCluster(
