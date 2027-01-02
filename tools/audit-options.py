@@ -41,9 +41,7 @@ CLI_FILE = (
     REPO_ROOT / "app-api/src/main/kotlin/eu/wynq/arkascendedservermanager/appapi/server/Settings.kt"
 )
 UI_DIR = REPO_ROOT / "ui/src/main/kotlin/eu/wynq/arkascendedservermanager/ui"
-CHANGES_DIR = (
-    REPO_ROOT / "app-api/src/main/kotlin/eu/wynq/arkascendedservermanager/appapi/changes"
-)
+CHANGES_DIR = REPO_ROOT / "app-api/src/main/kotlin/eu/wynq/arkascendedservermanager/appapi/changes"
 CATALOGUE_DIR = (
     REPO_ROOT / "app-api/src/main/kotlin/eu/wynq/arkascendedservermanager/appapi/catalogue/pages"
 )
