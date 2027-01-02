@@ -19,6 +19,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import arkascendedservermanager.ui.generated.resources.Res
 import arkascendedservermanager.ui.generated.resources.action_cancel
+import arkascendedservermanager.ui.generated.resources.cluster_page_chat
+import arkascendedservermanager.ui.generated.resources.cluster_page_maintenance
 import arkascendedservermanager.ui.generated.resources.cluster_page_overview
 import arkascendedservermanager.ui.generated.resources.cluster_page_players
 import arkascendedservermanager.ui.generated.resources.cluster_page_shared
@@ -36,6 +38,7 @@ import arkascendedservermanager.ui.generated.resources.clusters_name_label
 import arkascendedservermanager.ui.generated.resources.clusters_nav_format
 import arkascendedservermanager.ui.generated.resources.clusters_new
 import arkascendedservermanager.ui.generated.resources.clusters_no_servers
+import arkascendedservermanager.ui.generated.resources.clusters_open
 import arkascendedservermanager.ui.generated.resources.clusters_remove_server
 import arkascendedservermanager.ui.generated.resources.clusters_rename
 import arkascendedservermanager.ui.generated.resources.clusters_rename_title
@@ -116,6 +119,8 @@ private val pageTitles =
         ClusterPage.SHARED to Res.string.cluster_page_shared,
         ClusterPage.TRANSFERS to Res.string.cluster_page_transfers,
         ClusterPage.PLAYERS to Res.string.cluster_page_players,
+        ClusterPage.CHAT to Res.string.cluster_page_chat,
+        ClusterPage.MAINTENANCE to Res.string.cluster_page_maintenance,
     )
 
 @Composable
@@ -180,6 +185,8 @@ private fun ClusterDetail(
                 ClusterPage.SHARED -> SharedSettingsPage(component, cluster)
                 ClusterPage.TRANSFERS -> TransfersPage(component, cluster)
                 ClusterPage.PLAYERS -> PlayersAccess(cluster.id)
+                ClusterPage.CHAT -> ClusterChatPage(component, cluster)
+                ClusterPage.MAINTENANCE -> MaintenancePage(cluster)
             }
         }
     }
@@ -257,6 +264,7 @@ private fun MemberRow(
     divider: Boolean,
 ) {
     val powerState by component.getPowerState(server).collectAsState()
+    val open = stringResource(Res.string.clusters_open)
     val remove = stringResource(Res.string.clusters_remove_server)
     ListItem(
         title = server.profileName,
@@ -264,12 +272,20 @@ private fun MemberRow(
         divider = divider,
         start = { StatusDot(powerState.color) },
         end = {
-            Button(
-                remove,
-                { component.members.remove(server) },
-                variant = ButtonVariant.Ghost,
-                size = ControlSize.Sm,
-            )
+            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.small)) {
+                Button(
+                    open,
+                    { component.onOpenServer(server.id) },
+                    variant = ButtonVariant.Outline,
+                    size = ControlSize.Sm,
+                )
+                Button(
+                    remove,
+                    { component.members.remove(server) },
+                    variant = ButtonVariant.Ghost,
+                    size = ControlSize.Sm,
+                )
+            }
         },
     )
 }

@@ -164,7 +164,7 @@ class RootComponent(
             Config.Players -> Child.Players
             Config.Clusters ->
                 Child.Clusters(
-                    component = ClustersComponent(context),
+                    component = ClustersComponent(context, onOpenServer = ::openServer),
                 )
         }
 

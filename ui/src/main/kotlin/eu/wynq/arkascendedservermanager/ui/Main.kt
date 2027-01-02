@@ -42,21 +42,25 @@ import eu.wynq.arkascendedservermanager.appapi.ServerInfoService
 import eu.wynq.arkascendedservermanager.appapi.ServersService
 import eu.wynq.arkascendedservermanager.appapi.SettingsApi
 import eu.wynq.arkascendedservermanager.appapi.access.AccessLists
+import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterMaintenance
 import eu.wynq.arkascendedservermanager.appapi.rcon.ChatLog
 import eu.wynq.arkascendedservermanager.appapi.rcon.PlayerDirectory
 import eu.wynq.arkascendedservermanager.appapi.rcon.RconService
 import eu.wynq.arkascendedservermanager.appcore.AccessListsImpl
 import eu.wynq.arkascendedservermanager.appcore.AppBootstrap
 import eu.wynq.arkascendedservermanager.appcore.ChatLogImpl
+import eu.wynq.arkascendedservermanager.appcore.ClusterMaintenanceImpl
 import eu.wynq.arkascendedservermanager.appcore.ClustersServiceImpl
 import eu.wynq.arkascendedservermanager.appcore.DomainEventBus
 import eu.wynq.arkascendedservermanager.appcore.ExposedAccessRepositoryPort
 import eu.wynq.arkascendedservermanager.appcore.ExposedClusterRepositoryPort
 import eu.wynq.arkascendedservermanager.appcore.ExposedPlayerRepositoryPort
+import eu.wynq.arkascendedservermanager.appcore.ExposedScheduleRepositoryPort
 import eu.wynq.arkascendedservermanager.appcore.ExposedServerRepositoryPort
 import eu.wynq.arkascendedservermanager.appcore.ExposedSettingsRepositoryPort
 import eu.wynq.arkascendedservermanager.appcore.FileLogTailPort
 import eu.wynq.arkascendedservermanager.appcore.InstallCoordinatorImpl
+import eu.wynq.arkascendedservermanager.appcore.MaintenanceServers
 import eu.wynq.arkascendedservermanager.appcore.MetricsCoordinatorImpl
 import eu.wynq.arkascendedservermanager.appcore.PlayerDirectoryImpl
 import eu.wynq.arkascendedservermanager.appcore.PowerCoordinatorImpl
@@ -210,6 +214,8 @@ private fun ReadyAppContent(
         DisposableEffect(chatLog) { onDispose { chatLog.shutdown() } }
         val accessLists = koinInject<AccessLists>()
         DisposableEffect(accessLists) { onDispose { accessLists.shutdown() } }
+        val maintenance = koinInject<ClusterMaintenance>()
+        DisposableEffect(maintenance) { onDispose { maintenance.shutdown() } }
         LifecycleController(lifecycle, windowState)
         MainWindow(windowState = windowState, rootComponent = rootComponent, exitApplication = exitApplication)
     }
@@ -228,6 +234,19 @@ private fun accessLists(
     isRunning = { power.getPowerState(it).value == PowerState.Running },
 )
 
+private fun maintenance(
+    appScope: CoroutineScope,
+    servers: ServersService,
+    rcon: RconService,
+    power: PowerCoordinator,
+    installs: InstallCoordinator,
+) = ClusterMaintenanceImpl(
+    appScope = appScope,
+    servers = MaintenanceServers({ servers.servers.value.values }, power, installs, rcon),
+    schedules = ExposedScheduleRepositoryPort(),
+    backupRoot = { AppBootstrap.backupDirectory() },
+)
+
 internal fun buildAppModule(
     appScope: CoroutineScope,
     eventBus: DomainEventBus,
@@ -238,6 +257,7 @@ internal fun buildAppModule(
     single<RconService> { rconService }
     single<PlayerDirectory> { PlayerDirectoryImpl(ExposedPlayerRepositoryPort()) }
     single<AccessLists> { accessLists(appScope, get(), rconService, powerCoordinator) }
+    single<ClusterMaintenance> { maintenance(appScope, get(), rconService, powerCoordinator, get()) }
     single<ChatLog> {
         val servers = get<ServersService>()
         ChatLogImpl(

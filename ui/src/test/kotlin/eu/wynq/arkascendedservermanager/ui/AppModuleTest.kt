@@ -12,6 +12,7 @@ import eu.wynq.arkascendedservermanager.appapi.ServerInfoService
 import eu.wynq.arkascendedservermanager.appapi.ServersService
 import eu.wynq.arkascendedservermanager.appapi.SettingsApi
 import eu.wynq.arkascendedservermanager.appapi.access.AccessLists
+import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterMaintenance
 import eu.wynq.arkascendedservermanager.appapi.rcon.PlayerDirectory
 import eu.wynq.arkascendedservermanager.appapi.rcon.RconService
 import eu.wynq.arkascendedservermanager.appcore.DomainEventBus
@@ -34,6 +35,7 @@ class AppModuleTest {
             listOf(
                 AccessLists::class,
                 CatalogApi::class,
+                ClusterMaintenance::class,
                 PlayerDirectory::class,
                 RconService::class,
                 ClustersApi::class,

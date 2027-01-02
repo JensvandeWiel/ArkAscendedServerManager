@@ -1,0 +1,3 @@
+[submodule "plugins/ServerAPI"]
+	path = plugins/ServerAPI
+	url = https://github.com/ServersHub/ServerAPI

@@ -18,6 +18,11 @@ import eu.wynq.arkascendedservermanager.appapi.rcon.DinoSpec
 import eu.wynq.arkascendedservermanager.appapi.rcon.OnlinePlayer
 import eu.wynq.arkascendedservermanager.appapi.rcon.PlayerCommands
 import eu.wynq.arkascendedservermanager.appapi.rcon.PlayerDirectory
+import eu.wynq.arkascendedservermanager.appapi.rcon.PluginPing
+import eu.wynq.arkascendedservermanager.appapi.rcon.PluginPlayer
+import eu.wynq.arkascendedservermanager.appapi.rcon.PluginRconClient
+import eu.wynq.arkascendedservermanager.appapi.rcon.PluginServerInfo
+import eu.wynq.arkascendedservermanager.appapi.rcon.PluginTribe
 import eu.wynq.arkascendedservermanager.appapi.rcon.RconCommands
 import eu.wynq.arkascendedservermanager.appapi.rcon.RconService
 import eu.wynq.arkascendedservermanager.appapi.rcon.isSendable
@@ -42,6 +47,35 @@ import kotlin.uuid.ExperimentalUuidApi
 private val PLAYERS_EVERY = 5.seconds
 private val CHAT_TIME = DateTimeFormatter.ofPattern("MM-dd HH:mm:ss")
 
+private suspend fun fetchPluginState(
+    pluginClient: PluginRconClient,
+    directory: PlayerDirectory,
+    server: Server,
+    ping: PluginPing,
+    current: ConsoleState,
+): ConsoleState {
+    val serverKey = server.id.toString()
+    val richPlayers =
+        if ("aasm.players" in ping.commands) {
+            pluginClient.players(server).getOrNull()?.also { list ->
+                list.forEach { p ->
+                    if (p.playerId > 0) directory.setPlayerId(p.eosId, p.playerId, serverKey)
+                }
+            }
+        } else {
+            null
+        }
+    val info =
+        if ("aasm.server" in ping.commands) pluginClient.serverInfo(server).getOrNull() else null
+    val tribes =
+        if ("aasm.tribes" in ping.commands) pluginClient.tribes(server).getOrNull() else null
+    return current.copy(
+        pluginServer = info ?: current.pluginServer,
+        pluginPlayers = richPlayers?.associateBy { it.eosId } ?: current.pluginPlayers,
+        tribes = tribes ?: current.tribes,
+    )
+}
+
 enum class ConsoleTab { LIVE, CHAT, DINOS, COMMANDS }
 
 // A busy server can miss a reply or two; the console only closes when it keeps being silent.
@@ -63,6 +97,11 @@ data class ConsoleState(
     val players: List<OnlinePlayer> = emptyList(),
     /** When each online player was first seen by this console. */
     val onlineSince: Map<String, Long> = emptyMap(),
+    /** Present when the optional `AasmRcon` AsaApi plugin answered `aasm.ping`. */
+    val plugin: PluginPing? = null,
+    val pluginServer: PluginServerInfo? = null,
+    val pluginPlayers: Map<String, PluginPlayer> = emptyMap(),
+    val tribes: List<PluginTribe> = emptyList(),
 )
 
 /** How a command went. [failed] holds the servers that did not take it, out of [total]. */
@@ -89,6 +128,8 @@ class ConsoleController(
     val state: StateFlow<ConsoleState> = _state.asStateFlow()
 
     private var failures = 0
+    private var pluginProbed = false
+    private val pluginClient = PluginRconClient(rcon)
 
     /** The commands typed before, for the arrow keys. */
     var history: List<String> by mutableStateOf(emptyList())
@@ -125,12 +166,22 @@ class ConsoleController(
                     val since = players.associate { it.eosId to (state.onlineSince[it.eosId] ?: now) }
                     state.copy(connection = RconConnection.Connected, players = players, onlineSince = since)
                 }
+                if (!pluginProbed) {
+                    val detected = pluginClient.probe(server).getOrNull()
+                    pluginProbed = true
+                    _state.update { it.copy(plugin = detected) }
+                }
+                _state.value.plugin?.let { ping ->
+                    val updated = fetchPluginState(pluginClient, directory, server, ping, _state.value)
+                    _state.value = updated
+                }
             }.onFailure { error ->
                 failures++
                 _state.update {
                     if (it.connection == RconConnection.Connected && failures < FAILURES_BEFORE_CLOSING) {
                         it
                     } else {
+                        pluginProbed = false
                         ConsoleState(tab = it.tab, connection = RconConnection.Failed(error.message.orEmpty()))
                     }
                 }

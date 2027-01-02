@@ -77,13 +77,13 @@ fun ConsoleContent(
     }
 
     Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(Spacing.medium)) {
-        ConsoleNav(state.tab, console::selectTab)
+        ConsoleNav(state.tab, state.plugin?.let { "${it.plugin} v${it.version}" }, console::selectTab)
         Column(Modifier.weight(1f).padding(top = Spacing.medium)) {
             when (state.tab) {
                 ConsoleTab.LIVE -> LiveTab(console, state, history, slots)
                 ConsoleTab.CHAT -> ChatTab(console, state.players)
                 ConsoleTab.DINOS -> DinosTab(console)
-                ConsoleTab.COMMANDS -> CommandsTab(console)
+                ConsoleTab.COMMANDS -> CommandsTab(console, state.plugin?.commands.orEmpty())
             }
         }
     }
@@ -125,6 +125,7 @@ private val tabTitles =
 @Composable
 private fun ConsoleNav(
     selected: ConsoleTab,
+    pluginBadge: String?,
     onSelect: (ConsoleTab) -> Unit,
 ) {
     SidePanel(NAV_WIDTH) {
@@ -136,6 +137,9 @@ private fun ConsoleNav(
             orientation = Orientation.Vertical,
             variant = TabsVariant.Ghost,
         )
+        pluginBadge?.let {
+            Text(it, Modifier.padding(top = Spacing.small), variant = TextVariant.Muted)
+        }
     }
 }
 
@@ -166,11 +170,15 @@ private val knownCommands =
 private val shortcutCommands = listOf("ListPlayers", "GetChat", "GetGameLog", "SaveWorld")
 
 @Composable
-private fun CommandsTab(console: ConsoleController) {
+private fun CommandsTab(
+    console: ConsoleController,
+    pluginCommands: List<String>,
+) {
     val scope = rememberCoroutineScope()
     val notAscii = stringResource(Res.string.console_ascii_only)
     val noAnswer = stringResource(Res.string.console_commands_no_answer)
     val label = stringResource(Res.string.console_commands_label)
+    val completions = knownCommands + pluginCommands
 
     Column(
         Modifier.fillMaxSize().padding(bottom = Spacing.medium),
@@ -198,7 +206,7 @@ private fun CommandsTab(console: ConsoleController) {
             onHistoryChange = { console.history = it },
             completer = { line, caret ->
                 val word = line.take(caret)
-                knownCommands
+                completions
                     .filter { word.isNotEmpty() && it.startsWith(word, ignoreCase = true) }
                     .map { Completion(it) }
             },

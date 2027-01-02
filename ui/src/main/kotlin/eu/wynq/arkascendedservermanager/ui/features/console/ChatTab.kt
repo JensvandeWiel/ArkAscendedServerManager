@@ -45,6 +45,7 @@ import com.rotaros.rui.components.ListItem
 import com.rotaros.rui.components.LogView
 import com.rotaros.rui.components.Menu
 import com.rotaros.rui.components.Option
+import com.rotaros.rui.components.ScrollArea
 import com.rotaros.rui.components.SegmentedControl
 import com.rotaros.rui.components.Text
 import com.rotaros.rui.components.TextScale
@@ -138,18 +139,24 @@ private fun Online(
     players: List<OnlinePlayer>,
 ) {
     var writingTo by remember { mutableStateOf<OnlinePlayer?>(null) }
-    Column(Modifier.width(rem(PLAYERS_WIDTH))) {
-        Text(stringResource(Res.string.console_filter_online, players.size), scale = TextScale.Sm)
-        if (players.isEmpty()) {
-            Text(stringResource(Res.string.console_players_empty), variant = TextVariant.Muted, scale = TextScale.Sm)
-        } else {
-            ItemList(stringResource(Res.string.console_filter_online, players.size)) {
-                players.forEach { player ->
-                    ListItem(
-                        title = player.name,
-                        onClick = { writingTo = player },
-                        start = { Avatar(player.name, decorative = true) },
-                    )
+    ScrollArea(Modifier.width(rem(PLAYERS_WIDTH)).fillMaxHeight()) {
+        Column(Modifier.fillMaxWidth()) {
+            Text(stringResource(Res.string.console_filter_online, players.size), scale = TextScale.Sm)
+            if (players.isEmpty()) {
+                Text(
+                    stringResource(Res.string.console_players_empty),
+                    variant = TextVariant.Muted,
+                    scale = TextScale.Sm,
+                )
+            } else {
+                ItemList(stringResource(Res.string.console_filter_online, players.size)) {
+                    players.forEach { player ->
+                        ListItem(
+                            title = player.name,
+                            onClick = { writingTo = player },
+                            start = { Avatar(player.name, decorative = true) },
+                        )
+                    }
                 }
             }
         }
