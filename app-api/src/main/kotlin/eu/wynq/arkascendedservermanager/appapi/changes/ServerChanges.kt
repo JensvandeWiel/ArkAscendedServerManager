@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalUuidApi::class)
 
-package eu.wynq.arkascendedservermanager.ui.features.server
+package eu.wynq.arkascendedservermanager.appapi.changes
 
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.appapi.support.ConfigCodec
@@ -14,8 +14,8 @@ import kotlin.uuid.ExperimentalUuidApi
 
 private const val MASK = "••••"
 internal const val CLUSTER = "cluster"
-internal const val GAME = "Game.ini"
-internal const val USER = "GameUserSettings.ini"
+const val GAME = "Game.ini"
+const val USER = "GameUserSettings.ini"
 internal val serverJson = Json { encodeDefaults = true }
 private val separateKeys = setOf("gameUserSettings", "game", CLUSTER)
 
@@ -101,7 +101,7 @@ private fun MutableMap<String, String?>.flatten(
     }
 }
 
-internal fun humanize(name: String): String =
+fun humanize(name: String): String =
     name
         .replace(Regex("([a-z0-9])([A-Z])"), "$1 $2")
         .lowercase()

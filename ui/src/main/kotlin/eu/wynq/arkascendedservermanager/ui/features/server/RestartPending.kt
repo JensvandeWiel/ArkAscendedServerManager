@@ -8,6 +8,7 @@ import arkascendedservermanager.ui.generated.resources.restart_pending_one
 import com.rotaros.rui.components.Message
 import com.rotaros.rui.components.Tone
 import eu.wynq.arkascendedservermanager.appapi.PowerState
+import eu.wynq.arkascendedservermanager.appapi.changes.restartChanges
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import org.jetbrains.compose.resources.stringResource
 

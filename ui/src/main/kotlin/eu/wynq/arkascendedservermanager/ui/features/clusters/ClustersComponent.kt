@@ -18,6 +18,7 @@ import eu.wynq.arkascendedservermanager.appapi.PowerCoordinator
 import eu.wynq.arkascendedservermanager.appapi.PowerState
 import eu.wynq.arkascendedservermanager.appapi.ServerInfoService
 import eu.wynq.arkascendedservermanager.appapi.ServersService
+import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterConfiguration
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerManager
 import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerType
@@ -48,19 +49,10 @@ class ClustersComponent(
     val clusters = clustersService.clusters
     val servers = serversService.servers
 
-    val members = ClusterMembers(clustersService, serversService)
-
-    val shared by lazy { SharedOperations(clustersService, serversService) }
+    val configuration: ClusterConfiguration by inject()
 
     val operations by lazy {
-        ClusterOperations(
-            clustersService,
-            serversService,
-            serverInfoService,
-            powerCoordinator,
-            installCoordinator,
-            shared,
-        )
+        ClusterOperations(serverInfoService, powerCoordinator, installCoordinator)
     }
 
     init {

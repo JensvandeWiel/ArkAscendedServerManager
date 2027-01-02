@@ -26,6 +26,7 @@ import eu.wynq.arkascendedservermanager.appapi.SettingsDto
 import eu.wynq.arkascendedservermanager.appapi.access.AccessEntry
 import eu.wynq.arkascendedservermanager.appapi.access.AccessKind
 import eu.wynq.arkascendedservermanager.appapi.access.AccessLists
+import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterConfiguration
 import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterMaintenance
 import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterSchedule
 import eu.wynq.arkascendedservermanager.appapi.cluster.MaintenanceProgress
@@ -43,6 +44,7 @@ import eu.wynq.arkascendedservermanager.appapi.rcon.PlayerDirectory
 import eu.wynq.arkascendedservermanager.appapi.rcon.RconService
 import eu.wynq.arkascendedservermanager.appapi.server.Settings
 import eu.wynq.arkascendedservermanager.appapi.support.ConfigCodec
+import eu.wynq.arkascendedservermanager.appcore.ClusterConfigurationImpl
 import eu.wynq.arkascendedservermanager.appcore.ResourceCatalogApi
 import eu.wynq.arkascendedservermanager.appcore.ServerActionPolicyImpl
 import eu.wynq.arkascendedservermanager.ui.features.clusters.ClusterPage
@@ -340,6 +342,7 @@ class ScreenshotTest {
             single { CoroutineScope(SupervisorJob() + Dispatchers.Default) }
             single<ServersService> { FakeServers(server) }
             single<ClustersApi> { FakeClusters() }
+            single<ClusterConfiguration> { ClusterConfigurationImpl(get(), get(), get()) }
             single<SettingsApi> { FakeSettings() }
             single<InstallCoordinator> { FakeInstalls() }
             single<PowerCoordinator> { FakePower() }

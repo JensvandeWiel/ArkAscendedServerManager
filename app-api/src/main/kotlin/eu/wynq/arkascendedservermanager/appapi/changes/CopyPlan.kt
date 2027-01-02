@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalUuidApi::class)
 
-package eu.wynq.arkascendedservermanager.ui.features.copy
+package eu.wynq.arkascendedservermanager.appapi.changes
 
 import eu.wynq.arkascendedservermanager.appapi.catalogue.Field
 import eu.wynq.arkascendedservermanager.appapi.catalogue.settingCatalogue
@@ -8,15 +8,6 @@ import eu.wynq.arkascendedservermanager.appapi.ini.Game
 import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.appapi.support.ConfigCodec
-import eu.wynq.arkascendedservermanager.ui.features.server.GAME
-import eu.wynq.arkascendedservermanager.ui.features.server.ServerChange
-import eu.wynq.arkascendedservermanager.ui.features.server.ServerDetailsTab
-import eu.wynq.arkascendedservermanager.ui.features.server.USER
-import eu.wynq.arkascendedservermanager.ui.features.server.humanize
-import eu.wynq.arkascendedservermanager.ui.features.server.iniValues
-import eu.wynq.arkascendedservermanager.ui.features.server.revertChange
-import eu.wynq.arkascendedservermanager.ui.features.server.serverChanges
-import eu.wynq.arkascendedservermanager.ui.features.server.shownOn
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
@@ -74,7 +65,7 @@ private val graphicsSections =
 data class CopyItem(
     val id: String,
     /** Null for what no page of the settings shows. */
-    val tab: ServerDetailsTab?,
+    val page: SettingPage?,
     val label: String,
     val identity: Boolean,
     val inverted: Boolean,
@@ -88,7 +79,7 @@ fun copyItems(
 ): List<CopyItem> {
     val fields =
         settingCatalogue.flatMap { page ->
-            page.sections.flatMap { section -> section.fields.map { page.category.name to it } }
+            page.sections.flatMap { section -> section.fields.map { page.category to it } }
         }
     val custom = (targets + source).flatMap { customKeys(it) }.toSet()
     return targets
@@ -102,10 +93,10 @@ fun copyItems(
             val isCustom = id in custom
             CopyItem(
                 id = id,
-                tab =
-                    ServerDetailsTab.CONFIG_EDITOR.takeIf { isCustom }
-                        ?: match?.let { ServerDetailsTab.valueOf(it.first).shownOn }
-                        ?: change.fallbackTab(),
+                page =
+                    SettingPage.CONFIG_EDITOR.takeIf { isCustom }
+                        ?: match?.let { SettingPage.of(it.first) }
+                        ?: change.fallbackPage(),
                 label = if (isCustom) change.key else field?.label?.takeUnless { '%' in it } ?: humanize(change.name),
                 identity = change.isIdentity(),
                 inverted = (field as? Field.Toggle)?.inverted == true,
@@ -156,26 +147,26 @@ internal fun ServerChange.isCopyable(): Boolean =
 internal fun ServerChange.isIdentity(): Boolean =
     if (file == null) key in identityProfileKeys else file != GAME && name in identityIniNames
 
-internal fun Field.writes(change: ServerChange): Boolean =
+fun Field.writes(change: ServerChange): Boolean =
     setting.file == change.file && setting.key == (if (change.file == null) change.key else change.name)
 
 /** Where the sections built by hand, which the schema does not list, show their values. */
-private val handBuilt: Map<String, ServerDetailsTab> =
+private val handBuilt: Map<String, SettingPage> =
     mapOf(
-        ServerDetailsTab.GENERAL to
+        SettingPage.GENERAL to
             "sessionName multiHome rconServerGameLogBuffer rconEnabled rconPort serverPort queryPort",
-        ServerDetailsTab.ADMIN_AND_SECURITY to "serverPassword adminPassword serverAdminPassword spectatorPassword",
-        ServerDetailsTab.MAP_AND_MODS to "map difficultyOffset activeMods activeMapMod",
-    ).flatMap { (tab, names) -> names.split(' ').map { it.lowercase() to tab } }.toMap()
+        SettingPage.ADMIN_AND_SECURITY to "serverPassword adminPassword serverAdminPassword spectatorPassword",
+        SettingPage.MAP_AND_MODS to "map difficultyOffset activeMods activeMapMod",
+    ).flatMap { (page, names) -> names.split(' ').map { it.lowercase() to page } }.toMap()
 
-internal fun ServerChange.fallbackTab(): ServerDetailsTab? {
+internal fun ServerChange.fallbackPage(): SettingPage? {
     val written = if (file == null) key.substringAfterLast('.') else name
     return when {
-        file == GAME -> ServerDetailsTab.TABLES
-        key.startsWith("[MessageOfTheDay]") -> ServerDetailsTab.GENERAL
+        file == GAME -> SettingPage.TABLES
+        key.startsWith("[MessageOfTheDay]") -> SettingPage.GENERAL
         else ->
             handBuilt[written.lowercase()]
-                ?: ServerDetailsTab.TRANSFERS.takeIf { listOf("Download", "Upload", "Tribute").any { it in written } }
-                ?: ServerDetailsTab.ADVANCED_AND_LAUNCH.takeIf { file == null }
+                ?: SettingPage.TRANSFERS.takeIf { listOf("Download", "Upload", "Tribute").any { it in written } }
+                ?: SettingPage.ADVANCED_AND_LAUNCH.takeIf { file == null }
     }
 }

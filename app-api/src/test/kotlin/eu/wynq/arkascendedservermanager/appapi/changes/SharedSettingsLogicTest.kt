@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalUuidApi::class)
 
-package eu.wynq.arkascendedservermanager.ui.features.clusters
+package eu.wynq.arkascendedservermanager.appapi.changes
 
 import eu.wynq.arkascendedservermanager.appapi.ini.Game
 import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings
@@ -14,7 +14,7 @@ import kotlin.uuid.Uuid
 
 private const val XP = "GameUserSettings.ini|[ServerSettings] XPMultiplier"
 
-class SharedLogicTest {
+class SharedSettingsLogicTest {
     private fun server(
         name: String,
         xp: Float,
@@ -59,5 +59,15 @@ class SharedLogicTest {
         assertEquals(3f, followShared(follower, old, new).xp)
         assertEquals(5f, followShared(own, old, new).xp)
         assertEquals(3f, applyShared(own, new).xp)
+    }
+
+    @Test
+    fun `only settings that start to differ are new overrides`() {
+        val shared = shareFrom(null, server("source", 2f), setOf(XP))
+        val follower = server("follower", 2f)
+        val own = server("own", 5f)
+
+        assertEquals(listOf(XP), newOverrides(follower, server("follower", 3f), shared).map { it.settingId })
+        assertEquals(emptyList(), newOverrides(own, server("own", 6f), shared))
     }
 }

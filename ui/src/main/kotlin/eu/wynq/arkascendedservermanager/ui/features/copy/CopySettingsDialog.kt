@@ -76,11 +76,15 @@ import com.rotaros.rui.theme.rem
 import eu.wynq.arkascendedservermanager.appapi.PowerCoordinator
 import eu.wynq.arkascendedservermanager.appapi.PowerState
 import eu.wynq.arkascendedservermanager.appapi.ServersService
+import eu.wynq.arkascendedservermanager.appapi.changes.CopyItem
+import eu.wynq.arkascendedservermanager.appapi.changes.ServerChange
+import eu.wynq.arkascendedservermanager.appapi.changes.SettingPage
+import eu.wynq.arkascendedservermanager.appapi.changes.applyCopy
+import eu.wynq.arkascendedservermanager.appapi.changes.copyItems
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.ui.components.LocalContentToEdge
 import eu.wynq.arkascendedservermanager.ui.components.ResizableDialogs
 import eu.wynq.arkascendedservermanager.ui.components.SidePanel
-import eu.wynq.arkascendedservermanager.ui.features.server.ServerChange
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerDetailsTab
 import eu.wynq.arkascendedservermanager.ui.features.server.categoryTitle
 import eu.wynq.arkascendedservermanager.ui.features.server.settingsGroups
@@ -236,7 +240,7 @@ private fun Differences(
 ) {
     val order = settingsGroups.flatMap { group -> group.categories.map { it.first } }
     val matching = items.filter { it.label.contains(choice.query.trim(), ignoreCase = true) }
-    val grouped = matching.groupBy { it.tab }.toList()
+    val grouped = matching.groupBy { item -> item.page?.let { it.tab } }.toList()
     // Tables and what has no page come last, in that order.
     val categories =
         grouped.sortedBy { (tab, _) ->
@@ -445,3 +449,21 @@ private fun Summary(
         if (running > 0) Message(stringResource(Res.string.copy_restart_format, running), tone = Tone.Warning)
     }
 }
+
+private val SettingPage.tab: ServerDetailsTab
+    get() =
+        when (this) {
+            SettingPage.GENERAL -> ServerDetailsTab.GENERAL
+            SettingPage.ADMIN_AND_SECURITY -> ServerDetailsTab.ADMIN_AND_SECURITY
+            SettingPage.MAP_AND_MODS -> ServerDetailsTab.MAP_AND_MODS
+            SettingPage.TRANSFERS -> ServerDetailsTab.TRANSFERS
+            SettingPage.ENVIRONMENT -> ServerDetailsTab.ENVIRONMENT
+            SettingPage.RULES -> ServerDetailsTab.RULES
+            SettingPage.PLAYER -> ServerDetailsTab.PLAYER
+            SettingPage.DINO_SETTINGS -> ServerDetailsTab.DINO_SETTINGS
+            SettingPage.STRUCTURES_AND_ITEMS -> ServerDetailsTab.STRUCTURES_AND_ITEMS
+            SettingPage.CHAT_AND_HUD -> ServerDetailsTab.CHAT_AND_HUD
+            SettingPage.ADVANCED_AND_LAUNCH -> ServerDetailsTab.ADVANCED_AND_LAUNCH
+            SettingPage.TABLES -> ServerDetailsTab.TABLES
+            SettingPage.CONFIG_EDITOR -> ServerDetailsTab.CONFIG_EDITOR
+        }

@@ -1,13 +1,7 @@
-package eu.wynq.arkascendedservermanager.ui.features.clusters
+package eu.wynq.arkascendedservermanager.appapi.changes
 
 import eu.wynq.arkascendedservermanager.appapi.cluster.SharedSettings
 import eu.wynq.arkascendedservermanager.appapi.model.Server
-import eu.wynq.arkascendedservermanager.ui.features.copy.isCopyable
-import eu.wynq.arkascendedservermanager.ui.features.copy.isIdentity
-import eu.wynq.arkascendedservermanager.ui.features.server.ServerChange
-import eu.wynq.arkascendedservermanager.ui.features.server.revertChange
-import eu.wynq.arkascendedservermanager.ui.features.server.serverChanges
-import eu.wynq.arkascendedservermanager.ui.features.server.settingValues
 
 /** How a setting is named in [SharedSettings.keys]. */
 val ServerChange.settingId: String get() = "${file.orEmpty()}|$key"
@@ -79,4 +73,16 @@ fun shareFrom(
             changes.fold(it.template) { server, change -> revertChange(bare, server, change) }
         } ?: bare
     return SharedSettings(shared?.keys.orEmpty() + keys, template)
+}
+
+/** The shared settings [edited] overrides and [saved] did not. */
+fun newOverrides(
+    saved: Server,
+    edited: Server,
+    shared: SharedSettings,
+): List<ServerChange> {
+    // Joining or leaving a cluster is not an edit of its settings.
+    if (saved.cluster?.id != edited.cluster?.id) return emptyList()
+    val before = overriddenSettings(saved, shared).map { it.settingId }.toSet()
+    return overriddenSettings(edited, shared).filterNot { it.settingId in before }
 }

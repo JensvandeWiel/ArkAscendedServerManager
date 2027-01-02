@@ -41,6 +41,7 @@ CLI_FILE = (
     REPO_ROOT / "app-api/src/main/kotlin/eu/wynq/arkascendedservermanager/appapi/server/Settings.kt"
 )
 UI_DIR = REPO_ROOT / "ui/src/main/kotlin/eu/wynq/arkascendedservermanager/ui"
+CHANGES_DIR = REPO_ROOT / "app-api/src/main/kotlin/eu/wynq/arkascendedservermanager/appapi/changes"
 CATALOGUE_DIR = (
     REPO_ROOT / "app-api/src/main/kotlin/eu/wynq/arkascendedservermanager/appapi/catalogue/pages"
 )
@@ -261,7 +262,8 @@ def parse_legacy(path: Path):
 
 def ui_text() -> str:
     chunks = []
-    for path in UI_DIR.rglob("*.kt"):
+    # What the pages show and what they do with it, which :app-api holds.
+    for path in [*UI_DIR.rglob("*.kt"), *CHANGES_DIR.glob("*.kt")]:
         chunks.append(path.read_text(encoding="utf-8"))
     return "\n".join(chunks)
 
