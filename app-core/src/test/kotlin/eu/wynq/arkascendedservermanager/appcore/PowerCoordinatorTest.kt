@@ -112,6 +112,25 @@ class PowerCoordinatorTest {
         }
 
     @Test
+    fun `a started server remembers the configuration it started with`() =
+        runBlocking {
+            val scope = kotlinx.coroutines.CoroutineScope(SupervisorJob() + Dispatchers.Default)
+            try {
+                val coordinator = PowerCoordinatorImpl(scope, FakePowerBackend(), ioDispatcher = Dispatchers.Default)
+                val srv = server()
+                val applied = coordinator.appliedConfig(srv)
+
+                coordinator.startServer(srv)
+                withTimeout(2_000L) {
+                    while (applied.value != srv) delay(10L)
+                }
+                coordinator.shutdown()
+            } finally {
+                scope.cancel()
+            }
+        }
+
+    @Test
     fun `failed start emits domain event and reconciles state from backend`() =
         runBlocking {
             val scope = kotlinx.coroutines.CoroutineScope(SupervisorJob() + Dispatchers.Default)

@@ -24,6 +24,33 @@ fun serverChanges(
     new: Server,
 ): List<ServerChange> = rawChanges(old, new).map { it.masked() }
 
+/** Settings only the manager reads, which a running server never needs a restart for. */
+private val managerOnly =
+    listOf(
+        "profileName",
+        "settings.administration.restartAfterCrash",
+        "settings.administration.sendServerUpdates",
+        CLUSTER,
+    )
+
+/** Client graphics sections that ARK writes into the file by itself. */
+private val arkOwnedSections =
+    listOf(
+        "[ScalabilityGroups]",
+        "[/Script/Engine.GameUserSettings]",
+        "[/Script/ShooterGame.ShooterGameUserSettings]",
+    )
+
+/** What is saved but not yet what the server was started with. */
+fun restartChanges(
+    applied: Server,
+    saved: Server,
+): List<ServerChange> =
+    serverChanges(applied, saved).filterNot { change ->
+        val ignored = if (change.file == null) managerOnly else arkOwnedSections
+        ignored.any { change.key.startsWith(it) }
+    }
+
 /** That a password changed is worth showing; what it is, is not. */
 private fun ServerChange.masked(): ServerChange =
     if (name.contains("password", ignoreCase = true)) {
@@ -74,7 +101,7 @@ private fun MutableMap<String, String?>.flatten(
     }
 }
 
-private fun humanize(name: String): String =
+internal fun humanize(name: String): String =
     name
         .replace(Regex("([a-z0-9])([A-Z])"), "$1 $2")
         .lowercase()

@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import arkascendedservermanager.ui.generated.resources.Res
@@ -116,6 +117,10 @@ private fun ServerState(component: ServerComponent) {
         }
         if (hasUpdate) {
             Message(stringResource(Res.string.header_update_available), tone = Tone.Warning)
+        }
+        model.initialServer?.let { saved ->
+            val applied by remember(saved.id) { component.appliedConfig(saved) }.collectAsState()
+            RestartPendingMessage(pendingRestartCount(applied, saved, powerState))
         }
     }
 }

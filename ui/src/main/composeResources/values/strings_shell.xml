@@ -33,6 +33,8 @@
     <string name="save_bar_unsaved_one">1 unsaved change</string>
     <string name="save_bar_unsaved_many">%1$d unsaved changes</string>
     <string name="save_bar_unsaved">Unsaved changes</string>
+    <string name="restart_pending_one">Restart to apply 1 change</string>
+    <string name="restart_pending_many">Restart to apply %1$d changes</string>
     <string name="save_bar_invalid">Fix the invalid values to save</string>
     <string name="save_bar_review">Review</string>
     <string name="save_bar_discard">Discard</string>

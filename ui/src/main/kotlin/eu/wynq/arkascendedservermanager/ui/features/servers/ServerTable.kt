@@ -57,6 +57,8 @@ import eu.wynq.arkascendedservermanager.appapi.InstallProgressSnapshot
 import eu.wynq.arkascendedservermanager.appapi.MetricsSample
 import eu.wynq.arkascendedservermanager.appapi.PowerState
 import eu.wynq.arkascendedservermanager.appapi.model.Server
+import eu.wynq.arkascendedservermanager.ui.features.server.RestartPendingMessage
+import eu.wynq.arkascendedservermanager.ui.features.server.pendingRestartCount
 import eu.wynq.arkascendedservermanager.ui.helpers.formatGigabytes
 import eu.wynq.arkascendedservermanager.ui.helpers.getPowerStateLabel
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
@@ -76,6 +78,7 @@ private data class ServerTableRow(
     val installStatus: InstallProgressSnapshot,
     val status: ServerStatus?,
     val latest: MetricsSample?,
+    val pendingRestart: Int,
 )
 
 @Composable
@@ -94,7 +97,9 @@ internal fun ServerTable(
                 LaunchedEffect(installStatus) {
                     if (installStatus is InstallProgressSnapshot.Done) component.refresh(server)
                 }
-                ServerTableRow(server, powerState, installStatus, statuses[server.id], history.lastOrNull())
+                val applied by remember(server.id) { component.appliedConfig(server) }.collectAsState()
+                val pending = pendingRestartCount(applied, server, powerState)
+                ServerTableRow(server, powerState, installStatus, statuses[server.id], history.lastOrNull(), pending)
             }
         }
     DataTable(
@@ -106,7 +111,7 @@ internal fun ServerTable(
         filterRow = false,
         onRowClick = { component.onServerClicked(it.server) },
         mobile = TableMobile.Scroll,
-        rowTone = { it.powerState.tone },
+        rowTone = { if (it.pendingRestart > 0) Tone.Warning else it.powerState.tone },
     )
 }
 
@@ -230,10 +235,13 @@ private fun StateCell(row: ServerTableRow) {
         row.installStatus !is InstallProgressSnapshot.Idle &&
             row.installStatus !is InstallProgressSnapshot.Done &&
             row.installStatus !is InstallProgressSnapshot.Failed
-    Text(
-        if (installing) installingLabel(row.installStatus) else getPowerStateLabel(row.powerState),
-        scale = TextScale.Sm,
-    )
+    Column {
+        Text(
+            if (installing) installingLabel(row.installStatus) else getPowerStateLabel(row.powerState),
+            scale = TextScale.Sm,
+        )
+        RestartPendingMessage(row.pendingRestart)
+    }
 }
 
 @Composable

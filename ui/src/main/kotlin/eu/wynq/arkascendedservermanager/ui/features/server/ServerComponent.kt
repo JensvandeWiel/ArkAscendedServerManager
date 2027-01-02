@@ -408,8 +408,11 @@ class ServerComponent(
         }
     }
 
+    fun appliedConfig(server: Server): StateFlow<Server?> = powerCoordinator.appliedConfig(server)
+
+    // The files on disk hold what is saved, so that is what starts.
     fun startServer() {
-        _model.value.server?.let(powerCoordinator::startServer)
+        _model.value.initialServer?.let(powerCoordinator::startServer)
     }
 
     fun stopServer() {

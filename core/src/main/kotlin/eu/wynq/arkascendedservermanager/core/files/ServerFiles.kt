@@ -6,6 +6,7 @@ import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.appapi.server.Settings
 import eu.wynq.arkascendedservermanager.core.support.Constants
 import io.ktor.http.quote
+import kotlinx.serialization.json.Json
 import serialization.IniSerializer
 import java.nio.file.Path
 
@@ -34,6 +35,28 @@ fun Server.makeStartupScriptString(): String {
     sb.append(arguments.joinToString(" "))
     return sb.toString()
 }
+
+private val appliedJson =
+    Json {
+        encodeDefaults = true
+        ignoreUnknownKeys = true
+    }
+
+private fun Server.appliedConfigPath() = Path.of(installationLocation, "ShooterGame", "Saved", "aasm-applied.json")
+
+/** What the server was last started with, or null when the manager did not start it. */
+fun Server.readAppliedConfig(): Result<Server?> =
+    runCatching {
+        val file = appliedConfigPath().toFile()
+        if (file.exists()) appliedJson.decodeFromString(Server.serializer(), file.readText()) else null
+    }
+
+fun Server.saveAppliedConfig(): Result<Unit> =
+    runCatching {
+        val path = appliedConfigPath()
+        path.parent.toFile().mkdirs()
+        path.toFile().writeText(appliedJson.encodeToString(Server.serializer(), this))
+    }
 
 fun Server.getGusFromInstall(): Result<GameUserSettings?> =
     runCatching {
