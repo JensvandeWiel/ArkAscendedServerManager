@@ -8,7 +8,6 @@ import eu.wynq.arkascendedservermanager.appapi.ini.tables.ClassMultiplier
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.appapi.server.Settings
 import eu.wynq.arkascendedservermanager.appapi.support.ConfigCodec
-import eu.wynq.arkascendedservermanager.appcore.ResourceServerConfigUiService
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerDetailsTab
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -17,8 +16,6 @@ import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
 class CopyPlanTest {
-    private val schema = ResourceServerConfigUiService.schema
-
     private fun server(
         name: String,
         port: Int,
@@ -53,7 +50,7 @@ class CopyPlanTest {
 
     @Test
     fun `differences are grouped by page and identity is marked`() {
-        val items = copyItems(source, listOf(target), schema)
+        val items = copyItems(source, listOf(target))
 
         val taming = items.single { it.id.endsWith("TamingSpeedMultiplier") }
         assertEquals(ServerDetailsTab.ENVIRONMENT, taming.tab)
@@ -73,7 +70,7 @@ class CopyPlanTest {
         val text = ConfigCodec.serializeGame(source.game) + '\n' + mod
         val modded = source.copy(game = ConfigCodec.deserializeGame(text).getOrThrow())
 
-        val items = copyItems(modded, listOf(target), schema)
+        val items = copyItems(modded, listOf(target))
         val custom = items.single { it.tab == ServerDetailsTab.CONFIG_EDITOR }
 
         assertEquals("[MyMod] SpawnBoost", custom.label)
@@ -82,7 +79,7 @@ class CopyPlanTest {
 
     @Test
     fun `only what is chosen is copied and table rows are replaced`() {
-        val items = copyItems(source, listOf(target), schema)
+        val items = copyItems(source, listOf(target))
 
         val copied = applyCopy(source, target, items.filterNot { it.identity })
 

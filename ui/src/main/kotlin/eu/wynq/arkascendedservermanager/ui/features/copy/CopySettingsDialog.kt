@@ -75,7 +75,6 @@ import com.rotaros.rui.theme.ControlSize
 import com.rotaros.rui.theme.rem
 import eu.wynq.arkascendedservermanager.appapi.PowerCoordinator
 import eu.wynq.arkascendedservermanager.appapi.PowerState
-import eu.wynq.arkascendedservermanager.appapi.ServerConfigUiService
 import eu.wynq.arkascendedservermanager.appapi.ServersService
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.ui.components.LocalContentToEdge
@@ -117,13 +116,12 @@ fun CopySettingsDialog(
     onClose: () -> Unit,
 ) {
     val serversService = koinInject<ServersService>()
-    val schema = koinInject<ServerConfigUiService>().schema
     val servers by serversService.servers.collectAsState()
     var choice by remember { mutableStateOf(Choice(sourceId, targetIds - sourceId)) }
 
     val source = servers[choice.source] ?: return
     val targets = servers.values.filter { it.id in choice.targets && it.id != source.id }
-    val items = remember(source, targets) { copyItems(source, targets, schema) }
+    val items = remember(source, targets) { copyItems(source, targets) }
     val shown = items.filter { choice.identity || !it.identity }
     val chosen = shown.filter { it.id in choice.selected }
     val changed = targets.filter { target -> chosen.any { target.id in it.changes } }

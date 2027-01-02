@@ -5,7 +5,6 @@ package eu.wynq.arkascendedservermanager.ui.features.copy
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.appapi.server.Settings
 import eu.wynq.arkascendedservermanager.appapi.support.ConfigCodec
-import eu.wynq.arkascendedservermanager.appcore.ResourceServerConfigUiService
 import eu.wynq.arkascendedservermanager.ui.features.clusters.settingId
 import eu.wynq.arkascendedservermanager.ui.features.clusters.shareableSettings
 import eu.wynq.arkascendedservermanager.ui.features.server.serverChanges
@@ -48,7 +47,7 @@ class ChangeListGoldenTest {
         )
         assertGolden(
             "copy-items.txt",
-            copyItems(changed, listOf(defaults), ResourceServerConfigUiService.schema).map {
+            copyItems(changed, listOf(defaults)).map {
                 "${it.id} | ${it.tab} | ${it.label} | identity=${it.identity} | inverted=${it.inverted}"
             },
         )

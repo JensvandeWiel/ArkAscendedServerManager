@@ -19,7 +19,6 @@ from __future__ import annotations
 import argparse
 import csv
 import io
-import json
 import re
 import sys
 from collections import Counter, defaultdict
@@ -42,7 +41,9 @@ CLI_FILE = (
     REPO_ROOT / "app-api/src/main/kotlin/eu/wynq/arkascendedservermanager/appapi/server/Settings.kt"
 )
 UI_DIR = REPO_ROOT / "ui/src/main/kotlin/eu/wynq/arkascendedservermanager/ui"
-UI_SCHEMA = REPO_ROOT / "core/src/main/resources/schema/server-config-ui.json"
+CATALOGUE_DIR = (
+    REPO_ROOT / "app-api/src/main/kotlin/eu/wynq/arkascendedservermanager/appapi/catalogue/pages"
+)
 
 CLASS_LOCATIONS = {
     "SessionSettings": "Configuration Files > GameUserSettings.ini > [SessionSettings]",
@@ -265,17 +266,11 @@ def ui_text() -> str:
     return "\n".join(chunks)
 
 
-def load_ui_schema_fields() -> set[str]:
-    if not UI_SCHEMA.exists():
-        return set()
-    data = json.loads(UI_SCHEMA.read_text(encoding="utf-8"))
+def load_catalogue_fields() -> set[str]:
+    """The model properties the settings catalogue builds a field for."""
     fields: set[str] = set()
-    for tab in data.get("tabs", []):
-        for section in tab.get("sections", []):
-            for field in section.get("fields", []):
-                name = field.get("field")
-                if name:
-                    fields.add(name)
+    for path in sorted(CATALOGUE_DIR.glob("*.kt")):
+        fields.update(re.findall(r"Setting\(\s*\w+::(\w+)", path.read_text(encoding="utf-8")))
     return fields
 
 
@@ -377,7 +372,7 @@ def main() -> int:
     ini = parse_ini_models()
     cli = parse_cli_models()
     ui = ui_text()
-    schema_fields = load_ui_schema_fields()
+    catalogue_fields = load_catalogue_fields()
 
     legacy_path = None if args.no_legacy else args.legacy_manager
     legacy = parse_legacy(legacy_path) if legacy_path and legacy_path.exists() else []
@@ -496,7 +491,7 @@ def main() -> int:
             # 5. UI exposure
             exposed = (
                 bool(re.search(rf"\.{re.escape(entry['field'])}\b", ui))
-                or entry["field"] in schema_fields
+                or entry["field"] in catalogue_fields
             )
             if not exposed:
                 row_issues.append("no UI reference")

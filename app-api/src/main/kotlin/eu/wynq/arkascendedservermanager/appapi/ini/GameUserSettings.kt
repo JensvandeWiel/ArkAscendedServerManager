@@ -9,8 +9,6 @@ import annotations.IniSerializable
 import annotations.IniString
 import annotations.OmitIfNull
 import annotations.WithIgnored
-import eu.wynq.arkascendedservermanager.appapi.server.DefaultInt
-import eu.wynq.arkascendedservermanager.appapi.server.DefaultString
 import eu.wynq.arkascendedservermanager.appapi.support.Unsure
 import kotlinx.serialization.Serializable
 
@@ -74,27 +72,22 @@ data class ServerSettings(
     @IniProperty("MinimumDinoReuploadInterval")
     @Unsure
     @OmitIfNull
-    @field:DefaultInt(0)
     val minimumDinoReuploadInterval: Int? = null,
     @IniProperty("TributeCharacterExpirationSeconds")
     @Unsure
     @OmitIfNull
-    @field:DefaultInt(0)
     val tributeCharacterExpirationSeconds: Int? = null,
     @IniProperty("TributeDinoExpirationSeconds")
     @Unsure
     @OmitIfNull
-    @field:DefaultInt(86400)
     val tributeDinoExpirationSeconds: Int? = null,
     @IniProperty("TributeItemExpirationSeconds")
     @Unsure
     @OmitIfNull
-    @field:DefaultInt(86400)
     val tributeItemExpirationSeconds: Int? = null,
     @IniProperty("BanListURL")
     @OmitIfNull
     @IniString(true)
-    @field:DefaultString("https://cdn2.arkdedicated.com/asa/BanList.txt")
     val banListUrl: String? = null,
     @IniProperty("CustomDynamicConfigUrl")
     @OmitIfNull
@@ -104,7 +97,6 @@ data class ServerSettings(
     @IniProperty("CustomLiveTuningUrl")
     @OmitIfNull
     @IniString(true)
-    @field:DefaultString("https://cdn2.arkdedicated.com/asa/livetuningoverloads.json")
     val customLiveTuningUrl: String? = null,
     @IniProperty("TamingSpeedMultiplier")
     val tamingSpeedMultiplier: Float = 1.0f,

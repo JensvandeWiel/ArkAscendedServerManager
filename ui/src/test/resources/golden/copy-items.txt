@@ -6,8 +6,8 @@
 |settings.administration.serverPassword | ADMIN_AND_SECURITY | Server password | identity=true | inverted=false
 |settings.administration.adminPassword | ADMIN_AND_SECURITY | Admin password | identity=true | inverted=false
 |settings.administration.slots | GENERAL | Slots | identity=false | inverted=false
-|settings.administration.culture | GENERAL | Culture | identity=false | inverted=false
-|settings.administration.activeEvent | GENERAL | Active event | identity=false | inverted=false
+|settings.administration.culture | GENERAL | Server Locale | identity=false | inverted=false
+|settings.administration.activeEvent | GENERAL | Active Event | identity=false | inverted=false
 |settings.administration.gbUsageToForceRestart | ADVANCED_AND_LAUNCH | Memory guard | identity=false | inverted=false
 |settings.administration.maxNumOfSaveBackups | ADVANCED_AND_LAUNCH | Max save backups | identity=false | inverted=false
 |settings.administration.altSaveDirectoryName | ADVANCED_AND_LAUNCH | Alternate save directory | identity=true | inverted=false
@@ -18,13 +18,13 @@
 |settings.administration.restartAfterCrash | GENERAL | Restart after crash | identity=false | inverted=false
 |settings.options.exclusiveJoin | ADVANCED_AND_LAUNCH | Exclusive join | identity=false | inverted=false
 |settings.options.enableIdlePlayerKick | GENERAL | Enable idle player kick | identity=false | inverted=false
-|settings.options.noTransferFromFiltering | TRANSFERS | No transfer from filtering | identity=false | inverted=false
+|settings.options.noTransferFromFiltering | TRANSFERS | No Transfer From Filtering | identity=false | inverted=false
 |settings.options.useDynamicConfig | GENERAL | Use dynamic config | identity=false | inverted=false
-|settings.options.noBattlEye | GENERAL | No BattlEye | identity=false | inverted=false
-|settings.options.noDinos | GENERAL | No dinos | identity=false | inverted=false
-|settings.options.disableCustomCosmetics | GENERAL | Disable custom cosmetics | identity=false | inverted=false
-|settings.options.easterColors | GENERAL | Easter colors | identity=false | inverted=false
-|settings.options.forceRespawnDinos | GENERAL | Force respawn dinos | identity=false | inverted=false
+|settings.options.noBattlEye | GENERAL | Disable BattlEye | identity=false | inverted=false
+|settings.options.noDinos | GENERAL | No Dinos | identity=false | inverted=false
+|settings.options.disableCustomCosmetics | GENERAL | Disable Custom Cosmetics | identity=false | inverted=false
+|settings.options.easterColors | GENERAL | Easter Colors | identity=false | inverted=false
+|settings.options.forceRespawnDinos | GENERAL | Force Respawn Dinos (On server launch) | identity=false | inverted=false
 |settings.options.useEventColors | GENERAL | Use event colors | identity=false | inverted=false
 |settings.options.autoDestroyStructures | STRUCTURES_AND_ITEMS | Enable auto-destroy structures flag | identity=false | inverted=false
 |settings.options.useItemDupeCheck | ADMIN_AND_SECURITY | Item dupe check | identity=false | inverted=false
@@ -59,12 +59,12 @@
 |settings.options.passiveMods | ADVANCED_AND_LAUNCH | Passive mods (CurseForge IDs) | identity=false | inverted=false
 |settings.options.forceAllowCaveFlyers | RULES | Force allow cave flyers | identity=false | inverted=false
 GameUserSettings.ini|[SessionSettings] SessionName | GENERAL | Session name | identity=true | inverted=false
-GameUserSettings.ini|[MessageOfTheDay] Duration | GENERAL | Duration | identity=false | inverted=false
+GameUserSettings.ini|[MessageOfTheDay] Duration | GENERAL | Duration (seconds) | identity=false | inverted=false
 GameUserSettings.ini|[MessageOfTheDay] Message | GENERAL | Message | identity=false | inverted=false
-GameUserSettings.ini|[ServerSettings] AutoSavePeriodMinutes | GENERAL | Auto save period minutes | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] AutoSavePeriodMinutes | GENERAL | Auto save period (minutes) | identity=false | inverted=false
 GameUserSettings.ini|[ServerSettings] ActiveMods | MAP_AND_MODS | Active mods | identity=false | inverted=false
 GameUserSettings.ini|[ServerSettings] DifficultyOffset | MAP_AND_MODS | Difficulty offset | identity=false | inverted=false
-GameUserSettings.ini|[ServerSettings] KickIdlePlayersPeriod | GENERAL | Kick idle players period | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] KickIdlePlayersPeriod | GENERAL | Idle player kick time (seconds) | identity=false | inverted=false
 GameUserSettings.ini|[ServerSettings] RCONServerGameLogBuffer | GENERAL | RCONserver game log buffer | identity=false | inverted=false
 GameUserSettings.ini|[ServerSettings] CrossARKAllowForeignDinoDownloads | TRANSFERS | Cross arkallow foreign dino downloads | identity=false | inverted=false
 GameUserSettings.ini|[ServerSettings] NoTributeDownloads | TRANSFERS | No tribute downloads | identity=false | inverted=false
@@ -74,8 +74,8 @@ GameUserSettings.ini|[ServerSettings] PreventDownloadSurvivors | TRANSFERS | Pre
 GameUserSettings.ini|[ServerSettings] PreventUploadDinos | TRANSFERS | Prevent upload dinos | identity=false | inverted=false
 GameUserSettings.ini|[ServerSettings] PreventUploadItems | TRANSFERS | Prevent upload items | identity=false | inverted=false
 GameUserSettings.ini|[ServerSettings] PreventUploadSurvivors | TRANSFERS | Prevent upload survivors | identity=false | inverted=false
-GameUserSettings.ini|[ServerSettings] MaxTributeDinos | TRANSFERS | Max tribute dinos | identity=false | inverted=false
-GameUserSettings.ini|[ServerSettings] MaxTributeItems | TRANSFERS | Max tribute items | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] MaxTributeDinos | TRANSFERS | Max Tribute Dino Uploads | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] MaxTributeItems | TRANSFERS | Max Tribute Item Uploads | identity=false | inverted=false
 GameUserSettings.ini|[ServerSettings] TamingSpeedMultiplier | ENVIRONMENT | Taming Speed | identity=false | inverted=false
 GameUserSettings.ini|[ServerSettings] HarvestAmountMultiplier | ENVIRONMENT | Harvest Amount | identity=false | inverted=false
 GameUserSettings.ini|[ServerSettings] ResourcesRespawnPeriodMultiplier | ENVIRONMENT | Resource Respawn Period | identity=false | inverted=false
@@ -177,13 +177,13 @@ GameUserSettings.ini|[ServerSettings] TamedDinoDamageMultiplier | DINO_SETTINGS 
 GameUserSettings.ini|[ServerSettings] TamedDinoResistanceMultiplier | DINO_SETTINGS | Resistance Multiplier | identity=false | inverted=false
 GameUserSettings.ini|[SessionSettings] MultiHome | ADVANCED_AND_LAUNCH | MultiHome IP | identity=true | inverted=false
 GameUserSettings.ini|[ServerSettings] ActiveMapMod | MAP_AND_MODS | Active map mod | identity=false | inverted=false
-GameUserSettings.ini|[ServerSettings] MinimumDinoReuploadInterval | TRANSFERS | Minimum dino reupload interval | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] MinimumDinoReuploadInterval | TRANSFERS | Minimum dino re-upload interval (seconds) | identity=false | inverted=false
 GameUserSettings.ini|[ServerSettings] TributeCharacterExpirationSeconds | TRANSFERS | Tribute character expiration seconds | identity=false | inverted=false
 GameUserSettings.ini|[ServerSettings] TributeDinoExpirationSeconds | TRANSFERS | Tribute dino expiration seconds | identity=false | inverted=false
 GameUserSettings.ini|[ServerSettings] TributeItemExpirationSeconds | TRANSFERS | Tribute item expiration seconds | identity=false | inverted=false
 GameUserSettings.ini|[ServerSettings] BanListURL | ADMIN_AND_SECURITY | Ban list URL | identity=false | inverted=false
-GameUserSettings.ini|[ServerSettings] CustomDynamicConfigUrl | GENERAL | Custom dynamic config url | identity=false | inverted=false
-GameUserSettings.ini|[ServerSettings] CustomLiveTuningUrl | GENERAL | Custom live tuning url | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] CustomDynamicConfigUrl | GENERAL | Dynamic config URL | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] CustomLiveTuningUrl | GENERAL | Custom Live Tuning URL | identity=false | inverted=false
 GameUserSettings.ini|[ServerSettings] BadWordListURL | CHAT_AND_HUD | Bad word list URL | identity=false | inverted=false
 GameUserSettings.ini|[ServerSettings] BadWordWhiteListURL | CHAT_AND_HUD | Bad word whitelist URL | identity=false | inverted=false
 GameUserSettings.ini|[ServerSettings] AdminListURL | ADMIN_AND_SECURITY | Admin list URL | identity=false | inverted=false

@@ -21,7 +21,7 @@ import com.rotaros.rui.components.ButtonVariant
 import com.rotaros.rui.components.Dialog
 import com.rotaros.rui.components.Tone
 import com.rotaros.rui.theme.ControlSize
-import eu.wynq.arkascendedservermanager.appapi.ServerConfigUiSchemaDto
+import eu.wynq.arkascendedservermanager.appapi.catalogue.settingCatalogue
 import eu.wynq.arkascendedservermanager.ui.components.ClusterMark
 import eu.wynq.arkascendedservermanager.ui.components.LocalClusterMarks
 import eu.wynq.arkascendedservermanager.ui.features.clusters.applyShared
@@ -32,11 +32,12 @@ import eu.wynq.arkascendedservermanager.ui.features.copy.writes
 import org.jetbrains.compose.resources.stringResource
 import kotlin.uuid.ExperimentalUuidApi
 
+private val allFields by lazy { settingCatalogue.flatMap { page -> page.sections.flatMap { it.fields } } }
+
 /** Marks the shared settings on the server's pages, and says when it overrides any. */
 @Composable
 internal fun ClusterSharedSettings(
     component: ServerComponent,
-    schema: ServerConfigUiSchemaDto,
     showBanner: Boolean,
     content: @Composable () -> Unit,
 ) {
@@ -49,18 +50,12 @@ internal fun ClusterSharedSettings(
     }
     val overridden = remember(server, shared) { overriddenSettings(server, shared) }
     val ids = overridden.map { it.settingId }.toSet()
-    val fields =
-        remember(schema) {
-            schema.tabs.flatMap { tab ->
-                tab.sections.flatMap { listOfNotNull(it.toggle) + it.fields }
-            }
-        }
     val marks =
         remember(shared, ids) {
             shareableSettings(listOf(shared.template, server))
                 .filter { it.settingId in shared.keys }
                 .mapNotNull { setting ->
-                    val field = fields.firstOrNull { it.writes(setting) } ?: return@mapNotNull null
+                    val field = allFields.firstOrNull { it.writes(setting) } ?: return@mapNotNull null
                     val mark =
                         ClusterMark(setting.settingId in ids) {
                             component.updateServer { applyShared(it, shared, setOf(setting.settingId)) }
