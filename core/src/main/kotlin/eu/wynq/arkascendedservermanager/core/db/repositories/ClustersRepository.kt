@@ -14,8 +14,8 @@ import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
-object ClustersRepository {
-    fun createCluster(): Result<Cluster> =
+object ClustersRepository : ClusterStore {
+    override fun createCluster(): Result<Cluster> =
         runCatching {
             val name =
                 Nomen
@@ -44,14 +44,14 @@ object ClustersRepository {
             }
         }
 
-    fun getClusters(): Result<List<Cluster>> =
+    override fun getClusters(): Result<List<Cluster>> =
         runCatching {
             transaction {
                 ClusterEntity.all().with(ClusterEntity::servers).map { it.toCluster() }
             }
         }
 
-    fun deleteCluster(cluster: Cluster): Result<Unit> =
+    override fun deleteCluster(cluster: Cluster): Result<Unit> =
         runCatching {
             if (cluster.servers.isNotEmpty()) {
                 throw IllegalStateException("Cannot delete cluster with associated servers")
@@ -62,12 +62,12 @@ object ClustersRepository {
             }
         }
 
-    fun getShared(clusterId: Uuid): Result<SharedSettings?> =
+    override fun getShared(clusterId: Uuid): Result<SharedSettings?> =
         runCatching {
             transaction { ClusterEntity.findById(clusterId)?.shared }
         }
 
-    fun saveShared(
+    override fun saveShared(
         clusterId: Uuid,
         shared: SharedSettings,
     ): Result<Unit> =
@@ -78,7 +78,7 @@ object ClustersRepository {
             }
         }
 
-    fun saveCluster(cluster: Cluster): Result<Unit> =
+    override fun saveCluster(cluster: Cluster): Result<Unit> =
         runCatching {
             transaction {
                 ClusterEntity.findById(cluster.id)?.let { entity ->

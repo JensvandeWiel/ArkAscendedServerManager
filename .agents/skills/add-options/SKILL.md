@@ -29,7 +29,7 @@ Check `ArkServerOptions.csv` for the given option, and check the location.
   - `Command line options` (boolean) → `Settings.kt` → `Options`
   - `Command line options` (other types) → `Settings.kt` → `Administration`
   - Mods (CurseForge IDs) → `GameUserSettings.kt` → `ServerSettings.activeMods` (`ActiveMods`); never `-mods`
-  - Structured/repeated Game.ini option (CSV `type` is `(...)`, or the key is repeated/indexed) → `app-api/src/main/kotlin/eu/wynq/arkascendedservermanager/appapi/ini/tables/` and the Tables tab. Do not force it into a scalar property; see `docs/server-configuration-parity-plan.md` §7.
+  - Structured/repeated Game.ini option (CSV `type` is `(...)`, or the key is repeated/indexed) → `app-api/src/main/kotlin/eu/wynq/arkascendedservermanager/appapi/ini/tables/` and the Tables tab. Do not force it into a scalar property; see the Tables section of `docs/server-configuration-parity-plan.md`.
 
 ## 3. Add config option
 Add the option to the selected file, derive attribute usage for correct setup also get default value from `ArkServerOptions.csv` also add `@Unsure` annotation if in the csv `inASA` is `Unknown`
@@ -78,8 +78,8 @@ Find the best fitting field in `ui/src/main/kotlin/components/FormField.kt`
   FormCheckboxField(
       gameUserSettings.serverSettings.serverHardcore,
       onCheckedChange = { newval -> ... },
-      label = stringResource(Res.string.server_details_rules_enable_hardcore_mode_label),
-      hint = stringResource(Res.string.server_details_rules_enable_hardcore_mode_hint)
+      label = stringResource(Res.string.server_details_use_dynamic_config_label),
+      hint = stringResource(Res.string.server_details_use_dynamic_config_hint)
   )
   ```
 - `FormSliderField`: For `Int` values. Provides a slider with an optional manual text input.
@@ -87,7 +87,7 @@ Find the best fitting field in `ui/src/main/kotlin/components/FormField.kt`
   FormSliderField(
       value = game.shooterGameMode.maxNumberOfPlayersInTribe,
       onValueChange = { newval -> ... },
-      label = stringResource(Res.string.server_details_rules_max_players_in_tribe_label),
+      label = stringResource(Res.string.server_details_slots_label),
       valueRange = 0..100,
       showManualInput = true,
       allowOutsideRange = true,
@@ -99,7 +99,7 @@ Find the best fitting field in `ui/src/main/kotlin/components/FormField.kt`
   FormFloatSliderField(
       value = game.shooterGameMode.customRecipeEffectivenessMultiplier,
       onValueChange = { newval -> ... },
-      label = stringResource(Res.string.server_details_rules_custom_recipe_effectiveness_multiplier_label),
+      label = stringResource(Res.string.server_details_difficulty_offset_label),
       valueRange = 0.1f..5.0f,
       showManualInput = true,
       allowOutsideRange = true,
@@ -361,29 +361,7 @@ python -m unittest discover -s tools -p "test_*.py"
 ./gradlew :core:test :ui:test :ui:compileKotlin
 ```
 
-`--check` must report 0 action items. Use `--fix-implemented` to reconcile the column. Also add the option to the kitchen-sink fixture (see `docs/server-configuration-parity-plan.md` section 8).
+`--check` must report 0 action items. Use `--fix-implemented` to reconcile the column. If the written files change on purpose, delete the affected files under `core/src/test/resources/golden/`, rerun the tests until they pass and review the diff.
 
-## 9. Verification readiness
-Adding an option is not done when it only serializes to INI/launch args; it must enter the verification harness:
-
-1. **Generated matrix/backlog:** run
-   ```powershell
-   ./gradlew :core:generateVerificationMatrix :core:generatePhase3Backlog :core:generatePhase3Triage :core:generatePhase3Closures :core:generatePhase3Evidence
-   ```
-   The matrix is reflection-generated from `@IniProperty`, `@ArgOption` and `@Unsure`, so do not hand-edit `docs/settings-verification-matrix.csv/.md` or `docs/settings-verification-phase3-backlog.csv/.md`.
-   - `inASA=Unknown` options require `@Unsure` and land in `P0-unknown-*` in the Phase 3 backlog; do not present them as ASA-verified.
-   - Known server-effective options land in `P1-server-effective`; launch options land in `P1-launch`.
-   - `generatePhase3Triage` updates `docs/settings-verification-p0-triage.csv/.md` against the committed live discovery snapshot.
-   - `generatePhase3Closures` updates `tools/verification/evidence/phase3-closures.json` plus manual-client / external-service checklists for intentionally non-server-verifiable options; never add a closure for a normal server-effective option without documented proof.
-   - `generatePhase3Evidence` updates `docs/settings-verification-phase3-evidence.csv/.md` from discovery, sanitized hook evidence (`ark-102.5-phase3-hooks.json`), V3 probe results (`ark-102.5-v3-probes.json`), closures and findings. The ledger computes a fail-closed Phase 3 gate (`BLOCKED` until every P0/P1 row is verified-effective or validly closed). Refresh discovery/hooks/V3 probes from a disposable probe run; see `tools/verification/probe-plugin/README.md`.
-   - For a new behavior probe, add a case to `tools/verification/v3/probes.json` (mutation + return-value hook + expected ratio/equality) and run `:core:runPhase3V3Probes`; do not mark V3 from V1/V2 alone.
-2. **Probe/fixture coverage:**
-   - Scalar/boolean `Game.ini` / `GameUserSettings.ini` options are picked up automatically by the generic UPROPERTY/native reflection dump; add explicit fixture values in the kitchen-sink / verification fixtures where the existing pattern does.
-   - Launch options are picked up automatically by `@ArgOption` metadata and verified against `startup.bat` + the live process command line by `LaunchArgumentVerifier`.
-   - Structured/list/table options (`List<...>`, `Map<...>`, table rows) need fixture rows and, for V2/V3, a backlog note or hook manifest descriptor (`AASM_VERIFY_PROBE_HOOKS`) instead of option-specific plugin C++.
-   - Do not mark a matrix status as verified without probe evidence; `implemented=Yes` in `ArkServerOptions.csv` only means the app exposes the option.
-3. **Verification impact in the report:** state the option's matrix category, Phase 3 priority (`P0`/`P1`/`P2`/`P3`), whether it was added to the probe/launch verification path, and any remaining V2/V3 hook or behavior probe needed.
-4. **Probe secrets:** never add passwords/tokens to JSONL fixtures or generated docs; use test-only nonce env vars and restore the disposable server after live probes.
-
-## 10. Summarize
+## 9. Summarize
 Give all implemented options, labels, hints defaults in a ordered list

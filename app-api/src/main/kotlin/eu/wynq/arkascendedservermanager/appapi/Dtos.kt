@@ -20,21 +20,3 @@ data class SettingsDto(
     val dataPath: String,
     val steamcmdPath: String,
 )
-
-@Serializable
-data class OptionDescriptorDto(
-    val key: String,
-    val file: String,
-    val section: String,
-    val field: String,
-    val type: String,
-    val defaultValue: String? = null,
-    val unsure: Boolean = false,
-    val kind: String? = null,
-)
-
-@Serializable
-data class OptionSchemaDto(
-    val version: Int = 1,
-    val options: List<OptionDescriptorDto>,
-)

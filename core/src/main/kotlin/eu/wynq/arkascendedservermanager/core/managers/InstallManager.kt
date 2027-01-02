@@ -291,10 +291,6 @@ object InstallManager {
             forceRefresh = forceRefresh,
         )
 
-    internal fun clearLatestBuildCache() {
-        defaultLatestBuildService.clearCache()
-    }
-
     suspend fun canUpdate(
         server: Server,
         steamCmdPath: String? = null,

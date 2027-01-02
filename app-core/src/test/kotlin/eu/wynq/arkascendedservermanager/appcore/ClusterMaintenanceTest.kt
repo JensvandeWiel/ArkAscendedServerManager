@@ -14,6 +14,7 @@ import eu.wynq.arkascendedservermanager.appapi.model.Cluster
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.appapi.rcon.RconService
 import eu.wynq.arkascendedservermanager.appapi.server.Settings
+import eu.wynq.arkascendedservermanager.core.db.repositories.ScheduleStore
 import eu.wynq.arkascendedservermanager.core.files.ZipBackup
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -97,7 +98,7 @@ class ClusterMaintenanceTest {
         override fun startInstall(server: Server) = Unit
     }
 
-    private class Schedules : ScheduleRepositoryPort {
+    private class Schedules : ScheduleStore {
         var stored = ClusterSchedule(backupsKept = 2)
 
         override fun get(clusterId: Uuid) = Result.success(stored)

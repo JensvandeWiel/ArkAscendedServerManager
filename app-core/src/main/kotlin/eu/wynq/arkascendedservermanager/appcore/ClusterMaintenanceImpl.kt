@@ -12,7 +12,7 @@ import eu.wynq.arkascendedservermanager.appapi.cluster.MaintenanceStep
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.appapi.rcon.RconCommands
 import eu.wynq.arkascendedservermanager.appapi.rcon.RconService
-import eu.wynq.arkascendedservermanager.core.db.repositories.ScheduleRepository
+import eu.wynq.arkascendedservermanager.core.db.repositories.ScheduleStore
 import io.github.oshai.kotlinlogging.KotlinLogging
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
@@ -35,24 +35,6 @@ import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
-
-interface ScheduleRepositoryPort {
-    fun get(clusterId: Uuid): Result<ClusterSchedule>
-
-    fun save(
-        clusterId: Uuid,
-        schedule: ClusterSchedule,
-    ): Result<Unit>
-}
-
-class ExposedScheduleRepositoryPort : ScheduleRepositoryPort {
-    override fun get(clusterId: Uuid): Result<ClusterSchedule> = ScheduleRepository.get(clusterId)
-
-    override fun save(
-        clusterId: Uuid,
-        schedule: ClusterSchedule,
-    ): Result<Unit> = ScheduleRepository.save(clusterId, schedule)
-}
 
 /** How long things may take, and how often the schedules are looked at. */
 data class MaintenanceTiming(
@@ -83,7 +65,7 @@ data class MaintenanceServers(
 class ClusterMaintenanceImpl(
     private val appScope: CoroutineScope,
     private val servers: MaintenanceServers,
-    private val schedules: ScheduleRepositoryPort,
+    private val schedules: ScheduleStore,
     private val backupRoot: () -> Path,
     private val timing: MaintenanceTiming = MaintenanceTiming(),
     private val dispatcher: CoroutineDispatcher = Dispatchers.IO,

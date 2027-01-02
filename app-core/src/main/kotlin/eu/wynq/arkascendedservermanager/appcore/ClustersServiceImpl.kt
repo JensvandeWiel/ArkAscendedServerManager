@@ -8,6 +8,7 @@ import eu.wynq.arkascendedservermanager.appapi.DomainEvent
 import eu.wynq.arkascendedservermanager.appapi.cluster.SharedSettings
 import eu.wynq.arkascendedservermanager.appapi.model.Cluster
 import eu.wynq.arkascendedservermanager.appapi.model.isValidGameClusterId
+import eu.wynq.arkascendedservermanager.core.db.repositories.ClusterStore
 import io.github.oshai.kotlinlogging.KotlinLogging
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -15,7 +16,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlin.uuid.ExperimentalUuidApi
 
 class ClustersServiceImpl(
-    private val repository: ClusterRepositoryPort = ExposedClusterRepositoryPort(),
+    private val repository: ClusterStore,
     private val eventBus: DomainEventBus = DomainEventBus(),
     loadOnInit: Boolean = true,
 ) : ClustersApi {

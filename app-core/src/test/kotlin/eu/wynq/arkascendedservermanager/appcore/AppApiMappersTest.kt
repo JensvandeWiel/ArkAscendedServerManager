@@ -8,40 +8,13 @@ import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings
 import eu.wynq.arkascendedservermanager.appapi.model.Cluster
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.core.db.models.Settings
-import kotlinx.serialization.json.Json
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertTrue
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 import eu.wynq.arkascendedservermanager.appapi.server.Settings as LaunchSettings
 
-class OptionSchemaServiceTest {
-    @Test
-    fun `option schema loads cleanly and contains unique INI and launch descriptors`() {
-        val schema = ResourceOptionSchemaService().getOptionSchema()
-        assertEquals(1, schema.version)
-        assertTrue(schema.options.size > 250)
-
-        val keys = schema.options.map { Triple(it.file, it.section, it.key) }
-        assertEquals(keys.size, keys.toSet().size)
-        assertTrue(schema.options.any { it.file == "GameUserSettings.ini" && it.key == "AutoSavePeriodMinutes" })
-        assertTrue(schema.options.any { it.file == "Game.ini" && it.key == "GenericXPMultiplier" })
-        assertTrue(schema.options.any { it.file == "LaunchArgs" && it.key == "Port" })
-
-        val types = schema.options.associate { it.field to it.type }
-        assertEquals("Map<Int, Float>?", types["playerBaseStatMultipliers"])
-        assertEquals("Map<Int, Float>?", types["perLevelStatsMultiplierPlayer"])
-        assertEquals("Map<Int, Float>?", types["perLevelStatsMultiplierDinoWild"])
-        assertEquals("Map<Int, Int>?", types["itemStatClamps"])
-        assertEquals("Map<Int, Int>?", types["mutagenLevelBoost"])
-        assertEquals("Map<Int, Int>?", types["mutagenLevelBoostBred"])
-        assertEquals("List<EngramOverride>", types["overrideNamedEngramEntries"])
-
-        val encoded = Json.encodeToString(schema)
-        assertEquals(schema, Json.decodeFromString(encoded))
-    }
-
+class AppApiMappersTest {
     @Test
     fun `app-api DTO mappers round-trip domain values`() {
         val settings = Settings(dataPath = "D:\\aasm", steamcmdPath = "D:\\steamcmd")

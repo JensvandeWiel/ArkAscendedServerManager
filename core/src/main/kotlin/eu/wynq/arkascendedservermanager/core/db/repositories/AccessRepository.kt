@@ -26,13 +26,13 @@ private object AccessTable : Table("access_entries") {
     override val primaryKey = PrimaryKey(kind, eosId, clusterId)
 }
 
-object AccessRepository {
-    fun getEntries(): Result<List<AccessEntry>> =
+object AccessRepository : AccessStore {
+    override fun getEntries(): Result<List<AccessEntry>> =
         runCatching {
             transaction { AccessTable.selectAll().map { it.toEntry() } }
         }
 
-    fun put(entry: AccessEntry): Result<Unit> =
+    override fun put(entry: AccessEntry): Result<Unit> =
         runCatching {
             transaction {
                 AccessTable.upsert {
@@ -46,7 +46,7 @@ object AccessRepository {
             }
         }
 
-    fun remove(
+    override fun remove(
         kind: AccessKind,
         eosId: String,
         clusterId: String?,

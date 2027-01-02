@@ -6,39 +6,28 @@ import com.oblac.nomen.Nomen
 import eu.wynq.arkascendedservermanager.appapi.NewServer
 import eu.wynq.arkascendedservermanager.appapi.ini.Game
 import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings
-import eu.wynq.arkascendedservermanager.appapi.model.Cluster
 import eu.wynq.arkascendedservermanager.appapi.model.Server
-import eu.wynq.arkascendedservermanager.appapi.model.isValidGameClusterId
-import eu.wynq.arkascendedservermanager.appapi.server.Administration
 import eu.wynq.arkascendedservermanager.appapi.server.Settings
-import eu.wynq.arkascendedservermanager.appapi.server.tokenizeStartupString
-import eu.wynq.arkascendedservermanager.appapi.server.withFreePorts
 import eu.wynq.arkascendedservermanager.core.db.models.ClusterEntity
-import eu.wynq.arkascendedservermanager.core.db.models.ClustersTable
 import eu.wynq.arkascendedservermanager.core.db.models.ServerEntity
-import eu.wynq.arkascendedservermanager.core.db.models.SettingsEntity
 import eu.wynq.arkascendedservermanager.core.db.models.applyTo
-import eu.wynq.arkascendedservermanager.core.db.models.toCluster
 import eu.wynq.arkascendedservermanager.core.db.models.toServer
 import eu.wynq.arkascendedservermanager.core.files.getGameFromInstall
 import eu.wynq.arkascendedservermanager.core.files.getGusFromInstall
-import eu.wynq.arkascendedservermanager.core.files.getSettingsFromInstall
 import eu.wynq.arkascendedservermanager.core.files.saveGameToInstall
 import eu.wynq.arkascendedservermanager.core.files.saveGusToInstall
 import eu.wynq.arkascendedservermanager.core.managers.InstallManager
-import eu.wynq.arkascendedservermanager.core.support.Constants
 import io.github.oshai.kotlinlogging.KotlinLogging
-import org.jetbrains.exposed.v1.core.eq
 import org.jetbrains.exposed.v1.dao.with
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import java.nio.file.Path
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
-object ServersRepository {
+object ServersRepository : ServerStore {
     private val logger = KotlinLogging.logger {}
 
-    fun createServer(new: NewServer = NewServer()): Result<Server> {
+    override fun createServer(new: NewServer): Result<Server> {
         val snakeCaseName =
             Nomen
                 .est()
@@ -93,73 +82,11 @@ object ServersRepository {
         }
     }
 
-    fun importServer(path: String): Result<Server> =
+    override fun importServer(path: String): Result<Server> =
         runCatching {
             val installPath = Path.of(path).normalize()
-            if (!installPath.toFile().exists()) {
-                throw IllegalArgumentException("Server installation path does not exist")
-            }
-
-            val name =
-                installPath.fileName?.toString()
-                    ?: throw IllegalArgumentException("Server installation path has no directory name")
-
-            // Build and validate everything from disk before inserting a database row so
-            // failed imports never leave orphaned records behind.
-            var candidate =
-                Server(
-                    id = Uuid.random(),
-                    profileName = name,
-                    installationLocation = installPath.toString(),
-                    asaApi = false,
-                    settings = Settings.createForNewServer(),
-                    gameUserSettings = GameUserSettings.createForNewServer(name),
-                    game = Game.createForNewServer(),
-                )
-
-            val existingGus = candidate.getGusFromInstall().getOrThrow()
-            val existingGame = candidate.getGameFromInstall().getOrThrow()
-            val existingSettings = candidate.getSettingsFromInstall().getOrThrow()
-
-            val startupScript = installPath.resolve(Constants.STARTUP_SCRIPT_PATH).toFile()
-            val hasAsaApi =
-                if (startupScript.exists()) {
-                    launchesAsaApi(startupScript.readText())
-                } else {
-                    false
-                }
-            if (hasAsaApi) {
-                candidate = candidate.copy(asaApi = true)
-            }
-
-            if (existingGus != null) {
-                candidate =
-                    candidate.copy(
-                        gameUserSettings =
-                            existingGus.migrateLegacyMods(
-                                existingSettings?.administration?.mods.orEmpty(),
-                            ),
-                    )
-            }
-            if (existingGame != null) {
-                candidate = candidate.copy(game = existingGame)
-            }
-            // An install that already says its ports keeps them; clashes are shown in the app.
-            candidate = candidate.copy(settings = existingSettings ?: withFreePorts(candidate.settings))
-
-            val adopted = adoptCluster(candidate.settings.administration)
-            if (adopted != null) {
-                val own = candidate.settings.administration.copy(clusterId = null, clusterDirOverride = null)
-                candidate = candidate.copy(cluster = adopted, settings = candidate.settings.copy(administration = own))
-            }
-            // Write any missing config files and startup script before persisting.
-            if (existingGus == null) {
-                candidate.saveGusToInstall().getOrThrow()
-            }
-            if (existingGame == null) {
-                candidate.saveGameToInstall().getOrThrow()
-            }
-            InstallManager.createStartupScript(candidate).getOrThrow()
+            require(installPath.toFile().exists()) { "Server installation path does not exist" }
+            val candidate = candidateFromInstall(installPath)
 
             transaction {
                 ServerEntity
@@ -185,7 +112,7 @@ object ServersRepository {
             }
         }
 
-    fun getServers(): Result<List<Server>> =
+    override fun getServers(): Result<List<Server>> =
         runCatching {
             // Phase 1: snapshot DB rows inside a short, I/O-free transaction.
             val dbServers =
@@ -243,36 +170,7 @@ object ServersRepository {
         return updatedServer
     }
 
-    /** The cluster an imported launch line names, made when the manager does not have it yet. */
-    private fun adoptCluster(administration: Administration): Cluster? {
-        val gameId = administration.clusterId?.takeIf(::isValidGameClusterId) ?: return null
-        return transaction {
-            val known = ClusterEntity.find { ClustersTable.gameId eq gameId }.firstOrNull()
-            val dataPath = SettingsEntity.all().firstOrNull()?.data_path
-            val entity =
-                known ?: ClusterEntity.new {
-                    name = gameId
-                    this.gameId = gameId
-                    folder = administration.clusterDirOverride?.takeUnless { it.equals(dataPath, ignoreCase = true) }
-                }
-            entity.toCluster(includeServers = false)
-        }
-    }
-
-    private fun withFreePorts(settings: Settings): Settings {
-        val taken = transaction { ServerEntity.all().map { it.settings.administration } }
-        return settings.copy(administration = settings.administration.withFreePorts(taken))
-    }
-
-    // Matches the launched executable only, so a profile name or folder containing "Overseer" is ignored.
-    private fun launchesAsaApi(startupScript: String): Boolean =
-        tokenizeStartupString(startupScript).any { token ->
-            val fileName = token.substringAfterLast('\\').substringAfterLast('/')
-            fileName.equals(Constants.OVERSEER_EXECUTABLE_NAME, ignoreCase = true) ||
-                fileName.equals(Constants.ASA_API_EXECUTABLE_NAME, ignoreCase = true)
-        }
-
-    fun saveServer(server: Server): Result<Unit> =
+    override fun saveServer(server: Server): Result<Unit> =
         runCatching {
             server.saveGusToInstall().getOrThrow()
             server.saveGameToInstall().getOrThrow()
@@ -283,14 +181,14 @@ object ServersRepository {
             }
         }
 
-    fun deleteServer(server: Server): Result<Unit> =
+    override fun deleteServer(server: Server): Result<Unit> =
         runCatching {
             transaction {
                 ServerEntity.findById(server.id)?.delete()
             }
         }
 
-    fun cloneServer(server: Server): Result<Server> =
+    override fun cloneServer(server: Server): Result<Server> =
         runCatching {
             val newProfileName = "${server.profileName} - Clone"
             val newInstallationLocation = "${server.installationLocation}_clone"

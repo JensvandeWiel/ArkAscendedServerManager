@@ -4,6 +4,7 @@ package eu.wynq.arkascendedservermanager.appcore
 
 import eu.wynq.arkascendedservermanager.appapi.DomainEvent
 import eu.wynq.arkascendedservermanager.appapi.model.Cluster
+import eu.wynq.arkascendedservermanager.core.db.repositories.ClusterStore
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlin.test.Test
@@ -14,7 +15,7 @@ import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
 class ClustersServiceTest {
-    private class FakeClusterRepo : ClusterRepositoryPort {
+    private class FakeClusterRepo : ClusterStore {
         val items = mutableListOf<Cluster>()
         var failWith: Throwable? = null
 

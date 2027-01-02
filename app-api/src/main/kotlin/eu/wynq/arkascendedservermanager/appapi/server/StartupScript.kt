@@ -76,12 +76,6 @@ fun parseArgumentTokens(argumentTokens: List<String>): ParsedStartupScript {
     )
 }
 
-/** Parses the actual process command line (executable path followed by server launch arguments). */
-fun parseProcessCommandLine(commandLine: String): ParsedStartupScript {
-    val tokens = tokenizeStartupString(commandLine)
-    return parseArgumentTokens(tokens.drop(1))
-}
-
 /** Splits at spaces outside quotes and drops the quotes, also those around only a value. */
 fun tokenizeStartupString(input: String): List<String> {
     val result = mutableListOf<String>()

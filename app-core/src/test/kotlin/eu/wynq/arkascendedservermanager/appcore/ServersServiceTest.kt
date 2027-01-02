@@ -8,6 +8,7 @@ import eu.wynq.arkascendedservermanager.appapi.ini.Game
 import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.appapi.server.Settings
+import eu.wynq.arkascendedservermanager.core.db.repositories.ServerStore
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
@@ -29,7 +30,7 @@ class ServersServiceTest {
             game = Game(),
         )
 
-    private class FakeServerRepo : ServerRepositoryPort {
+    private class FakeServerRepo : ServerStore {
         val items = mutableListOf<Server>()
         var failWith: Throwable? = null
 

@@ -253,14 +253,3 @@ private fun String.requireAscii(fieldName: String): ByteArray {
     }
     return toByteArray(Charsets.US_ASCII)
 }
-
-suspend fun <T> withArkRcon(
-    config: ArkRconConfig,
-    block: suspend ArkRconClient.() -> T,
-): T {
-    val client = ArkRconClient(config)
-    return client.use {
-        it.connectAndAuthenticate()
-        it.block()
-    }
-}

@@ -46,31 +46,25 @@ import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterMaintenance
 import eu.wynq.arkascendedservermanager.appapi.rcon.ChatLog
 import eu.wynq.arkascendedservermanager.appapi.rcon.PlayerDirectory
 import eu.wynq.arkascendedservermanager.appapi.rcon.RconService
-import eu.wynq.arkascendedservermanager.appcore.AccessListsImpl
 import eu.wynq.arkascendedservermanager.appcore.AppBootstrap
 import eu.wynq.arkascendedservermanager.appcore.ChatLogImpl
-import eu.wynq.arkascendedservermanager.appcore.ClusterMaintenanceImpl
-import eu.wynq.arkascendedservermanager.appcore.ClustersServiceImpl
 import eu.wynq.arkascendedservermanager.appcore.DomainEventBus
-import eu.wynq.arkascendedservermanager.appcore.ExposedAccessRepositoryPort
-import eu.wynq.arkascendedservermanager.appcore.ExposedClusterRepositoryPort
-import eu.wynq.arkascendedservermanager.appcore.ExposedPlayerRepositoryPort
-import eu.wynq.arkascendedservermanager.appcore.ExposedScheduleRepositoryPort
-import eu.wynq.arkascendedservermanager.appcore.ExposedServerRepositoryPort
-import eu.wynq.arkascendedservermanager.appcore.ExposedSettingsRepositoryPort
 import eu.wynq.arkascendedservermanager.appcore.FileLogTailPort
 import eu.wynq.arkascendedservermanager.appcore.InstallCoordinatorImpl
 import eu.wynq.arkascendedservermanager.appcore.MaintenanceServers
 import eu.wynq.arkascendedservermanager.appcore.MetricsCoordinatorImpl
-import eu.wynq.arkascendedservermanager.appcore.PlayerDirectoryImpl
 import eu.wynq.arkascendedservermanager.appcore.PowerCoordinatorImpl
 import eu.wynq.arkascendedservermanager.appcore.RconServiceImpl
 import eu.wynq.arkascendedservermanager.appcore.ResourceCatalogApi
 import eu.wynq.arkascendedservermanager.appcore.ResourceServerConfigUiService
 import eu.wynq.arkascendedservermanager.appcore.ServerActionPolicyImpl
 import eu.wynq.arkascendedservermanager.appcore.ServerInfoServiceImpl
-import eu.wynq.arkascendedservermanager.appcore.ServersServiceImpl
-import eu.wynq.arkascendedservermanager.appcore.SettingsServiceImpl
+import eu.wynq.arkascendedservermanager.appcore.accessLists
+import eu.wynq.arkascendedservermanager.appcore.clusterMaintenance
+import eu.wynq.arkascendedservermanager.appcore.clustersService
+import eu.wynq.arkascendedservermanager.appcore.playerDirectory
+import eu.wynq.arkascendedservermanager.appcore.serversService
+import eu.wynq.arkascendedservermanager.appcore.settingsService
 import eu.wynq.arkascendedservermanager.ui.features.root.RootComponent
 import eu.wynq.arkascendedservermanager.ui.features.root.RootScreen
 import eu.wynq.arkascendedservermanager.ui.helpers.AppBuildInfo
@@ -221,32 +215,6 @@ private fun ReadyAppContent(
     }
 }
 
-private fun accessLists(
-    appScope: CoroutineScope,
-    servers: ServersService,
-    rcon: RconService,
-    power: PowerCoordinator,
-) = AccessListsImpl(
-    appScope = appScope,
-    repository = ExposedAccessRepositoryPort(),
-    rcon = rcon,
-    servers = { servers.servers.value.values },
-    isRunning = { power.getPowerState(it).value == PowerState.Running },
-)
-
-private fun maintenance(
-    appScope: CoroutineScope,
-    servers: ServersService,
-    rcon: RconService,
-    power: PowerCoordinator,
-    installs: InstallCoordinator,
-) = ClusterMaintenanceImpl(
-    appScope = appScope,
-    servers = MaintenanceServers({ servers.servers.value.values }, power, installs, rcon),
-    schedules = ExposedScheduleRepositoryPort(),
-    backupRoot = { AppBootstrap.backupDirectory() },
-)
-
 internal fun buildAppModule(
     appScope: CoroutineScope,
     eventBus: DomainEventBus,
@@ -255,9 +223,20 @@ internal fun buildAppModule(
     rconService: RconService = RconServiceImpl(),
 ) = module {
     single<RconService> { rconService }
-    single<PlayerDirectory> { PlayerDirectoryImpl(ExposedPlayerRepositoryPort()) }
-    single<AccessLists> { accessLists(appScope, get(), rconService, powerCoordinator) }
-    single<ClusterMaintenance> { maintenance(appScope, get(), rconService, powerCoordinator, get()) }
+    single<PlayerDirectory> { playerDirectory() }
+    single<AccessLists> {
+        val servers = get<ServersService>()
+        accessLists(appScope, rconService, { servers.servers.value.values }) {
+            powerCoordinator.getPowerState(it).value == PowerState.Running
+        }
+    }
+    single<ClusterMaintenance> {
+        val servers = get<ServersService>()
+        val members = { servers.servers.value.values }
+        clusterMaintenance(appScope, MaintenanceServers(members, powerCoordinator, get(), rconService)) {
+            AppBootstrap.backupDirectory()
+        }
+    }
     single<ChatLog> {
         val servers = get<ServersService>()
         ChatLogImpl(
@@ -277,19 +256,13 @@ internal fun buildAppModule(
     single { eventBus }
     single<PowerCoordinator> { powerCoordinator }
     single<ServersService> {
-        ServersServiceImpl(
-            repository = ExposedServerRepositoryPort(),
-            eventBus = eventBus,
-            onServerDeleted = { id ->
-                powerCoordinator.removeServer(id)
-                rconService.disconnect(id)
-                metricsCoordinator.removeServer(id)
-            },
-        )
+        serversService(eventBus) { id ->
+            powerCoordinator.removeServer(id)
+            rconService.disconnect(id)
+            metricsCoordinator.removeServer(id)
+        }
     }
-    single<SettingsApi> {
-        SettingsServiceImpl(repository = ExposedSettingsRepositoryPort(), eventBus = eventBus)
-    }
+    single<SettingsApi> { settingsService(eventBus) }
     single<InstallCoordinator> {
         InstallCoordinatorImpl(
             settingsService = get(),
@@ -298,9 +271,7 @@ internal fun buildAppModule(
             eventBus = eventBus,
         )
     }
-    single<ClustersApi> {
-        ClustersServiceImpl(repository = ExposedClusterRepositoryPort(), eventBus = eventBus)
-    }
+    single<ClustersApi> { clustersService(eventBus) }
     single<ServerInfoService> { ServerInfoServiceImpl() }
     single<ServerActionPolicy> { ServerActionPolicyImpl() }
     single<CatalogApi> { ResourceCatalogApi() }

@@ -40,7 +40,6 @@ import eu.wynq.arkascendedservermanager.appapi.rcon.PlayerDirectory
 import eu.wynq.arkascendedservermanager.appapi.rcon.RconService
 import eu.wynq.arkascendedservermanager.appapi.server.Administration
 import eu.wynq.arkascendedservermanager.appapi.server.Options
-import eu.wynq.arkascendedservermanager.appapi.server.Settings
 import eu.wynq.arkascendedservermanager.appapi.support.sameMajorMinorPatch
 import eu.wynq.arkascendedservermanager.ui.features.clusters.SharedOperations
 import eu.wynq.arkascendedservermanager.ui.features.clusters.overriddenSettings
@@ -322,33 +321,7 @@ class ServerComponent(
         _selectedTab.value = tab
     }
 
-    fun selectInfoTab() = selectTab(ServerDetailsTab.INFO)
-
     fun selectGeneralTab() = selectTab(ServerDetailsTab.GENERAL)
-
-    fun selectManagementTab() = selectTab(ServerDetailsTab.MANAGEMENT)
-
-    fun selectConfigEditorTab() = selectTab(ServerDetailsTab.CONFIG_EDITOR)
-
-    fun selectEnvironmentTab() = selectTab(ServerDetailsTab.ENVIRONMENT)
-
-    fun selectRulesTab() = selectTab(ServerDetailsTab.RULES)
-
-    fun selectProfileTab() = selectTab(ServerDetailsTab.PROFILE)
-
-    fun selectPlayerTab() = selectTab(ServerDetailsTab.PLAYER)
-
-    fun selectDinoSettingsTab() = selectTab(ServerDetailsTab.DINO_SETTINGS)
-
-    fun selectTablesTab() = selectTab(ServerDetailsTab.TABLES)
-
-    fun selectChatAndHudTab() = selectTab(ServerDetailsTab.CHAT_AND_HUD)
-
-    fun selectStructuresAndItemsTab() = selectTab(ServerDetailsTab.STRUCTURES_AND_ITEMS)
-
-    fun selectAdminAndSecurityTab() = selectTab(ServerDetailsTab.ADMIN_AND_SECURITY)
-
-    fun selectAdvancedAndLaunchTab() = selectTab(ServerDetailsTab.ADVANCED_AND_LAUNCH)
 
     // runCatching around suspend calls must not swallow cancellation.
     private fun Throwable.rethrowIfCancellation() {
@@ -575,12 +548,6 @@ class ServerComponent(
     fun updateServer(closure: (server: Server) -> Server) {
         _model.update { state ->
             state.server?.let { state.copy(server = closure(it)) } ?: state
-        }
-    }
-
-    fun updateServerSettings(closure: (server: Settings) -> Settings) {
-        _model.update { state ->
-            state.server?.let { state.copy(server = it.copy(settings = closure(it.settings))) } ?: state
         }
     }
 
