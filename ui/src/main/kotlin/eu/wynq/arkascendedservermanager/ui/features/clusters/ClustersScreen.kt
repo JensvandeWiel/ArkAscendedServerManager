@@ -43,6 +43,7 @@ import arkascendedservermanager.ui.generated.resources.clusters_rename_title
 import arkascendedservermanager.ui.generated.resources.clusters_save_name
 import arkascendedservermanager.ui.generated.resources.clusters_servers
 import arkascendedservermanager.ui.generated.resources.clusters_title
+import arkascendedservermanager.ui.generated.resources.copy_action
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.rotaros.rui.components.Button
 import com.rotaros.rui.components.ButtonVariant
@@ -73,6 +74,7 @@ import eu.wynq.arkascendedservermanager.ui.components.PageHeader
 import eu.wynq.arkascendedservermanager.ui.components.SidePanel
 import eu.wynq.arkascendedservermanager.ui.components.StatusDot
 import eu.wynq.arkascendedservermanager.ui.components.color
+import eu.wynq.arkascendedservermanager.ui.features.copy.CopySettingsDialog
 import eu.wynq.arkascendedservermanager.ui.helpers.getPowerStateLabel
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
@@ -212,6 +214,18 @@ private fun Members(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Heading(title, Modifier.weight(1f), HeadingScale.Sm)
+        var copying by remember(cluster.id) { mutableStateOf(false) }
+        if (copying && members.isNotEmpty()) {
+            CopySettingsDialog(members.first().id, members.map { it.id }.toSet()) { copying = false }
+        }
+        Button(
+            stringResource(Res.string.copy_action),
+            { copying = true },
+            Modifier.padding(end = Spacing.small),
+            variant = ButtonVariant.Outline,
+            size = ControlSize.Sm,
+            enabled = members.size > 1,
+        )
         Menu(
             trigger = {
                 Button(

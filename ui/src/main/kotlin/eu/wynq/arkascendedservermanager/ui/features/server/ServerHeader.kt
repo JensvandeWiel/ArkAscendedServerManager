@@ -9,6 +9,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import arkascendedservermanager.ui.generated.resources.Res
@@ -16,6 +19,7 @@ import arkascendedservermanager.ui.generated.resources.action_clone_server
 import arkascendedservermanager.ui.generated.resources.action_delete_server
 import arkascendedservermanager.ui.generated.resources.action_refresh_info
 import arkascendedservermanager.ui.generated.resources.action_validate_server
+import arkascendedservermanager.ui.generated.resources.copy_action_to
 import arkascendedservermanager.ui.generated.resources.header_force_kill
 import arkascendedservermanager.ui.generated.resources.header_more_actions
 import arkascendedservermanager.ui.generated.resources.header_power_actions
@@ -45,6 +49,7 @@ import eu.wynq.arkascendedservermanager.appapi.PowerState
 import eu.wynq.arkascendedservermanager.appapi.UpdateStatus
 import eu.wynq.arkascendedservermanager.ui.components.StatusDot
 import eu.wynq.arkascendedservermanager.ui.components.color
+import eu.wynq.arkascendedservermanager.ui.features.copy.CopySettingsDialog
 import eu.wynq.arkascendedservermanager.ui.helpers.getPowerStateLabel
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
@@ -117,6 +122,10 @@ private fun ServerState(component: ServerComponent) {
         if (hasUpdate) {
             Message(stringResource(Res.string.header_update_available), tone = Tone.Warning)
         }
+        model.initialServer?.let { saved ->
+            val applied by remember(saved.id) { component.appliedConfig(saved) }.collectAsState()
+            RestartPendingMessage(pendingRestartCount(applied, saved, powerState))
+        }
     }
 }
 
@@ -157,9 +166,17 @@ private fun MoreMenu(component: ServerComponent) {
     val validate = stringResource(Res.string.action_validate_server)
     val refresh = stringResource(Res.string.action_refresh_info)
     val delete = stringResource(Res.string.action_delete_server)
+    val copy = stringResource(Res.string.copy_action_to)
+    val model by component.model.subscribeAsState()
+    val servers by component.servers.collectAsState()
+    var copying by remember { mutableStateOf(false) }
+    val source = model.initialServer
+    if (copying && source != null) CopySettingsDialog(source.id, emptySet()) { copying = false }
     Menu(trigger = { IconButton(RuiIcons.Ellipsis, more, it::toggle, size = ControlSize.Sm) }) {
         MenuItem(openFolder, { component.openServerDir() })
         MenuItem(clone, component::cloneServer)
+        // Saving an edited page afterwards would undo what was copied onto it.
+        MenuItem(copy, { copying = true }, enabled = servers.size > 1 && !model.isDirty())
         MenuItem(
             validate,
             component::startInstall,

@@ -30,6 +30,26 @@ class ServerChangesTest {
     }
 
     @Test
+    fun `only changes the running server reads wait for a restart`() {
+        val gameUserSettings = server.gameUserSettings
+        val administration = server.settings.administration
+        val saved =
+            server.copy(
+                profileName = "Renamed",
+                settings =
+                    server.settings.copy(
+                        administration = administration.copy(restartAfterCrash = true, slots = 10),
+                    ),
+                gameUserSettings =
+                    gameUserSettings.copy(
+                        serverSettings = gameUserSettings.serverSettings.copy(difficultyOffset = 0.5f),
+                    ),
+            )
+
+        assertEquals(listOf("Slots", "DifficultyOffset"), restartChanges(server, saved).map { it.name })
+    }
+
+    @Test
     fun `profile and ini edits are listed with their old and new value`() {
         val gameUserSettings = server.gameUserSettings
         val edited =

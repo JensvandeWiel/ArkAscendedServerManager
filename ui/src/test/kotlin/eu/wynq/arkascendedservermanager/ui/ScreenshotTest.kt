@@ -29,11 +29,13 @@ import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings
 import eu.wynq.arkascendedservermanager.appapi.ini.tables.ClassMultiplier
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.appapi.server.Settings
+import eu.wynq.arkascendedservermanager.appapi.support.ConfigCodec
 import eu.wynq.arkascendedservermanager.appcore.ResourceCatalogApi
 import eu.wynq.arkascendedservermanager.appcore.ResourceServerConfigUiService
 import eu.wynq.arkascendedservermanager.appcore.ServerActionPolicyImpl
 import eu.wynq.arkascendedservermanager.ui.features.clusters.ClustersComponent
 import eu.wynq.arkascendedservermanager.ui.features.clusters.ClustersScreen
+import eu.wynq.arkascendedservermanager.ui.features.copy.CopySettingsDialog
 import eu.wynq.arkascendedservermanager.ui.features.onboarding.Onboarding
 import eu.wynq.arkascendedservermanager.ui.features.onboarding.OnboardingDialog
 import eu.wynq.arkascendedservermanager.ui.features.onboarding.TourPage
@@ -95,6 +97,7 @@ class ScreenshotTest {
             startKoin { modules(fakeModule(server), serverListModule(statesOf(server))) }
             shot(output, "servers-states") { ServersScreen(ServersComponent(context(), onOpenServer = {})) }
             stopKoin()
+            shootCopyDialog(output, server)
             startKoin { modules(fakeModule(server)) }
             shot(output, "clusters") { ClustersScreen(ClustersComponent(context())) }
             shot(output, "dialog-new-server") {
@@ -226,6 +229,43 @@ class ScreenshotTest {
         } finally {
             scene.close()
         }
+    }
+
+    private fun shootCopyDialog(
+        output: File,
+        server: Server,
+    ) {
+        val rules = server.gameUserSettings.serverSettings
+        val other =
+            server.copy(
+                id = Uuid.random(),
+                profileName = "Scorched Earth",
+                gameUserSettings =
+                    server.gameUserSettings.copy(
+                        serverSettings =
+                            rules.copy(
+                                difficultyOffset = 0.5f,
+                                tamingSpeedMultiplier = 3f,
+                                xpMultiplier = 2f,
+                                harvestAmountMultiplier = 2.5f,
+                                dayTimeSpeedScale = 0.8f,
+                                allowThirdPersonPlayer = !rules.allowThirdPersonPlayer,
+                            ),
+                    ),
+                game =
+                    ConfigCodec
+                        .deserializeGame(
+                            ConfigCodec.serializeGame(Game.createForNewServer()) + '\n' + MOD_INI,
+                        ).getOrThrow(),
+            )
+        val third = server.copy(id = Uuid.random(), profileName = "The Center")
+        val pair =
+            listOf(server to PowerState.Stopped, other to PowerState.Running, third to PowerState.Running)
+        startKoin { modules(fakeModule(server), serverListModule(pair)) }
+        shot(output, "dialog-copy-settings", COPY_HEIGHT, COPY_WIDTH) {
+            CopySettingsDialog(other.id, setOf(server.id, third.id)) {}
+        }
+        stopKoin()
     }
 
     private fun fixtureServer() =
@@ -441,6 +481,13 @@ class ScreenshotTest {
 
     private companion object {
         const val DOCS_HEIGHT = 680
+        val MOD_INI =
+            """
+            [MyMod]
+            SpawnBoost=2
+            """.trimIndent()
+        const val COPY_HEIGHT = 900
+        const val COPY_WIDTH = 1200
         const val FEWER_PLAYERS = 5
         const val ONBOARDING_HEIGHT = 672
         const val ONBOARDING_WIDTH = 960

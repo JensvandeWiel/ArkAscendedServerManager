@@ -35,6 +35,7 @@ class PowerCoordinatorImpl(
     private val logger = KotlinLogging.logger {}
     private val powerStates = ConcurrentHashMap<Uuid, MutableStateFlow<PowerState>>()
     private val servers = ConcurrentHashMap<Uuid, Server>()
+    private val applied = ConcurrentHashMap<Uuid, MutableStateFlow<Server?>>()
     private val pollingJobs = ConcurrentHashMap<Uuid, Job>()
     private val operationMutexes = ConcurrentHashMap<Uuid, Mutex>()
     private val bindLock = Any()
@@ -45,9 +46,31 @@ class PowerCoordinatorImpl(
         return state.asStateFlow()
     }
 
-    override fun startServer(server: Server) {
-        executePowerOperation(server, PowerOperation.START, backend::startServer, PowerState.Starting)
+    override fun appliedConfig(server: Server): StateFlow<Server?> {
+        applied[server.id]?.let { return it.asStateFlow() }
+        val created = MutableStateFlow<Server?>(null)
+        val config = applied.putIfAbsent(server.id, created) ?: created
+        if (config === created) {
+            appScope.launch(ioDispatcher) {
+                backend
+                    .readAppliedConfig(server)
+                    .onSuccess { config.compareAndSet(null, it) }
+                    .onFailure { logger.warn(it) { "Failed to read the applied config of ${server.profileName}" } }
+            }
+        }
+        return config.asStateFlow()
     }
+
+    override fun startServer(server: Server) {
+        executePowerOperation(server, PowerOperation.START, ::startAndRemember, PowerState.Starting)
+    }
+
+    private suspend fun startAndRemember(server: Server): Result<Unit> =
+        backend.startServer(server).onSuccess {
+            applied.computeIfAbsent(server.id) { MutableStateFlow(null) }.value = server
+            withContext(ioDispatcher) { backend.saveAppliedConfig(server) }
+                .onFailure { logger.warn(it) { "Failed to save the applied config of ${server.profileName}" } }
+        }
 
     override fun stopServer(server: Server) {
         executePowerOperation(server, PowerOperation.STOP, backend::stopServer, PowerState.Stopping)
@@ -63,6 +86,7 @@ class PowerCoordinatorImpl(
             servers.remove(serverId)
             powerStates.remove(serverId)
             operationMutexes.remove(serverId)
+            applied.remove(serverId)
         }
     }
 

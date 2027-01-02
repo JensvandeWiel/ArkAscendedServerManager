@@ -13,6 +13,8 @@ import eu.wynq.arkascendedservermanager.core.db.models.Settings
 import eu.wynq.arkascendedservermanager.core.db.repositories.ClustersRepository
 import eu.wynq.arkascendedservermanager.core.db.repositories.ServersRepository
 import eu.wynq.arkascendedservermanager.core.db.repositories.SettingsRepository
+import eu.wynq.arkascendedservermanager.core.files.readAppliedConfig
+import eu.wynq.arkascendedservermanager.core.files.saveAppliedConfig
 import eu.wynq.arkascendedservermanager.core.managers.Idle
 import eu.wynq.arkascendedservermanager.core.managers.InstallDone
 import eu.wynq.arkascendedservermanager.core.managers.InstallError
@@ -112,6 +114,10 @@ interface PowerBackend {
 
     suspend fun startServer(server: Server): Result<Unit>
 
+    fun readAppliedConfig(server: Server): Result<Server?> = Result.success(null)
+
+    fun saveAppliedConfig(server: Server): Result<Unit> = Result.success(Unit)
+
     suspend fun stopServer(server: Server): Result<Unit>
 
     suspend fun killServer(server: Server): Result<Unit>
@@ -135,6 +141,10 @@ class RealPowerBackend : PowerBackend {
     ): PowerState = PowerManager.getPowerState(server, oldState)
 
     override suspend fun startServer(server: Server): Result<Unit> = PowerManager.startServer(server)
+
+    override fun readAppliedConfig(server: Server): Result<Server?> = server.readAppliedConfig()
+
+    override fun saveAppliedConfig(server: Server): Result<Unit> = server.saveAppliedConfig()
 
     override suspend fun stopServer(server: Server): Result<Unit> = PowerManager.stopServer(server)
 

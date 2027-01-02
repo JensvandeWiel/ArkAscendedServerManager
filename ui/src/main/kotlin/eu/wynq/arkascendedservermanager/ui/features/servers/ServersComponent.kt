@@ -149,6 +149,8 @@ class ServersComponent(
 
     fun isInstalledAtPath(path: String): Result<Boolean> = serverInfoService.isInstalledAtPath(path)
 
+    fun appliedConfig(server: Server): StateFlow<Server?> = powerCoordinator.appliedConfig(server)
+
     fun startServer(server: Server) = powerCoordinator.startServer(server)
 
     fun stopServer(server: Server) = powerCoordinator.stopServer(server)

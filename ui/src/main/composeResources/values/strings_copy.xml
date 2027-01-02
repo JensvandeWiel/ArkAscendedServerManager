@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="copy_title">Copy settings</string>
+    <string name="copy_action">Copy settings</string>
+    <string name="copy_action_to">Copy settings to other servers</string>
+    <string name="copy_from">From</string>
+    <string name="copy_to">To</string>
+    <string name="copy_whole_cluster">Whole cluster</string>
+    <string name="copy_search">Search options</string>
+    <string name="copy_identity">Include server identity (ports, names, passwords, map)</string>
+    <string name="copy_custom">Custom INI</string>
+    <string name="copy_all">All differences</string>
+    <string name="copy_other">Other settings</string>
+    <string name="copy_more">More</string>
+    <string name="copy_no_match">No options match your search.</string>
+    <string name="copy_nothing">Nothing selected</string>
+    <string name="copy_option">Option</string>
+    <string name="copy_same">same</string>
+    <string name="copy_entries_format">%1$d entries</string>
+    <string name="copy_no_targets">Choose servers under To.</string>
+    <string name="copy_no_differences">These servers already have the same settings.</string>
+    <string name="copy_summary_format">Selected: %1$d · Servers to change: %2$d</string>
+    <string name="copy_restart_format">Running servers needing a restart: %1$d</string>
+    <string name="copy_confirm">Copy settings</string>
+    <string name="copy_done_format">Settings copied to %1$d servers.</string>
+    <string name="copy_failed_format">Settings could not be copied to: %1$s</string>
+</resources>
