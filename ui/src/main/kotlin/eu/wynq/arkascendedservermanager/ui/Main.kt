@@ -43,6 +43,7 @@ import eu.wynq.arkascendedservermanager.appapi.SettingsApi
 import eu.wynq.arkascendedservermanager.appapi.access.AccessLists
 import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterConfiguration
 import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterMaintenance
+import eu.wynq.arkascendedservermanager.appapi.jobs.Jobs
 import eu.wynq.arkascendedservermanager.appapi.rcon.ChatLog
 import eu.wynq.arkascendedservermanager.appapi.rcon.PlayerDirectory
 import eu.wynq.arkascendedservermanager.appapi.rcon.RconService
@@ -52,7 +53,6 @@ import eu.wynq.arkascendedservermanager.appcore.ClusterConfigurationImpl
 import eu.wynq.arkascendedservermanager.appcore.DomainEventBus
 import eu.wynq.arkascendedservermanager.appcore.FileLogTailPort
 import eu.wynq.arkascendedservermanager.appcore.InstallCoordinatorImpl
-import eu.wynq.arkascendedservermanager.appcore.MaintenanceServers
 import eu.wynq.arkascendedservermanager.appcore.MetricsCoordinatorImpl
 import eu.wynq.arkascendedservermanager.appcore.PowerCoordinatorImpl
 import eu.wynq.arkascendedservermanager.appcore.RconServiceImpl
@@ -62,6 +62,8 @@ import eu.wynq.arkascendedservermanager.appcore.ServerInfoServiceImpl
 import eu.wynq.arkascendedservermanager.appcore.accessLists
 import eu.wynq.arkascendedservermanager.appcore.clusterMaintenance
 import eu.wynq.arkascendedservermanager.appcore.clustersService
+import eu.wynq.arkascendedservermanager.appcore.jobs.JobRunner
+import eu.wynq.arkascendedservermanager.appcore.jobs.JobServers
 import eu.wynq.arkascendedservermanager.appcore.playerDirectory
 import eu.wynq.arkascendedservermanager.appcore.serversService
 import eu.wynq.arkascendedservermanager.appcore.settingsService
@@ -210,6 +212,8 @@ private fun ReadyAppContent(
         DisposableEffect(accessLists) { onDispose { accessLists.shutdown() } }
         val maintenance = koinInject<ClusterMaintenance>()
         DisposableEffect(maintenance) { onDispose { maintenance.shutdown() } }
+        val jobs = koinInject<Jobs>()
+        DisposableEffect(jobs) { onDispose { jobs.shutdown() } }
         LifecycleController(lifecycle, windowState)
         MainWindow(windowState = windowState, rootComponent = rootComponent, exitApplication = exitApplication)
     }
@@ -230,12 +234,14 @@ internal fun buildAppModule(
             powerCoordinator.getPowerState(it).value == PowerState.Running
         }
     }
+    single<Jobs> {
+        val servers = get<ServersService>()
+        val reach = JobServers({ servers.servers.value.values }, powerCoordinator, get(), rconService)
+        JobRunner(appScope, reach, { AppBootstrap.backupDirectory() })
+    }
     single<ClusterMaintenance> {
         val servers = get<ServersService>()
-        val members = { servers.servers.value.values }
-        clusterMaintenance(appScope, MaintenanceServers(members, powerCoordinator, get(), rconService)) {
-            AppBootstrap.backupDirectory()
-        }
+        clusterMaintenance(appScope, get()) { servers.servers.value.values }
     }
     single<ChatLog> {
         val servers = get<ServersService>()

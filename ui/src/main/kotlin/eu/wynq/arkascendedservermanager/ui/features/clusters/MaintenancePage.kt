@@ -50,8 +50,11 @@ import com.rotaros.rui.theme.ControlSize
 import com.rotaros.rui.theme.rem
 import eu.wynq.arkascendedservermanager.appapi.ClusterSummaryDto
 import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterMaintenance
-import eu.wynq.arkascendedservermanager.appapi.cluster.MaintenanceProgress
-import eu.wynq.arkascendedservermanager.appapi.cluster.MaintenanceStep
+import eu.wynq.arkascendedservermanager.appapi.jobs.JobPhase
+import eu.wynq.arkascendedservermanager.appapi.jobs.JobProgress
+import eu.wynq.arkascendedservermanager.appapi.jobs.Jobs
+import eu.wynq.arkascendedservermanager.appapi.jobs.Scope
+import eu.wynq.arkascendedservermanager.appapi.jobs.Step
 import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerManager
 import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerType
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
@@ -68,39 +71,41 @@ private val WHEN = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")
 @Composable
 internal fun MaintenancePage(cluster: ClusterSummaryDto) {
     val maintenance = koinInject<ClusterMaintenance>()
-    val all by maintenance.progress.collectAsState()
-    val progress = all[cluster.id]
+    val jobs = koinInject<Jobs>()
+    val scope = Scope.Cluster(cluster.id)
+    val all by jobs.progress.collectAsState()
+    val progress = all[scope]
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.large)) {
-        progress?.let { Progress(it) { maintenance.cancel(cluster.id) } }
-        RollingRestart(maintenance, cluster.id, progress?.isBusy == true)
-        Backups(maintenance, cluster.id, progress)
+        progress?.let { Progress(it) { jobs.cancel(scope) } }
+        RollingRestart(jobs, scope, progress?.isBusy == true)
+        Backups(maintenance, jobs, cluster.id, progress)
     }
 }
 
 @Composable
 private fun Progress(
-    progress: MaintenanceProgress,
+    progress: JobProgress,
     onCancel: () -> Unit,
 ) {
     val title =
-        when (progress.step) {
-            MaintenanceStep.WARNING -> stringResource(Res.string.maintenance_step_warning, progress.minutes)
-            MaintenanceStep.STOPPING -> stringResource(Res.string.maintenance_step_stopping, progress.server)
-            MaintenanceStep.UPDATING -> stringResource(Res.string.maintenance_step_updating, progress.server)
-            MaintenanceStep.STARTING -> stringResource(Res.string.maintenance_step_starting, progress.server)
-            MaintenanceStep.BACKING_UP -> stringResource(Res.string.maintenance_step_backing_up)
-            MaintenanceStep.DONE -> stringResource(Res.string.maintenance_step_done)
-            MaintenanceStep.CANCELLED -> stringResource(Res.string.maintenance_step_cancelled)
-            MaintenanceStep.FAILED -> stringResource(Res.string.maintenance_step_failed)
+        when (progress.phase) {
+            JobPhase.WARNING -> stringResource(Res.string.maintenance_step_warning, progress.minutes)
+            JobPhase.STOPPING -> stringResource(Res.string.maintenance_step_stopping, progress.server)
+            JobPhase.UPDATING -> stringResource(Res.string.maintenance_step_updating, progress.server)
+            JobPhase.STARTING -> stringResource(Res.string.maintenance_step_starting, progress.server)
+            JobPhase.BACKING_UP -> stringResource(Res.string.maintenance_step_backing_up)
+            JobPhase.DONE -> stringResource(Res.string.maintenance_step_done)
+            JobPhase.CANCELLED -> stringResource(Res.string.maintenance_step_cancelled)
+            JobPhase.FAILED -> stringResource(Res.string.maintenance_step_failed)
         }
     val cancel = stringResource(Res.string.maintenance_cancel)
     Alert(
         title,
         description = progress.detail.ifEmpty { null },
         tone =
-            when (progress.step) {
-                MaintenanceStep.DONE -> Tone.Success
-                MaintenanceStep.FAILED -> Tone.Error
+            when (progress.phase) {
+                JobPhase.DONE -> Tone.Success
+                JobPhase.FAILED -> Tone.Error
                 else -> Tone.Info
             },
         actions =
@@ -114,11 +119,11 @@ private fun Progress(
 
 @Composable
 private fun RollingRestart(
-    maintenance: ClusterMaintenance,
-    clusterId: String,
+    jobs: Jobs,
+    scope: Scope,
     busy: Boolean,
 ) {
-    var warning by remember(clusterId) { mutableStateOf<Double?>(DEFAULT_WARNING) }
+    var warning by remember(scope) { mutableStateOf<Double?>(DEFAULT_WARNING) }
     val restart = stringResource(Res.string.maintenance_restart)
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
         Heading(stringResource(Res.string.maintenance_rolling), scale = HeadingScale.Sm)
@@ -131,10 +136,11 @@ private fun RollingRestart(
             min = 0.0,
         )
         ButtonGroup(restart, variant = ButtonVariant.Outline, size = ControlSize.Sm) {
-            Button(restart, { maintenance.restart(clusterId, false, warning?.toInt() ?: 0) }, enabled = !busy)
+            fun restartAll(update: Boolean) = jobs.run(scope, listOf(Step.Restart(warning?.toInt() ?: 0, update)))
+            Button(restart, { restartAll(false) }, enabled = !busy)
             Button(
                 stringResource(Res.string.maintenance_update),
-                { maintenance.restart(clusterId, true, warning?.toInt() ?: 0) },
+                { restartAll(true) },
                 enabled = !busy,
             )
         }
@@ -144,11 +150,12 @@ private fun RollingRestart(
 @Composable
 private fun Backups(
     maintenance: ClusterMaintenance,
+    jobs: Jobs,
     clusterId: String,
-    progress: MaintenanceProgress?,
+    progress: JobProgress?,
 ) {
     // Read again when a backup ends, for the time of the last one.
-    val stored = remember(clusterId, progress?.step) { maintenance.schedule(clusterId) }
+    val stored = remember(clusterId, progress?.phase) { maintenance.schedule(clusterId) }
     var saveEvery by remember(clusterId) { mutableStateOf(stored.saveEveryMinutes) }
     var backupEvery by remember(clusterId) { mutableStateOf(stored.backupEveryHours) }
     var kept by remember(clusterId) { mutableStateOf(stored.backupsKept) }
@@ -181,7 +188,10 @@ private fun Backups(
                 { maintenance.backupNow(clusterId) },
                 enabled = progress?.isBusy != true,
             )
-            Button(stringResource(Res.string.clusters_open), { openFolder(maintenance.backupFolder(clusterId)) })
+            Button(
+                stringResource(Res.string.clusters_open),
+                { openFolder(jobs.backupFolder(Scope.Cluster(clusterId))) },
+            )
         }
     }
 }

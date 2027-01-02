@@ -19,12 +19,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import arkascendedservermanager.ui.generated.resources.Res
 import arkascendedservermanager.ui.generated.resources.action_cancel
-import arkascendedservermanager.ui.generated.resources.cluster_page_chat
-import arkascendedservermanager.ui.generated.resources.cluster_page_maintenance
-import arkascendedservermanager.ui.generated.resources.cluster_page_overview
-import arkascendedservermanager.ui.generated.resources.cluster_page_players
-import arkascendedservermanager.ui.generated.resources.cluster_page_shared
-import arkascendedservermanager.ui.generated.resources.cluster_page_transfers
 import arkascendedservermanager.ui.generated.resources.clusters_add_server
 import arkascendedservermanager.ui.generated.resources.clusters_create
 import arkascendedservermanager.ui.generated.resources.clusters_delete
@@ -77,7 +71,6 @@ import eu.wynq.arkascendedservermanager.ui.components.SidePanel
 import eu.wynq.arkascendedservermanager.ui.components.StatusDot
 import eu.wynq.arkascendedservermanager.ui.components.color
 import eu.wynq.arkascendedservermanager.ui.features.copy.CopySettingsDialog
-import eu.wynq.arkascendedservermanager.ui.features.players.PlayersAccess
 import eu.wynq.arkascendedservermanager.ui.helpers.getPowerStateLabel
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
@@ -113,22 +106,12 @@ fun ClustersScreen(component: ClustersComponent) {
     }
 }
 
-private val pageTitles =
-    mapOf(
-        ClusterPage.OVERVIEW to Res.string.cluster_page_overview,
-        ClusterPage.SHARED to Res.string.cluster_page_shared,
-        ClusterPage.TRANSFERS to Res.string.cluster_page_transfers,
-        ClusterPage.PLAYERS to Res.string.cluster_page_players,
-        ClusterPage.CHAT to Res.string.cluster_page_chat,
-        ClusterPage.MAINTENANCE to Res.string.cluster_page_maintenance,
-    )
-
 @Composable
 private fun ClusterNav(
     component: ClustersComponent,
     all: List<ClusterSummaryDto>,
     selected: ClusterSummaryDto,
-    page: ClusterPage,
+    page: ClusterFeature,
 ) {
     val names = all.map { Option(it.id, stringResource(Res.string.clusters_nav_format, it.name, it.serverIds.size)) }
     SidePanel(NAV_WIDTH) {
@@ -141,7 +124,7 @@ private fun ClusterNav(
             hideLabel = true,
         )
         TabList(
-            ClusterPage.entries.map { Option(it, stringResource(pageTitles.getValue(it))) },
+            clusterFeatures.map { Option(it, stringResource(it.title)) },
             page,
             component::show,
             Modifier.fillMaxWidth().padding(top = Spacing.medium),
@@ -155,7 +138,7 @@ private fun ClusterNav(
 private fun ClusterDetail(
     component: ClustersComponent,
     cluster: ClusterSummaryDto,
-    page: ClusterPage,
+    page: ClusterFeature,
 ) {
     val rename = stringResource(Res.string.clusters_rename)
     val more = stringResource(Res.string.clusters_more)
@@ -180,14 +163,7 @@ private fun ClusterDetail(
             }
         }
         Column(Modifier.padding(top = Spacing.medium, bottom = Spacing.medium)) {
-            when (page) {
-                ClusterPage.OVERVIEW -> ClusterOverview(component, cluster)
-                ClusterPage.SHARED -> SharedSettingsPage(component, cluster)
-                ClusterPage.TRANSFERS -> TransfersPage(component, cluster)
-                ClusterPage.PLAYERS -> PlayersAccess(cluster.id)
-                ClusterPage.CHAT -> ClusterChatPage(component, cluster)
-                ClusterPage.MAINTENANCE -> MaintenancePage(cluster)
-            }
+            page.content(component, cluster)
         }
     }
 }

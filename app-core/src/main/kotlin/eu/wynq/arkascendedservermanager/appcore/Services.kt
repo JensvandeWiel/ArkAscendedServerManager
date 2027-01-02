@@ -7,6 +7,7 @@ import eu.wynq.arkascendedservermanager.appapi.ServersService
 import eu.wynq.arkascendedservermanager.appapi.SettingsApi
 import eu.wynq.arkascendedservermanager.appapi.access.AccessLists
 import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterMaintenance
+import eu.wynq.arkascendedservermanager.appapi.jobs.Jobs
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.appapi.rcon.PlayerDirectory
 import eu.wynq.arkascendedservermanager.appapi.rcon.RconService
@@ -17,7 +18,6 @@ import eu.wynq.arkascendedservermanager.core.db.repositories.ScheduleRepository
 import eu.wynq.arkascendedservermanager.core.db.repositories.ServersRepository
 import eu.wynq.arkascendedservermanager.core.db.repositories.SettingsRepository
 import kotlinx.coroutines.CoroutineScope
-import java.nio.file.Path
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
@@ -43,6 +43,6 @@ fun accessLists(
 
 fun clusterMaintenance(
     appScope: CoroutineScope,
-    servers: MaintenanceServers,
-    backupRoot: () -> Path,
-): ClusterMaintenance = ClusterMaintenanceImpl(appScope, servers, ScheduleRepository, backupRoot)
+    jobs: Jobs,
+    servers: () -> Collection<Server>,
+): ClusterMaintenance = ClusterMaintenanceImpl(appScope, jobs, servers, ScheduleRepository)

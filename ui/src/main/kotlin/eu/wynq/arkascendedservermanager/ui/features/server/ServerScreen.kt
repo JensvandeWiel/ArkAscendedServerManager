@@ -205,7 +205,7 @@ private fun ServerActiveTabBody(
                     ConsoleContent(
                         component.console,
                         rconEnabled = loadedServer.settings.administration.rconEnabled,
-                        metrics = remember(loadedServer) { component.metrics(loadedServer) },
+                        metrics = remember(loadedServer) { component.power.metrics(loadedServer) },
                         slots = loadedServer.settings.administration.slots,
                         onOpenSettings = component::selectGeneralTab,
                     )

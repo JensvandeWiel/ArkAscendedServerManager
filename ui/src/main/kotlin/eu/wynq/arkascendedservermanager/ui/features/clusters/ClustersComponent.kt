@@ -63,7 +63,7 @@ class ClustersComponent(
 
     fun select(clusterId: String) = _model.update { it.copy(selected = clusterId) }
 
-    fun show(page: ClusterPage) = _model.update { it.copy(page = page) }
+    fun show(page: ClusterFeature) = _model.update { it.copy(page = page) }
 
     /** Asks for the name of [cluster], or of a new one. */
     fun onNameClicked(cluster: ClusterSummaryDto? = null) = _model.update { it.copy(naming = ClusterNaming(cluster)) }

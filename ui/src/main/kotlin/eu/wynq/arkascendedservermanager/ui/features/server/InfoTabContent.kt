@@ -96,13 +96,13 @@ private const val SETUP_NAME_WIDTH = 5f
 @Composable
 fun InfoTabContent(component: ServerComponent) {
     val model by component.model.subscribeAsState()
-    val status by component.installStatus.collectAsState()
+    val status by component.installation.installStatus.collectAsState()
 
-    LaunchedEffect(model.server) { component.checkUpdateAvailable() }
+    LaunchedEffect(model.server) { component.installation.checkUpdateAvailable() }
     LaunchedEffect(status) {
         if (status is InstallProgressSnapshot.Done) {
-            component.refreshInstallationInfo()
-            component.checkUpdateAvailable()
+            component.installation.refreshInstallationInfo()
+            component.installation.checkUpdateAvailable()
         }
     }
 
@@ -197,9 +197,9 @@ private fun ComponentRow(
 @Composable
 private fun InstallButtons(component: ServerComponent) {
     val model by component.model.subscribeAsState()
-    val status by component.installStatus.collectAsState()
-    val powerState by component.serverPowerState.collectAsState()
-    val enabled = component.canUpdateOrInstallServer(powerState, status)
+    val status by component.installation.installStatus.collectAsState()
+    val powerState by component.power.serverPowerState.collectAsState()
+    val enabled = component.installation.canUpdateOrInstallServer(powerState, status)
     val actions = stringResource(Res.string.overview_component_actions)
     val validate = stringResource(Res.string.overview_validate)
     val checkAgain = stringResource(Res.string.overview_check_again)
@@ -218,14 +218,14 @@ private fun InstallButtons(component: ServerComponent) {
     val validateLabel = stringResource(Res.string.action_validate_server)
     val variant = if (label == validateLabel) ButtonVariant.Outline else ButtonVariant.Accent
     ButtonGroup(actions, variant = variant, size = ControlSize.Sm) {
-        Button(label, component::startInstall, enabled = enabled)
+        Button(label, component.installation::startInstall, enabled = enabled)
         Menu(
             trigger = {
                 IconButton(RuiIcons.ChevronDown, actions, it::toggle, variant = variant)
             },
         ) {
-            MenuItem(validate, component::startInstall, enabled = enabled)
-            MenuItem(checkAgain, { component.refreshInfo() })
+            MenuItem(validate, component.installation::startInstall, enabled = enabled)
+            MenuItem(checkAgain, { component.installation.refreshInfo() })
         }
     }
 }
@@ -365,7 +365,7 @@ private fun Setup(component: ServerComponent) {
 @Composable
 private fun ServerLog(component: ServerComponent) {
     val model by component.model.subscribeAsState()
-    val powerState by component.serverPowerState.collectAsState()
+    val powerState by component.power.serverPowerState.collectAsState()
     val hasApi = model.server?.asaApi == true
     val label = stringResource(Res.string.server_details_logs_group)
     val view = rememberLogViewState()
@@ -373,7 +373,7 @@ private fun ServerLog(component: ServerComponent) {
     val apiSetting = stringResource(Res.string.server_details_asa_api_label)
 
     LaunchedEffect(powerState) {
-        if (powerState == PowerState.Stopped) component.clearLogs()
+        if (powerState == PowerState.Stopped) component.logs.clear()
     }
 
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
@@ -392,7 +392,7 @@ private fun ServerLog(component: ServerComponent) {
             }
         }
         LogView(
-            buffer = component.log,
+            buffer = component.logs.log,
             label = label,
             query = view.query,
             onQueryChange = { view.query = it },

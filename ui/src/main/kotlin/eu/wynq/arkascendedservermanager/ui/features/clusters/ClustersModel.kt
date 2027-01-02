@@ -10,12 +10,9 @@ data class ClusterNaming(
     val cluster: ClusterSummaryDto? = null,
 )
 
-/** The parts of a cluster's page. */
-enum class ClusterPage { OVERVIEW, SHARED, TRANSFERS, PLAYERS, CHAT, MAINTENANCE }
-
 data class ClustersModel(
     val isDeleteClusterDialogOpen: ClusterSummaryDto? = null,
     val selected: String? = null,
-    val page: ClusterPage = ClusterPage.OVERVIEW,
+    val page: ClusterFeature = clusterOverview,
     val naming: ClusterNaming? = null,
 )
