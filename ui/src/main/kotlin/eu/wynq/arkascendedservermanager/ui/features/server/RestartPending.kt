@@ -26,12 +26,13 @@ internal fun pendingRestartCount(
 @Composable
 internal fun RestartPendingMessage(count: Int) {
     if (count == 0) return
-    Message(
-        if (count == 1) {
-            stringResource(Res.string.restart_pending_one)
-        } else {
-            stringResource(Res.string.restart_pending_many, count)
-        },
-        tone = Tone.Warning,
-    )
+    Message(restartPendingText(count), tone = Tone.Warning)
 }
+
+@Composable
+internal fun restartPendingText(count: Int): String =
+    if (count == 1) {
+        stringResource(Res.string.restart_pending_one)
+    } else {
+        stringResource(Res.string.restart_pending_many, count)
+    }
