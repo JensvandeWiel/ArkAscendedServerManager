@@ -1,0 +1,301 @@
+|settings.administration.map | MAP_AND_MODS | Map | identity=true | inverted=false
+|settings.administration.serverPort | GENERAL | Server port | identity=true | inverted=false
+|settings.administration.queryPort | GENERAL | Query port | identity=true | inverted=false
+|settings.administration.rconEnabled | GENERAL | RCON enabled | identity=false | inverted=false
+|settings.administration.rconPort | GENERAL | RCON port | identity=true | inverted=false
+|settings.administration.serverPassword | ADMIN_AND_SECURITY | Server password | identity=true | inverted=false
+|settings.administration.adminPassword | ADMIN_AND_SECURITY | Admin password | identity=true | inverted=false
+|settings.administration.slots | GENERAL | Slots | identity=false | inverted=false
+|settings.administration.culture | GENERAL | Culture | identity=false | inverted=false
+|settings.administration.activeEvent | GENERAL | Active event | identity=false | inverted=false
+|settings.administration.gbUsageToForceRestart | ADVANCED_AND_LAUNCH | Memory guard | identity=false | inverted=false
+|settings.administration.maxNumOfSaveBackups | ADVANCED_AND_LAUNCH | Max save backups | identity=false | inverted=false
+|settings.administration.altSaveDirectoryName | ADVANCED_AND_LAUNCH | Alternate save directory | identity=true | inverted=false
+|settings.administration.customNotificationUrl | ADVANCED_AND_LAUNCH | Custom notification URL | identity=false | inverted=false
+|settings.administration.serverIp | ADVANCED_AND_LAUNCH | Server IP | identity=true | inverted=false
+|settings.administration.ip | ADVANCED_AND_LAUNCH | ip flag | identity=true | inverted=false
+|settings.administration.serverPlatform | ADVANCED_AND_LAUNCH | Allowed platforms | identity=false | inverted=false
+|settings.administration.restartAfterCrash | GENERAL | Restart after crash | identity=false | inverted=false
+|settings.options.exclusiveJoin | ADVANCED_AND_LAUNCH | Exclusive join | identity=false | inverted=false
+|settings.options.enableIdlePlayerKick | GENERAL | Enable idle player kick | identity=false | inverted=false
+|settings.options.noTransferFromFiltering | TRANSFERS | No transfer from filtering | identity=false | inverted=false
+|settings.options.useDynamicConfig | GENERAL | Use dynamic config | identity=false | inverted=false
+|settings.options.noBattlEye | GENERAL | No BattlEye | identity=false | inverted=false
+|settings.options.noDinos | GENERAL | No dinos | identity=false | inverted=false
+|settings.options.disableCustomCosmetics | GENERAL | Disable custom cosmetics | identity=false | inverted=false
+|settings.options.easterColors | GENERAL | Easter colors | identity=false | inverted=false
+|settings.options.forceRespawnDinos | GENERAL | Force respawn dinos | identity=false | inverted=false
+|settings.options.useEventColors | GENERAL | Use event colors | identity=false | inverted=false
+|settings.options.autoDestroyStructures | STRUCTURES_AND_ITEMS | Enable auto-destroy structures flag | identity=false | inverted=false
+|settings.options.useItemDupeCheck | ADMIN_AND_SECURITY | Item dupe check | identity=false | inverted=false
+|settings.options.forceDupeLog | ADMIN_AND_SECURITY | Force dupe log | identity=false | inverted=false
+|settings.options.disableDupeLogDeletes | ADMIN_AND_SECURITY | Disable dupe log deletes | identity=false | inverted=false
+|settings.options.ignoreDupedItems | ADMIN_AND_SECURITY | Ignore duped items | identity=false | inverted=false
+|settings.options.noUnderMeshChecking | ADMIN_AND_SECURITY | Disable under-mesh checking | identity=false | inverted=false
+|settings.options.noUnderMeshKilling | ADMIN_AND_SECURITY | Disable under-mesh killing | identity=false | inverted=false
+|settings.options.serverGameLog | ADVANCED_AND_LAUNCH | Server game log | identity=false | inverted=false
+|settings.options.serverGameLogIncludeTribeLogs | ADVANCED_AND_LAUNCH | Include tribe logs | identity=false | inverted=false
+|settings.options.serverRconOutputTribeLogs | ADVANCED_AND_LAUNCH | RCON tribe logs | identity=false | inverted=false
+|settings.options.log | ADVANCED_AND_LAUNCH | Write ARK log file | identity=false | inverted=false
+|settings.options.useStore | ADVANCED_AND_LAUNCH | Use store save format | identity=false | inverted=false
+|settings.options.convertToStore | ADVANCED_AND_LAUNCH | Convert to store | identity=false | inverted=false
+|settings.options.noWildBabies | ADVANCED_AND_LAUNCH | No wild babies | identity=false | inverted=false
+|settings.options.noAi | ADVANCED_AND_LAUNCH | Disable creature AI | identity=false | inverted=false
+|settings.options.noSound | ADVANCED_AND_LAUNCH | Disable sound | identity=false | inverted=false
+|settings.options.oneThread | ADVANCED_AND_LAUNCH | Single thread | identity=false | inverted=false
+|settings.options.noPerfThreads | ADVANCED_AND_LAUNCH | Disable performance threads | identity=false | inverted=false
+|settings.options.forceUsePerfThreads | ADVANCED_AND_LAUNCH | Force performance threads | identity=false | inverted=false
+|settings.options.disableInOneRangeScaling | ADVANCED_AND_LAUNCH | Disable replication range scaling | identity=false | inverted=false
+|settings.options.alwaysTickDedicatedSkeletalMeshes | ADVANCED_AND_LAUNCH | Always tick skeletal meshes | identity=false | inverted=false
+|settings.options.noHangDetection | ADVANCED_AND_LAUNCH | Disable hang detection | identity=false | inverted=false
+|settings.options.preventHibernation | ADVANCED_AND_LAUNCH | Prevent hibernation | identity=false | inverted=false
+|settings.options.noDinosExceptForcedSpawn | ADVANCED_AND_LAUNCH | No dinos except forced spawns | identity=false | inverted=false
+|settings.options.noDinosExceptStreamingSpawn | ADVANCED_AND_LAUNCH | No dinos except streaming spawns | identity=false | inverted=false
+|settings.options.noDinosExceptManualSpawn | ADVANCED_AND_LAUNCH | No dinos except manual spawns | identity=false | inverted=false
+|settings.options.noDinosExceptWaterSpawn | ADVANCED_AND_LAUNCH | No dinos except water spawns | identity=false | inverted=false
+|settings.options.nitradoQueryPort | ADVANCED_AND_LAUNCH | Nitrado query port | identity=true | inverted=false
+|settings.options.multiHome | ADVANCED_AND_LAUNCH | Enable multihome | identity=true | inverted=false
+|settings.options.stasisKeepControllers | ADVANCED_AND_LAUNCH | Keep stasis controllers | identity=false | inverted=false
+|settings.options.passiveMods | ADVANCED_AND_LAUNCH | Passive mods (CurseForge IDs) | identity=false | inverted=false
+|settings.options.forceAllowCaveFlyers | RULES | Force allow cave flyers | identity=false | inverted=false
+GameUserSettings.ini|[SessionSettings] SessionName | GENERAL | Session name | identity=true | inverted=false
+GameUserSettings.ini|[MessageOfTheDay] Duration | GENERAL | Duration | identity=false | inverted=false
+GameUserSettings.ini|[MessageOfTheDay] Message | GENERAL | Message | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] AutoSavePeriodMinutes | GENERAL | Auto save period minutes | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] ActiveMods | MAP_AND_MODS | Active mods | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] DifficultyOffset | MAP_AND_MODS | Difficulty offset | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] KickIdlePlayersPeriod | GENERAL | Kick idle players period | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] RCONServerGameLogBuffer | GENERAL | RCONserver game log buffer | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] CrossARKAllowForeignDinoDownloads | TRANSFERS | Cross arkallow foreign dino downloads | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] NoTributeDownloads | TRANSFERS | No tribute downloads | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] PreventDownloadDinos | TRANSFERS | Prevent download dinos | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] PreventDownloadItems | TRANSFERS | Prevent download items | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] PreventDownloadSurvivors | TRANSFERS | Prevent download survivors | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] PreventUploadDinos | TRANSFERS | Prevent upload dinos | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] PreventUploadItems | TRANSFERS | Prevent upload items | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] PreventUploadSurvivors | TRANSFERS | Prevent upload survivors | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] MaxTributeDinos | TRANSFERS | Max tribute dinos | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] MaxTributeItems | TRANSFERS | Max tribute items | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] TamingSpeedMultiplier | ENVIRONMENT | Taming Speed | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] HarvestAmountMultiplier | ENVIRONMENT | Harvest Amount | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] ResourcesRespawnPeriodMultiplier | ENVIRONMENT | Resource Respawn Period | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] ClampResourceHarvestDamage | ENVIRONMENT | Clamp Resource Harvest Damage | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] HarvestHealthMultiplier | ENVIRONMENT | Harvest Health | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] DayCycleSpeedScale | ENVIRONMENT | Day Cycle Speed | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] DayTimeSpeedScale | ENVIRONMENT | Day Time Speed | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] NightTimeSpeedScale | ENVIRONMENT | Night Time Speed | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] DisableWeatherFog | ENVIRONMENT | Disable Weather Fog | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] ClampItemSpoilingTimes | ENVIRONMENT | Clamp Item Spoiling Times | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] ServerHardcore | RULES | Enable Hardcore Mode | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] EnableExtraStructurePreventionVolumes | RULES | Prevent building in resource rich areas | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] serverPVE | RULES | Enable PvE | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] AllowCaveBuildingPvE | RULES | Enable PvE Cave Building | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] AllowCaveBuildingPvP | RULES | Enable PvP Cave Building | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] PreventOfflinePvP | RULES | Prevent offline PvP | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] PreventOfflinePvPInterval | RULES | Offline protection interval (seconds) | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] PreventMateBoost | RULES | Prevent mate boost | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] AllowMultipleAttachedC4 | RULES | Allow multiple C4 per creature | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] ForceAllStructureLocking | RULES | Force structure locking | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] PvEAllowStructuresAtSupplyDrops | RULES | Allow structures at supply drops | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] PvPDinoDecay | RULES | PvP dino decay | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] PvEDinoDecayPeriodMultiplier | RULES | PvE dino decay period multiplier | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] DisableDinoDecayPvE | RULES | Disable dino decay in PvE | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] AllowFlyingStaminaRecovery | RULES | Flying stamina recovery | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] IgnorePVPMountedWeaponryRestrictions | RULES | Ignore mounted weapon restrictions | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] AllowCrateSpawnsOnTopOfStructures | RULES | Allow Crate Spawns on Top of Structures | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] EnableCryoSicknessPVE | RULES | Enable PvE Cryo Sickness | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] RandomSupplyCratePoints | RULES | Randomize Supply Crate Points | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] StructureResistanceMultiplier | STRUCTURES_AND_ITEMS | Structure resistance multiplier | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] StructurePreventResourceRadiusMultiplier | STRUCTURES_AND_ITEMS | Resource prevention radius multiplier | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] TheMaxStructuresInRange | STRUCTURES_AND_ITEMS | Max structures in range | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] IgnoreLimitMaxStructuresInRangeTypeFlag | STRUCTURES_AND_ITEMS | Ignore structure type limit | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] PerPlatformMaxStructuresMultiplier | STRUCTURES_AND_ITEMS | Per-platform structure multiplier | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] PlatformSaddleBuildAreaBoundsMultiplier | STRUCTURES_AND_ITEMS | Platform build area multiplier | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] OverrideStructurePlatformPrevention | STRUCTURES_AND_ITEMS | Override platform prevention | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] AlwaysAllowStructurePickup | STRUCTURES_AND_ITEMS | Always allow structure pickup | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] StructurePickupTimeAfterPlacement | STRUCTURES_AND_ITEMS | Pickup time after placement (seconds) | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] StructurePickupHoldDuration | STRUCTURES_AND_ITEMS | Pickup hold duration (seconds) | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] DisableStructureDecayPvE | STRUCTURES_AND_ITEMS | Disable PvE structure decay | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] PvEStructureDecayPeriodMultiplier | STRUCTURES_AND_ITEMS | PvE decay period multiplier | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] PvPStructureDecay | STRUCTURES_AND_ITEMS | Enable PvP structure decay | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] AutoDestroyOldStructuresMultiplier | STRUCTURES_AND_ITEMS | Auto-destroy old structures multiplier | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] ItemStackSizeMultiplier | STRUCTURES_AND_ITEMS | Item stack size multiplier | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] ClampItemStats | STRUCTURES_AND_ITEMS | Clamp item stats | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] MaxPlatformSaddleStructureLimit | STRUCTURES_AND_ITEMS | Max structures per platform saddle | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] AdminLogging | CHAT_AND_HUD | Log admin commands | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] globalVoiceChat | CHAT_AND_HUD | Global voice chat | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] ProximityChat | CHAT_AND_HUD | Proximity chat | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] ServerCrosshair | CHAT_AND_HUD | Show crosshair | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] ShowMapPlayerLocation | CHAT_AND_HUD | Show player location on map | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] AllowThirdPersonPlayer | CHAT_AND_HUD | Allow third-person camera | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] AllowHitMarkers | CHAT_AND_HUD | Allow hit markers | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] AllowHideDamageSourceFromLogs | CHAT_AND_HUD | Hide damage source in tribe logs | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] ShowFloatingDamageText | CHAT_AND_HUD | Floating damage text | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] ServerForceNoHUD | CHAT_AND_HUD | Force no HUD | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] DisablePvEGamma | CHAT_AND_HUD | Disable gamma in PvE | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] EnablePvPGamma | CHAT_AND_HUD | Allow gamma in PvP | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] PreventSpawnAnimations | CHAT_AND_HUD | Prevent spawn animations | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] DontAlwaysNotifyPlayerJoined | CHAT_AND_HUD | Disable join notifications | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] UseCharacterTracker | ADMIN_AND_SECURITY | Use character tracker | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] UpdateAllowedCheatersInterval | ADMIN_AND_SECURITY | Allowed cheaters refresh interval (seconds) | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] ServerEnableMeshChecking | ADMIN_AND_SECURITY | Enable mesh checking | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] EnableMeshBitingProtection | ADMIN_AND_SECURITY | Enable mesh biting protection | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] TribeNameChangeCooldown | RULES | Tribe Name Change Cooldown | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] PreventTribeAlliances | RULES | Allow Tribe Alliances | identity=false | inverted=true
+GameUserSettings.ini|[ServerSettings] PreventDiseases | RULES | Enable Diseases | identity=false | inverted=true
+GameUserSettings.ini|[ServerSettings] NonPermanentDiseases | RULES | Non-Permanent Diseases | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] AllowFlyerCarryPvE | PLAYER | Enable Flyer-Carry | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] XPMultiplier | PLAYER | XP Multiplier | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] PlayerDamageMultiplier | PLAYER | Player Damage Multiplier | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] PlayerResistanceMultiplier | PLAYER | Player Resistance Multiplier | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] OverrideOfficialDifficulty | ENVIRONMENT | Override official difficulty | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] OxygenSwimSpeedStatMultiplier | PLAYER | Oxygen swim speed multiplier | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] ImplantSuicideCD | PLAYER | Implant suicide cooldown (seconds) | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] PlayerCharacterWaterDrainMultiplier | PLAYER | Player Water Drain Multiplier | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] PlayerCharacterFoodDrainMultiplier | PLAYER | Player Food Drain Multiplier | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] PlayerCharacterStaminaDrainMultiplier | PLAYER | Player Stamina Drain Multiplier | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] PlayerCharacterHealthRecoveryMultiplier | PLAYER | Player Health Recovery Multiplier | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] AllowRaidDinoFeeding | DINO_SETTINGS | Allow Raid Dino Feeding | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] DinoCharacterHealthRecoveryMultiplier | DINO_SETTINGS | Dino Health Recovery Multiplier | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] DinoCharacterStaminaDrainMultiplier | DINO_SETTINGS | Dino Stamina Drain Multiplier | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] DinoDamageMultiplier | DINO_SETTINGS | Damage Multiplier | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] DinoResistanceMultiplier | DINO_SETTINGS | Resistance Multiplier | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] MaxPersonalTamedDinos | DINO_SETTINGS | Max Personal Tamed Dinos | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] MaxTamedDinos | DINO_SETTINGS | Max Tamed Dinos | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] RaidDinoCharacterFoodDrainMultiplier | DINO_SETTINGS | Raid Food Drain Multiplier | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] DinoCharacterFoodDrainMultiplier | DINO_SETTINGS | Dino food drain multiplier | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] ForceGachaUnhappyInCaves | DINO_SETTINGS | Gacha unhappy in caves | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] DisableImprintDinoBuff | DINO_SETTINGS | Disable imprint buff | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] AllowAnyoneBabyImprintCuddle | DINO_SETTINGS | Anyone can imprint-cuddle | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] AllowCryoFridgeOnSaddle | DINO_SETTINGS | Allow cryofridge on saddles | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] DisableCryopodEnemyCheck | DINO_SETTINGS | Disable cryopod enemy check | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] DisableCryopodFridgeRequirement | DINO_SETTINGS | Disable cryopod fridge requirement | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] DestroyTamesOverTheSoftTameLimit | DINO_SETTINGS | Destroy tames over soft limit | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] MaxTamedDinos_SoftTameLimit | DINO_SETTINGS | Soft tame limit | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] MaxTamedDinos_SoftTameLimit_CountdownForDeletionDuration | DINO_SETTINGS | Soft limit deletion countdown (seconds) | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] TamedDinoDamageMultiplier | DINO_SETTINGS | Damage Multiplier | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] TamedDinoResistanceMultiplier | DINO_SETTINGS | Resistance Multiplier | identity=false | inverted=false
+GameUserSettings.ini|[SessionSettings] MultiHome | ADVANCED_AND_LAUNCH | MultiHome IP | identity=true | inverted=false
+GameUserSettings.ini|[ServerSettings] ActiveMapMod | MAP_AND_MODS | Active map mod | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] MinimumDinoReuploadInterval | TRANSFERS | Minimum dino reupload interval | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] TributeCharacterExpirationSeconds | TRANSFERS | Tribute character expiration seconds | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] TributeDinoExpirationSeconds | TRANSFERS | Tribute dino expiration seconds | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] TributeItemExpirationSeconds | TRANSFERS | Tribute item expiration seconds | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] BanListURL | ADMIN_AND_SECURITY | Ban list URL | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] CustomDynamicConfigUrl | GENERAL | Custom dynamic config url | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] CustomLiveTuningUrl | GENERAL | Custom live tuning url | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] BadWordListURL | CHAT_AND_HUD | Bad word list URL | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] BadWordWhiteListURL | CHAT_AND_HUD | Bad word whitelist URL | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] AdminListURL | ADMIN_AND_SECURITY | Admin list URL | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] CosmeticWhitelistOverride | ADMIN_AND_SECURITY | Cosmetic whitelist override URL | identity=false | inverted=false
+GameUserSettings.ini|[ServerSettings] ModKey | CONFIG_EDITOR | [ServerSettings] ModKey | identity=false | inverted=false
+GameUserSettings.ini|[MyMod] SpawnBoost | CONFIG_EDITOR | [MyMod] SpawnBoost | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] GenericXPMultiplier | ENVIRONMENT | Generic XP Multiplier | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] CraftXPMultiplier | ENVIRONMENT | Craft XP Multiplier | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] HarvestXPMultiplier | ENVIRONMENT | Harvest XP Multiplier | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] KillXPMultiplier | ENVIRONMENT | Kill XP Multiplier | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] SpecialXPMultiplier | ENVIRONMENT | Special XP Multiplier | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] ResourceNoReplenishRadiusPlayers | ENVIRONMENT | Suppress Replenishment Radius (Players) | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] ResourceNoReplenishRadiusStructures | ENVIRONMENT | Suppress Replenishment Radius (Structures) | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] BaseTemperatureMultiplier | ENVIRONMENT | Base Temperature | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] GlobalSpoilingTimeMultiplier | ENVIRONMENT | Global Spoiling Time | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] GlobalItemDecompositionTimeMultiplier | ENVIRONMENT | Global Item Decomposition Time | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] GlobalPoweredBatteryDurabilityDecreasePerSecond | ENVIRONMENT | Battery durability loss per second | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] FuelConsumptionIntervalMultiplier | ENVIRONMENT | Fuel consumption interval multiplier | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] FishingLootQualityMultiplier | ENVIRONMENT | Fishing loot quality multiplier | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] SupplyCrateLootQualityMultiplier | ENVIRONMENT | Supply crate loot quality multiplier | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] GlobalCorpseDecompositionTimeMultiplier | ENVIRONMENT | Global Corpse Decomposition Time | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] CropDecaySpeedMultiplier | ENVIRONMENT | Crop Decay Speed | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] CropGrowthSpeedMultiplier | ENVIRONMENT | Crop Growth Speed | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] LayEggIntervalMultiplier | ENVIRONMENT | Lay Egg Interval | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] MatingIntervalMultiplier | DINO_SETTINGS | Mating interval multiplier | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] MatingSpeedMultiplier | DINO_SETTINGS | Mating speed multiplier | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] EggHatchSpeedMultiplier | DINO_SETTINGS | Egg hatch speed multiplier | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] BabyMatureSpeedMultiplier | DINO_SETTINGS | Baby mature speed multiplier | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] BabyFoodConsumptionSpeedMultiplier | DINO_SETTINGS | Baby food consumption multiplier | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] BabyImprintAmountMultiplier | DINO_SETTINGS | Baby imprint amount multiplier | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] BabyImprintingStatScaleMultiplier | DINO_SETTINGS | Imprint stat scale multiplier | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] BabyCuddleIntervalMultiplier | DINO_SETTINGS | Cuddle interval multiplier | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] BabyCuddleGracePeriodMultiplier | DINO_SETTINGS | Cuddle grace period multiplier | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] BabyCuddleLoseImprintQualitySpeedMultiplier | DINO_SETTINGS | Cuddle quality loss multiplier | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] DestroyTamesOverLevelClamp | DINO_SETTINGS | Destroy tames over level | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] bUseDinoLevelUpAnimations | DINO_SETTINGS | Dino level-up animations | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] PoopIntervalMultiplier | ENVIRONMENT | Poop Interval | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] HairGrowthSpeedMultiplier | ENVIRONMENT | Hair Growth Speed | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] bDisableFriendlyFire | RULES | Disable PvP Friendly Fire | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] bPvEDisableFriendlyFire | RULES | Disable PvE Friendly Fire | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] bDisableLootCrates | RULES | Disable Supply drops | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] bUseSingleplayerSettings | RULES | Use Singleplayer Settings | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] bShowCreativeMode | RULES | Allow Creative Mode | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] bAllowUnlimitedRespecs | RULES | Allow unlimited respecs | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] bAllowSpeedLeveling | RULES | Allow speed leveling | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] bAllowFlyerSpeedLeveling | RULES | Allow flyer speed leveling | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] bIgnoreStructuresPreventionVolumes | RULES | Ignore prevention volumes | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] bDisableStructurePlacementCollision | RULES | Disable structure placement collision | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] bDisablePhotoMode | CHAT_AND_HUD | Disable photo mode | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] PhotoModeRangeLimit | CHAT_AND_HUD | Photo mode range limit | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] TribeSlotReuseCooldown | RULES | Tribe Slot Reuse Cooldown (minutes) | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] MaxNumberOfPlayersInTribe | RULES | Max Players In Tribe | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] MaxAlliancesPerTribe | RULES | Max Alliances Per Tribe | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] MaxTribesPerAlliance | RULES | Max Tribes Per Alliance | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] bPvEAllowTribeWar | RULES | Allow Tribe Warfare | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] bPvEAllowTribeWarCancel | RULES | Allow Cancelling Tribe Warfare | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] bAllowCustomRecipes | RULES | Allow Custom Recipes | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] CustomRecipeEffectivenessMultiplier | RULES | Custom Recipe Effectiveness Multiplier | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] CustomRecipeSkillMultiplier | RULES | Custom Recipe Skill Multiplier | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] bDisableWirelessCrafting | STRUCTURES_AND_ITEMS | Disable wireless crafting | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] bDisableWirelessCraftingForDinos | STRUCTURES_AND_ITEMS | Disable for dinos | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] bDisableWirelessCraftingForPlayers | STRUCTURES_AND_ITEMS | Disable for players | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] bDisableWirelessCraftingForStructures | STRUCTURES_AND_ITEMS | Disable for structures | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] WirelessCraftingRangeOverride | STRUCTURES_AND_ITEMS | Wireless crafting range | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] LimitGeneratorsNum | STRUCTURES_AND_ITEMS | Max generators in range | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] LimitGeneratorsRange | STRUCTURES_AND_ITEMS | Generator limit range | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] bHardLimitTurretsInRange | STRUCTURES_AND_ITEMS | Hard turret limit | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] bLimitTurretsInRange | STRUCTURES_AND_ITEMS | Limit turrets in range | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] LimitTurretsNum | STRUCTURES_AND_ITEMS | Max turrets in range | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] LimitTurretsRange | STRUCTURES_AND_ITEMS | Turret limit range | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] PlayerHarvestingDamageMultiplier | PLAYER | Player Harvesting Damage Multiplier | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] CraftingSkillBonusMultiplier | PLAYER | Crafting Skill Bonus Multiplier | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] MaxFallSpeedMultiplier | PLAYER | Max Fall Speed Multiplier | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] DinoHarvestingDamageMultiplier | DINO_SETTINGS | Dino Harvesting Damage Multiplier | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] DinoTurretDamageMultiplier | DINO_SETTINGS | Dino Turret Damage Multiplier | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] PassiveTameIntervalMultiplier | DINO_SETTINGS | Passive Tame Interval Multiplier | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] TamedDinoCharacterFoodDrainMultiplier | DINO_SETTINGS | Food Drain Multiplier | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] TamedDinoTorporDrainMultiplier | DINO_SETTINGS | Torpor Drain Multiplier | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] WildDinoCharacterFoodDrainMultiplier | DINO_SETTINGS | Food Drain Multiplier | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] WildDinoTorporDrainMultiplier | DINO_SETTINGS | Torpor Drain Multiplier | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] PlayerBaseStatMultipliers[0] | TABLES | Player base stat multipliers[0] | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] PlayerBaseStatMultipliers[8] | TABLES | Player base stat multipliers[8] | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] ItemStatClamps[1] | TABLES | Item stat clamps[1] | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] MutagenLevelBoost[0] | TABLES | Mutagen level boost[0] | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] MutagenLevelBoost_Bred[1] | TABLES | Mutagen level boost_bred[1] | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] PerLevelStatsMultiplier_Player[0] | TABLES | Per level stats multiplier_player[0] | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] PerLevelStatsMultiplier_Player[8] | TABLES | Per level stats multiplier_player[8] | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] DinoClassDamageMultipliers | TABLES | Dino class damage multipliers | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] DinoClassResistanceMultipliers | TABLES | Dino class resistance multipliers | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] TamedDinoClassDamageMultipliers | TABLES | Tamed dino class damage multipliers | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] TamedDinoClassResistanceMultipliers | TABLES | Tamed dino class resistance multipliers | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] TamedDinoClassSpeedMultipliers | TABLES | Tamed dino class speed multipliers | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] TamedDinoClassStaminaMultipliers | TABLES | Tamed dino class stamina multipliers | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] HarvestResourceItemAmountClassMultipliers | TABLES | Harvest resource item amount class multipliers | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] DinoSpawnWeightMultipliers | TABLES | Dino spawn weight multipliers | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] NPCReplacements | TABLES | Npcreplacements | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] PreventBreedingForClassNames | TABLES | Prevent breeding for class names | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] PreventDinoTameClassNames | TABLES | Prevent dino tame class names | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] OverrideNamedEngramEntries | TABLES | Override named engram entries | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] OverrideEngramEntries | TABLES | Override engram entries | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] EngramEntryAutoUnlocks | TABLES | Engram entry auto unlocks | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] CheatTeleportLocations | TABLES | Cheat teleport locations | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] ConfigOverrideItemMaxQuantity | TABLES | Config override item max quantity | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] OverridePlayerLevelEngramPoints | TABLES | Override player level engram points | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] ExcludeItemIndices | TABLES | Exclude item indices | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] PerLevelStatsMultiplier_DinoTamed[0] | TABLES | Per level stats multiplier_dino tamed[0] | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] PerLevelStatsMultiplier_DinoTamed[8] | TABLES | Per level stats multiplier_dino tamed[8] | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] PerLevelStatsMultiplier_DinoTamed_Add[0] | TABLES | Per level stats multiplier_dino tamed_add[0] | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] PerLevelStatsMultiplier_DinoTamed_Add[8] | TABLES | Per level stats multiplier_dino tamed_add[8] | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] PerLevelStatsMultiplier_DinoTamed_Affinity[0] | TABLES | Per level stats multiplier_dino tamed_affinity[0] | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] PerLevelStatsMultiplier_DinoTamed_Affinity[8] | TABLES | Per level stats multiplier_dino tamed_affinity[8] | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] PerLevelStatsMultiplier_DinoWild[0] | TABLES | Per level stats multiplier_dino wild[0] | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] PerLevelStatsMultiplier_DinoWild[8] | TABLES | Per level stats multiplier_dino wild[8] | identity=false | inverted=false
+Game.ini|[/Script/ShooterGame.ShooterGameMode] ModLootKey | CONFIG_EDITOR | [/Script/ShooterGame.ShooterGameMode] ModLootKey | identity=false | inverted=false
+Game.ini|[MyGameMod] Loot | CONFIG_EDITOR | [MyGameMod] Loot | identity=false | inverted=false
