@@ -1,7 +1,6 @@
 package eu.wynq.arkascendedservermanager.core.managers
 
 import eu.wynq.arkascendedservermanager.appapi.PowerState
-import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.appapi.support.isValidUrl
 import eu.wynq.arkascendedservermanager.core.support.AppHttpClient
 import eu.wynq.arkascendedservermanager.core.support.DiscordEmbed
@@ -17,18 +16,20 @@ import kotlinx.coroutines.CancellationException
 import java.time.Instant
 
 interface WebhookService {
-    suspend fun sendPowerStateChange(
-        server: Server,
-        oldState: PowerState,
-        newState: PowerState,
+    /** Posts [title] to the Discord webhook, coloured after [state] when it is about one. */
+    suspend fun send(
+        url: String,
+        title: String,
+        state: PowerState? = null,
     ): Result<Unit>
 }
 
 class DiscordWebhookService(
     private val httpClientProvider: () -> HttpClient = { AppHttpClient.client },
 ) : WebhookService {
-    private fun embedColorFor(powerState: PowerState): Int =
+    private fun embedColorFor(powerState: PowerState?): Int =
         when (powerState) {
+            null -> COLOR_UNKNOWN
             PowerState.Running -> COLOR_RUNNING
             PowerState.Starting -> COLOR_STARTING
             PowerState.Stopping -> COLOR_STOPPING
@@ -37,7 +38,7 @@ class DiscordWebhookService(
             PowerState.Unknown -> COLOR_UNKNOWN
         }
 
-    private suspend fun sendWebhook(
+    private suspend fun post(
         url: String,
         content: WebhookPayload,
     ): Result<Unit> =
@@ -62,41 +63,28 @@ class DiscordWebhookService(
                 }
         }
 
-    override suspend fun sendPowerStateChange(
-        server: Server,
-        oldState: PowerState,
-        newState: PowerState,
-    ): Result<Unit> {
-        val admin = server.settings.administration
-        val webhookUrl = admin.sendServerUpdatesWebhookUrl
-        val inactive =
-            oldState == newState ||
-                oldState == PowerState.Unknown ||
-                !admin.sendServerUpdatesToDiscord ||
-                !admin.sendServerUpdatesEvents.contains(newState)
-
-        return if (inactive || webhookUrl.isNullOrBlank()) {
-            Result.success(Unit)
-        } else {
-            sendWebhook(
-                webhookUrl,
-                WebhookPayload(
-                    content = null,
-                    username = "Server Updates",
-                    avatarUrl = AVATAR_URL,
-                    attachments = emptyList(),
-                    embeds =
-                        listOf(
-                            DiscordEmbed(
-                                title = "Server ${server.profileName} changed to $newState",
-                                color = embedColorFor(newState),
-                                timestamp = Instant.now().toString(),
-                            ),
+    override suspend fun send(
+        url: String,
+        title: String,
+        state: PowerState?,
+    ): Result<Unit> =
+        post(
+            url,
+            WebhookPayload(
+                content = null,
+                username = "Server Updates",
+                avatarUrl = AVATAR_URL,
+                attachments = emptyList(),
+                embeds =
+                    listOf(
+                        DiscordEmbed(
+                            title = title,
+                            color = embedColorFor(state),
+                            timestamp = Instant.now().toString(),
                         ),
-                ),
-            )
-        }
-    }
+                    ),
+            ),
+        )
 
     private companion object {
         const val COLOR_RUNNING = 0x4CAF50

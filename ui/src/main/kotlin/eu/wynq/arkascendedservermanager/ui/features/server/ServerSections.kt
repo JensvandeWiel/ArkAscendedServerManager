@@ -11,6 +11,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import arkascendedservermanager.ui.generated.resources.Res
+import arkascendedservermanager.ui.generated.resources.automation_title
 import arkascendedservermanager.ui.generated.resources.server_details_find_settings
 import arkascendedservermanager.ui.generated.resources.server_section_config_files
 import arkascendedservermanager.ui.generated.resources.server_section_console
@@ -56,6 +57,7 @@ enum class ServerSection(
     TABLES(Res.string.server_section_tables),
     CONFIG_FILES(Res.string.server_section_config_files),
     CONSOLE(Res.string.server_section_console),
+    AUTOMATION(Res.string.automation_title),
 }
 
 val ServerDetailsTab.section: ServerSection
@@ -65,6 +67,7 @@ val ServerDetailsTab.section: ServerSection
             ServerDetailsTab.TABLES -> ServerSection.TABLES
             ServerDetailsTab.CONFIG_EDITOR -> ServerSection.CONFIG_FILES
             ServerDetailsTab.CONSOLE -> ServerSection.CONSOLE
+            ServerDetailsTab.AUTOMATION -> ServerSection.AUTOMATION
             else -> ServerSection.SETTINGS
         }
 

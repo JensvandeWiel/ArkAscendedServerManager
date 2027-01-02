@@ -54,12 +54,6 @@ interface PowerBackend {
     suspend fun stopServer(server: Server): Result<Unit>
 
     suspend fun killServer(server: Server): Result<Unit>
-
-    suspend fun sendWebhook(
-        server: Server,
-        oldState: PowerState,
-        newState: PowerState,
-    ): Result<Unit>
 }
 
 class RealPowerBackend : PowerBackend {
@@ -82,12 +76,6 @@ class RealPowerBackend : PowerBackend {
     override suspend fun stopServer(server: Server): Result<Unit> = PowerManager.stopServer(server)
 
     override suspend fun killServer(server: Server): Result<Unit> = PowerManager.killServer(server)
-
-    override suspend fun sendWebhook(
-        server: Server,
-        oldState: PowerState,
-        newState: PowerState,
-    ): Result<Unit> = PowerManager.sendWebhook(server, oldState, newState)
 }
 
 interface InstallBackend {

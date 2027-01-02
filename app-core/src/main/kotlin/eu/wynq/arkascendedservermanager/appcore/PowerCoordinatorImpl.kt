@@ -13,7 +13,6 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -30,7 +29,6 @@ class PowerCoordinatorImpl(
     private val backend: PowerBackend = RealPowerBackend(),
     private val eventBus: DomainEventBus = DomainEventBus(),
     private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
-    private val crashRestartDelayMs: Long = 5_000L,
 ) : PowerCoordinator {
     private val logger = KotlinLogging.logger {}
     private val powerStates = ConcurrentHashMap<Uuid, MutableStateFlow<PowerState>>()
@@ -114,16 +112,7 @@ class PowerCoordinatorImpl(
                 appScope.launch {
                     try {
                         backend.pollPowerState(server, oldStateProvider = { state.value }).collect { polledState ->
-                            val newState = mergePolledState(state.value, polledState)
-                            state.value = newState
-
-                            if (newState == PowerState.Crashed && server.settings.administration.restartAfterCrash) {
-                                logger.info {
-                                    "Server ${server.profileName} crashed, restarting in ${crashRestartDelayMs}ms..."
-                                }
-                                delay(crashRestartDelayMs)
-                                startServer(server)
-                            }
+                            state.value = mergePolledState(state.value, polledState)
                         }
                     } catch (e: CancellationException) {
                         throw e
@@ -159,18 +148,7 @@ class PowerCoordinatorImpl(
                 val result = action(server)
 
                 if (result.isSuccess) {
-                    val oldState = state.value
                     state.value = successState
-                    appScope.launch(ioDispatcher) {
-                        backend.sendWebhook(server, oldState, successState).onFailure { cause ->
-                            logger.error(cause) {
-                                "Failed to send webhook for ${server.profileName} (${server.id}): ${cause.message}"
-                            }
-                            eventBus.emit(
-                                DomainEvent.WebhookFailed(server.id.toString(), server.profileName, cause.message),
-                            )
-                        }
-                    }
                     return@withLock
                 }
 

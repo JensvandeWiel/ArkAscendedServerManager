@@ -28,17 +28,18 @@ import eu.wynq.arkascendedservermanager.appapi.access.AccessKind
 import eu.wynq.arkascendedservermanager.appapi.access.AccessLists
 import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterFacts
 import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterIssue
-import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterMaintenance
-import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterSchedule
 import eu.wynq.arkascendedservermanager.appapi.cluster.SharedConfiguration
 import eu.wynq.arkascendedservermanager.appapi.cluster.SharedSettings
 import eu.wynq.arkascendedservermanager.appapi.ini.Game
 import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings
 import eu.wynq.arkascendedservermanager.appapi.ini.tables.ClassMultiplier
+import eu.wynq.arkascendedservermanager.appapi.jobs.Automation
+import eu.wynq.arkascendedservermanager.appapi.jobs.Automations
 import eu.wynq.arkascendedservermanager.appapi.jobs.JobProgress
 import eu.wynq.arkascendedservermanager.appapi.jobs.Jobs
 import eu.wynq.arkascendedservermanager.appapi.jobs.Scope
 import eu.wynq.arkascendedservermanager.appapi.jobs.Step
+import eu.wynq.arkascendedservermanager.appapi.jobs.Trigger
 import eu.wynq.arkascendedservermanager.appapi.model.Cluster
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.appapi.rcon.ChatLog
@@ -361,7 +362,7 @@ class ScreenshotTest {
             single<PlayerDirectory> { FakePlayers() }
             single<ChatLog> { FakeChat() }
             single<AccessLists> { FakeAccess() }
-            single<ClusterMaintenance> { FakeMaintenance() }
+            single<Automations> { FakeAutomations() }
             single<Jobs> { FakeJobs() }
         }
 
@@ -502,15 +503,30 @@ class ScreenshotTest {
         override fun shutdown() = Unit
     }
 
-    private class FakeMaintenance : ClusterMaintenance {
-        override fun schedule(clusterId: String) = ClusterSchedule()
+    private class FakeAutomations : Automations {
+        override val all =
+            MutableStateFlow(
+                listOf(
+                    Automation(
+                        "backup",
+                        "Nightly backup",
+                        Scope.Manager,
+                        Trigger.Daily(4, 0),
+                        listOf(Step.Backup(7)),
+                    ),
+                    Automation(
+                        "crash",
+                        "Restart after a crash",
+                        Scope.Manager,
+                        Trigger.ServerState(setOf(PowerState.Crashed)),
+                        listOf(Step.Wait(5), Step.Start),
+                    ),
+                ),
+            )
 
-        override fun saveSchedule(
-            clusterId: String,
-            schedule: ClusterSchedule,
-        ) = Unit
+        override fun save(automation: Automation) = Unit
 
-        override fun backupNow(clusterId: String) = Unit
+        override fun delete(id: String) = Unit
 
         override fun shutdown() = Unit
     }

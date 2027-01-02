@@ -8,7 +8,6 @@ import eu.wynq.arkascendedservermanager.appapi.PowerState
 import eu.wynq.arkascendedservermanager.appapi.ini.Game
 import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings
 import eu.wynq.arkascendedservermanager.appapi.model.Server
-import eu.wynq.arkascendedservermanager.appapi.server.Administration
 import eu.wynq.arkascendedservermanager.appapi.server.Settings
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -30,12 +29,12 @@ import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
 class PowerCoordinatorTest {
-    private fun server(restartAfterCrash: Boolean = false) =
+    private fun server() =
         Server(
             id = Uuid.random(),
             profileName = "PowerTest",
             installationLocation = "C:\\Ark\\PowerTest",
-            settings = Settings(administration = Administration(restartAfterCrash = restartAfterCrash)),
+            settings = Settings(),
             gameUserSettings = GameUserSettings(),
             game = Game(),
         )
@@ -74,12 +73,6 @@ class PowerCoordinatorTest {
         override suspend fun stopServer(server: Server): Result<Unit> = stopResult
 
         override suspend fun killServer(server: Server): Result<Unit> = killResult
-
-        override suspend fun sendWebhook(
-            server: Server,
-            oldState: PowerState,
-            newState: PowerState,
-        ): Result<Unit> = Result.success(Unit)
     }
 
     @Test
@@ -168,19 +161,13 @@ class PowerCoordinatorTest {
         }
 
     @Test
-    fun `stopping state is preserved over polled starting state and crash triggers restart`() =
+    fun `stopping state is preserved over a polled starting state`() =
         runBlocking {
             val scope = kotlinx.coroutines.CoroutineScope(SupervisorJob() + Dispatchers.Default)
             try {
                 val backend = FakePowerBackend()
-                val coordinator =
-                    PowerCoordinatorImpl(
-                        scope,
-                        backend,
-                        ioDispatcher = Dispatchers.Default,
-                        crashRestartDelayMs = 20L,
-                    )
-                val srv = server(restartAfterCrash = true)
+                val coordinator = PowerCoordinatorImpl(scope, backend, ioDispatcher = Dispatchers.Default)
+                val srv = server()
                 val state = coordinator.getPowerState(srv)
 
                 coordinator.stopServer(srv)
@@ -191,12 +178,6 @@ class PowerCoordinatorTest {
                 backend.polled.emit(PowerState.Starting)
                 delay(50L)
                 assertEquals(PowerState.Stopping, state.value)
-
-                backend.polled.emit(PowerState.Crashed)
-                withTimeout(2_000L) {
-                    while (backend.starts.get() < 1) delay(10L)
-                }
-                assertEquals(1, backend.starts.get())
                 coordinator.shutdown()
             } finally {
                 scope.cancel()

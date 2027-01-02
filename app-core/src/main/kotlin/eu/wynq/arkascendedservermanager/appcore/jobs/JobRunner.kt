@@ -19,6 +19,7 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -121,6 +122,7 @@ class JobRunner(
             Step.Start -> power.start(scope, members - running.toSet())
             is Step.Stop -> power.stop(scope, running, step.warningMinutes)
             is Step.Restart -> power.restart(scope, members, running, step)
+            is Step.Wait -> delay(step.seconds.seconds)
             Step.SaveWorld -> running.forEach { servers.rcon.execute(it, RconCommands.SAVE_WORLD) }
             is Step.Broadcast -> running.forEach { servers.rcon.execute(it, RconCommands.broadcast(step.message)) }
             is Step.Backup -> {

@@ -22,12 +22,13 @@ object DatabaseHelper {
     }
 
     @Throws(FlywayException::class)
-    fun migrate() {
+    fun migrate(url: String = getDbConnectionString()) {
         val flyway =
             org.flywaydb.core.Flyway
                 .configure()
-                .dataSource(getDbConnectionString(), USER, PASSWORD)
+                .dataSource(url, USER, PASSWORD)
                 .locations("classpath:db/migrations")
+                .javaMigrations(ConvertToAutomations())
                 .load()
 
         flyway.migrate()

@@ -1,11 +1,9 @@
 package eu.wynq.arkascendedservermanager.ui.features.server.search
 
-import eu.wynq.arkascendedservermanager.appapi.PowerState
 import eu.wynq.arkascendedservermanager.appapi.catalogue.Field
 import eu.wynq.arkascendedservermanager.appapi.catalogue.settingCatalogue
 import eu.wynq.arkascendedservermanager.ui.components.searchKey
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerDetailsTab
-import eu.wynq.arkascendedservermanager.ui.features.server.powerEventStates
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
@@ -64,28 +62,15 @@ internal fun customTabSearchIndex(
  * Combined search index: the catalogue's pages, plus the entries of the hand-written tabs from
  * `option-search-index.json`.
  */
-internal fun buildOptionSearchEntries(stateLabels: Map<PowerState, String>): List<OptionSearchEntry> {
+internal fun buildOptionSearchEntries(): List<OptionSearchEntry> {
     val catalogueEntries =
         settingCatalogue.flatMap { page ->
             val tab = ServerDetailsTab.valueOf(page.category.name)
             page.sections.flatMap { it.fields }.flatMap { field ->
-                if (field is Field.PowerEvents) {
-                    powerEventStates.map { state ->
-                        val name = stateLabels[state] ?: state.name
-                        OptionSearchEntry(tab, field.label.format(name), field.hint?.format(name))
+                listOf(OptionSearchEntry(tab, field.label, field.hint)) +
+                    (field as? Field.Stats)?.stats.orEmpty().map { stat ->
+                        OptionSearchEntry(tab, stat.label, stat.hint, context = field.label, group = field.setting.key)
                     }
-                } else {
-                    listOf(OptionSearchEntry(tab, field.label, field.hint)) +
-                        (field as? Field.Stats)?.stats.orEmpty().map { stat ->
-                            OptionSearchEntry(
-                                tab,
-                                stat.label,
-                                stat.hint,
-                                context = field.label,
-                                group = field.setting.key,
-                            )
-                        }
-                }
             }
         }
     // A page can have both: parts written by hand and options from the catalogue.

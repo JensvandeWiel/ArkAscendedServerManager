@@ -10,11 +10,9 @@ import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.z4kn4fein.semver.Version
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import oshi.ffm.SystemInfo
 import oshi.software.os.OSProcess
@@ -28,15 +26,6 @@ import kotlin.time.Duration.Companion.seconds
 @OptIn(kotlin.uuid.ExperimentalUuidApi::class)
 object PowerManager {
     private val logger = KotlinLogging.logger {}
-
-    suspend fun sendWebhook(
-        server: Server,
-        oldState: PowerState,
-        newState: PowerState,
-    ): Result<Unit> {
-        if (oldState == newState) return Result.success(Unit)
-        return WebhookManager.sendPowerStateChange(server, oldState, newState)
-    }
 
     suspend fun getPowerState(
         server: Server,
@@ -100,22 +89,12 @@ object PowerManager {
         flow {
             var lastState = oldStateProvider()
 
-            coroutineScope {
-                while (true) {
-                    val previousState = lastState
-                    val state = getPowerState(server, previousState, interval)
-                    launch(Dispatchers.IO) {
-                        sendWebhook(server, previousState, state).onFailure {
-                            logger.error(
-                                it,
-                            ) { "Failed to send webhook for ${server.profileName} (${server.id}): ${it.message}" }
-                        }
-                    }
-
-                    emit(state)
-                    lastState = state
-                    delay(interval)
-                }
+            while (true) {
+                val previousState = lastState
+                val state = getPowerState(server, previousState, interval)
+                emit(state)
+                lastState = state
+                delay(interval)
             }
         }
 

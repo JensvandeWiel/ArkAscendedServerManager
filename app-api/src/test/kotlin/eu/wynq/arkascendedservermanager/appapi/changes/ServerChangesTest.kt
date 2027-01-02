@@ -38,7 +38,7 @@ class ServerChangesTest {
                 profileName = "Renamed",
                 settings =
                     server.settings.copy(
-                        administration = administration.copy(restartAfterCrash = true, slots = 10),
+                        administration = administration.copy(slots = 10),
                     ),
                 gameUserSettings =
                     gameUserSettings.copy(

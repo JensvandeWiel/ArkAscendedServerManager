@@ -22,6 +22,7 @@ class ServersServiceImpl(
     private val onServerDeleted: (Uuid) -> Unit = {},
     loadOnInit: Boolean = true,
     private val prepare: (Server) -> Server = { it },
+    private val onCloned: (from: Uuid, to: Uuid) -> Unit = { _, _ -> },
 ) : ServersService {
     private val logger = KotlinLogging.logger {}
     private val _servers = MutableStateFlow<Map<Uuid, Server>>(emptyMap())
@@ -129,6 +130,7 @@ class ServersServiceImpl(
         repository
             .cloneServer(server)
             .onSuccess { cloned ->
+                onCloned(server.id, cloned.id)
                 _servers.value = _servers.value + (cloned.id to cloned)
                 _error.value = null
             }.onFailure { cause ->

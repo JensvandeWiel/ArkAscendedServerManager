@@ -55,7 +55,7 @@ class OptionSearchFilterTest {
 
     @Test
     fun `index keys are unique and all entries are searchable`() {
-        val entries = buildOptionSearchEntries(emptyMap())
+        val entries = buildOptionSearchEntries()
         assertTrue(entries.isNotEmpty())
         val keys = entries.map { "${it.tab}:${it.group}:${it.label}" }
         assertEquals(keys.size, keys.toSet().size, "LazyColumn key collision in option search")

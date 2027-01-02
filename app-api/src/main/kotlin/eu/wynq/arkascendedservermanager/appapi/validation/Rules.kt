@@ -90,7 +90,7 @@ internal val administrationRules: List<Rule<Administration>> =
         expected(Administration::mods) { mods -> mods.all { mod -> mod.isNotBlank() && mod.all(Char::isDigit) } },
     ) +
         atLeastZero(Administration::gbUsageToForceRestart, Administration::maxNumOfSaveBackups) +
-        url(Administration::customNotificationUrl, Administration::sendServerUpdatesWebhookUrl) +
+        url(Administration::customNotificationUrl) +
         filledIn(
             Administration::serverIp,
             Administration::ip,

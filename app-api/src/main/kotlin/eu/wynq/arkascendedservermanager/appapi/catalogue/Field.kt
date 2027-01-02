@@ -1,13 +1,11 @@
 package eu.wynq.arkascendedservermanager.appapi.catalogue
 
-import eu.wynq.arkascendedservermanager.appapi.PowerState
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 
 /** The settings pages that are built from the catalogue. */
 enum class SettingCategory {
     GENERAL,
     TRANSFERS,
-    MANAGEMENT,
     ENVIRONMENT,
     RULES,
     PLAYER,
@@ -166,14 +164,6 @@ sealed interface Field {
         val turnedOnAs: Map<Int, Float>,
         val min: Float = 0.01f,
         val max: Float = 25.0f,
-        override val enabledWhen: ((Server) -> Boolean)? = null,
-    ) : Field
-
-    /** Which power states are reported. */
-    data class PowerEvents(
-        override val setting: Setting<Set<PowerState>>,
-        override val label: String,
-        override val hint: String? = null,
         override val enabledWhen: ((Server) -> Boolean)? = null,
     ) : Field
 }

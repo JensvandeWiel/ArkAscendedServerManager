@@ -3,11 +3,6 @@ package eu.wynq.arkascendedservermanager.ui.features.server
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import arkascendedservermanager.ui.generated.resources.Res
-import arkascendedservermanager.ui.generated.resources.power_events_hint
-import arkascendedservermanager.ui.generated.resources.power_events_label
-import com.rotaros.rui.components.Option
-import com.rotaros.rui.components.ToggleGroup
 import eu.wynq.arkascendedservermanager.appapi.PowerState
 import eu.wynq.arkascendedservermanager.appapi.catalogue.CategorySettings
 import eu.wynq.arkascendedservermanager.appapi.catalogue.Field
@@ -24,15 +19,12 @@ import eu.wynq.arkascendedservermanager.ui.components.FormTextField
 import eu.wynq.arkascendedservermanager.ui.components.FormTextarea
 import eu.wynq.arkascendedservermanager.ui.components.LocalOptionSearchGroup
 import eu.wynq.arkascendedservermanager.ui.components.LocalSettingReset
-import eu.wynq.arkascendedservermanager.ui.components.SettingRow
 import eu.wynq.arkascendedservermanager.ui.components.Validated
 import eu.wynq.arkascendedservermanager.ui.components.optionHeaderText
 import eu.wynq.arkascendedservermanager.ui.components.optionRow
 import eu.wynq.arkascendedservermanager.ui.components.searchKey
-import eu.wynq.arkascendedservermanager.ui.helpers.getPowerStateLabel
-import org.jetbrains.compose.resources.stringResource
 
-/** Power states that can be reported. */
+/** The power states something can be done on. */
 internal val powerEventStates: List<PowerState> = PowerState.entries.filter { it != PowerState.Unknown }
 
 /** Names one field in lists; two fields may edit the same setting. */
@@ -68,26 +60,15 @@ internal fun settingItemCount(page: CategorySettings): Int =
     }
 
 /** Maps each searchable option to its item position, mirroring the items emitted above. */
-internal fun settingSearchIndex(
-    page: CategorySettings,
-    stateLabels: Map<PowerState, String>,
-): Map<String, Int> =
+internal fun settingSearchIndex(page: CategorySettings): Map<String, Int> =
     buildMap {
         var index = 0
         page.sections.forEach { section ->
             if (section.header != null) index++
             section.fields.forEach { field ->
-                if (field is Field.PowerEvents) {
-                    // One row holds them all; each state can still be searched for.
-                    powerEventStates.forEach { state ->
-                        putIfAbsent(searchKey(field.label.format(stateLabels[state])), index)
-                    }
-                    index++
-                } else {
-                    putIfAbsent(searchKey(field.label), index++)
-                    if (field is Field.Stats) {
-                        field.stats.forEach { putIfAbsent(searchKey(it.label, field.setting.key), index++) }
-                    }
+                putIfAbsent(searchKey(field.label), index++)
+                if (field is Field.Stats) {
+                    field.stats.forEach { putIfAbsent(searchKey(it.label, field.setting.key), index++) }
                 }
             }
         }
@@ -241,7 +222,6 @@ private fun TextualField(
                 enabled = enabled,
                 error = error,
             )
-        is Field.PowerEvents -> PowerEventRow(component, server, field, enabled)
         else -> error("${field::class.simpleName} is not drawn as a single row")
     }
 }
@@ -308,25 +288,5 @@ private fun LazyListScope.statItems(
                 enabled = current != null,
             )
         }
-    }
-}
-
-@Composable
-private fun PowerEventRow(
-    component: ServerComponent,
-    server: Server,
-    field: Field.PowerEvents,
-    enabled: Boolean,
-) {
-    val label = stringResource(Res.string.power_events_label)
-    SettingRow(label, hint = stringResource(Res.string.power_events_hint)) {
-        ToggleGroup(
-            powerEventStates.map { Option(it, getPowerStateLabel(it)) },
-            field.setting.get(server),
-            { component.change(field.setting, it) },
-            label,
-            hideLabel = true,
-            enabled = enabled,
-        )
     }
 }

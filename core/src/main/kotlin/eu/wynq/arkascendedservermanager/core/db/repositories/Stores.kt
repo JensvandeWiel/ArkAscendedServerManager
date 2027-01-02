@@ -3,8 +3,8 @@ package eu.wynq.arkascendedservermanager.core.db.repositories
 import eu.wynq.arkascendedservermanager.appapi.NewServer
 import eu.wynq.arkascendedservermanager.appapi.access.AccessEntry
 import eu.wynq.arkascendedservermanager.appapi.access.AccessKind
-import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterSchedule
 import eu.wynq.arkascendedservermanager.appapi.cluster.SharedSettings
+import eu.wynq.arkascendedservermanager.appapi.jobs.Automation
 import eu.wynq.arkascendedservermanager.appapi.model.Cluster
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.appapi.rcon.KnownPlayer
@@ -70,11 +70,10 @@ interface PlayerStore {
     fun save(players: List<KnownPlayer>): Result<Unit>
 }
 
-interface ScheduleStore {
-    fun get(clusterId: Uuid): Result<ClusterSchedule>
+interface AutomationStore {
+    fun all(): Result<List<Automation>>
 
-    fun save(
-        clusterId: Uuid,
-        schedule: ClusterSchedule,
-    ): Result<Unit>
+    fun put(automation: Automation): Result<Unit>
+
+    fun delete(id: String): Result<Unit>
 }

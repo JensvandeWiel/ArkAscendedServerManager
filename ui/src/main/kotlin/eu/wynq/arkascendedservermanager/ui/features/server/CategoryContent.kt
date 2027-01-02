@@ -19,7 +19,6 @@ import eu.wynq.arkascendedservermanager.ui.features.server.general.PasswordsSect
 import eu.wynq.arkascendedservermanager.ui.features.server.general.PortsSection
 import eu.wynq.arkascendedservermanager.ui.features.server.general.TransferSection
 import eu.wynq.arkascendedservermanager.ui.features.server.search.customTabSearchIndex
-import eu.wynq.arkascendedservermanager.ui.helpers.getPowerStateLabel
 import kotlin.uuid.ExperimentalUuidApi
 
 /** A part of a settings category that is written by hand; its name matches the `source` of the search entries. */
@@ -42,10 +41,6 @@ internal val customSections: Map<ServerDetailsTab, List<CustomSection>> =
                 "TransferSection" to { component -> TransferSection(component) },
             ),
     )
-
-/** The category a tab's options are shown in. */
-internal val ServerDetailsTab.shownOn: ServerDetailsTab
-    get() = if (this == ServerDetailsTab.MANAGEMENT) ServerDetailsTab.GENERAL else this
 
 /** One settings category: its hand-written sections, then the options of its [pages]. */
 @OptIn(ExperimentalUuidApi::class)
@@ -75,9 +70,8 @@ internal fun CategoryContent(
 
     val sections = if (changedOnly) emptyList() else customSections[tab].orEmpty()
     val shown = pages.map { it.only(changed) }
-    val stateLabels = powerEventStates.associateWith { getPowerStateLabel(it) }
     val searchIndex =
-        remember(tab, shown, stateLabels) {
+        remember(tab, shown) {
             val names = customSections[tab].orEmpty().map { it.first }
             var offset = sections.size
             buildMap {
@@ -86,7 +80,7 @@ internal fun CategoryContent(
                     putAll(customTabSearchIndex(tab) { names.indexOf(it.source) })
                 }
                 shown.forEach { page ->
-                    settingSearchIndex(page, stateLabels).forEach { (name, item) -> put(name, item + offset) }
+                    settingSearchIndex(page).forEach { (name, item) -> put(name, item + offset) }
                     offset += settingItemCount(page)
                 }
             }

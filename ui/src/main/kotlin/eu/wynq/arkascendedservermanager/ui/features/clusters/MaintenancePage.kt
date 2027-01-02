@@ -12,19 +12,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import arkascendedservermanager.ui.generated.resources.Res
 import arkascendedservermanager.ui.generated.resources.clusters_open
-import arkascendedservermanager.ui.generated.resources.clusters_save_name
-import arkascendedservermanager.ui.generated.resources.maintenance_backup_every
 import arkascendedservermanager.ui.generated.resources.maintenance_backup_hint
 import arkascendedservermanager.ui.generated.resources.maintenance_backup_now
 import arkascendedservermanager.ui.generated.resources.maintenance_backups
 import arkascendedservermanager.ui.generated.resources.maintenance_cancel
-import arkascendedservermanager.ui.generated.resources.maintenance_keep
-import arkascendedservermanager.ui.generated.resources.maintenance_last_backup
-import arkascendedservermanager.ui.generated.resources.maintenance_never
 import arkascendedservermanager.ui.generated.resources.maintenance_restart
 import arkascendedservermanager.ui.generated.resources.maintenance_restart_hint
 import arkascendedservermanager.ui.generated.resources.maintenance_rolling
-import arkascendedservermanager.ui.generated.resources.maintenance_save_every
 import arkascendedservermanager.ui.generated.resources.maintenance_step_backing_up
 import arkascendedservermanager.ui.generated.resources.maintenance_step_cancelled
 import arkascendedservermanager.ui.generated.resources.maintenance_step_done
@@ -48,46 +42,30 @@ import com.rotaros.rui.components.TextVariant
 import com.rotaros.rui.components.Tone
 import com.rotaros.rui.theme.ControlSize
 import com.rotaros.rui.theme.rem
-import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterMaintenance
+import eu.wynq.arkascendedservermanager.appapi.jobs.Automations
 import eu.wynq.arkascendedservermanager.appapi.jobs.JobPhase
 import eu.wynq.arkascendedservermanager.appapi.jobs.JobProgress
 import eu.wynq.arkascendedservermanager.appapi.jobs.Jobs
 import eu.wynq.arkascendedservermanager.appapi.jobs.Scope
 import eu.wynq.arkascendedservermanager.appapi.jobs.Step
-import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerManager
-import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerType
+import eu.wynq.arkascendedservermanager.appapi.jobs.backupsKept
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
-import java.time.Instant
-import java.time.ZoneId
-import java.time.format.DateTimeFormatter
 
 private const val DEFAULT_WARNING = 10.0
 private const val NUMBER_FIELD_WIDTH = 9f
-private val WHEN = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")
 
 @Composable
 internal fun MaintenancePage(scope: Scope) {
-    val maintenance = koinInject<ClusterMaintenance>()
+    val automations = koinInject<Automations>()
     val jobs = koinInject<Jobs>()
     val all by jobs.progress.collectAsState()
     val progress = all[scope]
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.large)) {
         progress?.let { Progress(it) { jobs.cancel(scope) } }
         RollingRestart(jobs, scope, progress?.isBusy == true)
-        if (scope is Scope.Cluster) {
-            Backups(maintenance, jobs, scope.id, progress)
-        } else {
-            val backup = stringResource(Res.string.maintenance_backup_now)
-            Button(
-                backup,
-                { jobs.run(scope, listOf(Step.Backup())) },
-                variant = ButtonVariant.Outline,
-                size = ControlSize.Sm,
-                enabled = progress?.isBusy != true,
-            )
-        }
+        Backups(jobs, automations, scope, progress?.isBusy == true)
     }
 }
 
@@ -158,64 +136,19 @@ private fun RollingRestart(
 
 @Composable
 private fun Backups(
-    maintenance: ClusterMaintenance,
     jobs: Jobs,
-    clusterId: String,
-    progress: JobProgress?,
+    automations: Automations,
+    scope: Scope,
+    busy: Boolean,
 ) {
-    // Read again when a backup ends, for the time of the last one.
-    val stored = remember(clusterId, progress?.phase) { maintenance.schedule(clusterId) }
-    var saveEvery by remember(clusterId) { mutableStateOf(stored.saveEveryMinutes) }
-    var backupEvery by remember(clusterId) { mutableStateOf(stored.backupEveryHours) }
-    var kept by remember(clusterId) { mutableStateOf(stored.backupsKept) }
-    val save = stringResource(Res.string.clusters_save_name)
-    val last =
-        if (stored.lastBackupMillis == 0L) {
-            stringResource(Res.string.maintenance_never)
-        } else {
-            WHEN.format(Instant.ofEpochMilli(stored.lastBackupMillis).atZone(ZoneId.systemDefault()))
-        }
-
+    val backup = stringResource(Res.string.maintenance_backup_now)
+    val all by automations.all.collectAsState()
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
         Heading(stringResource(Res.string.maintenance_backups), scale = HeadingScale.Sm)
         Text(stringResource(Res.string.maintenance_backup_hint), variant = TextVariant.Muted, scale = TextScale.Sm)
-        Count(saveEvery, stringResource(Res.string.maintenance_save_every)) { saveEvery = it }
-        Count(backupEvery, stringResource(Res.string.maintenance_backup_every)) { backupEvery = it }
-        Count(kept, stringResource(Res.string.maintenance_keep)) { kept = it.coerceAtLeast(1) }
-        Text(stringResource(Res.string.maintenance_last_backup, last), scale = TextScale.Sm)
-        ButtonGroup(save, variant = ButtonVariant.Outline, size = ControlSize.Sm) {
-            Button(save, {
-                val current = maintenance.schedule(clusterId)
-                maintenance.saveSchedule(
-                    clusterId,
-                    current.copy(saveEveryMinutes = saveEvery, backupEveryHours = backupEvery, backupsKept = kept),
-                )
-                ToastBannerManager.show(ToastBannerType.SUCCESS, "Backup schedule saved")
-            })
-            Button(
-                stringResource(Res.string.maintenance_backup_now),
-                { maintenance.backupNow(clusterId) },
-                enabled = progress?.isBusy != true,
-            )
-            Button(
-                stringResource(Res.string.clusters_open),
-                { openFolder(jobs.backupFolder(Scope.Cluster(clusterId))) },
-            )
+        ButtonGroup(backup, variant = ButtonVariant.Outline, size = ControlSize.Sm) {
+            Button(backup, { jobs.run(scope, listOf(Step.Backup(all.backupsKept(scope)))) }, enabled = !busy)
+            Button(stringResource(Res.string.clusters_open), { openFolder(jobs.backupFolder(scope)) })
         }
     }
-}
-
-@Composable
-private fun Count(
-    value: Int,
-    label: String,
-    onChange: (Int) -> Unit,
-) {
-    NumberInput(
-        value.toDouble(),
-        { onChange(it?.toInt() ?: 0) },
-        label,
-        Modifier.width(rem(NUMBER_FIELD_WIDTH)),
-        min = 0.0,
-    )
 }

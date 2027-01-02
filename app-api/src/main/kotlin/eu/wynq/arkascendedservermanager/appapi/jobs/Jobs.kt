@@ -66,6 +66,12 @@ sealed interface Step {
     ) : Step
 
     @Serializable
+    @SerialName("wait")
+    data class Wait(
+        val seconds: Int,
+    ) : Step
+
+    @Serializable
     @SerialName("broadcast")
     data class Broadcast(
         val message: String,

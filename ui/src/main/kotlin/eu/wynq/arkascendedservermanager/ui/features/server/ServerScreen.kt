@@ -36,15 +36,19 @@ import arkascendedservermanager.ui.generated.resources.server_details_error_form
 import arkascendedservermanager.ui.generated.resources.server_details_not_found
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.rotaros.rui.components.Option
+import com.rotaros.rui.components.ScrollArea
 import com.rotaros.rui.components.TabList
 import com.rotaros.rui.components.Text
 import eu.wynq.arkascendedservermanager.appapi.catalogue.settingCatalogue
+import eu.wynq.arkascendedservermanager.appapi.jobs.Scope
+import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.appapi.validation.issues
 import eu.wynq.arkascendedservermanager.ui.components.ConfirmationDialog
 import eu.wynq.arkascendedservermanager.ui.components.LocalContentToEdge
 import eu.wynq.arkascendedservermanager.ui.components.LocalIssues
 import eu.wynq.arkascendedservermanager.ui.components.LocalOptionSearchNavigation
 import eu.wynq.arkascendedservermanager.ui.components.OptionSearchNavigation
+import eu.wynq.arkascendedservermanager.ui.features.automation.AutomationsPage
 import eu.wynq.arkascendedservermanager.ui.features.console.ConsoleContent
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
@@ -108,6 +112,7 @@ private fun ServerTabs(
                     ServerSection.TABLES -> ServerDetailsTab.TABLES
                     ServerSection.CONFIG_FILES -> ServerDetailsTab.CONFIG_EDITOR
                     ServerSection.CONSOLE -> ServerDetailsTab.CONSOLE
+                    ServerSection.AUTOMATION -> ServerDetailsTab.AUTOMATION
                 },
             )
         },
@@ -174,8 +179,8 @@ private fun ServerDialogs(
     if (optionSearchOpen) {
         OptionSearchDialog(
             onSelect = { entry ->
-                optionSearchNavigation.select(entry.tab.shownOn.name, entry.label, entry.group)
-                component.selectTab(entry.tab.shownOn)
+                optionSearchNavigation.select(entry.tab.name, entry.label, entry.group)
+                component.selectTab(entry.tab)
                 onDismissSearch()
             },
             onDismiss = onDismissSearch,
@@ -199,6 +204,7 @@ private fun ServerActiveTabBody(
             when (selectedTab) {
                 ServerDetailsTab.INFO -> InfoTabContent(component)
                 ServerDetailsTab.PROFILE -> ProfileTabContent(component)
+                ServerDetailsTab.AUTOMATION -> ServerAutomationTab(loadedServer)
                 ServerDetailsTab.TABLES -> TablesTabContent(component)
                 ServerDetailsTab.CONFIG_EDITOR -> ConfigEditorTabContent(component)
                 ServerDetailsTab.CONSOLE ->
@@ -213,7 +219,7 @@ private fun ServerActiveTabBody(
                     CategoryContent(
                         component,
                         selectedTab,
-                        settingCatalogue.filter { ServerDetailsTab.valueOf(it.category.name).shownOn == selectedTab },
+                        settingCatalogue.filter { ServerDetailsTab.valueOf(it.category.name) == selectedTab },
                     )
             }
         }
@@ -227,5 +233,15 @@ private fun ServerActiveTabBody(
         )
     } else {
         Text(stringResource(Res.string.server_details_not_found))
+    }
+}
+
+@Composable
+private fun ServerAutomationTab(server: Server) {
+    ScrollArea(Modifier.fillMaxSize()) {
+        Column(Modifier.padding(end = Spacing.medium)) {
+            val wider = listOfNotNull(Scope.Manager, server.cluster?.let { Scope.Cluster(it.id.toString()) })
+            AutomationsPage(Scope.Server(server.id.toString()), inherited = wider)
+        }
     }
 }

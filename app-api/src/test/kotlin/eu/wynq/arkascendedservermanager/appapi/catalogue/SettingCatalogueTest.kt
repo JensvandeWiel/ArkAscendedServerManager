@@ -2,7 +2,6 @@
 
 package eu.wynq.arkascendedservermanager.appapi.catalogue
 
-import eu.wynq.arkascendedservermanager.appapi.PowerState
 import eu.wynq.arkascendedservermanager.appapi.ini.Game
 import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings
 import eu.wynq.arkascendedservermanager.appapi.model.Server
@@ -83,7 +82,6 @@ class SettingCatalogueTest {
             is Field.OptionalText -> assertWrites(field.setting, field.turnedOnAs)
             is Field.IdList -> assertWrites(field.setting, listOf("1"))
             is Field.Stats -> assertWrites(field.setting, field.turnedOnAs)
-            is Field.PowerEvents -> assertWrites(field.setting, setOf(PowerState.Running))
         }
     }
 }

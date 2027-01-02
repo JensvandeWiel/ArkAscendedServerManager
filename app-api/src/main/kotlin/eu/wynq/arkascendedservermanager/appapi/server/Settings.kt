@@ -1,6 +1,5 @@
 package eu.wynq.arkascendedservermanager.appapi.server
 
-import eu.wynq.arkascendedservermanager.appapi.PowerState
 import eu.wynq.arkascendedservermanager.appapi.support.Unsure
 import kotlinx.serialization.Serializable
 import kotlin.random.Random
@@ -97,10 +96,6 @@ data class Administration(
     val serverPlatform: String? = null,
     /** Raw escape hatch; appended to the launch arguments verbatim. */
     val extraArgs: String? = null,
-    val restartAfterCrash: Boolean = false,
-    val sendServerUpdatesToDiscord: Boolean = false,
-    val sendServerUpdatesWebhookUrl: String? = null,
-    val sendServerUpdatesEvents: Set<PowerState> = emptySet(),
 ) {
     val peerPort: Int
         get() = serverPort + 1

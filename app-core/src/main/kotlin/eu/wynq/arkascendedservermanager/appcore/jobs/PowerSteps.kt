@@ -75,8 +75,16 @@ internal class PowerSteps(
         server: Server,
     ) {
         report(scope, JobProgress(JobPhase.STARTING, server.profileName))
+        val state = servers.power.getPowerState(server)
+        val wasCrashed = state.value == PowerState.Crashed
         servers.power.startServer(server)
-        await(server, timing.start, "did not come up") { it == PowerState.Running }
+        // A server that crashes while coming up ends the step, so that what watches for crashes can act again.
+        var left = !wasCrashed
+        await(server, timing.start, "did not come up") {
+            left = left || it != PowerState.Crashed
+            it == PowerState.Running || left && it == PowerState.Crashed
+        }
+        if (state.value == PowerState.Crashed) throw StepFailed("${server.profileName} crashed while starting")
     }
 
     private suspend fun stop(

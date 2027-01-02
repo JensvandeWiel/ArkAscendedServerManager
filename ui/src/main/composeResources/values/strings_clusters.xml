@@ -95,12 +95,7 @@
     <string name="maintenance_step_done">Done</string>
     <string name="maintenance_step_cancelled">Cancelled</string>
     <string name="maintenance_step_failed">Stopped by a failure</string>
-    <string name="maintenance_backups">Saves and backups</string>
-    <string name="maintenance_backup_hint">Runs while the manager is open. A backup holds every member's saved worlds and the cluster data. Zero turns a schedule off.</string>
-    <string name="maintenance_save_every">Save worlds every, minutes</string>
-    <string name="maintenance_backup_every">Back up every, hours</string>
-    <string name="maintenance_keep">Backups to keep</string>
-    <string name="maintenance_last_backup">Last backup: %1$s</string>
-    <string name="maintenance_never">never</string>
+    <string name="maintenance_backups">Backups</string>
+    <string name="maintenance_backup_hint">A backup holds the saved worlds of the servers and the data their clusters share. Schedule one under Automation.</string>
     <string name="maintenance_backup_now">Back up now</string>
 </resources>

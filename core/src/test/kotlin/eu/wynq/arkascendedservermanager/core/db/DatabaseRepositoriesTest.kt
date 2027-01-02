@@ -12,7 +12,6 @@ import eu.wynq.arkascendedservermanager.core.db.repositories.ServersRepository
 import eu.wynq.arkascendedservermanager.core.db.repositories.SettingsRepository
 import eu.wynq.arkascendedservermanager.core.files.getGusFromInstall
 import eu.wynq.arkascendedservermanager.core.support.Constants
-import org.flywaydb.core.Flyway
 import org.jetbrains.exposed.v1.jdbc.Database
 import org.jetbrains.exposed.v1.jdbc.transactions.TransactionManager
 import java.io.File
@@ -37,12 +36,7 @@ class DatabaseRepositoriesTest {
     fun setUp() {
         tempDir = Files.createTempDirectory("aasm-db-test")
         val dbUrl = "jdbc:h2:mem:aasm_test_${Uuid.random()};DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE"
-        Flyway
-            .configure()
-            .dataSource(dbUrl, DatabaseHelper.USER, DatabaseHelper.PASSWORD)
-            .locations("classpath:db/migrations")
-            .load()
-            .migrate()
+        DatabaseHelper.migrate(dbUrl)
         db = Database.connect(dbUrl, DatabaseHelper.DRIVER, DatabaseHelper.USER, DatabaseHelper.PASSWORD)
         SettingsRepository.createDefaultSettings().getOrThrow()
     }
