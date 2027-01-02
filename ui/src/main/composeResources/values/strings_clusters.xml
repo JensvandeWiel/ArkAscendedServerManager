@@ -64,4 +64,21 @@
     <string name="shared_mark_use">Use cluster value</string>
     <string name="shared_banner">Overrides settings shared by the cluster</string>
     <string name="shared_banner_use">Use cluster values</string>
+    <string name="cluster_page_players">Players and access</string>
+    <string name="access_hint_global">These lists apply to every server. A cluster can add to them or leave an entry out. Bans reach a stopped server when it next starts.</string>
+    <string name="access_hint_cluster">What applies on this cluster: the global lists plus its own changes. Switching off a global entry excludes it here only.</string>
+    <string name="access_add">Add player</string>
+    <string name="access_player">Player</string>
+    <string name="access_name">Name (optional)</string>
+    <string name="access_list">List</string>
+    <string name="access_online">Online on</string>
+    <string name="access_admin">Admin</string>
+    <string name="access_join">Join when full</string>
+    <string name="access_whitelist">Whitelist</string>
+    <string name="access_banned">Banned</string>
+    <string name="access_global">Global</string>
+    <string name="access_excluded">Excluded here</string>
+    <string name="access_empty">No players yet</string>
+    <string name="whitelist_only_label">Whitelist only</string>
+    <string name="whitelist_only_hint">Only players on the whitelist may join. Add players on the Players page first, or nobody gets in.</string>
 </resources>

@@ -43,7 +43,7 @@ class Phase3EvidenceTest {
     @Test
     fun `builds cross-family evidence ledger without fabricating v3 evidence`() {
         val (rows, hooks) = loadRows()
-        assertEquals(293, rows.size)
+        assertEquals(294, rows.size)
         assertEquals(34, hooks.hooks.size)
         assertEquals(30, hooks.hooks.count { it.observed })
 
@@ -96,12 +96,12 @@ class Phase3EvidenceTest {
         )
         assertTrue(verified.all { it.gateStatus == "closed" })
 
-        assertEquals(61, rows.count { it.v1Status == "launch-line-verified" })
+        assertEquals(62, rows.count { it.v1Status == "launch-line-verified" })
         assertTrue(rows.filter { it.v1Status == "launch-line-verified" }.all { it.category == "launch-only" })
         assertEquals(17, rows.count { it.v3Status == "closed-client-only" })
         assertEquals(8, rows.count { it.v3Status == "closed-external-service" })
         assertEquals(9, rows.count { it.v3Status == "closed-app-only" })
-        assertEquals(237, rows.count { it.gateStatus == "blocked" })
+        assertEquals(238, rows.count { it.gateStatus == "blocked" })
         assertTrue(rows.any { it.option == "ServerCrosshair" && it.v3Status == "closed-client-only" })
         assertTrue(rows.any { it.option == "BanListURL" && it.v3Status == "closed-external-service" })
         assertTrue(rows.any { it.option == "OldConsole" && it.v3Status == "closed-app-only" })

@@ -10,22 +10,22 @@ V3 is never inferred from a hook event alone: only executed controlled mutation/
 
 ## Phase 3 gate: **BLOCKED**
 
-- P0/P1 blockers: **237**
+- P0/P1 blockers: **238**
 - `P0-unknown-server`: **50** blocked / 59 total
 - `P0-unknown-launch`: **8** blocked / 8 total
 - `P0-unknown-external`: **0** blocked / 1 total
 - `P1-unsure-known`: **0** blocked / 4 total
 - `P1-server-effective`: **131** blocked / 144 total
-- `P1-launch`: **48** blocked / 48 total
+- `P1-launch`: **49** blocked / 49 total
 - V3 verified-effective families: **7/11** (Breeding, Eggs & Imprinting, Taming, Food & Torpor, Dino Stats, Combat & Spawns, Structures, Building & Decay, Items, Crops, Loot & Spoiling, World, Time, Weather & Saving, Characters, XP & Progression)
 
 ## Summary
 
-- Total options: **293**
-- V1: `loaded-observed`=202, `not-observed-direct`=13, `launch-line-verified`=61, `runtime-property-observed`=11, `manual-client-required`=6
-- V2: `planned-family-probe`=147, `hook-observed`=56, `planned-engine-parser-probe`=61, `mock-service-required`=8, `app-only-no-server-behavior`=4, `manual-client-required`=17
-- V3: `planned`=141, `verified-effective`=22, `behavior-probe-required`=38, `planned-engine-behavior-probe`=56, `closed-external-service`=8, `closed-app-only`=9, `v3-finding-open`=1, `semantics-finding-open`=1, `closed-client-only`=17
-- Gate: `blocked`=237, `closed`=27, `not-in-p0-p1-gate`=29
+- Total options: **294**
+- V1: `loaded-observed`=202, `not-observed-direct`=13, `launch-line-verified`=62, `runtime-property-observed`=11, `manual-client-required`=6
+- V2: `planned-family-probe`=147, `hook-observed`=56, `planned-engine-parser-probe`=62, `mock-service-required`=8, `app-only-no-server-behavior`=4, `manual-client-required`=17
+- V3: `planned`=141, `verified-effective`=22, `behavior-probe-required`=38, `planned-engine-behavior-probe`=57, `closed-external-service`=8, `closed-app-only`=9, `v3-finding-open`=1, `semantics-finding-open`=1, `closed-client-only`=17
+- Gate: `blocked`=238, `closed`=27, `not-in-p0-p1-gate`=29
 - Hook manifest: **30/34** hooks observed
 - Families with observed V2 hook options: **10/11**
 
@@ -467,6 +467,7 @@ External Services & URLs
 | `P1-launch` | `StasisKeepControllers` | `launch-only` | World, Time, Weather & Saving | `launch-line-verified` | `planned-engine-parser-probe` | `planned-engine-behavior-probe` | `blocked` | Add engine parser/behavior probe after launch-line V1 |
 | `P1-launch` | `ClusterDirOverride` | `launch-only` | Tribes, PvP & Tribute | `launch-line-verified` | `planned-engine-parser-probe` | `planned-engine-behavior-probe` | `blocked` | Add engine parser/behavior probe after launch-line V1 |
 | `P1-launch` | `clusterid` | `launch-only` | Tribes, PvP & Tribute | `launch-line-verified` | `planned-engine-parser-probe` | `planned-engine-behavior-probe` | `blocked` | Add engine parser/behavior probe after launch-line V1 |
+| `P1-launch` | `exclusivejoin` | `launch-only` | Tribes, PvP & Tribute | `launch-line-verified` | `planned-engine-parser-probe` | `planned-engine-behavior-probe` | `blocked` | Add engine parser/behavior probe after launch-line V1 |
 | `P1-launch` | `NoTransferFromFiltering` | `launch-only` | Tribes, PvP & Tribute | `launch-line-verified` | `planned-engine-parser-probe` | `planned-engine-behavior-probe` | `blocked` | Add engine parser/behavior probe after launch-line V1 |
 | `P1-launch` | `servergamelogincludetribelogs` | `launch-only` | Tribes, PvP & Tribute | `launch-line-verified` | `planned-engine-parser-probe` | `planned-engine-behavior-probe` | `blocked` | Add engine parser/behavior probe after launch-line V1 |
 | `P1-launch` | `ServerRCONOutputTribeLogs` | `launch-only` | Tribes, PvP & Tribute | `launch-line-verified` | `planned-engine-parser-probe` | `planned-engine-behavior-probe` | `blocked` | Add engine parser/behavior probe after launch-line V1 |
@@ -474,4 +475,3 @@ External Services & URLs
 | `P1-launch` | `converttostore` | `launch-only` | Server, Network, Admin & Logging | `launch-line-verified` | `planned-engine-parser-probe` | `planned-engine-behavior-probe` | `blocked` | Add engine parser/behavior probe after launch-line V1 |
 | `P1-launch` | `culture` | `launch-only` | Server, Network, Admin & Logging | `launch-line-verified` | `planned-engine-parser-probe` | `planned-engine-behavior-probe` | `blocked` | Add engine parser/behavior probe after launch-line V1 |
 | `P1-launch` | `DisableDupeLogDeletes` | `launch-only` | Server, Network, Admin & Logging | `launch-line-verified` | `planned-engine-parser-probe` | `planned-engine-behavior-probe` | `blocked` | Add engine parser/behavior probe after launch-line V1 |
-| `P1-launch` | `EasterColors` | `launch-only` | Server, Network, Admin & Logging | `launch-line-verified` | `planned-engine-parser-probe` | `planned-engine-behavior-probe` | `blocked` | Add engine parser/behavior probe after launch-line V1 |

@@ -24,6 +24,9 @@ import eu.wynq.arkascendedservermanager.appapi.ServerInfoService
 import eu.wynq.arkascendedservermanager.appapi.ServersService
 import eu.wynq.arkascendedservermanager.appapi.SettingsApi
 import eu.wynq.arkascendedservermanager.appapi.SettingsDto
+import eu.wynq.arkascendedservermanager.appapi.access.AccessEntry
+import eu.wynq.arkascendedservermanager.appapi.access.AccessKind
+import eu.wynq.arkascendedservermanager.appapi.access.AccessLists
 import eu.wynq.arkascendedservermanager.appapi.ini.Game
 import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings
 import eu.wynq.arkascendedservermanager.appapi.ini.tables.ClassMultiplier
@@ -49,6 +52,7 @@ import eu.wynq.arkascendedservermanager.ui.features.copy.CopySettingsDialog
 import eu.wynq.arkascendedservermanager.ui.features.onboarding.Onboarding
 import eu.wynq.arkascendedservermanager.ui.features.onboarding.OnboardingDialog
 import eu.wynq.arkascendedservermanager.ui.features.onboarding.TourPage
+import eu.wynq.arkascendedservermanager.ui.features.players.PlayersScreen
 import eu.wynq.arkascendedservermanager.ui.features.root.RootComponent
 import eu.wynq.arkascendedservermanager.ui.features.root.RootScreen
 import eu.wynq.arkascendedservermanager.ui.features.server.OptionSearchDialog
@@ -314,6 +318,7 @@ class ScreenshotTest {
             val name = if (page == ClusterPage.OVERVIEW) "clusters" else "clusters-${page.name.lowercase()}"
             shot(output, name) { ClustersScreen(component) }
         }
+        shot(output, "players") { PlayersScreen() }
     }
 
     private fun shootConsole(
@@ -345,6 +350,7 @@ class ScreenshotTest {
             single<RconService> { FakeRcon() }
             single<PlayerDirectory> { FakePlayers() }
             single<ChatLog> { FakeChat() }
+            single<AccessLists> { FakeAccess() }
             single<ServerConfigUiService> { ResourceServerConfigUiService }
         }
 
@@ -440,6 +446,7 @@ class ScreenshotTest {
         override fun setPlayerId(
             eosId: String,
             playerId: Long?,
+            serverId: String?,
         ) = Unit
 
         override fun setBanned(
@@ -460,6 +467,26 @@ class ScreenshotTest {
             )
 
         override fun clear(serverId: Uuid) = Unit
+
+        override fun shutdown() = Unit
+    }
+
+    private class FakeAccess : AccessLists {
+        override val entries =
+            MutableStateFlow(
+                listOf(
+                    AccessEntry(AccessKind.ADMIN, "0002a1b2c3d4e5f60718293a4b5c6d7e", "Helena"),
+                    AccessEntry(AccessKind.BAN, "00021111222233334444555566667777", "Nerva"),
+                ),
+            )
+
+        override fun put(entry: AccessEntry) = Unit
+
+        override fun remove(
+            kind: AccessKind,
+            eosId: String,
+            clusterId: String?,
+        ) = Unit
 
         override fun shutdown() = Unit
     }

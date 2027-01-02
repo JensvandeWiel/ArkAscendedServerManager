@@ -71,7 +71,11 @@ internal fun PlayerPane(
     Card(modifier) {
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                UserCard(player.name, Modifier.weight(1f), description = known?.playerId?.toString())
+                UserCard(
+                    player.name,
+                    Modifier.weight(1f),
+                    description = known?.playerIdOn(console.serverId)?.toString(),
+                )
                 if (online) {
                     val minutes = since?.let { (System.currentTimeMillis() - it) / MILLIS_PER_MINUTE } ?: 0
                     Badge(stringResource(Res.string.console_online_for, minutes.toInt()), tone = Tone.Success)

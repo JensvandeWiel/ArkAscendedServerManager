@@ -93,6 +93,7 @@ internal fun Players(
                             PlayerRow(
                                 player,
                                 known.firstOrNull { it.eosId == player.eosId },
+                                serverId = console.serverId,
                                 isSelected = player.eosId == chosen?.eosId,
                                 ticked = (player.eosId in ticked).takeIf { filter == PlayerFilter.ONLINE },
                                 onTick = { ticked = if (it) ticked + player.eosId else ticked - player.eosId },
@@ -195,6 +196,7 @@ private fun Bulk(
 private fun PlayerRow(
     player: OnlinePlayer,
     known: KnownPlayer?,
+    serverId: String?,
     isSelected: Boolean,
     ticked: Boolean?,
     onTick: (Boolean) -> Unit,
@@ -203,7 +205,8 @@ private fun PlayerRow(
     val select = stringResource(Res.string.console_select_format, player.name)
     ListItem(
         title = player.name,
-        description = known?.playerId?.toString() ?: stringResource(Res.string.console_no_implant),
+        description =
+            known?.playerIdOn(serverId)?.toString() ?: stringResource(Res.string.console_no_implant),
         onClick = onSelect,
         start = {
             Row(

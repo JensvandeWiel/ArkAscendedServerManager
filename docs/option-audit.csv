@@ -16,7 +16,7 @@ Command line options,-EasterColors,Yes,No,,,modeled-settings,easterColors,Settin
 Command line options,-EnableIdlePlayerKick,Yes,Yes,,,modeled-settings,enableIdlePlayerKick,Settings.kt,Boolean,false,,Yes,,,,
 Command line options,-epiconly,No,Yes,,,ase-only,,,,,,,,,,
 Command line options,?EventColorsChanceOverride=<float>,Unknown,Yes,,,missing-unknown,,,,,,,,,,
-Command line options,-exclusivejoin,Yes,Yes,,,missing-asa,,,,,,,,,,
+Command line options,-exclusivejoin,Yes,Yes,,,modeled-settings,exclusiveJoin,Settings.kt,Boolean,false,,Yes,,,,
 Command line options,-ForceAllowCaveFlyers,Yes,Yes,,,modeled-settings,forceAllowCaveFlyers,Settings.kt,Boolean,false,,Yes,,,,
 Command line options,-ForceRespawnDinos,Yes,Yes,,,modeled-settings,forceRespawnDinos,Settings.kt,Boolean,false,,Yes,,,,
 Command line options,"?GameModIds=<ModID1>[,<ModID2>[...]]",No,Yes,,,ase-only,,,,,,,,,,

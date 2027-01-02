@@ -27,7 +27,12 @@ data class KnownPlayer(
     val playerId: Long? = null,
     val banned: Boolean = false,
     val lastSeenMillis: Long = 0,
-)
+    /** The implant number by server, where it is known for that one. */
+    val implants: Map<String, Long> = emptyMap(),
+) {
+    /** The number on [serverId], or else the last one given anywhere. */
+    fun playerIdOn(serverId: String?): Long? = implants[serverId] ?: playerId
+}
 
 /** What the manager remembers about players, as the servers cannot list their bans or implant numbers. */
 interface PlayerDirectory {
@@ -38,6 +43,7 @@ interface PlayerDirectory {
     fun setPlayerId(
         eosId: String,
         playerId: Long?,
+        serverId: String? = null,
     )
 
     fun setBanned(

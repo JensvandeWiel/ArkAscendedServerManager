@@ -45,7 +45,7 @@ internal fun ConfirmAction(
     val implant =
         console.directory.players.value
             .firstOrNull { it.eosId == players.first().eosId }
-            ?.playerId
+            ?.playerIdOn(console.serverId)
     if (action.kind == PlayerActionKind.KILL) {
         KillDialog(console, players.first(), implant, onClose)
         return

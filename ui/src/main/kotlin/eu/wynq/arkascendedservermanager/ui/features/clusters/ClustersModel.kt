@@ -11,7 +11,7 @@ data class ClusterNaming(
 )
 
 /** The parts of a cluster's page. */
-enum class ClusterPage { OVERVIEW, SHARED, TRANSFERS }
+enum class ClusterPage { OVERVIEW, SHARED, TRANSFERS, PLAYERS }
 
 data class ClustersModel(
     val isDeleteClusterDialogOpen: ClusterSummaryDto? = null,

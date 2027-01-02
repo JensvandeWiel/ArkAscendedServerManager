@@ -20,10 +20,29 @@ private object PlayersTable : Table("players") {
     override val primaryKey = PrimaryKey(eosId)
 }
 
+private object ImplantsTable : Table("player_implants") {
+    val eosId = varchar("eos_id", EOS_ID_LENGTH)
+    val serverId = varchar("server_id", EOS_ID_LENGTH)
+    val playerId = long("player_id")
+
+    override val primaryKey = PrimaryKey(eosId, serverId)
+}
+
 object PlayersRepository {
     fun getPlayers(): Result<List<KnownPlayer>> =
         runCatching {
-            transaction { PlayersTable.selectAll().map { it.toPlayer() } }
+            transaction {
+                val implants =
+                    ImplantsTable
+                        .selectAll()
+                        .groupBy { it[ImplantsTable.eosId] }
+                        .mapValues { (_, rows) ->
+                            rows.associate { it[ImplantsTable.serverId] to it[ImplantsTable.playerId] }
+                        }
+                PlayersTable.selectAll().map { row ->
+                    row.toPlayer().let { it.copy(implants = implants[it.eosId].orEmpty()) }
+                }
+            }
         }
 
     fun save(players: List<KnownPlayer>): Result<Unit> =
@@ -36,6 +55,13 @@ object PlayersRepository {
                         it[playerId] = player.playerId
                         it[banned] = player.banned
                         it[lastSeen] = player.lastSeenMillis
+                    }
+                    player.implants.forEach { (server, number) ->
+                        ImplantsTable.upsert {
+                            it[eosId] = player.eosId
+                            it[serverId] = server
+                            it[playerId] = number
+                        }
                     }
                 }
             }
