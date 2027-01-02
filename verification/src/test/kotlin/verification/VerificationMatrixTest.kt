@@ -21,7 +21,7 @@ class VerificationMatrixTest {
 
     @Test
     fun `all modelled options are present once`() {
-        assertEquals(293, rows.size)
+        assertEquals(294, rows.size)
         val keys = rows.map { Triple(it.location, it.name, it.modelField) }
         assertEquals(keys.size, keys.toSet().size)
         assertTrue(rows.any { it.modelFile == "Settings.kt" })

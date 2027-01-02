@@ -30,6 +30,7 @@ import eu.wynq.arkascendedservermanager.appapi.ServerInfoService
 import eu.wynq.arkascendedservermanager.appapi.ServersService
 import eu.wynq.arkascendedservermanager.appapi.SettingsApi
 import eu.wynq.arkascendedservermanager.appapi.UpdateStatus
+import eu.wynq.arkascendedservermanager.appapi.access.AccessLists
 import eu.wynq.arkascendedservermanager.appapi.cluster.SharedSettings
 import eu.wynq.arkascendedservermanager.appapi.ini.Game
 import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings
@@ -115,6 +116,7 @@ class ServerComponent(
     private val playerDirectory: PlayerDirectory by inject()
     private val chatLog: ChatLog by inject()
     private val catalogApi: CatalogApi by inject()
+    private val accessLists: AccessLists by inject()
 
     val console by lazy {
         ConsoleController(
@@ -122,6 +124,7 @@ class ServerComponent(
             directory = playerDirectory,
             chatLog = chatLog,
             catalog = catalogApi,
+            access = accessLists,
             scope = appScope,
             server = { _model.value.initialServer },
             allServers = {

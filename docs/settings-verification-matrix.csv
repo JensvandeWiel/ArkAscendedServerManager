@@ -37,6 +37,7 @@ Command line options,disabledinonetrangescaling,Settings.kt,disableInOneRangeSca
 Command line options,DisableDupeLogDeletes,Settings.kt,disableDupeLogDeletes,Boolean,Yes,,Yes,launch-only,"V1,V2,V3",cmdline+engine-options+behavior,planned,emitted on the server launch line
 Command line options,EasterColors,Settings.kt,easterColors,Boolean,Yes,,Yes,launch-only,"V1,V2,V3",cmdline+engine-options+behavior,planned,emitted on the server launch line
 Command line options,EnableIdlePlayerKick,Settings.kt,enableIdlePlayerKick,Boolean,Yes,,Yes,launch-only,"V1,V2,V3",cmdline+engine-options+behavior,planned,emitted on the server launch line
+Command line options,exclusivejoin,Settings.kt,exclusiveJoin,Boolean,Yes,,Yes,launch-only,"V1,V2,V3",cmdline+engine-options+behavior,planned,emitted on the server launch line
 Command line options,ForceAllowCaveFlyers,Settings.kt,forceAllowCaveFlyers,Boolean,Yes,,Yes,launch-only,"V1,V2,V3",cmdline+engine-options+behavior,planned,emitted on the server launch line
 Command line options,ForceDupeLog,Settings.kt,forceDupeLog,Boolean,Yes,,Yes,launch-only,"V1,V2,V3",cmdline+engine-options+behavior,planned,emitted on the server launch line
 Command line options,ForceRespawnDinos,Settings.kt,forceRespawnDinos,Boolean,Yes,,Yes,launch-only,"V1,V2,V3",cmdline+engine-options+behavior,planned,emitted on the server launch line

@@ -247,6 +247,8 @@ private fun getRandomString(): String {
 
 @Serializable
 data class Options(
+    @field:ArgOption(name = "exclusivejoin", kind = ArgKind.FLAG, order = 27)
+    val exclusiveJoin: Boolean = false,
     @field:ArgOption(name = "EnableIdlePlayerKick", kind = ArgKind.FLAG, order = 0)
     val enableIdlePlayerKick: Boolean = false,
     @field:ArgOption(name = "OldConsole", kind = ArgKind.FLAG, order = 1, force = true)

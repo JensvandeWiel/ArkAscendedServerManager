@@ -12,6 +12,8 @@ import arkascendedservermanager.ui.generated.resources.server_details_group_pass
 import arkascendedservermanager.ui.generated.resources.server_details_server_password_hint
 import arkascendedservermanager.ui.generated.resources.server_details_server_password_label
 import arkascendedservermanager.ui.generated.resources.show_passwords
+import arkascendedservermanager.ui.generated.resources.whitelist_only_hint
+import arkascendedservermanager.ui.generated.resources.whitelist_only_label
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import eu.wynq.arkascendedservermanager.ui.components.FormCheckboxField
 import eu.wynq.arkascendedservermanager.ui.components.FormTextField
@@ -58,6 +60,12 @@ fun PasswordsSection(component: ServerComponent) {
             secret = !shown,
             hint = adminPasswordHint,
             error = !settings.administration.validateAdminPassword(),
+        )
+        FormCheckboxField(
+            settings.options.exclusiveJoin,
+            onCheckedChange = { checked -> component.updateServerOptions { it.copy(exclusiveJoin = checked) } },
+            label = stringResource(Res.string.whitelist_only_label),
+            hint = stringResource(Res.string.whitelist_only_hint),
         )
     }
 }

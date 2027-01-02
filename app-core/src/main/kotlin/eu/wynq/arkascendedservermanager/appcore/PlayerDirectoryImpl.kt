@@ -57,9 +57,12 @@ class PlayerDirectoryImpl(
     override fun setPlayerId(
         eosId: String,
         playerId: Long?,
+        serverId: String?,
     ) {
         val player = find(eosId) ?: KnownPlayer(eosId, eosId)
-        store(listOf(player.copy(playerId = playerId)))
+        val implants =
+            if (serverId != null && playerId != null) player.implants + (serverId to playerId) else player.implants
+        store(listOf(player.copy(playerId = playerId, implants = implants)))
     }
 
     @Synchronized

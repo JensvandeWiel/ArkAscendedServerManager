@@ -9,7 +9,7 @@ families are a deterministic keyword heuristic for grouping, not runtime behavio
 
 ## Summary
 
-- Total options: **293**
+- Total options: **294**
 - `inASA=Unknown`: **68**
 - `@Unsure`: **72**
 
@@ -20,7 +20,7 @@ families are a deterministic keyword heuristic for grouping, not runtime behavio
 | `P0-unknown-external` | 1 | ASA support unknown: confirm fetch path with a local mock HTTP service |
 | `P1-unsure-known` | 4 | Model marked @Unsure: confirm assumption/default against ASA runtime |
 | `P1-server-effective` | 144 | V2 consumer hook + V3 controlled behavior probe in this system family |
-| `P1-launch` | 48 | Verify engine parsing/consumption and representative behavior beyond V1 launch-line check |
+| `P1-launch` | 49 | Verify engine parsing/consumption and representative behavior beyond V1 launch-line check |
 | `P2-external-service` | 7 | V1 URL/config loaded + local mock-service request/response test |
 | `P2-client-only` | 17 | Server-loaded V1 + manual client checklist for V3 (do not claim server-side V3) |
 | `P3-app-only` | 5 | AASM-only plumbing/helper; confirm no server option is expected |
@@ -36,7 +36,7 @@ families are a deterministic keyword heuristic for grouping, not runtime behavio
 | Structures, Building & Decay | 47 | 13 | 13 |
 | Items, Crops, Loot & Spoiling | 32 | 12 | 12 |
 | World, Time, Weather & Saving | 31 | 5 | 5 |
-| Tribes, PvP & Tribute | 25 | 8 | 8 |
+| Tribes, PvP & Tribute | 26 | 8 | 8 |
 | Characters, XP & Progression | 24 | 7 | 7 |
 | Server, Network, Admin & Logging | 46 | 4 | 4 |
 | External Services & URLs | 9 | 1 | 1 |
@@ -294,7 +294,7 @@ V2 consumer hook + V3 controlled behavior probe in this system family.
 | `UpdateAllowedCheatersInterval` | Server, Network, Admin & Logging | `server-effective` | Yes |  | `GameUserSettings.kt` `Float` | Configuration Files > GameUserSettings.ini > [ServerSettings] |
 | `UseCharacterTracker` | Server, Network, Admin & Logging | `server-effective` | Yes |  | `GameUserSettings.kt` `Boolean` | Configuration Files > GameUserSettings.ini > [ServerSettings] |
 
-### `P1-launch` (48)
+### `P1-launch` (49)
 
 Verify engine parsing/consumption and representative behavior beyond V1 launch-line check.
 
@@ -323,6 +323,7 @@ Verify engine parsing/consumption and representative behavior beyond V1 launch-l
 | `StasisKeepControllers` | World, Time, Weather & Saving | `launch-only` | Yes |  | `Settings.kt` `Boolean` | Command line options |
 | `ClusterDirOverride` | Tribes, PvP & Tribute | `launch-only` | Yes |  | `Settings.kt` `String?` | Command line options |
 | `clusterid` | Tribes, PvP & Tribute | `launch-only` | Yes |  | `Settings.kt` `String?` | Command line options |
+| `exclusivejoin` | Tribes, PvP & Tribute | `launch-only` | Yes |  | `Settings.kt` `Boolean` | Command line options |
 | `NoTransferFromFiltering` | Tribes, PvP & Tribute | `launch-only` | Yes |  | `Settings.kt` `Boolean` | Command line options |
 | `servergamelogincludetribelogs` | Tribes, PvP & Tribute | `launch-only` | Yes |  | `Settings.kt` `Boolean` | Command line options |
 | `ServerRCONOutputTribeLogs` | Tribes, PvP & Tribute | `launch-only` | Yes |  | `Settings.kt` `Boolean` | Command line options |

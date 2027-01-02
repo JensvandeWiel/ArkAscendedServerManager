@@ -20,6 +20,7 @@ import androidx.compose.ui.Modifier
 import arkascendedservermanager.ui.generated.resources.Res
 import arkascendedservermanager.ui.generated.resources.action_cancel
 import arkascendedservermanager.ui.generated.resources.cluster_page_overview
+import arkascendedservermanager.ui.generated.resources.cluster_page_players
 import arkascendedservermanager.ui.generated.resources.cluster_page_shared
 import arkascendedservermanager.ui.generated.resources.cluster_page_transfers
 import arkascendedservermanager.ui.generated.resources.clusters_add_server
@@ -73,6 +74,7 @@ import eu.wynq.arkascendedservermanager.ui.components.SidePanel
 import eu.wynq.arkascendedservermanager.ui.components.StatusDot
 import eu.wynq.arkascendedservermanager.ui.components.color
 import eu.wynq.arkascendedservermanager.ui.features.copy.CopySettingsDialog
+import eu.wynq.arkascendedservermanager.ui.features.players.PlayersAccess
 import eu.wynq.arkascendedservermanager.ui.helpers.getPowerStateLabel
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
@@ -113,6 +115,7 @@ private val pageTitles =
         ClusterPage.OVERVIEW to Res.string.cluster_page_overview,
         ClusterPage.SHARED to Res.string.cluster_page_shared,
         ClusterPage.TRANSFERS to Res.string.cluster_page_transfers,
+        ClusterPage.PLAYERS to Res.string.cluster_page_players,
     )
 
 @Composable
@@ -176,6 +179,7 @@ private fun ClusterDetail(
                 ClusterPage.OVERVIEW -> ClusterOverview(component, cluster)
                 ClusterPage.SHARED -> SharedSettingsPage(component, cluster)
                 ClusterPage.TRANSFERS -> TransfersPage(component, cluster)
+                ClusterPage.PLAYERS -> PlayersAccess(cluster.id)
             }
         }
     }

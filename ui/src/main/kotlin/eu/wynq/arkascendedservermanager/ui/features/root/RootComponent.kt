@@ -4,6 +4,7 @@ package eu.wynq.arkascendedservermanager.ui.features.root
 
 import arkascendedservermanager.ui.generated.resources.Res
 import arkascendedservermanager.ui.generated.resources.page_clusters
+import arkascendedservermanager.ui.generated.resources.page_players
 import arkascendedservermanager.ui.generated.resources.page_servers
 import arkascendedservermanager.ui.generated.resources.page_settings
 import com.arkivanov.decompose.ComponentContext
@@ -18,6 +19,7 @@ import com.rotaros.rui.icons.RuiIcons
 import eu.wynq.arkascendedservermanager.ui.features.clusters.ClustersComponent
 import eu.wynq.arkascendedservermanager.ui.features.clusters.ClustersScreen
 import eu.wynq.arkascendedservermanager.ui.features.onboarding.Onboarding
+import eu.wynq.arkascendedservermanager.ui.features.players.PlayersScreen
 import eu.wynq.arkascendedservermanager.ui.features.server.ServerComponent
 import eu.wynq.arkascendedservermanager.ui.features.servers.ServersComponent
 import eu.wynq.arkascendedservermanager.ui.features.servers.ServersScreen
@@ -51,6 +53,8 @@ class RootComponent(
         class Clusters(
             val component: ClustersComponent,
         ) : Child()
+
+        data object Players : Child()
     }
 
     // 4. The Type-Safe Configuration
@@ -68,6 +72,9 @@ class RootComponent(
         ) : Config()
 
         object Clusters : Config()
+
+        @Serializable
+        object Players : Config()
     }
 
     val pages: List<Page<out Child>> =
@@ -85,6 +92,13 @@ class RootComponent(
                 icon = AasmIcons.Network,
                 section = PageSection.TOP,
                 content = { child -> ClustersScreen(child.component) },
+            ),
+            Page<Child.Players>(
+                title = Res.string.page_players,
+                config = Config.Players,
+                icon = RuiIcons.User,
+                section = PageSection.TOP,
+                content = { PlayersScreen() },
             ),
             Page<Child.Settings>(
                 title = Res.string.page_settings,
@@ -147,6 +161,7 @@ class RootComponent(
                         ),
                 )
             }
+            Config.Players -> Child.Players
             Config.Clusters ->
                 Child.Clusters(
                     component = ClustersComponent(context),

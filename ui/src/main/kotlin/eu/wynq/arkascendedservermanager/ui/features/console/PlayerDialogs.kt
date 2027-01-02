@@ -134,7 +134,7 @@ internal fun ImplantDialog(
         mutableStateOf(
             console.directory.players.value
                 .firstOrNull { it.eosId == player.eosId }
-                ?.playerId
+                ?.playerIdOn(console.serverId)
                 ?.toString()
                 .orEmpty(),
         )
@@ -146,7 +146,7 @@ internal fun ImplantDialog(
         canSend = canSend && implant != null,
         onSend = {
             implant?.let {
-                console.directory.setPlayerId(player.eosId, it)
+                console.directory.setPlayerId(player.eosId, it, console.serverId)
                 onSend(it)
             }
         },

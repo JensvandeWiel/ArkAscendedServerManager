@@ -8,6 +8,9 @@ import androidx.compose.runtime.setValue
 import com.rotaros.rui.terminal.LogBuffer
 import com.rotaros.rui.terminal.LogLine
 import eu.wynq.arkascendedservermanager.appapi.CatalogApi
+import eu.wynq.arkascendedservermanager.appapi.access.AccessEntry
+import eu.wynq.arkascendedservermanager.appapi.access.AccessKind
+import eu.wynq.arkascendedservermanager.appapi.access.AccessLists
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.appapi.rcon.ChatLog
 import eu.wynq.arkascendedservermanager.appapi.rcon.ChatMessage
@@ -76,6 +79,7 @@ class ConsoleController(
     val directory: PlayerDirectory,
     private val chatLog: ChatLog,
     val catalog: CatalogApi,
+    private val access: AccessLists,
     private val scope: CoroutineScope,
     private val server: () -> Server?,
     private val allServers: () -> List<Server>,
@@ -209,18 +213,33 @@ class ConsoleController(
         action: String,
         players: List<OnlinePlayer>,
         everywhere: Boolean,
-    ) = send(action, players.map { PlayerCommands.ban(it.eosId) }, everywhere) {
-        players.forEach { directory.setBanned(it.eosId, it.name, true) }
+    ) {
+        // On the global list, a server that is not running gets the ban when it starts.
+        if (everywhere) {
+            players.forEach {
+                access.put(AccessEntry(AccessKind.BAN, it.eosId, it.name))
+                directory.setBanned(it.eosId, it.name, true)
+            }
+        }
+        send(action, players.map { PlayerCommands.ban(it.eosId) }, everywhere) {
+            players.forEach { directory.setBanned(it.eosId, it.name, true) }
+        }
     }
 
     fun unban(
         action: String,
         player: OnlinePlayer,
         everywhere: Boolean,
-    ) = send(action, listOf(PlayerCommands.unban(player.eosId)), everywhere) {
+    ) {
         // Lifted on one server only, the ban still stands on the others.
-        if (everywhere) directory.setBanned(player.eosId, player.name, false)
+        if (everywhere) {
+            access.remove(AccessKind.BAN, player.eosId, null)
+            directory.setBanned(player.eosId, player.name, false)
+        }
+        send(action, listOf(PlayerCommands.unban(player.eosId)), everywhere)
     }
+
+    val serverId: String? get() = server()?.id?.toString()
 
     /** A command typed by hand; the answer goes to the [terminal]. */
     suspend fun type(

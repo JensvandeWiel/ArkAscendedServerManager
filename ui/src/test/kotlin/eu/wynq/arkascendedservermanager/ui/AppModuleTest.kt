@@ -11,6 +11,7 @@ import eu.wynq.arkascendedservermanager.appapi.ServerConfigUiService
 import eu.wynq.arkascendedservermanager.appapi.ServerInfoService
 import eu.wynq.arkascendedservermanager.appapi.ServersService
 import eu.wynq.arkascendedservermanager.appapi.SettingsApi
+import eu.wynq.arkascendedservermanager.appapi.access.AccessLists
 import eu.wynq.arkascendedservermanager.appapi.rcon.PlayerDirectory
 import eu.wynq.arkascendedservermanager.appapi.rcon.RconService
 import eu.wynq.arkascendedservermanager.appcore.DomainEventBus
@@ -31,6 +32,7 @@ class AppModuleTest {
         val app = koinApplication { modules(buildAppModule(scope, eventBus, power)) }
         try {
             listOf(
+                AccessLists::class,
                 CatalogApi::class,
                 PlayerDirectory::class,
                 RconService::class,

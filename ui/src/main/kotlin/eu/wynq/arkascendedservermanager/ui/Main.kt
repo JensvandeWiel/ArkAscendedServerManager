@@ -41,13 +41,16 @@ import eu.wynq.arkascendedservermanager.appapi.ServerConfigUiService
 import eu.wynq.arkascendedservermanager.appapi.ServerInfoService
 import eu.wynq.arkascendedservermanager.appapi.ServersService
 import eu.wynq.arkascendedservermanager.appapi.SettingsApi
+import eu.wynq.arkascendedservermanager.appapi.access.AccessLists
 import eu.wynq.arkascendedservermanager.appapi.rcon.ChatLog
 import eu.wynq.arkascendedservermanager.appapi.rcon.PlayerDirectory
 import eu.wynq.arkascendedservermanager.appapi.rcon.RconService
+import eu.wynq.arkascendedservermanager.appcore.AccessListsImpl
 import eu.wynq.arkascendedservermanager.appcore.AppBootstrap
 import eu.wynq.arkascendedservermanager.appcore.ChatLogImpl
 import eu.wynq.arkascendedservermanager.appcore.ClustersServiceImpl
 import eu.wynq.arkascendedservermanager.appcore.DomainEventBus
+import eu.wynq.arkascendedservermanager.appcore.ExposedAccessRepositoryPort
 import eu.wynq.arkascendedservermanager.appcore.ExposedClusterRepositoryPort
 import eu.wynq.arkascendedservermanager.appcore.ExposedPlayerRepositoryPort
 import eu.wynq.arkascendedservermanager.appcore.ExposedServerRepositoryPort
@@ -205,10 +208,25 @@ private fun ReadyAppContent(
         // Asked for here so that chat is recorded from the start, not from the first look at it.
         val chatLog = koinInject<ChatLog>()
         DisposableEffect(chatLog) { onDispose { chatLog.shutdown() } }
+        val accessLists = koinInject<AccessLists>()
+        DisposableEffect(accessLists) { onDispose { accessLists.shutdown() } }
         LifecycleController(lifecycle, windowState)
         MainWindow(windowState = windowState, rootComponent = rootComponent, exitApplication = exitApplication)
     }
 }
+
+private fun accessLists(
+    appScope: CoroutineScope,
+    servers: ServersService,
+    rcon: RconService,
+    power: PowerCoordinator,
+) = AccessListsImpl(
+    appScope = appScope,
+    repository = ExposedAccessRepositoryPort(),
+    rcon = rcon,
+    servers = { servers.servers.value.values },
+    isRunning = { power.getPowerState(it).value == PowerState.Running },
+)
 
 internal fun buildAppModule(
     appScope: CoroutineScope,
@@ -219,6 +237,7 @@ internal fun buildAppModule(
 ) = module {
     single<RconService> { rconService }
     single<PlayerDirectory> { PlayerDirectoryImpl(ExposedPlayerRepositoryPort()) }
+    single<AccessLists> { accessLists(appScope, get(), rconService, powerCoordinator) }
     single<ChatLog> {
         val servers = get<ServersService>()
         ChatLogImpl(
