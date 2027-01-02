@@ -519,6 +519,7 @@ class ScreenshotTest {
         override fun run(
             scope: Scope,
             steps: List<Step>,
+            quiet: Boolean,
             finished: (Boolean) -> Unit,
         ) = false
 

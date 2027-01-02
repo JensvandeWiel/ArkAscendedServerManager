@@ -51,7 +51,7 @@ internal class BackupStep(
             clusters.forEach { cluster ->
                 val directory = cluster.directory ?: return@forEach
                 // A backup of several clusters keeps their data apart.
-                val suffix = if (clusters.size > 1) "-${cluster.gameId}" else ""
+                val suffix = if (clusters.size > 1) "-${cluster.id}" else ""
                 put("cluster-data$suffix", Path.of(directory, cluster.gameId))
                 put("cluster-data-clusters$suffix", Path.of(directory, "clusters", cluster.gameId))
             }

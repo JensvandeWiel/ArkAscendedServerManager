@@ -40,11 +40,15 @@ class ClusterMaintenanceTest {
         val ran = mutableListOf<List<Step>>()
         override val progress = MutableStateFlow(emptyMap<Scope, JobProgress>())
 
+        var busy = false
+
         override fun run(
             scope: Scope,
             steps: List<Step>,
+            quiet: Boolean,
             finished: (Boolean) -> Unit,
         ): Boolean {
+            if (busy) return false
             ran += steps
             finished(true)
             return true
@@ -84,6 +88,27 @@ class ClusterMaintenanceTest {
 
         assertEquals(listOf<List<Step>>(listOf(Step.Backup(kept = 2))), jobs.ran)
         assertEquals(now, schedules.stored.lastBackupMillis)
+        maintenance.shutdown()
+        scope.cancel()
+    }
+
+    @Test
+    fun `a save and a backup due together are one job, and stay due while the cluster is busy`() {
+        val scope = CoroutineScope(Job())
+        val jobs = Recorder()
+        val schedules = Schedules().apply { stored = stored.copy(saveEveryMinutes = 60) }
+        var now = 10.hours.inWholeMilliseconds
+        schedules.stored = schedules.stored.copy(lastBackupMillis = now)
+        val maintenance = ClusterMaintenanceImpl(scope, jobs, { listOf(member) }, schedules, clock = { now })
+        maintenance.runDue()
+        now += 1.hours.inWholeMilliseconds
+
+        jobs.busy = true
+        maintenance.runDue()
+        jobs.busy = false
+        maintenance.runDue()
+
+        assertEquals(listOf(listOf(Step.SaveWorld, Step.Backup(kept = 2))), jobs.ran)
         maintenance.shutdown()
         scope.cancel()
     }

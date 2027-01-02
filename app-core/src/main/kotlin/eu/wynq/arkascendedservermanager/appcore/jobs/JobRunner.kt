@@ -75,34 +75,36 @@ class JobRunner(
     private val state = MutableStateFlow<Map<Scope, JobProgress>>(emptyMap())
     override val progress: StateFlow<Map<Scope, JobProgress>> = state.asStateFlow()
     private val jobs = ConcurrentHashMap<Scope, Job>()
-    private val power = PowerSteps(servers, timing, ::report)
+    private val power = PowerSteps(servers, timing) { scope, progress -> report(scope, progress) }
     private val backups = BackupStep(servers, timing, clock)
 
     override fun run(
         scope: Scope,
         steps: List<Step>,
+        quiet: Boolean,
         finished: (Boolean) -> Unit,
     ): Boolean {
         if (jobs[scope]?.isActive == true) return false
         jobs[scope] =
             appScope.launch(dispatcher) {
-                var worked = false
+                var end: JobProgress? = null
                 try {
                     var detail = ""
                     steps.forEach { detail = run(scope, it).ifEmpty { detail } }
-                    report(scope, JobProgress(JobPhase.DONE, detail = detail))
-                    worked = true
+                    end = JobProgress(JobPhase.DONE, detail = detail)
                 } catch (e: CancellationException) {
-                    report(scope, JobProgress(JobPhase.CANCELLED))
+                    end = JobProgress(JobPhase.CANCELLED)
                     throw e
                 } catch (e: StepFailed) {
-                    report(scope, JobProgress(JobPhase.FAILED, detail = e.message.orEmpty()))
+                    end = JobProgress(JobPhase.FAILED, detail = e.message.orEmpty())
                 } catch (e: IOException) {
-                    failed(scope, e)
+                    end = failed(scope, e)
                 } catch (e: IllegalStateException) {
-                    failed(scope, e)
+                    end = failed(scope, e)
                 } finally {
-                    finished(worked)
+                    // Whatever the caller keeps is up to date by the time the progress says it is over.
+                    finished(end?.phase == JobPhase.DONE)
+                    end?.let { report(scope, it, quiet) }
                 }
             }
         return true
@@ -138,15 +140,18 @@ class JobRunner(
     private fun failed(
         scope: Scope,
         cause: Exception,
-    ) {
+    ): JobProgress {
         logger.error(cause) { "The job for ${scope.id} failed" }
-        report(scope, JobProgress(JobPhase.FAILED, detail = cause.message.orEmpty()))
+        return JobProgress(JobPhase.FAILED, detail = cause.message.orEmpty())
     }
 
     private fun report(
         scope: Scope,
         progress: JobProgress,
-    ) = state.update { it + (scope to progress) }
+        quiet: Boolean = false,
+    ) {
+        if (!quiet) state.update { it + (scope to progress) }
+    }
 
     override fun shutdown() {
         jobs.values.forEach { it.cancel() }

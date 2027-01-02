@@ -99,11 +99,13 @@ interface Jobs {
 
     /**
      * Runs the [steps] in order and stops at the first that fails. One job at a time per scope: returns false, and does
-     * nothing, while one is running. [finished] is told whether every step worked.
+     * nothing, while one is running. [finished] is told whether every step worked, before the progress says so. A
+     * [quiet] job is not shown in [progress], for what happens in the background.
      */
     fun run(
         scope: Scope,
         steps: List<Step>,
+        quiet: Boolean = false,
         finished: (Boolean) -> Unit = {},
     ): Boolean
 

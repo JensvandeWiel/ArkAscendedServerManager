@@ -61,31 +61,42 @@ class ClusterMaintenanceImpl(
     }
 
     override fun backupNow(clusterId: String) {
-        val kept = schedule(clusterId).backupsKept
-        jobs.run(Scope.Cluster(clusterId), listOf(Step.Backup(kept))) { worked ->
-            if (worked) saveSchedule(clusterId, schedule(clusterId).copy(lastBackupMillis = clock()))
+        run(clusterId, listOf(backup(clusterId)))
+    }
+
+    private fun backup(clusterId: String) = Step.Backup(schedule(clusterId).backupsKept)
+
+    // A save and a backup that are due together are one job, as a cluster does one thing at a time.
+    private fun run(
+        clusterId: String,
+        steps: List<Step>,
+    ): Boolean {
+        val backsUp = steps.any { it is Step.Backup }
+        return jobs.run(Scope.Cluster(clusterId), steps, quiet = !backsUp) { worked ->
+            if (worked && backsUp) saveSchedule(clusterId, schedule(clusterId).copy(lastBackupMillis = clock()))
         }
     }
 
     internal fun runDue() {
-        val clusters = servers().mapNotNull { it.cluster?.id?.toString() }.distinct()
-        clusters.forEach { clusterId ->
-            val schedule = schedule(clusterId)
-            val now = clock()
-            if (schedule.saveEveryMinutes > 0) {
-                val last = saved.getOrPut(clusterId) { now }
-                if (now - last >= schedule.saveEveryMinutes.minutes.inWholeMilliseconds) {
-                    saved[clusterId] = now
-                    jobs.run(Scope.Cluster(clusterId), listOf(Step.SaveWorld))
-                }
-            }
-            val every = schedule.backupEveryHours.hours.inWholeMilliseconds
-            // A backup that fails waits its turn like one that worked.
-            val since = now - maxOf(schedule.lastBackupMillis, attempted[clusterId] ?: 0)
-            if (every > 0 && since >= every) {
-                attempted[clusterId] = now
-                backupNow(clusterId)
-            }
+        servers().mapNotNull { it.cluster?.id?.toString() }.distinct().forEach(::runDue)
+    }
+
+    private fun runDue(clusterId: String) {
+        val schedule = schedule(clusterId)
+        val now = clock()
+        val lastSave = saved.getOrPut(clusterId) { now }
+        val saveEvery = schedule.saveEveryMinutes.minutes.inWholeMilliseconds
+        val savesNow = saveEvery > 0 && now - lastSave >= saveEvery
+        val backupEvery = schedule.backupEveryHours.hours.inWholeMilliseconds
+        // A backup that fails waits its turn like one that worked.
+        val sinceBackup = now - maxOf(schedule.lastBackupMillis, attempted[clusterId] ?: 0)
+        val backsUpNow = backupEvery > 0 && sinceBackup >= backupEvery
+
+        val steps = listOfNotNull(Step.SaveWorld.takeIf { savesNow }, backup(clusterId).takeIf { backsUpNow })
+        // What could not start, because the cluster is busy, is still due at the next tick.
+        if (steps.isNotEmpty() && run(clusterId, steps)) {
+            if (savesNow) saved[clusterId] = now
+            if (backsUpNow) attempted[clusterId] = now
         }
     }
 
