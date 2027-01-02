@@ -37,12 +37,16 @@ private const val TALLEST_LIST = 60f
  * content, up to a fixed height, and cannot be resized.
  */
 @Composable
-fun ResizableDialogs(content: @Composable () -> Unit) {
+fun ResizableDialogs(
+    width: Float = WIDTH,
+    height: Float = HEIGHT,
+    content: @Composable () -> Unit,
+) {
     // Off screen there are no windows at all, and the dialog stays on the page.
     if (LocalDialogWindows.current == null) {
         content()
     } else {
-        val windows = remember { ResizableWindows() }
+        val windows = remember(width, height) { ResizableWindows(width, height) }
         CompositionLocalProvider(LocalDialogWindows provides windows, content = content)
     }
 }
@@ -58,7 +62,10 @@ fun dialogListHeight(around: Float): Dp {
     return (window - rem(around)).coerceIn(rem(SHORTEST_LIST), rem(TALLEST_LIST))
 }
 
-private class ResizableWindows : DialogWindows {
+private class ResizableWindows(
+    private val width: Float,
+    private val height: Float,
+) : DialogWindows {
     @Composable
     override fun Window(
         title: String,
@@ -68,7 +75,7 @@ private class ResizableWindows : DialogWindows {
         content: @Composable () -> Unit,
     ) {
         // Not rui's state: it centers the window again on every change of that, which fights resizing.
-        val own = rememberDialogState(size = DpSize(rem(WIDTH), rem(HEIGHT)))
+        val own = rememberDialogState(size = DpSize(rem(width), rem(height)))
         DecoratedDialog(onClose, own, title = title, resizable = true, onKeyEvent = onKey) {
             val colors = RuiTheme.colors
             val style =
