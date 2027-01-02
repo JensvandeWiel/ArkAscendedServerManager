@@ -42,6 +42,7 @@ import arkascendedservermanager.ui.generated.resources.clusters_title
 import arkascendedservermanager.ui.generated.resources.copy_action
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import com.rotaros.rui.components.Button
+import com.rotaros.rui.components.ButtonGroup
 import com.rotaros.rui.components.ButtonVariant
 import com.rotaros.rui.components.Dialog
 import com.rotaros.rui.components.Heading
@@ -188,26 +189,24 @@ internal fun Members(
         if (copying && members.isNotEmpty()) {
             CopySettingsDialog(members.first().id, members.map { it.id }.toSet()) { copying = false }
         }
-        Button(
-            stringResource(Res.string.copy_action),
-            { copying = true },
-            Modifier.padding(end = Spacing.small),
-            variant = ButtonVariant.Outline,
-            size = ControlSize.Sm,
-            enabled = members.size > 1,
-        )
-        Menu(
-            trigger = {
-                Button(
-                    add,
-                    it::toggle,
-                    variant = ButtonVariant.Outline,
-                    size = ControlSize.Sm,
-                    enabled = others.isNotEmpty(),
-                )
-            },
-        ) {
-            others.forEach { server -> AddServerItem(server) { component.configuration.addMember(cluster, server) } }
+        val copy = stringResource(Res.string.copy_action)
+        ButtonGroup(copy, variant = ButtonVariant.Outline, size = ControlSize.Sm) {
+            Button(copy, { copying = true }, enabled = members.size > 1)
+            Menu(
+                trigger = {
+                    Button(
+                        add,
+                        it::toggle,
+                        variant = ButtonVariant.Outline,
+                        size = ControlSize.Sm,
+                        enabled = others.isNotEmpty(),
+                    )
+                },
+            ) {
+                others.forEach { server ->
+                    AddServerItem(server) { component.configuration.addMember(cluster, server) }
+                }
+            }
         }
     }
     if (members.isEmpty()) {
@@ -248,19 +247,9 @@ private fun MemberRow(
         divider = divider,
         start = { StatusDot(powerState.color) },
         end = {
-            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.small)) {
-                Button(
-                    open,
-                    { component.onOpenServer(server.id) },
-                    variant = ButtonVariant.Outline,
-                    size = ControlSize.Sm,
-                )
-                Button(
-                    remove,
-                    { component.configuration.removeMember(server) },
-                    variant = ButtonVariant.Ghost,
-                    size = ControlSize.Sm,
-                )
+            ButtonGroup(open, variant = ButtonVariant.Outline, size = ControlSize.Sm) {
+                Button(open, { component.onOpenServer(server.id) })
+                Button(remove, { component.configuration.removeMember(server) })
             }
         },
     )

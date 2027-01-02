@@ -9,6 +9,7 @@ import eu.wynq.arkascendedservermanager.appapi.jobs.Jobs
 import eu.wynq.arkascendedservermanager.appapi.jobs.Scope
 import eu.wynq.arkascendedservermanager.appapi.jobs.Step
 import eu.wynq.arkascendedservermanager.appapi.jobs.Trigger
+import eu.wynq.arkascendedservermanager.appapi.jobs.includes
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.core.db.repositories.AutomationStore
 import io.github.oshai.kotlinlogging.KotlinLogging
@@ -134,7 +135,7 @@ class AutomationEngine(
                 automation.enabled &&
                     trigger is Trigger.ServerState &&
                     now in trigger.states &&
-                    automation.scope.contains(server)
+                    automation.scope.includes(server)
             }
         matching.forEach { send(it, server.profileName, now) }
         val steps = matching.flatMap { it.steps }
@@ -231,11 +232,4 @@ private fun isDue(
             now >= at && (automation.lastRunMillis < at || automation.lastRunMillis > now)
         }
         is Trigger.ServerState -> false
-    }
-
-private fun Scope.contains(server: Server) =
-    when (this) {
-        Scope.Manager -> true
-        is Scope.Cluster -> server.cluster?.id?.toString() == id
-        is Scope.Server -> server.id.toString() == id
     }

@@ -55,6 +55,7 @@ data class JobServers(
             Scope.Manager -> all().toList()
             is Scope.Cluster -> all().filter { it.cluster?.id?.toString() == scope.id }
             is Scope.Server -> all().filter { it.id.toString() == scope.id }
+            is Scope.Group -> all().filter { it.id.toString() in scope.servers }
         }
 
     fun isRunning(server: Server) = power.getPowerState(server).value == PowerState.Running
@@ -77,7 +78,8 @@ class JobRunner(
     override val progress: StateFlow<Map<Scope, JobProgress>> = state.asStateFlow()
     private val jobs = ConcurrentHashMap<Scope, Job>()
     private val power = PowerSteps(servers, timing) { scope, progress -> report(scope, progress) }
-    private val backups = BackupStep(servers, timing, clock)
+    private val files = BackupFiles(backupRoot)
+    private val backups = BackupStep(servers, files, timing, clock)
 
     // Synchronized, so that two callers cannot both find the scope free.
     @Synchronized
@@ -120,6 +122,7 @@ class JobRunner(
     ): String {
         val members = servers.of(scope)
         val running = members.filter(servers::isRunning)
+        var said = ""
         when (step) {
             Step.Start -> power.start(scope, members - running.toSet())
             is Step.Stop -> power.stop(scope, running, step.warningMinutes)
@@ -129,17 +132,25 @@ class JobRunner(
             is Step.Broadcast -> running.forEach { servers.rcon.execute(it, RconCommands.broadcast(step.message)) }
             is Step.Backup -> {
                 report(scope, JobProgress(JobPhase.BACKING_UP))
-                return backups.run(members, Path.of(backupFolder(scope)), step.kept)
+                said = backups.run(members, step.kept)
+            }
+            is Step.Restore -> {
+                report(scope, JobProgress(JobPhase.RESTORING))
+                val server = members.singleOrNull() ?: throw StepFailed("The server is gone")
+                said = backups.restore(server, step.backup)
             }
         }
-        return ""
+        return said
     }
 
     override fun cancel(scope: Scope) {
         jobs[scope]?.cancel()
     }
 
-    override fun backupFolder(scope: Scope): String = backupRoot().resolve(scope.id).toString()
+    override fun backupFolder(scope: Scope): String {
+        val folder = if (scope is Scope.Server) files.folder(scope.id) else files.root("servers")
+        return folder.toString()
+    }
 
     private fun failed(
         scope: Scope,

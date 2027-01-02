@@ -35,6 +35,8 @@ import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings
 import eu.wynq.arkascendedservermanager.appapi.ini.tables.ClassMultiplier
 import eu.wynq.arkascendedservermanager.appapi.jobs.Automation
 import eu.wynq.arkascendedservermanager.appapi.jobs.Automations
+import eu.wynq.arkascendedservermanager.appapi.jobs.Backup
+import eu.wynq.arkascendedservermanager.appapi.jobs.Backups
 import eu.wynq.arkascendedservermanager.appapi.jobs.JobProgress
 import eu.wynq.arkascendedservermanager.appapi.jobs.Jobs
 import eu.wynq.arkascendedservermanager.appapi.jobs.Scope
@@ -364,6 +366,7 @@ class ScreenshotTest {
             single<AccessLists> { FakeAccess() }
             single<Automations> { FakeAutomations() }
             single<Jobs> { FakeJobs() }
+            single<Backups> { FakeBackups() }
         }
 
     /** One server in each power state, for the tints of the list. */
@@ -630,6 +633,22 @@ class ScreenshotTest {
             MutableStateFlow<InstallProgressSnapshot>(InstallProgressSnapshot.Idle)
 
         override fun startInstall(server: Server) = Unit
+    }
+
+    private class FakeBackups : Backups {
+        override fun list(server: Server) =
+            listOf(
+                Backup("c", 1_798_862_400_000, 48_300_000),
+                Backup("b", 1_798_776_000_000, 47_900_000, beforeRestore = true),
+                Backup("a", 1_798_689_600_000, 45_100_000, kept = true),
+            )
+
+        override fun keep(
+            backup: Backup,
+            kept: Boolean,
+        ) = Unit
+
+        override fun delete(backup: Backup) = Unit
     }
 
     private class FakePower : PowerCoordinator {

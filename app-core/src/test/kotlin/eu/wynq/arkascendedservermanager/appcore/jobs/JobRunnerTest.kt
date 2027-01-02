@@ -16,6 +16,7 @@ import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.appapi.rcon.RconService
 import eu.wynq.arkascendedservermanager.appapi.server.Settings
 import eu.wynq.arkascendedservermanager.core.files.ZipBackup
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
@@ -29,6 +30,8 @@ import java.nio.file.Path
 import java.util.zip.ZipFile
 import kotlin.io.path.createDirectories
 import kotlin.io.path.listDirectoryEntries
+import kotlin.io.path.name
+import kotlin.io.path.readText
 import kotlin.io.path.writeText
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -179,30 +182,75 @@ class JobRunnerTest {
         }
 
     @Test
-    fun `backs up the worlds and keeps the number asked for`() =
+    fun `backs up each world and keeps the number asked for, besides those marked`() =
         runBlocking {
             val root = Files.createTempDirectory("aasm-maintenance")
-            val saves = root.resolve("a/ShooterGame/Saved/SavedArks")
-            saves.createDirectories()
-            saves.resolve("TheIsland_WP.ark").writeText("world")
-            val scope = CoroutineScope(Job())
-            val folder = root.resolve("backups/$clusterId")
+            val member = world(root, "world")
+            val folder = root.resolve("backups/servers/${member.id}")
             folder.createDirectories()
-            listOf("20200101-000000.zip", "20200102-000000.zip").forEach { folder.resolve(it).writeText("old") }
-            val members = listOf(server("a", root.resolve("a").toString()))
-            val runner = runner(scope, members, backups = root.resolve("backups"))
+            val old = listOf("20200101-000000.zip", "20200102-000000.zip", "20190101-000000.keep.zip")
+            old.forEach { folder.resolve(it).writeText("old") }
+            val scope = CoroutineScope(Job())
+            val runner = runner(scope, listOf(member), backups = root.resolve("backups"))
 
             runner.run(scopeOfCluster, listOf(Step.Backup(kept = 2)))
 
             assertEquals(JobPhase.DONE, runner.finished().phase)
-            val kept = folder.listDirectoryEntries("*.zip").sorted()
-            assertEquals(2, kept.size)
-            ZipFile(kept.last().toFile()).use { zip ->
-                assertEquals(listOf("a/TheIsland_WP.ark"), zip.entries().toList().map { it.name })
+            val kept = folder.listDirectoryEntries("*.zip").map { it.name }.sorted()
+            assertEquals(3, kept.size)
+            assertEquals(listOf("20190101-000000.keep.zip", "20200102-000000.zip"), kept.take(2))
+            ZipFile(folder.resolve(kept.last()).toFile()).use { zip ->
+                assertEquals(listOf("world/TheIsland_WP.ark"), zip.entries().toList().map { it.name })
             }
             assertEquals(0, ZipBackup.write(mapOf("none" to root.resolve("none")), root.resolve("x.zip")).files)
             scope.cancel()
             root.toFile().deleteRecursively()
             Unit
         }
+
+    @Test
+    fun `restores a world to a stopped server, and backs up the one it replaces`() =
+        runBlocking {
+            val root = Files.createTempDirectory("aasm-restore")
+            val member = world(root, "before")
+            val save = Path.of(member.installationLocation, "ShooterGame", "Saved", "SavedArks", "TheIsland_WP.ark")
+            val scope = CoroutineScope(Job())
+            val runner = runner(scope, listOf(member), backups = root.resolve("backups"))
+            val backups = BackupFiles { root.resolve("backups") }
+            val own = Scope.Server(member.id.toString())
+
+            suspend fun run(vararg steps: Step): JobPhase {
+                val done = CompletableDeferred<Boolean>()
+                runner.run(own, steps.toList()) { done.complete(it) }
+                return if (done.await()) JobPhase.DONE else JobPhase.FAILED
+            }
+
+            assertEquals(JobPhase.DONE, run(Step.Backup()))
+            val first = backups.list(member).single()
+            save.writeText("after")
+
+            // The server is running.
+            assertEquals(JobPhase.FAILED, run(Step.Restore(first.id)))
+            assertEquals("after", save.readText())
+
+            assertEquals(JobPhase.DONE, run(Step.Stop(), Step.Restore(first.id)))
+            assertEquals("before", save.readText())
+            val way = backups.list(member).single { it.beforeRestore }
+            assertEquals(JobPhase.DONE, run(Step.Restore(way.id)))
+            assertEquals("after", save.readText())
+
+            scope.cancel()
+            root.toFile().deleteRecursively()
+            Unit
+        }
+
+    private fun world(
+        root: Path,
+        content: String,
+    ): Server {
+        val saves = root.resolve("a/ShooterGame/Saved/SavedArks")
+        saves.createDirectories()
+        saves.resolve("TheIsland_WP.ark").writeText(content)
+        return server("a", root.resolve("a").toString())
+    }
 }

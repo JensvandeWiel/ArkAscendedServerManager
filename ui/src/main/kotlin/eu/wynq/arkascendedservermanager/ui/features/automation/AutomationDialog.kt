@@ -31,6 +31,8 @@ import arkascendedservermanager.ui.generated.resources.automation_new
 import arkascendedservermanager.ui.generated.resources.automation_remove_step
 import arkascendedservermanager.ui.generated.resources.automation_save
 import arkascendedservermanager.ui.generated.resources.automation_seconds
+import arkascendedservermanager.ui.generated.resources.automation_servers
+import arkascendedservermanager.ui.generated.resources.automation_servers_hint
 import arkascendedservermanager.ui.generated.resources.automation_states
 import arkascendedservermanager.ui.generated.resources.automation_step
 import arkascendedservermanager.ui.generated.resources.automation_steps
@@ -49,6 +51,7 @@ import com.rotaros.rui.components.HeadingScale
 import com.rotaros.rui.components.IconButton
 import com.rotaros.rui.components.Input
 import com.rotaros.rui.components.Menu
+import com.rotaros.rui.components.MultiCombobox
 import com.rotaros.rui.components.NumberInput
 import com.rotaros.rui.components.Option
 import com.rotaros.rui.components.Select
@@ -67,11 +70,14 @@ import eu.wynq.arkascendedservermanager.appapi.jobs.Automation
 import eu.wynq.arkascendedservermanager.appapi.jobs.DEFAULT_BACKUPS_KEPT
 import eu.wynq.arkascendedservermanager.appapi.jobs.Scope
 import eu.wynq.arkascendedservermanager.appapi.jobs.Step
+import eu.wynq.arkascendedservermanager.appapi.jobs.targets
+import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.ui.features.server.powerEventStates
 import eu.wynq.arkascendedservermanager.ui.helpers.getPowerStateLabel
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
+import kotlin.uuid.ExperimentalUuidApi
 
 private const val WIDTH = 36f
 private const val NUMBER_WIDTH = 12f
@@ -94,7 +100,8 @@ private val stepChoices =
 
 @Composable
 internal fun AutomationDialog(
-    scope: Scope,
+    page: Scope,
+    servers: List<Server>,
     original: Automation?,
     onSave: (Automation) -> Unit,
     onClose: () -> Unit,
@@ -104,7 +111,8 @@ internal fun AutomationDialog(
             clock = stringResource(Res.string.automation_discord_clock_default),
             state = stringResource(Res.string.automation_discord_default),
         )
-    var draft by remember(original?.id) { mutableStateOf(AutomationDraft.of(original, defaults)) }
+    val picked = (original?.scope ?: page).targets(servers)
+    var draft by remember(original?.id) { mutableStateOf(AutomationDraft.of(original, defaults, picked)) }
     val cancel = stringResource(Res.string.action_cancel)
     val save = stringResource(Res.string.automation_save)
     val title = if (original == null) Res.string.automation_new else Res.string.automation_edit
@@ -119,7 +127,7 @@ internal fun AutomationDialog(
             Button(
                 save,
                 {
-                    onSave(draft.toAutomation(scope, original))
+                    onSave(draft.toAutomation(page, servers, original))
                     onClose()
                 },
                 variant = ButtonVariant.Accent,
@@ -134,11 +142,29 @@ internal fun AutomationDialog(
                 stringResource(Res.string.automation_name),
                 Modifier.fillMaxWidth(),
             )
+            ServerFields(draft.servers, servers) { draft = draft.copy(servers = it) }
             TriggerFields(draft, defaults) { draft = it }
             StepFields(draft.steps) { draft = draft.copy(steps = it) }
             DiscordFields(draft) { draft = it }
         }
     }
+}
+
+@OptIn(ExperimentalUuidApi::class)
+@Composable
+private fun ServerFields(
+    picked: Set<String>,
+    servers: List<Server>,
+    onChange: (Set<String>) -> Unit,
+) {
+    MultiCombobox(
+        servers.map { Option(it.id.toString(), it.profileName) },
+        picked,
+        onChange,
+        stringResource(Res.string.automation_servers),
+        Modifier.fillMaxWidth(),
+        hint = stringResource(Res.string.automation_servers_hint),
+    )
 }
 
 @Composable
@@ -243,7 +269,7 @@ private val Step.valueLabel: StringResource?
             is Step.Backup -> Res.string.automation_kept
             is Step.Wait -> Res.string.automation_seconds
             is Step.Broadcast -> Res.string.automation_message
-            Step.Start, Step.SaveWorld -> null
+            Step.Start, Step.SaveWorld, is Step.Restore -> null
         }
 
 // The row names the value, so the field's own label is only read out.
@@ -267,7 +293,7 @@ private fun StepValue(
                 size = ControlSize.Sm,
                 hideLabel = true,
             )
-        Step.Start, Step.SaveWorld -> Unit
+        Step.Start, Step.SaveWorld, is Step.Restore -> Unit
     }
 }
 

@@ -19,6 +19,10 @@
     <string name="automation_minute">Minute</string>
     <string name="automation_states">States</string>
     <string name="automation_steps">Steps</string>
+    <string name="automation_servers">Servers</string>
+    <string name="automation_servers_hint">Picking all of them, or a whole cluster from its page, includes servers added later.</string>
+    <string name="automation_all_servers">All servers</string>
+    <string name="automation_cluster_servers">All of %1$s</string>
     <string name="automation_step">Step</string>
     <string name="automation_value">Value</string>
     <string name="automation_add_step">Add step</string>
