@@ -45,13 +45,13 @@ import com.rotaros.rui.components.TextScale
 import com.rotaros.rui.components.TextVariant
 import com.rotaros.rui.theme.ControlSize
 import com.rotaros.rui.theme.rem
-import eu.wynq.arkascendedservermanager.appapi.ClusterSummaryDto
 import eu.wynq.arkascendedservermanager.appapi.changes.ServerChange
 import eu.wynq.arkascendedservermanager.appapi.changes.overriddenSettings
 import eu.wynq.arkascendedservermanager.appapi.changes.settingId
 import eu.wynq.arkascendedservermanager.appapi.changes.shareFrom
 import eu.wynq.arkascendedservermanager.appapi.changes.shareableSettings
 import eu.wynq.arkascendedservermanager.appapi.cluster.SharedSettings
+import eu.wynq.arkascendedservermanager.appapi.jobs.Scope
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
@@ -72,17 +72,17 @@ private data class SharedRow(
 @Composable
 internal fun SharedSettingsPage(
     component: ClustersComponent,
-    cluster: ClusterSummaryDto,
+    scope: Scope,
 ) {
     val all by component.servers.collectAsState()
-    val members = all.values.filter { it.cluster?.id?.toString() == cluster.id }
+    val members = all.values.filter { scope == Scope.Manager || it.cluster?.id?.toString() == scope.id }
     if (members.isEmpty()) {
         Text(stringResource(Res.string.shared_need_members), variant = TextVariant.Muted)
         return
     }
-    var revision by remember(cluster.id) { mutableStateOf(0) }
-    val shared = remember(cluster.id, revision, members) { component.configuration.shared(cluster.id) }
-    var sourceId by remember(cluster.id) { mutableStateOf(members.first().id) }
+    var revision by remember(scope) { mutableStateOf(0) }
+    val shared = remember(scope, revision, members) { component.configuration.shared(scope) }
+    var sourceId by remember(scope) { mutableStateOf(members.first().id) }
     var onlyShared by remember { mutableStateOf(false) }
     val source = members.firstOrNull { it.id == sourceId } ?: members.first()
     val rows = remember(members, source, shared) { sharedRows(members, source, shared) }
@@ -117,11 +117,11 @@ internal fun SharedSettingsPage(
         SharedTable(
             rows.filter { !onlyShared || it.setting.settingId in shared?.keys.orEmpty() },
             onShare = {
-                component.configuration.share(cluster.id, shareFrom(shared, source, it))
+                component.configuration.share(scope, shareFrom(shared, source, it))
                 revision++
             },
             onStop = {
-                component.configuration.unshare(cluster.id, it)
+                component.configuration.unshare(scope, it)
                 revision++
             },
         )

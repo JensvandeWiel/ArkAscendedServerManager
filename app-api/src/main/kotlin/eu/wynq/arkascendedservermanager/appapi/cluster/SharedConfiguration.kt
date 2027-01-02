@@ -1,21 +1,29 @@
 package eu.wynq.arkascendedservermanager.appapi.cluster
 
 import eu.wynq.arkascendedservermanager.appapi.ClusterSummaryDto
+import eu.wynq.arkascendedservermanager.appapi.jobs.Scope
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 
-/** What a cluster does to the configuration of its members. */
-interface ClusterConfiguration {
-    fun shared(clusterId: String): SharedSettings?
+/**
+ * The settings servers share, and what a cluster does to its members. The manager's shared settings apply to every
+ * server, a cluster's go over them, and a server may override either.
+ */
+interface SharedConfiguration {
+    /** What [scope] itself shares. */
+    fun shared(scope: Scope): SharedSettings?
 
-    /** Saves [new] and gives it to every member, leaving their overrides alone. */
+    /** What applies to [server]: the manager's and its cluster's together. */
+    fun effective(server: Server): SharedSettings?
+
+    /** Saves [new] and gives it to every server of the scope, leaving their overrides alone. */
     fun share(
-        clusterId: String,
+        scope: Scope,
         new: SharedSettings,
     )
 
-    /** The members keep the values they have. */
+    /** The servers keep the values they have, unless a wider scope shares one. */
     fun unshare(
-        clusterId: String,
+        scope: Scope,
         ids: Set<String>,
     )
 

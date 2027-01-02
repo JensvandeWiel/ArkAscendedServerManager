@@ -86,3 +86,14 @@ fun newOverrides(
     val before = overriddenSettings(saved, shared).map { it.settingId }.toSet()
     return overriddenSettings(edited, shared).filterNot { it.settingId in before }
 }
+
+/** The two layers as one: what [cluster] shares goes over what [manager] shares. */
+fun layered(
+    manager: SharedSettings?,
+    cluster: SharedSettings?,
+): SharedSettings? =
+    if (manager == null || cluster == null) {
+        cluster ?: manager
+    } else {
+        shareFrom(manager, cluster.template, cluster.keys)
+    }

@@ -48,7 +48,6 @@ import com.rotaros.rui.components.TextVariant
 import com.rotaros.rui.components.Tone
 import com.rotaros.rui.theme.ControlSize
 import com.rotaros.rui.theme.rem
-import eu.wynq.arkascendedservermanager.appapi.ClusterSummaryDto
 import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterMaintenance
 import eu.wynq.arkascendedservermanager.appapi.jobs.JobPhase
 import eu.wynq.arkascendedservermanager.appapi.jobs.JobProgress
@@ -69,16 +68,26 @@ private const val NUMBER_FIELD_WIDTH = 9f
 private val WHEN = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")
 
 @Composable
-internal fun MaintenancePage(cluster: ClusterSummaryDto) {
+internal fun MaintenancePage(scope: Scope) {
     val maintenance = koinInject<ClusterMaintenance>()
     val jobs = koinInject<Jobs>()
-    val scope = Scope.Cluster(cluster.id)
     val all by jobs.progress.collectAsState()
     val progress = all[scope]
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.large)) {
         progress?.let { Progress(it) { jobs.cancel(scope) } }
         RollingRestart(jobs, scope, progress?.isBusy == true)
-        Backups(maintenance, jobs, cluster.id, progress)
+        if (scope is Scope.Cluster) {
+            Backups(maintenance, jobs, scope.id, progress)
+        } else {
+            val backup = stringResource(Res.string.maintenance_backup_now)
+            Button(
+                backup,
+                { jobs.run(scope, listOf(Step.Backup())) },
+                variant = ButtonVariant.Outline,
+                size = ControlSize.Sm,
+                enabled = progress?.isBusy != true,
+            )
+        }
     }
 }
 

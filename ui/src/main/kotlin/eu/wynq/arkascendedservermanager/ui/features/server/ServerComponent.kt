@@ -29,10 +29,11 @@ import eu.wynq.arkascendedservermanager.appapi.changes.newOverrides
 import eu.wynq.arkascendedservermanager.appapi.changes.revertChange
 import eu.wynq.arkascendedservermanager.appapi.changes.settingId
 import eu.wynq.arkascendedservermanager.appapi.changes.shareFrom
-import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterConfiguration
+import eu.wynq.arkascendedservermanager.appapi.cluster.SharedConfiguration
 import eu.wynq.arkascendedservermanager.appapi.cluster.SharedSettings
 import eu.wynq.arkascendedservermanager.appapi.ini.Game
 import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings
+import eu.wynq.arkascendedservermanager.appapi.jobs.Scope
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.appapi.rcon.ChatLog
 import eu.wynq.arkascendedservermanager.appapi.rcon.PlayerDirectory
@@ -181,12 +182,9 @@ class ServerComponent(
         _model.update { it.copy(deleteDialogOpen = false) }
     }
 
-    private val clusterConfiguration: ClusterConfiguration by inject()
+    private val sharedConfiguration: SharedConfiguration by inject()
 
-    fun clusterShared(): SharedSettings? =
-        _model.value.server
-            ?.cluster
-            ?.let { clusterConfiguration.shared(it.id.toString()) }
+    fun clusterShared(): SharedSettings? = _model.value.server?.let(sharedConfiguration::effective)
 
     /** The shared settings the edited server would newly override. */
     fun newOverrides(): List<ServerChange> {
@@ -197,16 +195,14 @@ class ServerComponent(
         return newOverrides(saved, edited, shared)
     }
 
-    /** Saves, and makes the edited values of [changes] the cluster's. */
+    /** Saves, and makes the edited values of [changes] the shared ones: the cluster's, or else everyone's. */
     fun saveForCluster(changes: List<ServerChange>) {
-        val shared = clusterShared() ?: return
-        val edited = _model.value.server
+        val edited = _model.value.server ?: return
         saveServer()
-        val cluster = edited?.cluster
-        if (cluster != null && !_model.value.isDirty()) {
-            val ids = changes.map { it.settingId }.toSet()
-            clusterConfiguration.share(cluster.id.toString(), shareFrom(shared, edited, ids))
-        }
+        if (_model.value.isDirty()) return
+        val scope = edited.cluster?.let { Scope.Cluster(it.id.toString()) } ?: Scope.Manager
+        val ids = changes.map { it.settingId }.toSet()
+        sharedConfiguration.share(scope, shareFrom(sharedConfiguration.shared(scope), edited, ids))
     }
 
     fun updateServerCluster(selected: ClusterSummaryDto?) {

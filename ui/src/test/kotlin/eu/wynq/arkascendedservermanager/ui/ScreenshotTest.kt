@@ -26,9 +26,12 @@ import eu.wynq.arkascendedservermanager.appapi.SettingsDto
 import eu.wynq.arkascendedservermanager.appapi.access.AccessEntry
 import eu.wynq.arkascendedservermanager.appapi.access.AccessKind
 import eu.wynq.arkascendedservermanager.appapi.access.AccessLists
-import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterConfiguration
+import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterFacts
+import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterIssue
 import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterMaintenance
 import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterSchedule
+import eu.wynq.arkascendedservermanager.appapi.cluster.SharedConfiguration
+import eu.wynq.arkascendedservermanager.appapi.cluster.SharedSettings
 import eu.wynq.arkascendedservermanager.appapi.ini.Game
 import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings
 import eu.wynq.arkascendedservermanager.appapi.ini.tables.ClassMultiplier
@@ -47,19 +50,18 @@ import eu.wynq.arkascendedservermanager.appapi.rcon.PlayerDirectory
 import eu.wynq.arkascendedservermanager.appapi.rcon.RconService
 import eu.wynq.arkascendedservermanager.appapi.server.Settings
 import eu.wynq.arkascendedservermanager.appapi.support.ConfigCodec
-import eu.wynq.arkascendedservermanager.appcore.ClusterConfigurationImpl
 import eu.wynq.arkascendedservermanager.appcore.ResourceCatalogApi
 import eu.wynq.arkascendedservermanager.appcore.ServerActionPolicyImpl
+import eu.wynq.arkascendedservermanager.ui.features.clusters.AllServersScreen
 import eu.wynq.arkascendedservermanager.ui.features.clusters.ClustersComponent
 import eu.wynq.arkascendedservermanager.ui.features.clusters.ClustersScreen
-import eu.wynq.arkascendedservermanager.ui.features.clusters.clusterFeatures
-import eu.wynq.arkascendedservermanager.ui.features.clusters.clusterOverview
+import eu.wynq.arkascendedservermanager.ui.features.clusters.features
+import eu.wynq.arkascendedservermanager.ui.features.clusters.overviewFeature
 import eu.wynq.arkascendedservermanager.ui.features.console.ConsoleTab
 import eu.wynq.arkascendedservermanager.ui.features.copy.CopySettingsDialog
 import eu.wynq.arkascendedservermanager.ui.features.onboarding.Onboarding
 import eu.wynq.arkascendedservermanager.ui.features.onboarding.OnboardingDialog
 import eu.wynq.arkascendedservermanager.ui.features.onboarding.TourPage
-import eu.wynq.arkascendedservermanager.ui.features.players.PlayersScreen
 import eu.wynq.arkascendedservermanager.ui.features.root.RootComponent
 import eu.wynq.arkascendedservermanager.ui.features.root.RootScreen
 import eu.wynq.arkascendedservermanager.ui.features.server.OptionSearchDialog
@@ -319,13 +321,13 @@ class ScreenshotTest {
         output: File,
         context: () -> DefaultComponentContext,
     ) {
-        clusterFeatures.forEach { page ->
+        features.forEach { page ->
             val component = ClustersComponent(context())
             component.show(page)
-            val name = if (page == clusterOverview) "clusters" else "clusters-${page.id}"
+            val name = if (page == overviewFeature) "clusters" else "clusters-${page.id}"
             shot(output, name) { ClustersScreen(component) }
         }
-        shot(output, "players") { PlayersScreen() }
+        shot(output, "all-servers") { AllServersScreen(ClustersComponent(context())) }
     }
 
     private fun shootConsole(
@@ -346,7 +348,7 @@ class ScreenshotTest {
             single { CoroutineScope(SupervisorJob() + Dispatchers.Default) }
             single<ServersService> { FakeServers(server) }
             single<ClustersApi> { FakeClusters() }
-            single<ClusterConfiguration> { ClusterConfigurationImpl(get(), get(), get()) }
+            single<SharedConfiguration> { FakeShared() }
             single<SettingsApi> { FakeSettings() }
             single<InstallCoordinator> { FakeInstalls() }
             single<PowerCoordinator> { FakePower() }
@@ -511,6 +513,45 @@ class ScreenshotTest {
         override fun backupNow(clusterId: String) = Unit
 
         override fun shutdown() = Unit
+    }
+
+    private class FakeShared : SharedConfiguration {
+        override fun shared(scope: Scope): SharedSettings? = null
+
+        override fun effective(server: Server): SharedSettings? = null
+
+        override fun share(
+            scope: Scope,
+            new: SharedSettings,
+        ) = Unit
+
+        override fun unshare(
+            scope: Scope,
+            ids: Set<String>,
+        ) = Unit
+
+        override fun addMember(
+            cluster: ClusterSummaryDto,
+            server: Server,
+        ) = Unit
+
+        override fun removeMember(server: Server) = Unit
+
+        override fun facts(
+            cluster: ClusterSummaryDto,
+            members: List<Server>,
+        ) = ClusterFacts()
+
+        override fun fix(
+            cluster: ClusterSummaryDto,
+            issue: ClusterIssue,
+        ) = Unit
+
+        override fun setIdentity(
+            cluster: ClusterSummaryDto,
+            gameId: String,
+            folder: String?,
+        ) = Unit
     }
 
     private class FakeJobs : Jobs {

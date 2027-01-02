@@ -46,6 +46,10 @@ interface SettingsStore {
     fun getSettings(): Result<Settings>
 
     fun saveSettings(settings: Settings): Result<Unit>
+
+    fun getShared(): Result<SharedSettings?> = Result.success(null)
+
+    fun saveShared(shared: SharedSettings): Result<Unit> = Result.success(Unit)
 }
 
 interface AccessStore {

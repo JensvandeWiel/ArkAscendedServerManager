@@ -18,7 +18,7 @@ import eu.wynq.arkascendedservermanager.appapi.PowerCoordinator
 import eu.wynq.arkascendedservermanager.appapi.PowerState
 import eu.wynq.arkascendedservermanager.appapi.ServerInfoService
 import eu.wynq.arkascendedservermanager.appapi.ServersService
-import eu.wynq.arkascendedservermanager.appapi.cluster.ClusterConfiguration
+import eu.wynq.arkascendedservermanager.appapi.cluster.SharedConfiguration
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerManager
 import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerType
@@ -49,7 +49,7 @@ class ClustersComponent(
     val clusters = clustersService.clusters
     val servers = serversService.servers
 
-    val configuration: ClusterConfiguration by inject()
+    val configuration: SharedConfiguration by inject()
 
     val operations by lazy {
         ClusterOperations(serverInfoService, powerCoordinator, installCoordinator)
@@ -63,7 +63,7 @@ class ClustersComponent(
 
     fun select(clusterId: String) = _model.update { it.copy(selected = clusterId) }
 
-    fun show(page: ClusterFeature) = _model.update { it.copy(page = page) }
+    fun show(page: Feature) = _model.update { it.copy(page = page) }
 
     /** Asks for the name of [cluster], or of a new one. */
     fun onNameClicked(cluster: ClusterSummaryDto? = null) = _model.update { it.copy(naming = ClusterNaming(cluster)) }
