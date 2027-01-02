@@ -6,12 +6,17 @@ import com.oblac.nomen.Nomen
 import eu.wynq.arkascendedservermanager.appapi.NewServer
 import eu.wynq.arkascendedservermanager.appapi.ini.Game
 import eu.wynq.arkascendedservermanager.appapi.ini.GameUserSettings
+import eu.wynq.arkascendedservermanager.appapi.model.Cluster
 import eu.wynq.arkascendedservermanager.appapi.model.Server
+import eu.wynq.arkascendedservermanager.appapi.model.isValidGameClusterId
+import eu.wynq.arkascendedservermanager.appapi.server.Administration
 import eu.wynq.arkascendedservermanager.appapi.server.Settings
 import eu.wynq.arkascendedservermanager.appapi.server.tokenizeStartupString
 import eu.wynq.arkascendedservermanager.appapi.server.withFreePorts
 import eu.wynq.arkascendedservermanager.core.db.models.ClusterEntity
+import eu.wynq.arkascendedservermanager.core.db.models.ClustersTable
 import eu.wynq.arkascendedservermanager.core.db.models.ServerEntity
+import eu.wynq.arkascendedservermanager.core.db.models.SettingsEntity
 import eu.wynq.arkascendedservermanager.core.db.models.applyTo
 import eu.wynq.arkascendedservermanager.core.db.models.toCluster
 import eu.wynq.arkascendedservermanager.core.db.models.toServer
@@ -23,6 +28,7 @@ import eu.wynq.arkascendedservermanager.core.files.saveGusToInstall
 import eu.wynq.arkascendedservermanager.core.managers.InstallManager
 import eu.wynq.arkascendedservermanager.core.support.Constants
 import io.github.oshai.kotlinlogging.KotlinLogging
+import org.jetbrains.exposed.v1.core.eq
 import org.jetbrains.exposed.v1.dao.with
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import java.nio.file.Path
@@ -141,22 +147,11 @@ object ServersRepository {
             // An install that already says its ports keeps them; clashes are shown in the app.
             candidate = candidate.copy(settings = existingSettings ?: withFreePorts(candidate.settings))
 
-            val clusterUuid =
-                candidate.settings.administration.clusterId
-                    ?.let { Uuid.parseOrNull(it) }
-            val existingCluster =
-                transaction {
-                    clusterUuid
-                        ?.let {
-                            ClusterEntity.findById(
-                                it,
-                            )
-                        }?.let { it.toCluster(includeServers = false) }
-                }
-            if (existingCluster != null) {
-                candidate = candidate.copy(cluster = existingCluster)
+            val adopted = adoptCluster(candidate.settings.administration)
+            if (adopted != null) {
+                val own = candidate.settings.administration.copy(clusterId = null, clusterDirOverride = null)
+                candidate = candidate.copy(cluster = adopted, settings = candidate.settings.copy(administration = own))
             }
-
             // Write any missing config files and startup script before persisting.
             if (existingGus == null) {
                 candidate.saveGusToInstall().getOrThrow()
@@ -246,6 +241,22 @@ object ServersRepository {
             server.saveGameToInstall().getOrThrow()
         }
         return updatedServer
+    }
+
+    /** The cluster an imported launch line names, made when the manager does not have it yet. */
+    private fun adoptCluster(administration: Administration): Cluster? {
+        val gameId = administration.clusterId?.takeIf(::isValidGameClusterId) ?: return null
+        return transaction {
+            val known = ClusterEntity.find { ClustersTable.gameId eq gameId }.firstOrNull()
+            val dataPath = SettingsEntity.all().firstOrNull()?.data_path
+            val entity =
+                known ?: ClusterEntity.new {
+                    name = gameId
+                    this.gameId = gameId
+                    folder = administration.clusterDirOverride?.takeUnless { it.equals(dataPath, ignoreCase = true) }
+                }
+            entity.toCluster(includeServers = false)
+        }
     }
 
     private fun withFreePorts(settings: Settings): Settings {

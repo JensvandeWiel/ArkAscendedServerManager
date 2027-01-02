@@ -45,12 +45,12 @@ fun ClusterSection(component: ServerComponent) {
             label = clusterLabel,
             compareWith = { a, b -> a?.id == b?.id },
         )
-        if (cluster != null) {
+        cluster?.let { own ->
             SettingRow(clusterIdLabel, hint = clusterIdHint) {
-                Text(settings.administration.clusterId.orEmpty(), scale = TextScale.Sm)
+                Text(own.gameId, scale = TextScale.Sm)
             }
             SettingRow(clusterDirOverrideLabel, hint = clusterDirOverrideHint) {
-                Text(settings.administration.clusterDirOverride.orEmpty(), scale = TextScale.Sm)
+                Text(own.directory.orEmpty(), scale = TextScale.Sm)
             }
         }
     }

@@ -6,6 +6,7 @@ import eu.wynq.arkascendedservermanager.appapi.ClusterSummaryDto
 import eu.wynq.arkascendedservermanager.appapi.ClustersApi
 import eu.wynq.arkascendedservermanager.appapi.DomainEvent
 import eu.wynq.arkascendedservermanager.appapi.model.Cluster
+import eu.wynq.arkascendedservermanager.appapi.model.isValidGameClusterId
 import io.github.oshai.kotlinlogging.KotlinLogging
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -62,6 +63,20 @@ class ClustersServiceImpl(
     override fun deleteCluster(clusterId: String): Result<Unit> =
         withCluster(clusterId, "delete") { cluster ->
             repository.deleteCluster(cluster).onSuccess { publish(domain - clusterId) }
+        }
+
+    override fun updateCluster(
+        clusterId: String,
+        gameId: String,
+        folder: String?,
+    ): Result<Unit> =
+        withCluster(clusterId, "update") { cluster ->
+            if (!isValidGameClusterId(gameId) || domain.values.any { it.id != cluster.id && it.gameId == gameId }) {
+                Result.failure(IllegalArgumentException("The cluster ID is not usable or already taken: $gameId"))
+            } else {
+                // Read again, as the folder in effect depends on the data path.
+                repository.saveCluster(cluster.copy(gameId = gameId, folder = folder)).onSuccess { loadClusters() }
+            }
         }
 
     private fun withCluster(

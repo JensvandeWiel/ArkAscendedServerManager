@@ -144,6 +144,12 @@ object InstallManager {
         return version
     }
 
+    fun isStartupScriptOutdated(server: Server): Boolean {
+        val script = Path.of(server.installationLocation, Constants.STARTUP_SCRIPT_PATH)
+        if (!Files.exists(Path.of(server.installationLocation))) return false
+        return !Files.exists(script) || Files.readString(script) != server.makeStartupScriptString()
+    }
+
     fun createStartupScript(server: Server): Result<Unit> =
         runCatching {
             val content = server.makeStartupScriptString()

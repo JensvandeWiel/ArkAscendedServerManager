@@ -18,6 +18,7 @@ class ServerInfoServiceImpl : ServerInfoService {
         ServerInstallationSnapshot(
             isInstalled = InstallManager.isInstalled(server),
             version = InstallManager.getServerVersion(server),
+            scriptOutdated = InstallManager.isStartupScriptOutdated(server),
             apiVersion = if (server.asaApi) AsaApiInstallManager.getApiVersionAsString(server) else null,
             apiIsInstalled = if (server.asaApi) AsaApiInstallManager.isInstalled(server) else false,
             overseerIsInstalled = if (server.asaApi) AsaApiInstallManager.isOverseerInstalled(server) else false,

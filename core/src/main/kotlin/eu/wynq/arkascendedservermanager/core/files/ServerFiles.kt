@@ -27,13 +27,22 @@ fun Server.makeStartupScriptString(): String {
             .quote(),
     )
     sb.append(" ")
-    val arguments = settings.toStartupScriptArguments().toMutableList()
+    val arguments = launchSettings().toStartupScriptArguments().toMutableList()
     // Keep the INI list and the launch-line list identical. ActiveMods is the
     // source of truth; -mods is always emitted so both ASA routes agree.
     val mods = gameUserSettings.serverSettings.activeMods
     arguments.add("-mods=${mods.joinToString(",")}")
     sb.append(arguments.joinToString(" "))
     return sb.toString()
+}
+
+/** A cluster member is started with its cluster's id and folder, whatever it had of its own. */
+private fun Server.launchSettings(): Settings {
+    val cluster = cluster ?: return settings
+    return settings.copy(
+        administration =
+            settings.administration.copy(clusterId = cluster.gameId, clusterDirOverride = cluster.directory),
+    )
 }
 
 private val appliedJson =

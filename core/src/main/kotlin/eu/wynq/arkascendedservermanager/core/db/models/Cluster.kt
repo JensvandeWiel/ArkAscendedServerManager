@@ -14,6 +14,8 @@ import kotlin.uuid.Uuid
 
 object ClustersTable : UuidTable("clusters") {
     val name = varchar("name", 255)
+    val gameId = varchar("game_id", 255)
+    val folder = varchar("folder", 255).nullable()
 }
 
 class ClusterEntity(
@@ -22,6 +24,8 @@ class ClusterEntity(
     companion object : UuidEntityClass<ClusterEntity>(ClustersTable)
 
     var name by ClustersTable.name
+    var gameId by ClustersTable.gameId
+    var folder by ClustersTable.folder
     val servers by ServerEntity optionalReferrersOn ServersTable.cluster
 }
 
@@ -30,8 +34,13 @@ fun ClusterEntity.toCluster(includeServers: Boolean = true) =
         id = id.value,
         name = name,
         servers = if (includeServers) servers.map { it.toServer() } else emptyList(),
+        gameId = gameId,
+        folder = folder,
+        directory = folder ?: SettingsEntity.all().firstOrNull()?.data_path,
     )
 
 fun Cluster.applyTo(entity: ClusterEntity) {
     entity.name = name
+    entity.gameId = gameId
+    entity.folder = folder
 }

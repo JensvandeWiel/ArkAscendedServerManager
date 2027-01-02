@@ -218,19 +218,8 @@ class ServerComponent(
 
     fun updateServerCluster(selected: ClusterSummaryDto?) {
         val cluster = selected?.let { clustersService.findCluster(it.id) }
-        if (cluster == null) {
-            updateServer { it.copy(cluster = null) }
-            updateServerAdministrationSettings { it.copy(clusterId = null, clusterDirOverride = null) }
-        } else {
-            val dataPath = settingsService.settings.value?.dataPath
-            updateServer { it.copy(cluster = cluster) }
-            updateServerAdministrationSettings {
-                it.copy(
-                    clusterDirOverride = dataPath,
-                    clusterId = cluster.id.toString(),
-                )
-            }
-        }
+        updateServer { it.copy(cluster = cluster) }
+        updateServerAdministrationSettings { it.copy(clusterId = null, clusterDirOverride = null) }
     }
 
     fun onDeletionDialogConfirmed() {

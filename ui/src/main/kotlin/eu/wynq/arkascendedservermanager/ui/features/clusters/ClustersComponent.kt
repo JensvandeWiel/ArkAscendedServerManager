@@ -13,11 +13,11 @@ import com.arkivanov.decompose.value.Value
 import com.arkivanov.decompose.value.update
 import eu.wynq.arkascendedservermanager.appapi.ClusterSummaryDto
 import eu.wynq.arkascendedservermanager.appapi.ClustersApi
+import eu.wynq.arkascendedservermanager.appapi.InstallCoordinator
 import eu.wynq.arkascendedservermanager.appapi.PowerCoordinator
 import eu.wynq.arkascendedservermanager.appapi.PowerState
 import eu.wynq.arkascendedservermanager.appapi.ServerInfoService
 import eu.wynq.arkascendedservermanager.appapi.ServersService
-import eu.wynq.arkascendedservermanager.appapi.SettingsApi
 import eu.wynq.arkascendedservermanager.appapi.model.Server
 import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerManager
 import eu.wynq.arkascendedservermanager.ui.notifications.ToastBannerType
@@ -38,8 +38,8 @@ class ClustersComponent(
     private val clustersService: ClustersApi by inject()
     private val serversService: ServersService by inject()
     private val serverInfoService: ServerInfoService by inject()
-    private val settingsService: SettingsApi by inject()
     private val powerCoordinator: PowerCoordinator by inject()
+    private val installCoordinator: InstallCoordinator by inject()
     private val appScope: CoroutineScope by inject()
     private val _model: MutableValue<ClustersModel> = MutableValue(ClustersModel())
     val model: Value<ClustersModel> get() = _model
@@ -47,13 +47,11 @@ class ClustersComponent(
     val clusters = clustersService.clusters
     val servers = serversService.servers
 
-    val members = ClusterMembers(clustersService, serversService, serverInfoService) { dataPath }
+    val members = ClusterMembers(clustersService, serversService, serverInfoService)
 
-    /** Where cluster data is kept: ARK gets the manager's data path. */
-    val dataPath: String get() =
-        settingsService.settings.value
-            ?.dataPath
-            .orEmpty()
+    val operations by lazy {
+        ClusterOperations(clustersService, serversService, serverInfoService, powerCoordinator, installCoordinator)
+    }
 
     init {
         clustersService.loadClusters()
@@ -62,6 +60,8 @@ class ClustersComponent(
     fun getPowerState(server: Server): StateFlow<PowerState> = powerCoordinator.getPowerState(server)
 
     fun select(clusterId: String) = _model.update { it.copy(selected = clusterId) }
+
+    fun show(page: ClusterPage) = _model.update { it.copy(page = page) }
 
     /** Asks for the name of [cluster], or of a new one. */
     fun onNameClicked(cluster: ClusterSummaryDto? = null) = _model.update { it.copy(naming = ClusterNaming(cluster)) }

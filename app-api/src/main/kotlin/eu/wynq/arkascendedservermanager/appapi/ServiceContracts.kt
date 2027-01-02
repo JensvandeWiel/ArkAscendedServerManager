@@ -24,6 +24,13 @@ interface ClustersApi {
     ): Result<Unit>
 
     fun deleteCluster(clusterId: String): Result<Unit>
+
+    /** [folder] null keeps the cluster's data under the data path. */
+    fun updateCluster(
+        clusterId: String,
+        gameId: String,
+        folder: String?,
+    ): Result<Unit>
 }
 
 interface SettingsApi {

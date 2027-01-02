@@ -13,6 +13,9 @@ fun Cluster.toSummaryDto(): ClusterSummaryDto =
         id = id.toString(),
         name = name,
         serverIds = servers.map { it.id.toString() },
+        gameId = gameId,
+        folder = folder,
+        directory = directory,
     )
 
 fun Settings.toDto(): SettingsDto =
